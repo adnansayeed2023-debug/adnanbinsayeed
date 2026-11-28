@@ -89,9 +89,9 @@ window.SITE_DEFAULTS={
      "Awards & certificates"
     ],
     [
-     1,
+     5,
      "",
-     "Live AI website I built"
+     "Websites designed & built"
     ],
     [
      3,
@@ -230,7 +230,8 @@ window.SITE_DEFAULTS={
    ],
    "waT": "Chat on WhatsApp",
    "waD": "Scan the code, or tap the button.",
-   "waB": "Message me"
+   "waB": "Message me",
+   "avail": "Available for work"
   },
   "bn": {
    "ch1": "আরবি কোর্সে ১ম",
@@ -320,9 +321,9 @@ window.SITE_DEFAULTS={
      "পুরস্কার ও সনদ"
     ],
     [
-     1,
+     5,
      "",
-     "আমার বানানো লাইভ AI ওয়েবসাইট"
+     "ওয়েবসাইট ডিজাইন করে বানিয়েছি"
     ],
     [
      3,
@@ -461,7 +462,8 @@ window.SITE_DEFAULTS={
    ],
    "waT": "WhatsApp-এ কথা বলুন",
    "waD": "কোড স্ক্যান করুন, অথবা বোতাম চাপুন।",
-   "waB": "মেসেজ করুন"
+   "waB": "মেসেজ করুন",
+   "avail": "কাজের জন্য প্রস্তুত"
   },
   "ar": {
    "ch1": "الأول · دورة العربية",
@@ -551,9 +553,9 @@ window.SITE_DEFAULTS={
      "جوائز وشهادات"
     ],
     [
-     1,
+     5,
      "",
-     "موقع ذكاء اصطناعي صنعتُه"
+     "مواقع صمّمتها وبنيتها"
     ],
     [
      3,
@@ -692,7 +694,8 @@ window.SITE_DEFAULTS={
    ],
    "waT": "تواصل عبر واتساب",
    "waD": "امسح الرمز، أو اضغط على الزر.",
-   "waB": "راسلني"
+   "waB": "راسلني",
+   "avail": "متاح للعمل"
   }
  },
  "awards": [

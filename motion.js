@@ -147,3 +147,74 @@
   if (tl) new MutationObserver(update).observe(tl, { childList: true });
   update();
 })();
+
+/* ---- v7: live Sylhet time, arch tilt, words light up, top ring ---- */
+(() => {
+  const root = document.documentElement;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const paused = () => root.classList.contains('paused');
+
+  // live clock in Sylhet (Asia/Dhaka)
+  const clk = document.getElementById('clk');
+  const tick = () => {
+    if (!clk) return;
+    const bn = (root.lang || 'bn') === 'bn';
+    const t = new Date().toLocaleTimeString(bn ? 'bn-BD' : 'en-GB', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Dhaka' });
+    clk.textContent = (bn ? 'সিলেট ' : 'Sylhet ') + t;
+  };
+  tick(); setInterval(tick, 15000);
+  new MutationObserver(tick).observe(root, { attributes: true, attributeFilter: ['lang'] });
+
+  // back-to-top ring shows reading progress
+  const tt = document.getElementById('totop');
+  const ring = () => { if (!tt) return; const h = document.documentElement.scrollHeight - innerHeight; tt.style.setProperty('--sp', (h > 0 ? Math.min(1, scrollY / h) : 0).toFixed(3)); };
+  addEventListener('scroll', ring, { passive: true }); ring();
+
+  if (reduced) return;
+
+  // hero arch leans toward the pointer
+  const aw = document.querySelector('.awrap'), arch = document.querySelector('.arch');
+  if (aw && arch && matchMedia('(pointer: fine)').matches) {
+    const hero = document.querySelector('.hero');
+    hero.addEventListener('pointermove', e => {
+      if (paused()) return;
+      const r = arch.getBoundingClientRect();
+      const x = (e.clientX - (r.left + r.width / 2)) / (innerWidth / 2), y = (e.clientY - (r.top + r.height / 2)) / (innerHeight / 2);
+      arch.style.setProperty('--ry', (Math.max(-1, Math.min(1, x)) * 12).toFixed(2) + 'deg');
+      arch.style.setProperty('--rx', (Math.max(-1, Math.min(1, y)) * -9).toFixed(2) + 'deg');
+      arch.style.setProperty('--gx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
+      arch.style.setProperty('--gy', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
+    });
+    hero.addEventListener('pointerleave', () => { arch.style.setProperty('--ry', '0deg'); arch.style.setProperty('--rx', '0deg'); });
+  }
+
+  // words light up as you read (re-split when the language changes)
+  const targets = [...document.querySelectorAll('.about .lead, .story-quote blockquote')];
+  const split = el => {
+    el._busy = true;
+    const text = el.textContent; el.textContent = '';
+    text.split(/(\s+)/).forEach(w => {
+      if (!w) return;
+      if (/^\s+$/.test(w)) { el.appendChild(document.createTextNode(w)); return; }
+      const sp = document.createElement('span'); sp.className = 'hw'; sp.textContent = w; el.appendChild(sp);
+    });
+    el._words = [...el.querySelectorAll('.hw')];
+    el._busy = false;
+  };
+  targets.forEach(el => {
+    split(el);
+    new MutationObserver(() => { if (!el._busy && !el.querySelector('.hw')) { split(el); light(); } }).observe(el, { childList: true });
+  });
+  let tk = false;
+  const light = () => {
+    tk = false;
+    targets.forEach(el => {
+      const r = el.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, (innerHeight * 0.88 - r.top) / (innerHeight * 0.55 + r.height * 0.4)));
+      const n = Math.round(p * (el._words || []).length);
+      (el._words || []).forEach((w, i) => w.classList.toggle('on', i < n));
+    });
+  };
+  addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(light); } }, { passive: true });
+  addEventListener('resize', light); light();
+})();

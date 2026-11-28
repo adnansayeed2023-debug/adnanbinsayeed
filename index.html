@@ -667,6 +667,35 @@ html.paused .timeline::after{height:calc(100% - 20px)}
 @media(max-width:420px){.wacard{flex-direction:column;align-items:flex-start}.wacard img{width:160px;height:160px}}
 .pre:not(.done){animation:preSafe .6s 4s forwards}
 @keyframes preSafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+
+/* ===== smart touches v7 ===== */
+.hrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 11px;border-radius:999px;border:1px solid var(--line2);background:var(--glass);backdrop-filter:blur(10px);font-size:13.5px;font-weight:600;color:var(--soft)}
+.status i{width:9px;height:9px;border-radius:50%;background:#2fbf71;position:relative;flex:none}
+.status i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #2fbf71;animation:ping 1.8s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{75%,100%{transform:scale(2);opacity:0}}
+.status b{font-weight:700;color:var(--ink);padding-inline-start:9px;border-inline-start:1px solid var(--line2)}
+html.paused .status i::after{animation:none}
+/* arch leans toward the pointer */
+.arch{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.16,1,.3,1);transform-style:preserve-3d;will-change:transform}
+.arch .spin{transition:rotate .8s cubic-bezier(.16,1,.3,1)}
+.awrap:hover .arch .spin{rotate:22.5deg}
+.arch::after{content:"";position:absolute;inset:0;border-radius:200px 200px 0 0;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.28),transparent 45%);mix-blend-mode:soft-light;pointer-events:none;opacity:0;transition:opacity .4s}
+.awrap:hover .arch::after{opacity:1}
+.arch{position:relative}
+/* words light up as you read */
+.hw{opacity:.22;transition:opacity .35s ease}
+.hw.on{opacity:1}
+html.paused .hw{opacity:1}
+/* back-to-top progress ring */
+.totop{overflow:visible}
+.tring{position:absolute;inset:-3px;width:calc(100% + 6px);height:calc(100% + 6px);transform:rotate(-90deg);pointer-events:none}
+.tring circle{fill:none;stroke:var(--apri);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--sp,0))}
+/* medals swing when touched */
+.ath .md{transform-origin:50% 0}
+.award:hover .ath .md{animation:swing 1.4s cubic-bezier(.36,.07,.19,.97)}
+@keyframes swing{15%{transform:rotate(14deg)}35%{transform:rotate(-10deg)}55%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.hw{opacity:1}.arch{transform:none}.award:hover .ath .md{animation:none}.status i::after{animation:none}}
 /* responsive */
 @media(max-width:1000px){
   .hgrid{grid-template-columns:minmax(0,1fr);text-align:start;padding-top:10px}
@@ -808,7 +837,7 @@ html.paused .live::before{animation-play-state:paused!important}
   </svg>
   <div class="wrap hgrid">
     <div class="htext">
-      <div class="badge"><i></i><span data-k="badge"></span></div>
+      <div class="hrow"><div class="badge"><i></i><span data-k="badge"></span></div><div class="status" id="status"><i></i><span data-k="avail">Available for work</span><b id="clk" dir="ltr"></b></div></div>
       <h1><span data-k="n1">Adnan Bin</span><span class="l2" data-k="n2">Sayeed</span></h1>
       <div class="typer" aria-live="polite"><span class="pre-t" data-k="tyPre"></span><span id="typ"></span><i class="caret" aria-hidden="true"></i></div>
       <p class="intro" data-k="role"></p>
@@ -1014,7 +1043,7 @@ html.paused .live::before{animation-play-state:paused!important}
   </div></div>
 </section>
 
-<button type="button" class="totop" id="totop" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<button type="button" class="totop" id="totop" aria-label="Back to top"><svg class="tring" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="25" pathLength="1"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <footer><div class="wrap">
   <div class="fgrid">
     <div>
