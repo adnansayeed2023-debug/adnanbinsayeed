@@ -665,6 +665,8 @@ html.paused .timeline::after{height:calc(100% - 20px)}
 .wabtn{margin-top:6px;justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border-radius:999px;background:#25D366;color:#fff;font-weight:700;text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s}
 .wabtn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -12px rgba(37,211,102,.8)}
 @media(max-width:420px){.wacard{flex-direction:column;align-items:flex-start}.wacard img{width:160px;height:160px}}
+.pre:not(.done){animation:preSafe .6s 4s forwards}
+@keyframes preSafe{to{opacity:0;visibility:hidden;pointer-events:none}}
 /* responsive */
 @media(max-width:1000px){
   .hgrid{grid-template-columns:minmax(0,1fr);text-align:start;padding-top:10px}
@@ -779,7 +781,7 @@ html.paused .live::before{animation-play-state:paused!important}
   <a class="logo" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#lg"/></svg><span>Adnan <em>Bin Sayeed</em></span></a>
   <div class="links"><a href="#about" data-k="nAbout">About</a><a href="#story" data-k="nStory">Biography</a><a href="#skills" data-k="nSkills">Skills</a><a href="#services" data-k="nServ">Services</a><a href="#work" data-k="nWork">Work</a><a href="#awards" data-k="nAwards">Achievements</a><a href="#gallery" data-k="nGal">Gallery</a><a href="#journey" data-k="nJourney">Journey</a><a href="#contact" data-k="nContact">Contact</a></div>
   <div class="tools">
-    <div class="seg" role="group" aria-label="Language"><button type="button" id="bBn" aria-pressed="true">বাংলা</button><button type="button" id="bEn" aria-pressed="false">EN</button><button type="button" id="bAr" aria-pressed="false">عربي</button></div>
+    <div class="seg" role="group" aria-label="Language"><button type="button" id="bBn" aria-pressed="true">বাংলা</button><button type="button" id="bEn" aria-pressed="false">EN</button></div>
     <button class="ibtn pbtn" id="pause" type="button" aria-label="Pause animations" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><g class="pa"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></g><path class="pl" d="M8 5v14l11-7z"/></svg></button>
     <button class="ibtn" id="custBtn" type="button" aria-label="Customize colors" aria-expanded="false" aria-controls="cust"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7" r="1.2" fill="currentColor"/><circle cx="15.5" cy="7.5" r="1.2" fill="currentColor"/></svg></button>
     <button class="ibtn" id="theme" type="button" aria-label="Light or dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
@@ -1128,7 +1130,7 @@ html.paused .live::before{animation-play-state:paused!important}
     
     renderAwards();renderLangs();renderCust();renderProj();renderProp();
     $('tl').innerHTML=tl.map(o=>{const [y,h,d]=o[lang];return `<li${o.g?' class="g"':''}><span class="yr">${y}</span><div><h3>${h}</h3><p>${d}</p></div></li>`}).join('');
-    ['En','Bn','Ar'].forEach(k=>$('b'+k).setAttribute('aria-pressed',lang==k.toLowerCase()));
+    ['En','Bn'].forEach(k=>{const b=$('b'+k);if(b)b.setAttribute('aria-pressed',lang==k.toLowerCase())});
     $('note').textContent='';
     const mqf=a=>{const h=a.map(x=>`<span>${x}</span>`).join('');return h+h+h+h};$('mq').innerHTML=mqf(t.mq);$('mq2').innerHTML=mqf(t.mq2);
     document.querySelectorAll('.sn').forEach(e=>e.textContent=dig(e.dataset.s));
@@ -1157,7 +1159,6 @@ html.paused .live::before{animation-play-state:paused!important}
   const setLang=l=>{lang=l;try{localStorage.setItem('abs-lang',l)}catch(e){}render()};
   $('bEn').addEventListener('click',()=>setLang('en'));
   $('bBn').addEventListener('click',()=>setLang('bn'));
-  $('bAr').addEventListener('click',()=>setLang('ar'));
   const dr=$('drawer'),mb=$('menu');
   mb.addEventListener('click',()=>{const on=dr.classList.toggle('on');mb.setAttribute('aria-expanded',on)});
   dr.addEventListener('click',e=>{if(e.target.closest('a')){dr.classList.remove('on');mb.setAttribute('aria-expanded',false)}});
@@ -1175,7 +1176,7 @@ html.paused .live::before{animation-play-state:paused!important}
   const isDark=()=>{const d=document.documentElement.dataset.theme;return d?d=="dark":matchMedia('(prefers-color-scheme: dark)').matches};
   $('theme').addEventListener('click',e=>{const m=isDark()?"light":"dark";const apply=()=>{document.documentElement.dataset.theme=m;try{localStorage.setItem('abs-theme2',m)}catch(err){}};
     if(window.__vt)window.__vt(e.currentTarget,apply);else apply()});
-  try{const s=localStorage.getItem('abs-lang');if(s=="bn"||s=="en"||s=="ar")lang=s;const th=localStorage.getItem('abs-theme2');if(th=="dark"||th=="light")document.documentElement.dataset.theme=th}catch(e){}
+  try{const s=localStorage.getItem('abs-lang');if(s=="bn"||s=="en")lang=s;const th=localStorage.getItem('abs-theme2');if(th=="dark"||th=="light")document.documentElement.dataset.theme=th}catch(e){}
   render();
   fetch(API+'/api/content').then(r=>r.ok?r.json():null).then(c=>{if(c&&Object.keys(c).length){applyContent(c);render()}}).catch(()=>{});
   $('copy').addEventListener('click',async()=>{

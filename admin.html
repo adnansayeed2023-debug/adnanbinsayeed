@@ -109,7 +109,7 @@ details.item>summary::-webkit-details-marker{display:none}
 <header><div class="wrap">
   <div class="hbar">
     <div class="brand"><img src="logo.svg" alt=""><div>অ্যাডমিন প্যানেল<small>Adnan Bin Sayeed</small></div></div>
-    <div class="seg" role="group" aria-label="এডিটের ভাষা"><button type="button" data-l="bn">বাংলা</button><button type="button" data-l="en">EN</button><button type="button" data-l="ar">عربي</button></div>
+    <div class="seg" role="group" aria-label="এডিটের ভাষা"><button type="button" data-l="bn">বাংলা</button><button type="button" data-l="en">EN</button></div>
     <a class="btn sm" href="/" target="_blank" rel="noopener">👁 <span>সাইট দেখুন</span></a>
     <button class="btn sm" type="button" id="logout">🚪 <span>বের হও</span></button>
     <button class="btn pri" type="button" id="save">💾 সেভ করুন</button>
@@ -212,7 +212,7 @@ const ED={
 let openSet=new Set();
 function drawList(k){const E=ED[k],arr=S[k];
   return `<div class="intro"><div><h2>${E.title}</h2><p>${E.desc}</p></div><button class="btn sm" type="button" data-reset="${k}">↺ আসল অবস্থায় ফেরাও</button></div>
-  <div class="help">ভাষা বদলাতে উপরের <b>বাংলা / EN / عربي</b> চাপো। প্রতিটা লেখা তিন ভাষায় আলাদা। কাজ শেষে <b>💾 সেভ করুন</b> চাপতে ভুলো না।</div>
+  <div class="help">ভাষা বদলাতে উপরের <b>বাংলা / EN</b> চাপো। প্রতিটা লেখা দুই ভাষায় আলাদা। কাজ শেষে <b>💾 সেভ করুন</b> চাপতে ভুলো না।</div>
   <div class="list">${arr.map((x,i)=>{const [t,s]=E.sum(x),th=E.thumb?E.thumb(x):'';return `<details class="item" data-i="${i}"${openSet.has(k+i)?' open':''}><summary>${E.thumb?`<span class="thumb" style="background-image:${th?`url('${esc(th)}')`:'none'}"></span>`:''}<span class="sum"><b>${esc(t)}</b><span>${esc(s)}</span></span><span class="ctl"><button type="button" data-mv="-1" title="উপরে">↑</button><button type="button" data-mv="1" title="নিচে">↓</button><button type="button" data-del title="মুছে ফেলো">🗑</button></span></summary><div class="body">${E.body(i)}</div></details>`}).join('')}</div>
   <div class="addrow"><button class="btn" type="button" data-add="top">＋ উপরে নতুন যোগ করো</button><button class="btn" type="button" data-add="end">＋ শেষে নতুন যোগ করো</button></div>`}
 
