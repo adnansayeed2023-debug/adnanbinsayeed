@@ -655,6 +655,16 @@ html.paused .timeline::after{height:calc(100% - 20px)}
 :root[data-theme=light] .marq.m2{background:#0F4454;color:#FCF3E3}
 :root[data-theme=light] .giant{background-image:linear-gradient(100deg,#B08B63,#8A6A45 45%,#0F4454)}
 :root[data-theme=light][data-accent] .btn.main{background:linear-gradient(120deg,var(--apri),var(--coral));color:#1b0c07}
+
+/* whatsapp card */
+.wacard{margin-top:22px;display:flex;gap:20px;align-items:center;padding:16px;border-radius:26px;background:var(--card);border:1px solid var(--line2);box-shadow:var(--shadow);max-width:470px}
+.wacard img{width:132px;height:132px;flex:none;border-radius:16px;background:#fff;padding:8px;image-rendering:pixelated;border:1px solid var(--line)}
+.wab{display:grid;gap:4px;min-width:0}
+.wab b{font-size:18px}.wab p{margin:0;color:var(--soft);font-size:14px}
+.wan{font:700 17px var(--fm,inherit);letter-spacing:.02em;color:var(--ink)}
+.wabtn{margin-top:6px;justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border-radius:999px;background:#25D366;color:#fff;font-weight:700;text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s}
+.wabtn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -12px rgba(37,211,102,.8)}
+@media(max-width:420px){.wacard{flex-direction:column;align-items:flex-start}.wacard img{width:160px;height:160px}}
 /* responsive */
 @media(max-width:1000px){
   .hgrid{grid-template-columns:minmax(0,1fr);text-align:start;padding-top:10px}
@@ -981,6 +991,15 @@ html.paused .live::before{animation-play-state:paused!important}
         <a href="https://github.com/adnansayeed2023-debug"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="margin-inline-end:6px"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
         <a href="https://t.me/adnan_binsayeed"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="margin-inline-end:6px"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.4 1 11.9c-1.1-.3-1.1-1.1.2-1.6L20.6 2.8c.9-.3 1.7.2 1.3 1.5Z"/></svg>Telegram</a>
         <button type="button" class="sharebtn" id="share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span data-k="share">Share my website</span></button>
+      </div>
+      <div class="wacard">
+        <img src="whatsapp-qr.png" width="552" height="552" alt="WhatsApp QR code for Adnan Bin Sayeed" loading="lazy">
+        <div class="wab">
+          <b data-k="waT">WhatsApp-এ কথা বলুন</b>
+          <p data-k="waD">কোড স্ক্যান করুন, অথবা বোতাম চাপুন।</p>
+          <span class="wan" dir="ltr">+880 1852-586737</span>
+          <a class="wabtn" href="https://wa.me/8801852586737" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg><span data-k="waB">মেসেজ করুন</span></a>
+        </div>
       </div>
     </div>
     <form id="cf">

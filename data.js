@@ -227,7 +227,10 @@ window.SITE_DEFAULTS={
     "Within 2 weeks",
     "Within a month",
     "Flexible"
-   ]
+   ],
+   "waT": "Chat on WhatsApp",
+   "waD": "Scan the code, or tap the button.",
+   "waB": "Message me"
   },
   "bn": {
    "ch1": "আরবি কোর্সে ১ম",
@@ -455,7 +458,10 @@ window.SITE_DEFAULTS={
     "২ সপ্তাহের মধ্যে",
     "১ মাসের মধ্যে",
     "সময় নিয়ে সমস্যা নেই"
-   ]
+   ],
+   "waT": "WhatsApp-এ কথা বলুন",
+   "waD": "কোড স্ক্যান করুন, অথবা বোতাম চাপুন।",
+   "waB": "মেসেজ করুন"
   },
   "ar": {
    "ch1": "الأول · دورة العربية",
@@ -683,7 +689,10 @@ window.SITE_DEFAULTS={
     "خلال أسبوعين",
     "خلال شهر",
     "الوقت مرن"
-   ]
+   ],
+   "waT": "تواصل عبر واتساب",
+   "waD": "امسح الرمز، أو اضغط على الزر.",
+   "waB": "راسلني"
   }
  },
  "awards": [
