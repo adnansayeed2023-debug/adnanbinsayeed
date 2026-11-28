@@ -3,14 +3,14 @@ window.SITE_DEFAULTS={
  "T": {
   "en": {
    "ch1": "1st · Arabic course",
-   "ch2": "Al Bayan AI · Live",
+   "ch2": "Web Developer · Sylhet",
    "ch3": "Class VIII · Roll 2",
    "scr": "Scroll",
    "pName": "Adnan Bin Sayeed",
    "pPlace": "Sylhet, Bangladesh",
    "mq": [
     "Web designer",
-    "Al Bayan AI",
+    "Web developer",
     "Designer",
     "Arabic",
     "Quran & Hadith",
@@ -31,24 +31,9 @@ window.SITE_DEFAULTS={
    "stQ": "I always love to make something special.",
    "st1": "Adnan Bin Sayeed is a young student, designer and maker from Sylhet, Bangladesh. He studies in Class VIII at Shahjalal Jameya Islamia Kamil (M.A.) Madrasah, where his class roll is 2.",
    "st2": "Arabic is one of his strongest gifts. He took 1st place in the 50-hour Intermediate Sarf-Nahu & Arabic Language Course at Al Bayan Institute, earned a Special Grade in the National Merit Scholarship Examination, and won 3rd place in both the Seerah competition and Arabic speech at his madrasah.",
-   "st3": "His biggest project is Al Bayan AI, a learning website he built himself. It offers the Quran with recitation, Hadith with the Arabic text, Arabic and English learning, and help with math and science, in Bangla, English and Arabic.",
+   "st3": "He designs and builds websites himself: a real-estate site, an online shop, a learning platform, an AI agency site and this portfolio, each with its own look, in Bangla, English and Arabic.",
    "st4": "He also serves the work of dawah. He manages the official website of Shaykh Sayeed Bin Nuruzzaman Al Madani. His goal: to keep learning, and to build useful things for people with design and AI.",
-   "fab": "Ask Al Bayan AI",
-   "chT": "Ask Al Bayan AI",
-   "chS": "Adnan's assistant · Quran, Hadith, Arabic, studies",
-   "chHi": "Assalamu alaikum! I'm Al Bayan AI, made by Adnan. Ask me about Adnan, or about the Quran, Hadith, Arabic or your studies.",
-   "chPh": "Type your question…",
-   "chips": [
-    "Who is Adnan?",
-    "What does رَبِّ زِدْنِي عِلْمًا mean?",
-    "Teach me one Arabic word"
-   ],
-   "chLim": "You've reached today's free question limit. Open Al Bayan AI to sign in and ask more.",
-   "chOpen": "Open Al Bayan AI →",
-   "chErr": "Something went wrong. Please try again.",
-   "chWait": "Thinking…",
    "chBusy": "Lots of questions right now. Please wait a moment and try again.",
-   "chNew": "New chat",
    "tyPre": "I am a",
    "ty": [
     "Web designer",
@@ -76,12 +61,12 @@ window.SITE_DEFAULTS={
      "Simple logos and colour sets that make a name easy to remember."
     ],
     [
-     "Learning tools with AI",
-     "Websites like Al Bayan AI that help people study and learn."
+     "AI chatbots",
+     "A smart assistant on your website that answers your visitors."
     ]
    ],
    "lS": "Subject",
-   "fAb": "Student and designer from Sylhet, Bangladesh, building Al Bayan AI and other useful things.",
+   "fAb": "Student, web developer and designer from Sylhet, Bangladesh, building custom websites.",
    "fNav": "Navigate",
    "fCon": "Connect",
    "fMail": "Email",
@@ -94,10 +79,9 @@ window.SITE_DEFAULTS={
    "badge": "Web designer · Designer · Young maker",
    "n1": "Adnan Bin",
    "n2": "Sayeed",
-   "role": "A Class VIII student at Shahjalal Jameya Islamia Kamil M.A. Madrasah, Sylhet, who always loves to make something special. I built Al Bayan AI to help people learn the Quran, Hadith and Arabic.",
+   "role": "A Class VIII student at Shahjalal Jameya Islamia Kamil M.A. Madrasah, Sylhet, who always loves to make something special. I design and build custom websites for people and businesses.",
    "b1": "See my work",
    "b2": "Contact me",
-   "b3": "Open Al Bayan AI",
    "stats": [
     [
      9,
@@ -162,7 +146,7 @@ window.SITE_DEFAULTS={
    "skills": [
     [
      "Building with AI",
-     "Made Al Bayan AI, a full learning website, from idea to live site."
+     "Uses AI tools to plan, design and build full websites, from idea to live site."
     ],
     [
      "Designer",
@@ -178,16 +162,8 @@ window.SITE_DEFAULTS={
     ]
    ],
    "wT": "Things I've made",
-   "wK": "My biggest project so far, live on the web for anyone to use.",
+   "wK": "Websites I have designed and built, live on the web.",
    "live": "Live now",
-   "pD": "My own AI website for learning, in Bangla, English and Arabic. Ask it anything, and it answers with Quran and Hadith references in Arabic first.",
-   "feats": [
-    "Quran with qari recitation",
-    "Hadith with Arabic text",
-    "Arabic & English learning",
-    "Math and science help"
-   ],
-   "go": "Visit Al Bayan AI",
    "awT": "Achievements",
    "awK": "Certificates and prizes from my studies, competitions and online courses.",
    "jT": "My journey",
@@ -255,14 +231,14 @@ window.SITE_DEFAULTS={
   },
   "bn": {
    "ch1": "আরবি কোর্সে ১ম",
-   "ch2": "Al Bayan AI · লাইভ",
+   "ch2": "ওয়েব ডেভেলপার · সিলেট",
    "ch3": "অষ্টম শ্রেণি · রোল ২",
    "scr": "নিচে দেখুন",
    "pName": "আদনান বিন সাঈদ",
    "pPlace": "সিলেট, বাংলাদেশ",
    "mq": [
     "ওয়েব ডিজাইনার",
-    "Al Bayan AI",
+    "ওয়েব ডেভেলপার",
     "ডিজাইনার",
     "আরবি",
     "কুরআন ও হাদিস",
@@ -283,24 +259,9 @@ window.SITE_DEFAULTS={
    "stQ": "আমি সবসময় বিশেষ কিছু বানাতে ভালোবাসি।",
    "st1": "আদনান বিন সাঈদ সিলেটের একজন তরুণ শিক্ষার্থী, ডিজাইনার ও নির্মাতা। সে শাহজালাল জামেয়া ইসলামিয়া কামিল (এম.এ.) মাদ্রাসায় অষ্টম শ্রেণিতে পড়ে, তার ক্লাস রোল ২।",
    "st2": "আরবি ভাষায় তার দক্ষতা চোখে পড়ার মতো। আল-বায়ান ইনস্টিটিউটের ৫০ ঘণ্টার ইন্টারমিডিয়েট সরফ-নাহু ও আরবি ভাষা কোর্সে সে প্রথম হয়েছে, জাতীয় মেধাবৃত্তি পরীক্ষায় পেয়েছে বিশেষ গ্রেড, আর মাদ্রাসার সীরাত প্রতিযোগিতা ও আরবি বক্তৃতা দুটোতেই পেয়েছে তৃতীয় স্থান।",
-   "st3": "তার সবচেয়ে বড় কাজ Al Bayan AI, নিজের হাতে বানানো শেখার একটি AI ওয়েবসাইট। সেখানে তিলাওয়াতসহ কুরআন, আরবি মূল পাঠসহ হাদিস, আরবি ও ইংরেজি শেখা আর গণিত-বিজ্ঞানের সাহায্য মেলে, বাংলা, ইংরেজি ও আরবিতে।",
+   "st3": "নিজের হাতে ওয়েবসাইট ডিজাইন করে বানায়: রিয়েল এস্টেট সাইট, অনলাইন শপ, লার্নিং প্ল্যাটফর্ম, AI এজেন্সির সাইট আর এই পোর্টফোলিও। প্রতিটার আলাদা রূপ, বাংলা, ইংরেজি ও আরবিতে।",
    "st4": "দ্বীনের কাজেও সে সক্রিয়। শায়খ সাঈদ বিন নুরুজ্জামান আল-মাদানীর অফিসিয়াল ওয়েবসাইট সে পরিচালনা করে। তার লক্ষ্য: সবসময় শিখতে থাকা, আর ডিজাইন ও AI দিয়ে মানুষের কাজে লাগে এমন জিনিস বানানো।",
-   "fab": "Al Bayan AI-কে জিজ্ঞেস করুন",
-   "chT": "Al Bayan AI-কে প্রশ্ন করুন",
-   "chS": "আদনানের সহকারী · কুরআন, হাদিস, আরবি, পড়াশোনা",
-   "chHi": "আসসালামু আলাইকুম! আমি Al Bayan AI, আদনান আমাকে বানিয়েছে। আদনানের ব্যাপারে, অথবা কুরআন, হাদিস, আরবি বা পড়াশোনা নিয়ে যেকোনো প্রশ্ন করুন।",
-   "chPh": "আপনার প্রশ্ন লিখুন…",
-   "chips": [
-    "আদনান কে?",
-    "রাব্বি যিদনি ইলমা মানে কী?",
-    "আমাকে একটা আরবি শব্দ শেখাও"
-   ],
-   "chLim": "আজকের ফ্রি প্রশ্নের সীমা শেষ। আরও প্রশ্ন করতে Al Bayan AI খুলে লগইন করুন।",
-   "chOpen": "Al Bayan AI খুলুন →",
-   "chErr": "কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।",
-   "chWait": "ভাবছে…",
    "chBusy": "এখন অনেক প্রশ্ন আসছে। একটু পরে আবার চেষ্টা করুন।",
-   "chNew": "নতুন চ্যাট",
    "tyPre": "আমি একজন",
    "ty": [
     "ওয়েব ডিজাইনার",
@@ -328,12 +289,12 @@ window.SITE_DEFAULTS={
      "সহজ লোগো আর রঙের সেট, যাতে নাম সহজে মনে থাকে।"
     ],
     [
-     "AI দিয়ে শেখার টুল",
-     "Al Bayan AI-এর মতো ওয়েবসাইট, যা মানুষকে পড়াশোনা ও শিখতে সাহায্য করে।"
+     "AI চ্যাটবট",
+     "আপনার ওয়েবসাইটে একটা AI সহকারী, যা ভিজিটরদের প্রশ্নের উত্তর দেয়।"
     ]
    ],
    "lS": "বিষয়",
-   "fAb": "সিলেট, বাংলাদেশের শিক্ষার্থী ও ডিজাইনার। Al Bayan AI আর আরও কাজের জিনিস বানাচ্ছি।",
+   "fAb": "সিলেট, বাংলাদেশের শিক্ষার্থী, ওয়েব ডেভেলপার ও ডিজাইনার। মানুষের জন্য নিজের মতো করে ওয়েবসাইট বানাই।",
    "fNav": "পেজের অংশ",
    "fCon": "যোগাযোগ",
    "fMail": "ইমেইল",
@@ -346,10 +307,9 @@ window.SITE_DEFAULTS={
    "badge": "ওয়েব ডিজাইনার · ডিজাইনার · তরুণ নির্মাতা",
    "n1": "আদনান বিন",
    "n2": "সাঈদ",
-   "role": "শাহজালাল জামেয়া ইসলামিয়া কামিল এম.এ. মাদ্রাসা, সিলেট-এর অষ্টম শ্রেণির শিক্ষার্থী। সবসময় বিশেষ কিছু বানাতে ভালোবাসি। মানুষ যেন সহজে কুরআন, হাদিস আর আরবি শিখতে পারে, সেজন্য Al Bayan AI বানিয়েছি।",
+   "role": "শাহজালাল জামেয়া ইসলামিয়া কামিল এম.এ. মাদ্রাসা, সিলেট-এর অষ্টম শ্রেণির শিক্ষার্থী। সবসময় বিশেষ কিছু বানাতে ভালোবাসি। মানুষ আর ব্যবসার জন্য নিজের মতো করে ওয়েবসাইট ডিজাইন করি আর বানাই।",
    "b1": "আমার কাজ দেখুন",
    "b2": "যোগাযোগ করুন",
-   "b3": "Al Bayan AI খুলুন",
    "stats": [
     [
      9,
@@ -414,7 +374,7 @@ window.SITE_DEFAULTS={
    "skills": [
     [
      "AI দিয়ে বানানো",
-     "আইডিয়া থেকে লাইভ সাইট পর্যন্ত পুরো Al Bayan AI বানিয়েছি।"
+     "AI টুল দিয়ে আইডিয়া থেকে লাইভ সাইট পর্যন্ত পুরো ওয়েবসাইট বানাই।"
     ],
     [
      "ডিজাইনার",
@@ -430,16 +390,8 @@ window.SITE_DEFAULTS={
     ]
    ],
    "wT": "আমার কাজ",
-   "wK": "এখন পর্যন্ত আমার সবচেয়ে বড় প্রজেক্ট, ইন্টারনেটে লাইভ, যে কেউ ব্যবহার করতে পারে।",
+   "wK": "যেসব ওয়েবসাইট আমি ডিজাইন করে বানিয়েছি, সবগুলো ইন্টারনেটে লাইভ।",
    "live": "এখন লাইভ",
-   "pD": "শেখার জন্য আমার নিজের বানানো AI ওয়েবসাইট, বাংলা, ইংরেজি ও আরবিতে। যেকোনো প্রশ্ন করুন, উত্তরে আগে আরবিতে কুরআন-হাদিসের রেফারেন্স দেয়।",
-   "feats": [
-    "কারীর তিলাওয়াতসহ কুরআন",
-    "আরবি মূল পাঠসহ হাদিস",
-    "আরবি ও ইংরেজি শেখা",
-    "গণিত ও বিজ্ঞানে সাহায্য"
-   ],
-   "go": "Al Bayan AI দেখুন",
    "awT": "আমার অর্জন",
    "awK": "পড়াশোনা, প্রতিযোগিতা আর অনলাইন কোর্সে পাওয়া আমার সনদ ও পুরস্কার।",
    "jT": "আমার পথচলা",
@@ -507,14 +459,14 @@ window.SITE_DEFAULTS={
   },
   "ar": {
    "ch1": "الأول · دورة العربية",
-   "ch2": "البيان AI · متاح",
+   "ch2": "مطوّر مواقع · سلهت",
    "ch3": "الصف الثامن · رقم ٢",
    "scr": "مرّر للأسفل",
    "pName": "عدنان بن سعيد",
    "pPlace": "سلهت، بنغلاديش",
    "mq": [
     "مصمّم مواقع",
-    "البيان AI",
+    "مطوّر مواقع",
     "مصمّم",
     "العربية",
     "القرآن والحديث",
@@ -535,24 +487,9 @@ window.SITE_DEFAULTS={
    "stQ": "أحبّ دائمًا أن أصنع شيئًا مميزًا.",
    "st1": "عدنان بن سعيد طالب شاب ومصمّم وصانع من سلهت في بنغلاديش. يدرس في الصف الثامن بمدرسة شاه جلال الجامعة الإسلامية الكاملة، ورقمه في الفصل ٢.",
    "st2": "العربية من أبرز مواهبه؛ فقد نال المركز الأول في دورة الصرف والنحو واللغة العربية (المستوى المتوسط، ٥٠ ساعة) بمعهد البيان، وحصل على تقدير خاص في اختبار المنحة الوطنية للمتفوقين، ونال المركز الثالث في مسابقة السيرة وفي الخطابة العربية بمدرسته.",
-   "st3": "أكبر مشاريعه «البيان AI»، موقع تعليمي بالذكاء الاصطناعي صنعه بنفسه، يقدّم القرآن بتلاوة القرّاء، والحديث بنصّه العربي، وتعلّم العربية والإنجليزية، والمساعدة في الرياضيات والعلوم، بالبنغالية والإنجليزية والعربية.",
+   "st3": "يصمّم المواقع ويبنيها بنفسه: موقع عقاري، ومتجر إلكتروني، ومنصة تعليمية، وموقع لوكالة ذكاء اصطناعي، وهذا الموقع الشخصي، لكلٍّ منها طابعه الخاص، بالبنغالية والإنجليزية والعربية.",
    "st4": "ويشارك كذلك في الدعوة؛ إذ يدير الموقع الرسمي للشيخ سعيد بن نور الزمان المدني. وهدفه أن يواصل التعلّم، وأن يصنع بالتصميم والذكاء الاصطناعي ما ينفع الناس.",
-   "fab": "اسأل البيان AI",
-   "chT": "اسأل البيان AI",
-   "chS": "مساعد عدنان · القرآن، الحديث، العربية، الدراسة",
-   "chHi": "السلام عليكم! أنا البيان AI، صنعني عدنان. اسألني عن عدنان، أو عن القرآن والحديث والعربية ودراستك.",
-   "chPh": "اكتب سؤالك…",
-   "chips": [
-    "من هو عدنان؟",
-    "ما معنى رَبِّ زِدْنِي عِلْمًا؟",
-    "علّمني كلمة عربية"
-   ],
-   "chLim": "انتهى حدّ الأسئلة المجانية لليوم. افتح البيان AI وسجّل الدخول لتسأل المزيد.",
-   "chOpen": "افتح البيان AI ←",
-   "chErr": "حدث خطأ. حاول مرة أخرى.",
-   "chWait": "يفكّر…",
    "chBusy": "الأسئلة كثيرة الآن. انتظر قليلًا ثم حاول مجددًا.",
-   "chNew": "محادثة جديدة",
    "tyPre": "أنا",
    "ty": [
     "مصمّم مواقع",
@@ -580,12 +517,12 @@ window.SITE_DEFAULTS={
      "شعارات بسيطة وألوان متناسقة تجعل الاسم سهل التذكّر."
     ],
     [
-     "أدوات تعلّم بالذكاء الاصطناعي",
-     "مواقع مثل «البيان AI» تساعد الناس على الدراسة والتعلّم."
+     "روبوتات محادثة ذكية",
+     "مساعد ذكي في موقعك يجيب عن أسئلة زوّارك."
     ]
    ],
    "lS": "الموضوع",
-   "fAb": "طالب ومصمّم من سلهت، بنغلاديش، أبني «البيان AI» وأشياء نافعة أخرى.",
+   "fAb": "طالب ومطوّر ومصمّم مواقع من سلهت، بنغلاديش، أبني مواقع مخصّصة.",
    "fNav": "تصفّح",
    "fCon": "تواصل",
    "fMail": "البريد",
@@ -598,10 +535,9 @@ window.SITE_DEFAULTS={
    "badge": "مصمّم مواقع · مصمّم · صانع شاب",
    "n1": "عدنان بن",
    "n2": "سعيد",
-   "role": "طالب في الصف الثامن بمدرسة شاه جلال الجامعة الإسلامية الكاملة في سلهت، أحبّ دائمًا أن أصنع شيئًا مميزًا. صنعتُ «البيان AI» ليساعد الناس على تعلّم القرآن والحديث واللغة العربية.",
+   "role": "طالب في الصف الثامن بمدرسة شاه جلال الجامعة الإسلامية الكاملة في سلهت، أحبّ دائمًا أن أصنع شيئًا مميزًا. أصمّم وأبني مواقع مخصّصة للأفراد والأعمال.",
    "b1": "شاهد أعمالي",
    "b2": "تواصل معي",
-   "b3": "افتح البيان AI",
    "stats": [
     [
      9,
@@ -666,7 +602,7 @@ window.SITE_DEFAULTS={
    "skills": [
     [
      "البناء بالذكاء الاصطناعي",
-     "صنعتُ «البيان AI»، موقعًا تعليميًا كاملًا من الفكرة حتى النشر."
+     "أستخدم أدوات الذكاء الاصطناعي لأبني مواقع كاملة من الفكرة حتى النشر."
     ],
     [
      "مصمّم",
@@ -682,16 +618,8 @@ window.SITE_DEFAULTS={
     ]
    ],
    "wT": "أعمالي",
-   "wK": "أكبر مشاريعي حتى الآن، متاح على الإنترنت للجميع.",
+   "wK": "مواقع صمّمتها وبنيتها، وكلها متاحة على الإنترنت.",
    "live": "متاح الآن",
-   "pD": "موقعي التعليمي بالذكاء الاصطناعي، بالبنغالية والإنجليزية والعربية. اسأله أي سؤال، فيجيبك بالآيات والأحاديث بالعربية أولًا.",
-   "feats": [
-    "القرآن بتلاوة القرّاء",
-    "الحديث بنصّه العربي",
-    "تعلّم العربية والإنجليزية",
-    "مساعدة في الرياضيات والعلوم"
-   ],
-   "go": "زُر البيان AI",
    "awT": "إنجازاتي",
    "awK": "شهادات وجوائز نلتُها في دراستي وفي المسابقات والدورات عبر الإنترنت.",
    "jT": "مسيرتي",
@@ -1383,18 +1311,18 @@ window.SITE_DEFAULTS={
    "g": 0,
    "en": [
     "Now",
-    "Building Al Bayan AI",
-    "Growing my AI learning website with Quran, Hadith, Arabic and more."
+    "Building websites for clients",
+    "Designing and building custom websites, landing pages and online shops."
    ],
    "bn": [
     "এখন",
-    "Al Bayan AI বানানো",
-    "কুরআন, হাদিস, আরবি আর আরও অনেক কিছু দিয়ে আমার AI ওয়েবসাইট বড় করছি।"
+    "ক্লায়েন্টদের জন্য ওয়েবসাইট বানানো",
+    "নিজের মতো করে ওয়েবসাইট, ল্যান্ডিং পেজ আর অনলাইন শপ ডিজাইন করে বানাচ্ছি।"
    ],
    "ar": [
     "الآن",
-    "أبني البيان AI",
-    "أطوّر موقعي التعليمي بالقرآن والحديث والعربية وغيرها."
+    "أبني مواقع للعملاء",
+    "أصمّم وأبني مواقع مخصّصة وصفحات هبوط ومتاجر إلكترونية."
    ]
   },
   {

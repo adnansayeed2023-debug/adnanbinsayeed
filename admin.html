@@ -191,7 +191,7 @@ const ED={
    +F.meta('বিস্তারিত',`${b}.${L}.m`)+F.img('ছবি (সার্টিফিকেট বা অনুষ্ঠানের ছবি)',b+'.img',{hint:'ছবি না দিলে একটা সুন্দর সার্টিফিকেট আঁকা দেখাবে।'})
    +F.text('ছবির বর্ণনা',`${b}.cap.${L}`,{lang:1,full:1})
    +`<div class="f full" style="display:flex;gap:18px;flex-wrap:wrap">${F.chk('ব্রোঞ্জ রঙের মেডেল (৩য় স্থান)',b+'.bronze')}${F.chk('সার্টিফিকেটের ছবি (পুরোটা দেখাও, কাটবে না)',b+'.doc')}</div>`}},
- projects:{title:'প্রজেক্ট',desc:'"আমার কাজ" অংশের কার্ডগুলো (Al Bayan AI-এর বড় কার্ডের নিচে)।',
+ projects:{title:'প্রজেক্ট',desc:'"আমার কাজ" অংশের প্রজেক্ট কার্ডগুলো।',
   sum:x=>[lt(x.t,'(নাম নেই)'),(x.hidden?'🙈 লুকানো · ':'')+(x.link||x.href||'')],
   thumb:x=>x.img,
   blank:()=>({cover:'',img:'',href:'https://',tag:'Website',link:'',live:true,t:{en:'',bn:'',ar:''},d:{en:'',bn:'',ar:''}}),
@@ -216,10 +216,10 @@ function drawList(k){const E=ED[k],arr=S[k];
   <div class="list">${arr.map((x,i)=>{const [t,s]=E.sum(x),th=E.thumb?E.thumb(x):'';return `<details class="item" data-i="${i}"${openSet.has(k+i)?' open':''}><summary>${E.thumb?`<span class="thumb" style="background-image:${th?`url('${esc(th)}')`:'none'}"></span>`:''}<span class="sum"><b>${esc(t)}</b><span>${esc(s)}</span></span><span class="ctl"><button type="button" data-mv="-1" title="উপরে">↑</button><button type="button" data-mv="1" title="নিচে">↓</button><button type="button" data-del title="মুছে ফেলো">🗑</button></span></summary><div class="body">${E.body(i)}</div></details>`}).join('')}</div>
   <div class="addrow"><button class="btn" type="button" data-add="top">＋ উপরে নতুন যোগ করো</button><button class="btn" type="button" data-add="end">＋ শেষে নতুন যোগ করো</button></div>`}
 
-const KL={badge:'হিরোর উপরের ছোট ব্যাজ',n1:'নাম (প্রথম লাইন)',n2:'নাম (দ্বিতীয় লাইন, রঙিন)',role:'হিরোর পরিচিতি লেখা',tyPre:'টাইপিং লেখার শুরু',b1:'বোতাম: কাজ দেখুন',b2:'বোতাম: যোগাযোগ',b3:'বোতাম: Al Bayan AI',ch1:'হিরো চিপ ১',ch2:'হিরো চিপ ২',ch3:'হিরো চিপ ৩',
+const KL={badge:'হিরোর উপরের ছোট ব্যাজ',n1:'নাম (প্রথম লাইন)',n2:'নাম (দ্বিতীয় লাইন, রঙিন)',role:'হিরোর পরিচিতি লেখা',tyPre:'টাইপিং লেখার শুরু',b1:'বোতাম: কাজ দেখুন',b2:'বোতাম: যোগাযোগ',ch1:'হিরো চিপ ১',ch2:'হিরো চিপ ২',ch3:'হিরো চিপ ৩',
 nAbout:'মেনু: আমার কথা',nStory:'মেনু: জীবনী',nSkills:'মেনু: দক্ষতা',nServ:'মেনু: সেবা',nWork:'মেনু: কাজ',nAwards:'মেনু: অর্জন',nGal:'মেনু: গ্যালারি',nJourney:'মেনু: পথচলা',nContact:'মেনু: যোগাযোগ',
 stT:'জীবনী: শিরোনাম',stQ:'জীবনী: উক্তি',st1:'জীবনী: অনুচ্ছেদ ১',st2:'জীবনী: অনুচ্ছেদ ২',st3:'জীবনী: অনুচ্ছেদ ৩',st4:'জীবনী: অনুচ্ছেদ ৪',gT:'আমার লক্ষ্য: শিরোনাম',gD:'আমার লক্ষ্য: লেখা',
-pD:'Al Bayan AI কার্ডের বর্ণনা',awT:'অর্জন: শিরোনাম',awK:'অর্জন: নিচের লেখা',gaT:'গ্যালারি: শিরোনাম',gaK:'গ্যালারি: নিচের লেখা',svT:'সেবা: শিরোনাম',svK:'সেবা: নিচের লেখা',fAb:'ফুটারের পরিচিতি',chHi:'চ্যাটের প্রথম শুভেচ্ছা',pName:'কার্ডে নাম',pPlace:'কার্ডে ঠিকানা'};
+awT:'অর্জন: শিরোনাম',awK:'অর্জন: নিচের লেখা',gaT:'গ্যালারি: শিরোনাম',gaK:'গ্যালারি: নিচের লেখা',svT:'সেবা: শিরোনাম',svK:'সেবা: নিচের লেখা',fAb:'ফুটারের পরিচিতি',pName:'কার্ডে নাম',pPlace:'কার্ডে ঠিকানা'};
 function drawTexts(){const def=D.T[L],ov=S.texts[L];const keys=Object.keys(def).filter(k=>typeof def[k]=='string').sort((a,b)=>(KL[a]?0:1)-(KL[b]?0:1));
   return `<div class="intro"><div><h2>সাইটের লেখা</h2><p>হেডিং, জীবনী, বোতাম, মেনু সব লেখা এখানে। বদলানো লেখার পাশে ● চিহ্ন থাকবে।</p></div><button class="btn sm" type="button" data-reset="texts">↺ এই ভাষার সব লেখা আগের মতো</button></div>
   <input class="in" id="q" placeholder="🔍 খোঁজো (যেমন: জীবনী, Al Bayan, যোগাযোগ)" style="margin-bottom:14px"${dirA()}>
