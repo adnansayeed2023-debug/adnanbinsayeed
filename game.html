@@ -25,6 +25,7 @@ button{font-family:inherit}
 .ctl.l{left:max(12px,env(safe-area-inset-left))}.ctl.r{right:max(12px,env(safe-area-inset-right))}
 .pb{border:1px solid rgba(228,208,172,.3);background:rgba(5,34,42,.55);backdrop-filter:blur(6px);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:13px;cursor:pointer;padding:0;touch-action:none}
 .pb.on{background:rgba(234,172,139,.5)}
+.swc{width:min(36vw,150px);height:min(36vw,150px);border-radius:50%;touch-action:none;transition:transform .25s cubic-bezier(.2,.9,.3,1.2);filter:drop-shadow(0 8px 16px rgba(0,0,0,.5))}.swc.drag{transition:none}
 .st{width:72px;height:72px;border-radius:50%}
 .st svg{width:30px;height:30px}
 .pedal{width:60px;height:96px;border-radius:14px 14px 10px 10px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 6px,transparent 6px 12px),rgba(20,30,34,.75);align-content:center;gap:2px;font-size:11px}
@@ -184,6 +185,7 @@ h1 i{font-style:normal;color:var(--tum)}
 .lbst{color:var(--sand);font-size:14px;min-height:20px;margin:8px 0}
 
 
+@media (max-width:520px){.ctl.r{flex-wrap:wrap;justify-content:flex-end;max-width:60vw;gap:8px}.gearbox{flex-direction:row;width:100%;justify-content:flex-end;gap:6px}.gearbox .gb,.gearbox .gl{width:46px;height:38px}.gearbox .am{height:38px;width:56px}.pedal{width:54px;height:82px}.pedal.gas{height:96px;width:54px}}
 </style>
 </head>
 <body>
@@ -199,8 +201,10 @@ h1 i{font-style:normal;color:var(--tum)}
 </div>
 
 <div class="ctl l">
-  <button class="pb st" id="kL" aria-label="Steer left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <button class="pb st" id="kR" aria-label="Steer right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="swc" id="swc" role="slider" aria-label="Steering wheel"><svg viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true"><defs><radialGradient id="swg" cx="40%" cy="35%"><stop offset="0" stop-color="#3a3532"/><stop offset="1" stop-color="#0e0c0b"/></radialGradient></defs>
+<circle cx="60" cy="60" r="52" fill="none" stroke="#141110" stroke-width="13"/><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(234,172,139,.55)" stroke-width="2" stroke-dasharray="4 4"/>
+<rect x="57" y="2" width="6" height="14" rx="2" fill="#EAAC8B"/><path d="M14 64 L46 60 M106 64 L74 60 M60 74 L60 106" stroke="#1d1a18" stroke-width="12" stroke-linecap="round"/>
+<circle cx="60" cy="62" r="17" fill="url(#swg)"/><path d="M53 56 L60 68 L67 56" fill="none" stroke="#EAAC8B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 </div>
 <div class="ctl r">
   <div class="gearbox">
@@ -602,7 +606,7 @@ addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(['arrowup','w'].incl
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
 const hold=(id,k)=>{const el=$(id);const on=e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){}el.classList.add('on');act(k,1)};const off=()=>{el.classList.remove('on');act(k,0)};
   el.addEventListener('pointerdown',on);['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,off));el.addEventListener('contextmenu',e=>e.preventDefault())};
-hold('kH','hb');hold('kL','left');hold('kR','right');hold('kG','gas');hold('kB','brake');hold('kC','clutch');hold('kN','nitro');
+hold('kH','hb');hold('kG','gas');hold('kB','brake');hold('kC','clutch');hold('kN','nitro');
 const tap=(id,fn)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();fn()});
 tap('kGU',()=>gearUp());tap('kGD',()=>gearDown());tap('kAM',()=>{if(!G||!running||G.car.feat=='ev')return;G.auto=!G.auto;syncUI();say('⚙️',G.auto?'AUTO':T.manual)});
 $('tLight').onclick=toggleLights;$('tCam').onclick=toggleCam;$('tHorn').onclick=horn;$('tSnd').onclick=toggleSound;$('tPause').onclick=()=>togglePause();
@@ -615,6 +619,15 @@ function horn(){if(!G||!running)return;snd.horn(G.car.type=='police');
   const pz=G.pos+playerZ;for(const c of G.cars){let d=c.z-pz;if(d<0)d+=trackLen;if(d<segL*(G.car.feat=='siren'?70:30)&&Math.abs(c.off-G.x)<.35){const free=[0,1,2].filter(l=>l!=c.lane);c.lane=pick(free);c.tOff=laneOff[c.lane]}}}
 const gTxt=()=>G.car.feat=='ev'?'E':G.gear==0?'N':String(G.gear);
 function syncUI(){if(!G)return;if(G.mode=='park'&&G.pk){$('gearLbl').textContent=G.pk.gear;$('kN').hidden=true;$('kC').hidden=true;$('kAM').hidden=true;$('tLight').classList.toggle('on',G.lights);return}$('kAM').hidden=false;$('gearLbl').textContent=gTxt();$('kN').hidden=G.car.feat!='nitro';$('kAM').textContent=G.auto?'AUTO':'MAN';$('kAM').classList.toggle('on',!G.auto);$('kC').hidden=G.auto||G.car.feat=='ev';$('kAM').textContent=G.car.feat=='ev'?'EV':$('kAM').textContent;$('tLight').classList.toggle('on',G.lights)}
+
+
+/* touch steering wheel: drag around the centre, the further you turn the sharper the car turns */
+(function(){const el=document.getElementById('swc');if(!el)return;let a0=0,rot=0,cx=0,cy=0,id=null;const MAX=120;
+  const ang=e=>Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI;
+  el.addEventListener('pointerdown',e=>{e.preventDefault();const r=el.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;a0=ang(e)-rot;id=e.pointerId;try{el.setPointerCapture(id)}catch(_){}el.classList.add('drag')});
+  el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;let d=ang(e)-a0;d=((d+540)%360)-180;rot=Math.max(-MAX,Math.min(MAX,d));el.style.transform=`rotate(${rot}deg)`;((v)=>{keys.steerA=v})(rot/MAX)});
+  const end=e=>{if(e.pointerId!==id)return;id=null;rot=0;el.classList.remove('drag');el.style.transform='rotate(0deg)';((v)=>{keys.steerA=v})(null)};
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,end));el.addEventListener('contextmenu',e=>e.preventDefault())})();
 
 /* ================= sound ================= */
 let muted=false;try{muted=localStorage.getItem('abs-drive-mute')=='1'}catch(e){}
@@ -774,7 +787,7 @@ function update(dt){
   const offRoad=Math.abs(G.x)>1;if(offRoad&&G.speed>maxSpeed/4.5){G.speed-=maxSpeed*.9*dt;G.shake=Math.max(G.shake,2.5)}
   G.speed=clamp(G.speed,0,maxSpeed*1.66);
   const kmh=KMH(G.speed),sp=G.speed/maxSpeed;
-  const st=lock?0:(keys.left?-1:0)+(keys.right?1:0);G.steer=lerp(G.steer,st,Math.min(1,dt*8));
+  const st=lock?0:(keys.steerA!=null?keys.steerA:(keys.left?-1:0)+(keys.right?1:0));G.steer=lerp(G.steer,st,Math.min(1,dt*8));
   const pSeg=findSeg(G.pos+playerZ);const dx=dt*2.3*Math.min(1,sp*1.4+.05)*c.grip;
   if(G.speed>2)G.x+=G.steer*dx;G.x-=dx*sp*pSeg.curve*.36/c.grip;G.x=clamp(G.x,-2.4,2.4);
   const ds=G.speed*dt;G.pos=((G.pos+ds)%trackLen+trackLen)%trackLen;G.odo+=ds;
@@ -912,7 +925,7 @@ function cockpit(){
   // ambient light
   x.save();x.shadowColor=`rgba(${ac[0]},${ac[1]},${ac[2]},1)`;x.shadowBlur=14;x.strokeStyle=`rgba(${Math.min(255,ac[0]+60)},${Math.min(255,ac[1]+60)},${Math.min(255,ac[2]+60)},${.35+nt*.55})`;x.lineWidth=2;dashCurve(dy,dh*.3+15);x.stroke();x.restore();
   // centre screen (driver sits on the right, like in Bangladesh)
-  const sw=Math.min(W*.19,290),sh=sw*.56,sx=W*.34-sw/2,sy=dy+dh*.04;x.fillStyle='#050607';rr(sx-5,sy-5,sw+10,sh+10,12);x.fill();
+  const NR=W<H*.9,sw=NR?W*.36:Math.min(W*.19,290),sh=sw*.56,sx=NR?W*.03:W*.34-sw/2,sy=dy+dh*.04;x.fillStyle='#050607';rr(sx-5,sy-5,sw+10,sh+10,12);x.fill();
   const scg=x.createLinearGradient(sx,sy,sx+sw,sy+sh);scg.addColorStop(0,'#0F2F3A');scg.addColorStop(1,'#05161c');x.fillStyle=scg;rr(sx,sy,sw,sh,9);x.fill();
   x.save();rr(sx,sy,sw,sh,9);x.clip();x.strokeStyle='rgba(141,211,206,.12)';x.lineWidth=1;for(let i=1;i<6;i++){x.beginPath();x.moveTo(sx,sy+sh*i/6);x.lineTo(sx+sw,sy+sh*i/6);x.stroke();x.beginPath();x.moveTo(sx+sw*i/6,sy);x.lineTo(sx+sw*i/6,sy+sh);x.stroke()}
   let px=sx+sw*.5,py=sy+sh*.92,ang=-Math.PI/2;x.strokeStyle='#EAAC8B';x.lineWidth=Math.max(3,sw*.025);x.lineCap='round';x.beginPath();x.moveTo(px,py);const b0=Math.floor((G.pos+playerZ)/segL);
@@ -921,7 +934,7 @@ function cockpit(){
   x.textAlign='left';x.textBaseline='top';x.fillStyle='#F4EDE6';x.font=`700 ${sw*.065}px Outfit,"Hind Siliguri"`;const hh=Math.floor((G.clock*24+6)%24),mm=Math.floor((G.clock*24*60)%60);x.fillText(num(String(hh).padStart(2,'0'))+':'+num(String(mm).padStart(2,'0')),sx+sw*.05,sy+sh*.05);
   x.fillStyle='#8DD3CE';x.font=`600 ${sw*.05}px Outfit,"Hind Siliguri"`;x.fillText(G.pax?(G.pax.st=='wait'?'🙋 '+(L=='bn'?G.pax.name[0]:G.pax.name[1]):'📍 '+pl(G.pax.to)):(L=='bn'?car.bn:car.en),sx+sw*.05,sy+sh*.17);
   // shifter on the console (left of the driver)
-  const gw=Math.min(W*.08,110),gh=gw*.7,kx=Math.max(W*.15,gw*.8+W*.04),ky=dy+dh*.5;x.fillStyle='#0b0b0b';rr(kx-gw*.7,ky-gh*.75,gw*1.4,gh*1.5,14);x.fill();x.strokeStyle='rgba(234,172,139,.3)';x.lineWidth=1;x.stroke();
+  const gw=NR?W*.16:Math.min(W*.08,110),gh=gw*.7,kx=NR?W*.14:Math.max(W*.15,gw*.8+W*.04),ky=NR?dy+dh*.62:dy+dh*.5;x.fillStyle='#0b0b0b';rr(kx-gw*.7,ky-gh*.75,gw*1.4,gh*1.5,14);x.fill();x.strokeStyle='rgba(234,172,139,.3)';x.lineWidth=1;x.stroke();
   let tx=0,tyy=0;const F=car.feat;
   if(F=='ev'||G.auto){const ls=F=='ev'?['P','R','N','D']:['P','R','N','D','M'];x.textAlign='center';x.textBaseline='middle';x.font=`800 ${gh*.2}px Outfit`;ls.forEach((l,ii)=>{const on=(l=='D'&&!(G.autoHold>0))||(l=='M'&&G.autoHold>0);x.fillStyle=on?'#EAAC8B':'rgba(244,237,230,.35)';x.fillText(l,kx-gw*.5,ky-gh*.55+ii*gh*.26)});
     x.strokeStyle='rgba(255,255,255,.18)';x.lineWidth=gw*.07;x.beginPath();x.moveTo(kx+gw*.05,ky-gh*.5);x.lineTo(kx+gw*.05,ky+gh*.5);x.stroke();tx=gw*.05;tyy=gh*.28}
@@ -931,7 +944,7 @@ function cockpit(){
   G.knob.x=lerp(G.knob.x,tx,.3);G.knob.y=lerp(G.knob.y,tyy,.3);
   const kg=x.createRadialGradient(kx+G.knob.x-gw*.05,ky+G.knob.y-gw*.06,1,kx+G.knob.x,ky+G.knob.y,gw*.2);kg.addColorStop(0,'#5a5f63');kg.addColorStop(1,'#121416');x.fillStyle=kg;x.beginPath();x.arc(kx+G.knob.x,ky+G.knob.y,gw*.17,0,7);x.fill();x.fillStyle='#EAAC8B';x.font=`800 ${gw*.13}px Outfit`;x.textAlign='center';x.textBaseline='middle';x.fillText(gTxt(),kx+G.knob.x,ky+G.knob.y+1);
   // instrument cluster behind the wheel
-  const wx=W*.63,cw=Math.min(W*.36,470),ch=Math.min(dh*.56,cw*.36),cy=dy+dh*.04;
+  const wx=NR?W*.705:W*.63,cw=NR?W*.54:Math.min(W*.36,470),ch=NR?Math.min(dh*.5,cw*.5):Math.min(dh*.56,cw*.36),cy=dy+dh*.04;
   x.fillStyle='#050607';rr(wx-cw/2-6,cy-6,cw+12,ch+12,22);x.fill();const cg=x.createLinearGradient(0,cy,0,cy+ch);cg.addColorStop(0,'#0d1a20');cg.addColorStop(1,'#03080a');x.fillStyle=cg;rr(wx-cw/2,cy,cw,ch,18);x.fill();
   const rr2=ch*.4;ring(wx-cw*.3,cy+ch*.54,rr2,kmh/360,['#8DD3CE','#EAAC8B'],false,null,num(Math.round(kmh)),'km/h');
   ring(wx+cw*.3,cy+ch*.54,rr2,G.rpm/8000,['#EAAC8B','#E56B6F'],true,null,num((G.rpm/1000).toFixed(1)),'rpm ×1000');
@@ -940,7 +953,7 @@ function cockpit(){
   x.font=`${ch*.13}px serif`;x.globalAlpha=G.lights?1:.2;x.fillText('💡',wx-cw*.08,cy+ch*.12);x.globalAlpha=G.brakeOn?1:.2;x.fillText('🅿️',wx,cy+ch*.12);x.globalAlpha=G.nitroOn?1:.2;x.fillText('🔥',wx+cw*.08,cy+ch*.12);x.globalAlpha=1;
   if(G.rpm>6600&&F!='ev'){for(let i=0;i<5;i++){x.fillStyle=i<3?'#2ECC71':i<4?'#F2C230':'#E56B6F';x.globalAlpha=(Math.floor(perf/90)%2)?1:.4;x.beginPath();x.arc(wx-ch*.4+i*ch*.2,cy+ch*.95,ch*.045,0,7);x.fill()}x.globalAlpha=1}
   // steering wheel
-  const sr=Math.min(W*.17,dh*.85),swy=H+sr*.38;x.save();x.translate(wx,swy);x.rotate(G.steer*1.2);
+  const sr=NR?W*.3:Math.min(W*.17,dh*.85),swy=NR?H-sr*.25:H+sr*.38;x.save();x.translate(wx,swy);x.rotate(G.steer*1.2);
   if(G.shiftFlash){x.fillStyle='rgba(234,172,139,.9)';const sd=G.shiftFlash>0?1:-1;rr(sd*sr*.72-sr*.08,-sr*.66,sr*.16,sr*.3,6);x.fill()}
   x.lineWidth=sr*.13;const rg=x.createLinearGradient(0,-sr,0,0);rg.addColorStop(0,'#2b2724');rg.addColorStop(1,'#0e0c0b');x.strokeStyle=rg;x.beginPath();x.arc(0,0,sr,0,7);x.stroke();
   x.lineWidth=sr*.02;x.strokeStyle='rgba(234,172,139,.5)';x.setLineDash([5,5]);x.beginPath();x.arc(0,0,sr,Math.PI*1.12,Math.PI*1.88);x.stroke();x.setLineDash([]);
@@ -963,7 +976,7 @@ function cockpit(){
     x.fillStyle='rgba(255,255,255,.12)';x.beginPath();x.ellipse(-sr*.03,sr*.02,sr*.05,sr*.03,0,0,7);x.fill();x.restore()};
   arm(LH[0],LH[1],wx-sr*1.05,H+sr*.5);arm(R0[0],R0[1],wx+sr*1.1,H+sr*.5);hand(LH[0],LH[1],LH[2]);hand(R0[0],R0[1],R0[2]);
   // ---- footwell: see the driver's feet on clutch, brake and accelerator ----
-  const fw=Math.min(W*.2,230),fh=fw*.62,fx=W-fw-14,fy=touch?H*.2:H*.13;
+  const fw=NR?Math.min(W*.44,210):Math.min(W*.2,230),fh=fw*.62,fx=NR?12:W-fw-14,fy=NR?H*.4:touch?H*.2:H*.13;
   x.fillStyle='rgba(4,8,10,.88)';rr(fx,fy,fw,fh,14);x.fill();x.strokeStyle='rgba(234,172,139,.35)';x.lineWidth=1;x.stroke();
   x.save();rr(fx,fy,fw,fh,14);x.clip();const fg=x.createLinearGradient(0,fy,0,fy+fh);fg.addColorStop(0,'#1b1d20');fg.addColorStop(1,'#0b0c0d');x.fillStyle=fg;x.fillRect(fx,fy,fw,fh);
   x.fillStyle='#232528';x.beginPath();x.moveTo(fx,fy+fh);x.lineTo(fx+fw*.12,fy+fh*.55);x.lineTo(fx+fw*.88,fy+fh*.55);x.lineTo(fx+fw,fy+fh);x.fill();
@@ -1039,7 +1052,7 @@ function pkUpdate(dt){const k=G.pk,L=k.L;G.time+=dt;perf+=dt*1000;if(k.done)retu
   if(!gas&&!brk)accel=-Math.sign(k.v)*1.4;
   const nv=k.v+accel*dt;k.v=(Math.sign(nv)!=Math.sign(k.v)&&k.v!==0&&!(gas&&dir)&&!(G.auto&&k.gear=='R'&&brk))?0:nv;
   k.v=clamp(k.v,-2.8,4.4);G.brakeOn=!!brk&&Math.abs(k.v)>.05||(G.auto&&k.gear=='R'&&gas);
-  const st=(keys.right?1:0)-(keys.left?1:0);k.steer=lerp(k.steer,st*.62,Math.min(1,dt*6));G.steer=st;
+  const st=keys.steerA!=null?keys.steerA:(keys.right?1:0)-(keys.left?1:0);k.steer=lerp(k.steer,st*.62,Math.min(1,dt*6));G.steer=st;
   const px=k.x,py=k.y,pa=k.a;k.a+=k.v/2.7*Math.tan(k.steer)*dt;k.x+=Math.cos(k.a)*k.v*dt;k.y+=Math.sin(k.a)*k.v*dt;
   const me=obb(k.x,k.y,k.a,CL,CWD);let hit=k.obs.some(o=>sat(me,o));
   if(!hit)for(const c of L.cones){if(inPoly(c,obb(k.x,k.y,k.a,CL+.5,CWD+.5))){hit=true;break}}
