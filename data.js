@@ -233,8 +233,8 @@ window.SITE_DEFAULTS={
    "waB": "Message me",
    "avail": "Available for work",
    "gmK": "New · Play it",
-   "gmT": "Sylhet Highway Rush",
-   "gmD": "A little car racing game I built. Dodge traffic, grab coins, hit nitro and unlock 12 badges on the achievement board.",
+   "gmT": "Sylhet Drive",
+   "gmD": "A 3D driving game I built: taxi and highway modes, gears with clutch, headlights, day and night, 5 cars and 14 badges on the achievement board.",
    "gmB": "Start playing"
   },
   "bn": {
@@ -469,8 +469,8 @@ window.SITE_DEFAULTS={
    "waB": "মেসেজ করুন",
    "avail": "কাজের জন্য প্রস্তুত",
    "gmK": "নতুন · খেলে দেখো",
-   "gmT": "Sylhet Highway Rush",
-   "gmD": "আমার বানানো ছোট্ট কার রেসিং গেম। গাড়ি বাঁচিয়ে চালাও, কয়েন তোলো, নাইট্রো দিয়ে ছোটো আর ১২টা ব্যাজ আনলক করো।",
+   "gmT": "Sylhet Drive",
+   "gmD": "আমার বানানো 3D ড্রাইভিং গেম: ট্যাক্সি আর হাইওয়ে মোড, ক্লাচসহ গিয়ার, হেডলাইট, দিন-রাত, ৫টা গাড়ি আর অ্যাচিভমেন্ট বোর্ডে ১৪টা ব্যাজ।",
    "gmB": "খেলা শুরু করো"
   },
   "ar": {
@@ -705,7 +705,7 @@ window.SITE_DEFAULTS={
    "waB": "راسلني",
    "avail": "متاح للعمل",
    "gmK": "جديد · العبها",
-   "gmT": "Sylhet Highway Rush",
+   "gmT": "Sylhet Drive",
    "gmD": "لعبة سباق سيارات صغيرة صنعتها.",
    "gmB": "ابدأ اللعب"
   }
