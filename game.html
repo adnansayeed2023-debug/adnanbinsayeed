@@ -211,6 +211,7 @@ h1 i{font-style:normal;color:var(--tum)}
   </div>
   <button class="pb pedal" id="kN" aria-label="Nitro" hidden style="height:84px;width:54px;background:rgba(60,90,200,.55)"><b>N</b><span>NOS</span></button>
   <button class="pb pedal clutch" id="kC" aria-label="Clutch" hidden><b>C</b><span data-t="clutch">ক্লাচ</span></button>
+  <button class="pb pedal" id="kH" aria-label="Handbrake" style="height:70px;width:50px;background:rgba(150,30,30,.55)"><b>HB</b><span data-t="hbShort">হ্যান্ডব্রেক</span></button>
   <button class="pb pedal" id="kB" aria-label="Brake"><b>B</b><span data-t="brake">ব্রেক</span></button>
   <button class="pb pedal gas" id="kG" aria-label="Accelerator"><b>A</b><span data-t="gas">গ্যাস</span></button>
 </div>
@@ -314,21 +315,21 @@ h1 i{font-style:normal;color:var(--tum)}
 /* ================= language ================= */
 let L='bn';try{const s=localStorage.getItem('abs-lang');if(s=='en'||s=='bn')L=s}catch(e){}
 const TX={
-bn:{tag:'সিলেটের রাস্তায় 3D ড্রাইভিং · ১০টা গাড়ি, ৩টা জগৎ',world:'জগৎ বেছে নাও',wDay:'সিলেট দিনের আলো',wDayK:'দিন · শহর',wSun:'চা বাগানের সন্ধ্যা',wSunK:'গোধূলি · চা বাগান',wNeon:'নিয়ন রাত',wNeonK:'রাত · নিয়ন',mFree:'ফ্রি ড্রাইভ',mFreeD:'কোনো চাপ নেই। ধাক্কায় গাড়ি ভাঙে না, শুধু ঘুরে বেড়াও আর দৃশ্য দেখো।',paint:'রং',controls:'কন্ট্রোল দেখো',dragHint:'⟲ ঘোরাতে টেনে দেখো',freeHud:'ফ্রি ড্রাইভ',mPark:'পার্কিং',mParkD:'উপর থেকে দেখা পার্কিং লট। গাড়ি ঠিক হলুদ ঘরে, ঠিক দিকে মুখ করে থামাও। দেয়াল বা গাড়িতে ধাক্কা দিও না। R গিয়ারে পেছনে যায়।',mFriend:'বন্ধুর সাথে',mFriendD:'রুম খুলে কোড বা লিংক বন্ধুকে পাঠাও। একই রাস্তায় দুজনে রেস করো, ৩ কিমি আগে যে পৌঁছাবে সে জিতবে।',lbSub:'দুজন একসাথে, যার যার ফোন বা ল্যাপটপে।',yourName:'তোমার নাম',create:'নতুন রুম খোলো',or:'অথবা বন্ধুর রুমে যোগ দাও',roomCode:'রুম কোড',join:'কোড দিয়ে যোগ দাও',copy:'লিংক কপি করো',copied:'কপি হয়েছে ✓',share:'শেয়ার',startRace:'রেস শুরু করো',leave:'রুম থেকে বের হও',waitFriend:'বন্ধুর অপেক্ষায়... কোড বা লিংকটা পাঠাও',readyHost:'বন্ধু চলে এসেছে! রেস শুরু করো',waitHost:'যুক্ত হয়েছ! হোস্ট রেস শুরু করবে...',connecting:'সংযোগ হচ্ছে...',noRoom:'এই কোডে কোনো রুম পাওয়া যায়নি',netErr:'সংযোগে সমস্যা হয়েছে, আবার চেষ্টা করো',full:'রুমে ইতিমধ্যে দুজন আছে',left:'বন্ধু চলে গেছে',you:'তুমি',host:'হোস্ট',win:'তুমি জিতেছ! 🏆',lose:'বন্ধু আগে পৌঁছেছে',raceTime:'সময়',toGo:'বাকি',pos1:'১ম',pos2:'২য়',inviteMsg:'Velmora-তে আমার সাথে রেস করো! রুম কোড: ',nextLv:'পরের লেভেল',parked:'পার্ক হয়েছে!',pkFail:'আবার চেষ্টা করো',pkTime:'সময়',pkHits:'ধাক্কা',pkLevel:'লেভেল',hold:'থামিয়ে রাখো...',pkLv:['সোজা ঢোকো','পেছনে পার্কিং','প্যারালাল','কোনের পথ','টাইট গ্যারেজ'],zoom:['পুরো লট','কাছ থেকে'],mode:'মোড',mTaxi:'ট্যাক্সি মোড',mTaxiD:'রাস্তার পাশে হলুদ জায়গায় থেমে যাত্রী তোলো, সময়ের মধ্যে সবুজ জায়গায় নামিয়ে ভাড়া নাও।',mHwy:'হাইওয়ে মোড',mHwyD:'যত দূর পারো চালাও, গাড়ি ওভারটেক করো, কাছ ঘেঁষে বেরিয়ে বোনাস নাও।',car:'গাড়ি বেছে নাও',trans:'গিয়ারবক্স',manual:'ম্যানুয়াল',transD:'AUTO-তে গাড়ি নিজে গিয়ার বদলায়, তবু ▲▼ দিয়ে তুমিও বদলাতে পারো। ম্যানুয়ালে পুরোটা তোমার হাতে, ক্লাচ চেপে বদলালে মসৃণ হয়।',start:'ড্রাইভ শুরু',board:'অ্যাচিভমেন্ট বোর্ড',back:'← সাইটে ফিরে যাও',newbest:'নতুন রেকর্ড!',again:'আবার চালাও',menu:'মেনু',paused:'থামানো আছে',pausedD:'তৈরি হলে আবার চালাও।',resume:'চালিয়ে যাও',close:'বন্ধ করো',badges:'ব্যাজ',topTaxi:'🚕 সেরা ট্যাক্সি শিফট',topHwy:'🛣️ সেরা হাইওয়ে দৌড়',clutch:'ক্লাচ',brake:'ব্রেক',gas:'গ্যাস',
+bn:{tag:'সিলেটের রাস্তায় 3D ড্রাইভিং · ১০টা গাড়ি, ৩টা জগৎ',world:'জগৎ বেছে নাও',wDay:'সিলেট দিনের আলো',wDayK:'দিন · শহর',wSun:'চা বাগানের সন্ধ্যা',wSunK:'গোধূলি · চা বাগান',wNeon:'নিয়ন রাত',wNeonK:'রাত · নিয়ন',mFree:'ফ্রি ড্রাইভ',mFreeD:'কোনো চাপ নেই। ধাক্কায় গাড়ি ভাঙে না, শুধু ঘুরে বেড়াও আর দৃশ্য দেখো।',paint:'রং',controls:'কন্ট্রোল দেখো',dragHint:'⟲ ঘোরাতে টেনে দেখো',freeHud:'ফ্রি ড্রাইভ',hbShort:'হ্যান্ডব্রেক',hardBrake:'হার্ড ব্রেক!',mPark:'পার্কিং',mParkD:'উপর থেকে দেখা পার্কিং লট। গাড়ি ঠিক হলুদ ঘরে, ঠিক দিকে মুখ করে থামাও। দেয়াল বা গাড়িতে ধাক্কা দিও না। R গিয়ারে পেছনে যায়।',mFriend:'বন্ধুর সাথে',mFriendD:'রুম খুলে কোড বা লিংক বন্ধুকে পাঠাও। একই রাস্তায় দুজনে রেস করো, ৩ কিমি আগে যে পৌঁছাবে সে জিতবে।',lbSub:'দুজন একসাথে, যার যার ফোন বা ল্যাপটপে।',yourName:'তোমার নাম',create:'নতুন রুম খোলো',or:'অথবা বন্ধুর রুমে যোগ দাও',roomCode:'রুম কোড',join:'কোড দিয়ে যোগ দাও',copy:'লিংক কপি করো',copied:'কপি হয়েছে ✓',share:'শেয়ার',startRace:'রেস শুরু করো',leave:'রুম থেকে বের হও',waitFriend:'বন্ধুর অপেক্ষায়... কোড বা লিংকটা পাঠাও',readyHost:'বন্ধু চলে এসেছে! রেস শুরু করো',waitHost:'যুক্ত হয়েছ! হোস্ট রেস শুরু করবে...',connecting:'সংযোগ হচ্ছে...',noRoom:'এই কোডে কোনো রুম পাওয়া যায়নি',netErr:'সংযোগে সমস্যা হয়েছে, আবার চেষ্টা করো',full:'রুমে ইতিমধ্যে দুজন আছে',left:'বন্ধু চলে গেছে',you:'তুমি',host:'হোস্ট',win:'তুমি জিতেছ! 🏆',lose:'বন্ধু আগে পৌঁছেছে',raceTime:'সময়',toGo:'বাকি',pos1:'১ম',pos2:'২য়',inviteMsg:'Velmora-তে আমার সাথে রেস করো! রুম কোড: ',nextLv:'পরের লেভেল',parked:'পার্ক হয়েছে!',pkFail:'আবার চেষ্টা করো',pkTime:'সময়',pkHits:'ধাক্কা',pkLevel:'লেভেল',hold:'থামিয়ে রাখো...',pkLv:['সোজা ঢোকো','পেছনে পার্কিং','প্যারালাল','কোনের পথ','টাইট গ্যারেজ'],zoom:['পুরো লট','কাছ থেকে'],mode:'মোড',mTaxi:'ট্যাক্সি মোড',mTaxiD:'রাস্তার পাশে হলুদ জায়গায় থেমে যাত্রী তোলো, সময়ের মধ্যে সবুজ জায়গায় নামিয়ে ভাড়া নাও।',mHwy:'হাইওয়ে মোড',mHwyD:'যত দূর পারো চালাও, গাড়ি ওভারটেক করো, কাছ ঘেঁষে বেরিয়ে বোনাস নাও।',car:'গাড়ি বেছে নাও',trans:'গিয়ারবক্স',manual:'ম্যানুয়াল',transD:'AUTO-তে গাড়ি নিজে গিয়ার বদলায়, তবু ▲▼ দিয়ে তুমিও বদলাতে পারো। ম্যানুয়ালে পুরোটা তোমার হাতে, ক্লাচ চেপে বদলালে মসৃণ হয়।',start:'ড্রাইভ শুরু',board:'অ্যাচিভমেন্ট বোর্ড',back:'← সাইটে ফিরে যাও',newbest:'নতুন রেকর্ড!',again:'আবার চালাও',menu:'মেনু',paused:'থামানো আছে',pausedD:'তৈরি হলে আবার চালাও।',resume:'চালিয়ে যাও',close:'বন্ধ করো',badges:'ব্যাজ',topTaxi:'🚕 সেরা ট্যাক্সি শিফট',topHwy:'🛣️ সেরা হাইওয়ে দৌড়',clutch:'ক্লাচ',brake:'ব্রেক',gas:'গ্যাস',
  top:'সর্বোচ্চ গতি',accel:'টান',grip:'গ্রিপ',unlocked:'ব্যাজ আনলক!',none:'এখনো কিছু নেই',runs:'মোট ড্রাইভ',tkm:'মোট দূরত্ব',tfares:'মোট যাত্রী',tearn:'মোট আয়',
  overTaxi:'শিফট শেষ! আজকের আয়',overHwy:'গাড়ি ভেঙে গেছে! তোমার স্কোর',fares:'যাত্রী',dist:'দূরত্ব',over:'ওভারটেক',near:'কাছ ঘেঁষে',crashes:'ধাক্কা',topkm:'সর্বোচ্চ গতি',
  wait:'যাত্রী অপেক্ষা করছেন',side:['বাঁ পাশে','ডান পাশে'],stopHere:'থামো! হলুদ জায়গায় গাড়ি দাঁড় করাও',slow:'গতি কমাও',drop:'নামাও:',dropHere:'থামো! সবুজ জায়গায় নামাও',
  picked:'যাত্রী উঠেছেন',to:'যাবেন',paid:'ভাড়া পেয়েছ',tip:'বকশিশ',late:'দেরি হয়ে গেল, যাত্রী নেমে গেছেন',crash:'ধাক্কা!',nearMiss:'অল্পের জন্য বাঁচলে! +১০০',revProt:'ইঞ্জিন রক্ষা: এত গতিতে গিয়ার নামানো যাবে না',lightsOn:'হেডলাইট চালু',lightsOff:'হেডলাইট বন্ধ',night:'রাত নামছে, হেডলাইট জ্বালাও 💡',
  cam:['পেছনের ক্যামেরা','দূরের ক্যামেরা','ড্রাইভারের ক্যামেরা'],neutral:'নিউট্রাল, গিয়ার দাও ▲',limiter:'গিয়ার বাড়াও ▲',fare:'ভাড়া',score:'স্কোর',dmg:'ক্ষতি',
- kd:['<b>↑ / W</b> গ্যাস','<b>↓ / S</b> ব্রেক','<b>← → / A D</b> স্টিয়ারিং','<b>E / Q</b> গিয়ার ↑ ↓ (AUTO-তেও চলে)','<b>X</b> ক্লাচ (চেপে রাখো)','<b>N</b> নাইট্রো (ভর্টেক্স V12)','<b>L</b> হেডলাইট','<b>C</b> ক্যামেরা','<b>H</b> হর্ন','<b>P</b> থামাও'],
+ kd:['<b>↑ / W</b> গ্যাস','<b>↓ / S</b> ব্রেক','<b>← → / A D</b> স্টিয়ারিং','<b>E / Q</b> গিয়ার ↑ ↓ (AUTO-তেও চলে)','<b>X</b> ক্লাচ (চেপে রাখো)','<b>Space</b> হ্যান্ডব্রেক / হার্ড ব্রেক','<b>N</b> নাইট্রো (ভর্টেক্স V12)','<b>L</b> হেডলাইট','<b>C</b> ক্যামেরা','<b>H</b> হর্ন','<b>P</b> থামাও'],
  kt:['<b>◀ ▶</b> স্টিয়ারিং','<b>A</b> গ্যাস প্যাডেল','<b>B</b> ব্রেক','<b>▲ ▼</b> গিয়ার','<b>C</b> ক্লাচ (ম্যানুয়ালে)','<b>💡 🎥 📯</b> লাইট, ক্যামেরা, হর্ন','📱 ফোন আড়াআড়ি ধরলে সবচেয়ে ভালো']},
-en:{tag:'3D driving on the roads of Sylhet · 10 cars, 3 worlds',world:'Choose a world',wDay:'Sylhet daylight',wDayK:'Day · city',wSun:'Tea-garden sunset',wSunK:'Dusk · tea hills',wNeon:'Neon night',wNeonK:'Night · neon',mFree:'Free drive',mFreeD:'No pressure. Crashes never end the drive, just cruise and enjoy the view.',paint:'Paint',controls:'Show controls',dragHint:'⟲ Drag to rotate',freeHud:'Free drive',mPark:'Parking',mParkD:'A top-down car park. Stop exactly inside the yellow bay, facing the right way, without hitting walls or cars. R gear reverses.',mFriend:'With a friend',mFriendD:'Open a room and send the code or link to a friend. Race on the same road, first to finish 3 km wins.',lbSub:'Two players, each on their own phone or laptop.',yourName:'Your name',create:'Open a new room',or:'or join a friend\'s room',roomCode:'Room code',join:'Join with code',copy:'Copy link',copied:'Copied ✓',share:'Share',startRace:'Start the race',leave:'Leave room',waitFriend:'Waiting for your friend... send them the code or link',readyHost:'Your friend is here! Start the race',waitHost:'Connected! The host will start the race...',connecting:'Connecting...',noRoom:'No room found with this code',netErr:'Connection problem, please try again',full:'This room already has two players',left:'Your friend left',you:'You',host:'Host',win:'You won! 🏆',lose:'Your friend finished first',raceTime:'Time',toGo:'to go',pos1:'1st',pos2:'2nd',inviteMsg:'Race me in Velmora! Room code: ',nextLv:'Next level',parked:'Parked!',pkFail:'Try again',pkTime:'Time',pkHits:'Bumps',pkLevel:'Level',hold:'Hold still...',pkLv:['Straight in','Reverse in','Parallel','Cone path','Tight garage'],zoom:['Whole lot','Close up'],mode:'Mode',mTaxi:'Taxi mode',mTaxiD:'Stop at the yellow zone to pick up passengers, drop them at the green zone in time and earn the fare.',mHwy:'Highway mode',mHwyD:'Drive as far as you can, overtake traffic and grab near-miss bonuses.',car:'Choose your car',trans:'Gearbox',manual:'Manual',transD:'AUTO shifts for you, but you can still shift with ▲▼. In manual it is all yours, and shifting with the clutch is smooth.',start:'Start driving',board:'Achievement board',back:'← Back to the site',newbest:'New record!',again:'Drive again',menu:'Menu',paused:'Paused',pausedD:'Ready when you are.',resume:'Resume',close:'Close',badges:'Badges',topTaxi:'🚕 Best taxi shifts',topHwy:'🛣️ Best highway runs',clutch:'Clutch',brake:'Brake',gas:'Gas',
+en:{tag:'3D driving on the roads of Sylhet · 10 cars, 3 worlds',world:'Choose a world',wDay:'Sylhet daylight',wDayK:'Day · city',wSun:'Tea-garden sunset',wSunK:'Dusk · tea hills',wNeon:'Neon night',wNeonK:'Night · neon',mFree:'Free drive',mFreeD:'No pressure. Crashes never end the drive, just cruise and enjoy the view.',paint:'Paint',controls:'Show controls',dragHint:'⟲ Drag to rotate',freeHud:'Free drive',hbShort:'Handbrake',hardBrake:'Hard brake!',mPark:'Parking',mParkD:'A top-down car park. Stop exactly inside the yellow bay, facing the right way, without hitting walls or cars. R gear reverses.',mFriend:'With a friend',mFriendD:'Open a room and send the code or link to a friend. Race on the same road, first to finish 3 km wins.',lbSub:'Two players, each on their own phone or laptop.',yourName:'Your name',create:'Open a new room',or:'or join a friend\'s room',roomCode:'Room code',join:'Join with code',copy:'Copy link',copied:'Copied ✓',share:'Share',startRace:'Start the race',leave:'Leave room',waitFriend:'Waiting for your friend... send them the code or link',readyHost:'Your friend is here! Start the race',waitHost:'Connected! The host will start the race...',connecting:'Connecting...',noRoom:'No room found with this code',netErr:'Connection problem, please try again',full:'This room already has two players',left:'Your friend left',you:'You',host:'Host',win:'You won! 🏆',lose:'Your friend finished first',raceTime:'Time',toGo:'to go',pos1:'1st',pos2:'2nd',inviteMsg:'Race me in Velmora! Room code: ',nextLv:'Next level',parked:'Parked!',pkFail:'Try again',pkTime:'Time',pkHits:'Bumps',pkLevel:'Level',hold:'Hold still...',pkLv:['Straight in','Reverse in','Parallel','Cone path','Tight garage'],zoom:['Whole lot','Close up'],mode:'Mode',mTaxi:'Taxi mode',mTaxiD:'Stop at the yellow zone to pick up passengers, drop them at the green zone in time and earn the fare.',mHwy:'Highway mode',mHwyD:'Drive as far as you can, overtake traffic and grab near-miss bonuses.',car:'Choose your car',trans:'Gearbox',manual:'Manual',transD:'AUTO shifts for you, but you can still shift with ▲▼. In manual it is all yours, and shifting with the clutch is smooth.',start:'Start driving',board:'Achievement board',back:'← Back to the site',newbest:'New record!',again:'Drive again',menu:'Menu',paused:'Paused',pausedD:'Ready when you are.',resume:'Resume',close:'Close',badges:'Badges',topTaxi:'🚕 Best taxi shifts',topHwy:'🛣️ Best highway runs',clutch:'Clutch',brake:'Brake',gas:'Gas',
  top:'Top speed',accel:'Acceleration',grip:'Grip',unlocked:'Badge unlocked!',none:'Nothing yet',runs:'Total drives',tkm:'Total distance',tfares:'Total passengers',tearn:'Total earned',
  overTaxi:'Shift over! You earned',overHwy:'Car wrecked! Your score',fares:'Passengers',dist:'Distance',over:'Overtakes',near:'Near misses',crashes:'Crashes',topkm:'Top speed',
  wait:'Passenger waiting',side:['on the left','on the right'],stopHere:'Stop! Park in the yellow zone',slow:'Slow down',drop:'Drop at',dropHere:'Stop! Drop off in the green zone',
  picked:'Passenger on board',to:'going to',paid:'Fare paid',tip:'tip',late:'Too late, the passenger got out',crash:'Crash!',nearMiss:'Near miss! +100',revProt:'Engine protection: too fast to shift down',lightsOn:'Headlights on',lightsOff:'Headlights off',night:'Night is falling, turn on your headlights 💡',
  cam:['Chase camera','Far camera','Driver camera'],neutral:'Neutral, shift up ▲',limiter:'Shift up ▲',fare:'Fares',score:'Score',dmg:'Damage',
- kd:['<b>↑ / W</b> gas','<b>↓ / S</b> brake','<b>← → / A D</b> steer','<b>E / Q</b> gear up / down (works in AUTO too)','<b>X</b> clutch (hold)','<b>N</b> nitro (Vortex V12)','<b>L</b> headlights','<b>C</b> camera','<b>H</b> horn','<b>P</b> pause'],
+ kd:['<b>↑ / W</b> gas','<b>↓ / S</b> brake','<b>← → / A D</b> steer','<b>E / Q</b> gear up / down (works in AUTO too)','<b>X</b> clutch (hold)','<b>Space</b> handbrake / hard brake','<b>N</b> nitro (Vortex V12)','<b>L</b> headlights','<b>C</b> camera','<b>H</b> horn','<b>P</b> pause'],
  kt:['<b>◀ ▶</b> steer','<b>A</b> gas pedal','<b>B</b> brake','<b>▲ ▼</b> gears','<b>C</b> clutch (manual)','<b>💡 🎥 📯</b> lights, camera, horn','📱 Best played in landscape']}};
 const T=TX[L];document.documentElement.lang=L;
 document.querySelectorAll('[data-t]').forEach(e=>{if(typeof T[e.dataset.t]=='string')e.textContent=T[e.dataset.t]});
@@ -365,11 +366,17 @@ function addRoad(enter,hold,leave,curve,y,zone){const sy=lastY(),ey=sy+y*segL,t=
   for(let n=0;n<leave;n++)addSeg(easeInOut(curve,0,n/leave),easeInOut(sy,ey,(enter+hold+n)/t),zone)}
 const PLACES=[['জিন্দাবাজার','Zindabazar'],['আম্বরখানা','Amberkhana'],['শাহজালাল দরগাহ','Shahjalal Dargah'],['ওসমানী বিমানবন্দর','Osmani Airport'],['কিন ব্রিজ','Keane Bridge'],['টিলাগড়','Tilagor'],['শিবগঞ্জ','Shibganj'],['লামাবাজার','Lamabazar'],['উপশহর','Uposhohor'],['মদিনা মার্কেট','Madina Market'],['সাস্ট','SUST'],['চৌহাট্টা','Chowhatta'],['মালনীছড়া চা বাগান','Malnicherra Tea Estate'],['বন্দরবাজার','Bandarbazar']];
 const pl=p=>L=='bn'?p[0]:p[1];
+const SIGNS=['মা স্টোর','হোটেল সিলেট','ফার্মেসি','চা-নাস্তা','বস্ত্র বিতান','মোবাইল সেন্টার','মিষ্টি ঘর','হক ট্রেডার্স','নিউ মার্কেট','কাঁচা বাজার'];
 const BCOL=['#C9B79C','#B7C4C2','#D8C3A5','#A9B8A8','#E2D6C4','#9FB0B5'];
 function buildTrack(){segs=[];
-  addRoad(60,60,60,0,0,'city');addRoad(50,80,50,2,0,'city');addRoad(80,100,80,0,25,'tea');addRoad(60,90,60,-4,0,'tea');
+  addRoad(60,60,60,0,0,'city');addRoad(50,80,50,2,0,'city');
+  addRoad(40,120,40,0,0,'bazaar');addRoad(40,80,40,-2,5,'bazaar');
+  addRoad(60,120,60,1,0,'village');addRoad(50,90,50,-3,10,'village');
+  addRoad(20,110,20,0,0,'river');
+  addRoad(60,100,60,2,-10,'village');addRoad(80,100,80,0,25,'tea');addRoad(60,90,60,-4,0,'tea');
   addRoad(70,70,70,4,-20,'tea');addRoad(80,120,80,0,40,'tea');addRoad(60,60,60,-3,-30,'country');addRoad(50,60,50,5,0,'country');
   addRoad(50,60,50,-5,0,'country');addRoad(90,120,90,0,-25,'city');addRoad(60,90,60,3,20,'city');addRoad(60,80,60,-2,0,'city');
+  addRoad(60,100,60,-2,0,'village');addRoad(20,90,20,0,0,'river');addRoad(40,120,40,1,0,'bazaar');
   addRoad(80,100,80,0,50,'tea');addRoad(60,80,60,6,-30,'tea');addRoad(60,60,60,-6,0,'country');addRoad(90,90,90,2,-20,'country');
   addRoad(100,100,100,0,-lastY()/segL,'city');
   N=segs.length;trackLen=N*segL;
@@ -379,6 +386,24 @@ function buildTrack(){segs=[];
       if(n%7==0){for(const sd of[-1,1])s.sprites.push({t:'bld',o:sd*rnd(1.55,2.4),w:rnd(.9,1.6),h:rnd(.9,2.4),c:pick(BCOL),seed:Math.random()})}
       if(n%22==0){s.sprites.push({t:'lamp',o:-1.18,w:.5,h:1.25,side:-1});s.sprites.push({t:'lamp',o:1.18,w:.5,h:1.25,side:1})}
       if(n%31==5)s.sprites.push({t:'shop',o:pick([-1.45,1.45]),w:.9,h:.7,c:pick(['#E56B6F','#2E8B57','#F4A258','#3F7FBF'])});
+    }else if(z=='bazaar'){
+      if(n%3==0){for(const sd of[-1,1])s.sprites.push({t:'shop',o:sd*rnd(1.32,1.5),w:rnd(.7,.95),h:rnd(.6,.8),c:pick(['#E56B6F','#2E8B57','#F4A258','#3F7FBF','#8E44AD','#F2C230'])})}
+      if(n%6==1){for(const sd of[-1,1])s.sprites.push({t:'bld',o:sd*rnd(2.0,2.6),w:rnd(.9,1.3),h:rnd(1.2,2.2),c:pick(BCOL),seed:Math.random()})}
+      if(n%10==4)s.sprites.push({t:'sb',o:pick([-1,1])*1.28,w:.85,h:1.0,txt:pick(SIGNS),c:pick(['#C0392B','#1F6E8C','#2E8B57','#7D3C98','#D35400'])});
+      if(n%9==2)s.sprites.push({t:'rick',o:pick([-1,1])*1.14,w:.22,h:.3,c:pick(['#E56B6F','#2E86C1','#F2C230','#27AE60'])});
+      if(n%7==5)s.sprites.push({t:'person',ped:1,o:pick([-1,1])*rnd(1.18,1.3),w:.2,h:.5,c:pick(['#F4EDE6','#3F7FBF','#E56B6F','#2E8B57','#F2C230','#555'])});
+      if(n%40==20){s.sprites.push({t:'lamp',o:-1.18,w:.5,h:1.25,side:-1});s.sprites.push({t:'lamp',o:1.18,w:.5,h:1.25,side:1})}
+    }else if(z=='village'){
+      if(n%4==0){s.sprites.push({t:'field',o:-rnd(1.5,2.2),w:rnd(1.6,2.6),h:.1});s.sprites.push({t:'field',o:rnd(1.5,2.2),w:rnd(1.6,2.6),h:.1})}
+      if(n%14==3)s.sprites.push({t:'hut',o:pick([-1,1])*rnd(1.8,3.2),w:rnd(.9,1.2),h:.7,c:pick(['#C9A26B','#B8935C','#D7B97F'])});
+      if(n%9==6)s.sprites.push({t:'palm',o:pick([-1,1])*rnd(1.4,3),w:.8,h:1.8});
+      if(n%11==8)s.sprites.push({t:'tree',o:pick([-1,1])*rnd(2.5,4),w:rnd(1,1.4),h:rnd(1.4,2),k:Math.random()});
+      if(n%23==11)s.sprites.push({t:'person',ped:1,o:pick([-1,1])*rnd(1.2,1.5),w:.2,h:.5,c:pick(['#F4EDE6','#2E8B57','#E56B6F','#3F7FBF'])});
+      if(n%160==90)s.sprites.push({t:'mosque',o:pick([-1,1])*rnd(2,2.6),w:1.6,h:1.5});
+    }else if(z=='river'){
+      if(n%2==0){s.sprites.push({t:'rail',o:-1.12,w:.25,h:.32});s.sprites.push({t:'rail',o:1.12,w:.25,h:.32})}
+      if(n%24==0){s.sprites.push({t:'lamp',o:-1.18,w:.5,h:1.25,side:-1});s.sprites.push({t:'lamp',o:1.18,w:.5,h:1.25,side:1})}
+      if(n%30==15)s.sprites.push({t:'boat',o:pick([-1,1])*rnd(2.2,4),w:1.1,h:.35});
     }else if(z=='tea'){
       if(n%3==0){s.sprites.push({t:'bush',o:-rnd(1.3,3.6),w:rnd(.5,.8),h:.32});s.sprites.push({t:'bush',o:rnd(1.3,3.6),w:rnd(.5,.8),h:.32})}
       if(n%17==0)s.sprites.push({t:'tree',o:pick([-1,1])*rnd(2,4),w:rnd(.9,1.3),h:rnd(1.3,1.9),k:Math.random()});
@@ -409,9 +434,9 @@ const CLS={taxi:['ট্যাক্সি','Taxi'],sedan:['সেডান','Se
 const FEAT={taxi:['🚕 ট্যাক্সি লাইসেন্স: ভাড়া +২০%','🚕 Taxi licence: fares +20%'],balanced:['⚖️ সব দিকে ব্যালান্সড, শেখার জন্য সেরা','⚖️ Balanced, best for learning'],light:['🪶 হালকা বডি, দ্রুত টান','🪶 Light body, quick pull'],tough:['🛡️ শক্ত বডি: ধাক্কায় ২৫% কম ক্ষতি','🛡️ Tough body: 25% less crash damage'],siren:['🚨 সাইরেন: হর্ন দিলে দূরের গাড়িও সরে যায়','🚨 Siren: the horn clears cars far ahead'],
  nitro:['🔥 নাইট্রো বুস্ট: N চাপলে বিশাল গতি, নিজে নিজে আবার ভরে','🔥 Nitro boost: hold N for a huge burst, it refills itself'],comfort:['🛋️ আরামদায়ক রাইড: ভাড়া +৫০%, বকশিশ দ্বিগুণ, ধাক্কায় কম ক্ষতি','🛋️ Comfort ride: fares +50%, double tips, less crash damage'],launch:['🚀 লঞ্চ কন্ট্রোল: থামা থেকে সবচেয়ে দ্রুত ছোটে, গ্রিপ বেশি','🚀 Launch control: fastest off the line, extra grip'],dct:['⚡ ডুয়াল-ক্লাচ গিয়ারবক্স: ক্লাচ ছাড়াই মসৃণ, তাৎক্ষণিক গিয়ার বদল','⚡ Dual-clutch gearbox: smooth, instant shifts without the clutch'],ev:['🔋 ইলেকট্রিক: গিয়ার নেই, চাপলেই পূর্ণ টান, প্রায় নিঃশব্দ','🔋 Electric: no gears, full torque instantly, near silent']};
 
-const TRAFFIC=[['hyper',.03,.32],['limo',.03,.33],['ev',.04,.3],['sedan',.16,.3],['hatch',.16,.28],['suv',.12,.32],['bus',.1,.43],['truck',.1,.43],['cng',.16,.24],['taxi',.06,.3],['police',.04,.3]];
+const TRAFFIC=[['rick',.08,.2],['hyper',.03,.32],['limo',.03,.33],['ev',.04,.3],['sedan',.16,.3],['hatch',.16,.28],['suv',.12,.32],['bus',.1,.43],['truck',.1,.43],['cng',.16,.24],['taxi',.06,.3],['police',.04,.3]];
 const TCOL=['#E56B6F','#F4EDE6','#8DD3CE','#B56576','#3E5F8A','#C0C6C8','#2B2B2B','#EAAC8B','#6D597A','#708C69','#A33B3B','#D9D9D9'];
-const BH={hyper:.42,limo:.62,gt:.47,sport:.54,ev:.53,sedan:.56,hatch:.62,suv:.72,bus:1.28,truck:1.22,cng:.98,taxi:.56,sports:.46,police:.56};
+const BH={rick:1.25,hyper:.42,limo:.62,gt:.47,sport:.54,ev:.53,sedan:.56,hatch:.62,suv:.72,bus:1.28,truck:1.22,cng:.98,taxi:.56,sports:.46,police:.56};
 let glows=[],glowsR=[],perf=0;
 function drawCar(cx,by,w,o){
   const t=o.type,h=w*(BH[t]||.56),c=o.c;
@@ -428,6 +453,12 @@ function drawCar(cx,by,w,o){
     else{const cols=['#E56B6F','#F2C230','#2E8B57','#3F7FBF','#F4EDE6'];for(let i=0;i<5;i++){x.fillStyle=cols[i];x.fillRect(-w/2,top+h*(.1+i*.11),w,h*.06)}
       x.fillStyle='#F4EDE6';x.beginPath();x.arc(0,top+h*.38,w*.12,0,7);x.fill();x.fillStyle='#E56B6F';x.beginPath();x.arc(0,top+h*.38,w*.06,0,7);x.fill()}
     lights(-w*.44,top+h*.8,w*.12,h*.06);x.fillStyle='#E4D0AC';rr(-w*.11,top+h*.74,w*.22,h*.07,2);x.fill();x.restore();return}
+  if(t=='rick'){const top=-h;x.strokeStyle='#222';x.lineWidth=Math.max(1,w*.05);for(const sd of[-1,1]){x.beginPath();x.ellipse(sd*w*.42,-h*.18,w*.08,h*.18,0,0,7);x.stroke()}
+    x.fillStyle='#2b2b2b';x.fillRect(-w*.45,-h*.42,w*.9,h*.08);
+    x.fillStyle='#F4EDE6';rr(-w*.4,-h*.62,w*.8,h*.22,w*.05);x.fill();const cols=['#E56B6F','#F2C230','#2E8B57','#3F7FBF'];for(let i=0;i<4;i++){x.fillStyle=cols[i];x.beginPath();x.arc(-w*.27+i*w*.18,-h*.51,w*.06,0,7);x.fill()}
+    x.fillStyle=c;x.beginPath();x.moveTo(-w*.48,-h*.6);x.quadraticCurveTo(-w*.5,top,0,top);x.quadraticCurveTo(w*.5,top,w*.48,-h*.6);x.closePath();x.fill();
+    x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=Math.max(1,w*.025);for(let i=1;i<4;i++){x.beginPath();x.arc(0,-h*.6,w*.12*i,Math.PI,0);x.stroke()}
+    x.fillStyle='#8a1b1b';x.fillRect(-w*.06,-h*.36,w*.12,h*.05);x.restore();return}
   if(t=='cng'){
     x.fillStyle='#2E8B57';rr(-w/2,-h*.55,w,h*.45,w*.08);x.fill();
     x.fillStyle='#1f6b43';x.beginPath();x.moveTo(-w*.5,-h*.55);x.quadraticCurveTo(-w*.5,-h,0,-h);x.quadraticCurveTo(w*.5,-h,w*.5,-h*.55);x.closePath();x.fill();
@@ -519,52 +550,64 @@ function drawSprite(s,X,Y,w,nt){
     if(w>50){x.textAlign='left';x.textBaseline='middle';x.fillStyle='#F4EDE6';x.font=`800 ${w*.085}px Outfit,sans-serif`;x.fillText('Adnan Bin Sayeed',X+w*.06,Y-h*.86);
       x.fillStyle='#EAAC8B';x.font=`600 ${w*.05}px Outfit,sans-serif`;x.fillText('Web Developer · Web Designer',X+w*.06,Y-h*.74);x.fillStyle='#E4D0AC';x.fillText('adnanbinsayeed.site',X+w*.06,Y-h*.64)}
     if(nt>.2)glows.push({x:X+w/2,y:Y-h*.75,r:w*.7,c:'234,172,139',a:.25*nt})}
+  else if(s.t=='hut'){const g=X,top=Y-h;x.fillStyle=s.c;x.fillRect(g+w*.08,top+h*.35,w*.84,h*.65);x.strokeStyle='rgba(90,60,30,.35)';x.lineWidth=Math.max(1,w*.01);for(let i=1;i<8;i++){x.beginPath();x.moveTo(g+w*.08+i*w*.105,top+h*.35);x.lineTo(g+w*.08+i*w*.105,Y);x.stroke()}
+    x.fillStyle=NE?'#3b3f66':'#8796a3';x.beginPath();x.moveTo(g,top+h*.4);x.lineTo(g+w*.5,top);x.lineTo(g+w,top+h*.4);x.closePath();x.fill();x.strokeStyle='rgba(255,255,255,.18)';for(let i=1;i<10;i++){x.beginPath();x.moveTo(g+w*i/10,top+h*.4-Math.abs(i/10-.5)*0);x.lineTo(g+w*.5,top);x.stroke()}
+    x.fillStyle='#3a2a1a';x.fillRect(g+w*.42,top+h*.6,w*.16,h*.4);if(nt>.3)glowsR.push({x:g+w*.2,y:top+h*.55,w:w*.12,h:h*.12,a:nt*.5})}
+  else if(s.t=='field'){x.fillStyle=NE?'#1b2a3d':'#7FB241';x.fillRect(X,Y-h,w,h);x.fillStyle=NE?'#22364d':'#94C452';for(let i=0;i<6;i++)x.fillRect(X+i*w/6,Y-h,w/12,h)}
+  else if(s.t=='mosque'){const cx=X+w/2;x.fillStyle='#F4F1EC';x.fillRect(X+w*.15,Y-h*.55,w*.7,h*.55);x.fillStyle=NE?'#24406a':'#2E8B57';x.beginPath();x.arc(cx,Y-h*.55,w*.2,Math.PI,0);x.fill();x.fillRect(cx-w*.01,Y-h*.9,w*.02,h*.15);
+    x.fillStyle='#F4F1EC';x.fillRect(X+w*.04,Y-h,w*.08,h);x.fillStyle=NE?'#24406a':'#2E8B57';x.beginPath();x.moveTo(X+w*.02,Y-h);x.lineTo(X+w*.08,Y-h*1.12);x.lineTo(X+w*.14,Y-h);x.fill();
+    x.fillStyle='#2b3a40';for(let i=0;i<3;i++){x.beginPath();x.arc(X+w*(.3+i*.2),Y-h*.25,w*.05,Math.PI,0);x.fill();x.fillRect(X+w*(.25+i*.2),Y-h*.25,w*.1,h*.25)}if(nt>.2)glows.push({x:cx,y:Y-h*.6,r:w*.5,c:'140,255,180',a:.18*nt})}
+  else if(s.t=='rail'){x.fillStyle=NE?'#3a3570':'#b9c0c4';x.fillRect(X+w*.45,Y-h,w*.1,h);x.fillRect(X-w*1.2,Y-h,w*3.4,h*.12);x.fillRect(X-w*1.2,Y-h*.55,w*3.4,h*.08)}
+  else if(s.t=='boat'){x.fillStyle='#5a3a22';x.beginPath();x.moveTo(X,Y-h*.5);x.quadraticCurveTo(X+w/2,Y+h*.3,X+w,Y-h*.5);x.closePath();x.fill();x.fillStyle='#d8c08a';x.beginPath();x.moveTo(X+w*.3,Y-h*.5);x.quadraticCurveTo(X+w*.5,Y-h*1.6,X+w*.7,Y-h*.5);x.fill()}
+  else if(s.t=='sb'){x.fillStyle='#5a6266';x.fillRect(X+w*.12,Y-h*.6,w*.05,h*.6);x.fillRect(X+w*.83,Y-h*.6,w*.05,h*.6);x.fillStyle=s.c;rr(X,Y-h,w,h*.42,w*.03);x.fill();x.fillStyle='#F2C230';x.fillRect(X,Y-h+h*.36,w,h*.04);
+    if(w>36){x.fillStyle='#fff';x.font=`700 ${w*.13}px "Hind Siliguri","Nirmala UI",sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(s.txt,X+w/2,Y-h*.8)}if(nt>.2)glows.push({x:X+w/2,y:Y-h*.8,r:w*.6,c:'255,220,160',a:.22*nt})}
+  else if(s.t=='rick'){drawCar(X+w/2,Y,w,{type:'rick',c:s.c,night:nt})}
   else if(s.t=='person'){const px=X+w/2;x.fillStyle=s.c;rr(px-w*.2,Y-h*.62,w*.4,h*.45,w*.1);x.fill();x.fillStyle='#2b2b2b';x.fillRect(px-w*.16,Y-h*.2,w*.12,h*.2);x.fillRect(px+w*.04,Y-h*.2,w*.12,h*.2);
-    x.fillStyle='#C68B5F';x.beginPath();x.arc(px,Y-h*.74,w*.16,0,7);x.fill();x.strokeStyle=s.c;x.lineWidth=Math.max(1,w*.1);x.lineCap='round';const wave=Math.sin(perf/160)*w*.08;x.beginPath();x.moveTo(px+w*.18,Y-h*.55);x.lineTo(px+w*.38+wave,Y-h*.95);x.stroke();
-    if(w>8){x.font=`${Math.max(12,w*.7)}px serif`;x.textAlign='center';x.textBaseline='alphabetic';x.fillText('🙋',px,Y-h*1.12)}}
+    x.fillStyle='#C68B5F';x.beginPath();x.arc(px,Y-h*.74,w*.16,0,7);x.fill();x.strokeStyle=s.c;x.lineWidth=Math.max(1,w*.1);x.lineCap='round';const wave=s.ped?0:Math.sin(perf/160)*w*.08;x.beginPath();x.moveTo(px+w*.18,Y-h*.55);x.lineTo(s.ped?px+w*.26:px+w*.38+wave,s.ped?Y-h*.25:Y-h*.95);x.stroke();
+    if(w>8&&!s.ped){x.font=`${Math.max(12,w*.7)}px serif`;x.textAlign='center';x.textBaseline='alphabetic';x.fillText('🙋',px,Y-h*1.12)}}
 }
 function drawFlag(X,Y,w){x.fillStyle='#5a6266';x.fillRect(X+w*.45,Y-w*1.1,w*.05,w*1.1);x.fillStyle='#2ECC71';x.beginPath();x.moveTo(X+w*.5,Y-w*1.1);x.lineTo(X+w*.95,Y-w*.95);x.lineTo(X+w*.5,Y-w*.8);x.fill();
   if(w>30){x.fillStyle='#fff';x.font=`800 ${w*.11}px Outfit`;x.textAlign='center';x.textBaseline='middle';x.fillText('DROP',X+w*.68,Y-w*.95)}}
 
 /* ================= state ================= */
 const COL={
- day:{skyT:hex('#6FB3C8'),skyB:hex('#F3E3C6'),grass1:hex('#3E8E5E'),grass2:hex('#358254'),road1:hex('#5b6266'),road2:hex('#566064'),rum1:hex('#E56B6F'),rum2:hex('#F4EDE6'),lane:hex('#F4EDE6'),fog:hex('#CFE0DC'),hill1:hex('#2F6B57'),hill2:hex('#3F8467'),hill3:hex('#5E9C7A')},
- neon:{skyT:hex('#0a0518'),skyB:hex('#3a0f4a'),grass1:hex('#140a22'),grass2:hex('#110820'),road1:hex('#1c1828'),road2:hex('#19152a'),rum1:hex('#FF3EA5'),rum2:hex('#29E3FF'),lane:hex('#29E3FF'),fog:hex('#2a0d3c'),hill1:hex('#12062a'),hill2:hex('#1c0a38'),hill3:hex('#281048')},
- night:{skyT:hex('#030B14'),skyB:hex('#0F2A3A'),grass1:hex('#0E2A20'),grass2:hex('#0C251C'),road1:hex('#22282b'),road2:hex('#1f2528'),rum1:hex('#7a2f33'),rum2:hex('#6c6a66'),lane:hex('#8d8a85'),fog:hex('#0A1A24'),hill1:hex('#06140f'),hill2:hex('#0a1d16'),hill3:hex('#0e261d')}};
+ day:{water1:hex('#3d8fb0'),water2:hex('#368aab'),skyT:hex('#6FB3C8'),skyB:hex('#F3E3C6'),grass1:hex('#3E8E5E'),grass2:hex('#358254'),road1:hex('#5b6266'),road2:hex('#566064'),rum1:hex('#E56B6F'),rum2:hex('#F4EDE6'),lane:hex('#F4EDE6'),fog:hex('#CFE0DC'),hill1:hex('#2F6B57'),hill2:hex('#3F8467'),hill3:hex('#5E9C7A')},
+ neon:{water1:hex('#1a1040'),water2:hex('#160d3a'),skyT:hex('#0a0518'),skyB:hex('#3a0f4a'),grass1:hex('#140a22'),grass2:hex('#110820'),road1:hex('#1c1828'),road2:hex('#19152a'),rum1:hex('#FF3EA5'),rum2:hex('#29E3FF'),lane:hex('#29E3FF'),fog:hex('#2a0d3c'),hill1:hex('#12062a'),hill2:hex('#1c0a38'),hill3:hex('#281048')},
+ night:{water1:hex('#0b1f2c'),water2:hex('#0a1c28'),skyT:hex('#030B14'),skyB:hex('#0F2A3A'),grass1:hex('#0E2A20'),grass2:hex('#0C251C'),road1:hex('#22282b'),road2:hex('#1f2528'),rum1:hex('#7a2f33'),rum2:hex('#6c6a66'),lane:hex('#8d8a85'),fog:hex('#0A1A24'),hill1:hex('#06140f'),hill2:hex('#0a1d16'),hill3:hex('#0e261d')}};
 let G=null,running=false,paused=false,last=0,raf=0;
 const keys={};let setMode='taxi',setCar=0,setTrans='auto';
 function newGame(){
   G={pos:0,x:0,speed:0,gear:1,rpm:900,auto:setTrans=='auto',lights:false,cam:0,car:Object.assign({},CARS[setCar],{c:paintOf()}),mode:setMode,world:setWorld,
    dmg:0,crashes:0,odo:0,score:0,overtakes:0,near:0,topk:0,time:0,clock:.32,hillOff:0,shake:0,steer:0,brakeOn:false,
-   fares:0,earn:0,pax:null,paxCD:2.5,msg:null,nightKm:0,camKm:0,smoothShifts:0,cleanCount:0,man6:false,warnedNight:false,limTimer:0,cars:[],nitro:100,nitroOn:false,autoHold:0,shiftT:0,shiftFlash:0,knob:{x:0,y:0}};
+   fares:0,earn:0,pax:null,paxCD:2.5,msg:null,nightKm:0,camKm:0,smoothShifts:0,cleanCount:0,man6:false,warnedNight:false,limTimer:0,cars:[],nitro:100,nitroOn:false,autoHold:0,shiftT:0,shiftFlash:0,knob:{x:0,y:0},handT:0,smoke:[],drift:0};
   for(let i=0;i<64;i++)spawnTraffic(rnd(segL*40,trackLen-segL*10));
 }
 function spawnTraffic(z){const r=Math.random();let acc=0,tt=TRAFFIC[0];for(const t of TRAFFIC){acc+=t[1];if(r<acc){tt=t;break}}
-  const lane=Math.floor(Math.random()*3);const slow=tt[0]=='bus'||tt[0]=='truck'||tt[0]=='cng';
+  let lane=Math.floor(Math.random()*3);if(tt[0]=='rick')lane=Math.random()<.5?0:2;const slow=tt[0]=='bus'||tt[0]=='truck'||tt[0]=='cng',rk=tt[0]=='rick';
   G.cars.push({z,lane,off:laneOff[lane],tOff:laneOff[lane],type:tt[0],w:tt[2],c:tt[0]=='taxi'?'#F2C230':tt[0]=='police'?'#1E3A5F':tt[0]=='limo'?pick(['#C9CED3','#2B2B2B','#E8E2D6']):tt[0]=='hyper'?pick(['#6A3FD0','#E2A93B','#2E8B57','#C0392B']):tt[0]=='bus'?pick(['#C0392B','#1F6E8C','#2E8B57','#E07B39']):tt[0]=='truck'?pick(['#6B3E26','#1F4E79','#7A2E2E']):pick(TCOL),
-    speed:maxSpeed*(slow?rnd(.14,.24):rnd(.22,.4)),laneT:rnd(3,12),brake:false})}
+    speed:maxSpeed*(rk?rnd(.05,.09):slow?rnd(.14,.24):rnd(.22,.4)),laneT:rnd(3,12),brake:false})}
 const findSeg=z=>segs[Math.floor((((z%trackLen)+trackLen)%trackLen)/segL)%N];
 
 /* ================= input ================= */
 const act=(k,v)=>{keys[k]=v};
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();
-  if(['arrowup','w'].includes(k))act('gas',1);else if(['arrowdown','s',' '].includes(k))act('brake',1);else if(['arrowleft','a'].includes(k))act('left',1);else if(['arrowright','d'].includes(k))act('right',1);
+  if(['arrowup','w'].includes(k))act('gas',1);else if(['arrowdown','s'].includes(k))act('brake',1);else if(k==' ')act('hb',1);else if(['arrowleft','a'].includes(k))act('left',1);else if(['arrowright','d'].includes(k))act('right',1);
   else if(k=='x')act('clutch',1);else if(k=='n')act('nitro',1);
   else if(!e.repeat){if(k=='e'||k=='shift')gearUp();else if(k=='q'||k=='control')gearDown();else if(k=='l')toggleLights();else if(k=='c')toggleCam();else if(k=='h')horn();else if(k=='m')toggleSound();
     else if(k=='p'||k=='escape'){if(!$('board').hidden)$('board').hidden=true;else togglePause()}
     else if(k=='enter'&&!$('menu').hidden)startGame()}
   if(running&&['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault()});
-addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(['arrowup','w'].includes(k))act('gas',0);else if(['arrowdown','s',' '].includes(k))act('brake',0);else if(['arrowleft','a'].includes(k))act('left',0);else if(['arrowright','d'].includes(k))act('right',0);else if(k=='x')act('clutch',0);else if(k=='n')act('nitro',0)});
+addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(['arrowup','w'].includes(k))act('gas',0);else if(['arrowdown','s'].includes(k))act('brake',0);else if(k==' ')act('hb',0);else if(['arrowleft','a'].includes(k))act('left',0);else if(['arrowright','d'].includes(k))act('right',0);else if(k=='x')act('clutch',0);else if(k=='n')act('nitro',0)});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
 const hold=(id,k)=>{const el=$(id);const on=e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){}el.classList.add('on');act(k,1)};const off=()=>{el.classList.remove('on');act(k,0)};
   el.addEventListener('pointerdown',on);['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,off));el.addEventListener('contextmenu',e=>e.preventDefault())};
-hold('kL','left');hold('kR','right');hold('kG','gas');hold('kB','brake');hold('kC','clutch');hold('kN','nitro');
+hold('kH','hb');hold('kL','left');hold('kR','right');hold('kG','gas');hold('kB','brake');hold('kC','clutch');hold('kN','nitro');
 const tap=(id,fn)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();fn()});
 tap('kGU',()=>gearUp());tap('kGD',()=>gearDown());tap('kAM',()=>{if(!G||!running||G.car.feat=='ev')return;G.auto=!G.auto;syncUI();say('⚙️',G.auto?'AUTO':T.manual)});
 $('tLight').onclick=toggleLights;$('tCam').onclick=toggleCam;$('tHorn').onclick=horn;$('tSnd').onclick=toggleSound;$('tPause').onclick=()=>togglePause();
 function gearUp(){if(G&&running&&G.mode=='park'){const k=G.pk;if(Math.abs(k.v)<.4){k.gear=k.gear=='R'?'N':'D';snd.click(.6)}syncUI();return}if(!G||!running||G.car.feat=='ev')return;if(G.gear<6){shift(1);if(G.auto)G.autoHold=3}syncUI()}
 function gearDown(){if(G&&running&&G.mode=='park'){const k=G.pk;if(Math.abs(k.v)<.4){k.gear=k.gear=='D'?'N':'R';snd.click(.6)}syncUI();return}if(!G||!running||G.car.feat=='ev')return;if(G.gear>(G.auto?1:0)){if(G.auto&&G.speed>G.car.top*maxSpeed*GR[G.gear-1]*1.02){say('⛔',T.revProt,1);return}shift(-1);if(G.auto)G.autoHold=3}syncUI()}
-function shift(d,auto){G.gear+=d;G.shiftT=G.car.feat=='dct'?.06:.2;G.shiftFlash=.35*Math.sign(d);if(auto){snd.click(.3);return}if(keys.clutch||G.car.feat=='dct'||G.auto){G.smoothShifts++;snd.click(.7)}else{snd.grind();G.speed*=.985}}
+function shift(d,auto){G.gear+=d;if(!auto)G.handT=1;G.shiftT=G.car.feat=='dct'?.06:.2;G.shiftFlash=.35*Math.sign(d);if(auto){snd.click(.3);return}if(keys.clutch||G.car.feat=='dct'||G.auto){G.smoothShifts++;snd.click(.7)}else{snd.grind();G.speed*=.985}}
 function toggleLights(){if(!G||!running)return;G.lights=!G.lights;snd.click(.5);say('💡',G.lights?T.lightsOn:T.lightsOff);syncUI()}
 function toggleCam(){if(!G||!running)return;if(G.mode=='park'){G.pk.zoom=!G.pk.zoom;say('🎥',T.zoom[G.pk.zoom?1:0]);return}G.cam=(G.cam+1)%3;say('🎥',T.cam[G.cam])}
 function horn(){if(!G||!running)return;snd.horn(G.car.type=='police');
@@ -581,10 +624,12 @@ const snd={ac:null,eng:null,eng2:null,eg:null,
    this.eg=A.createGain();this.eg.gain.value=0;const f=A.createBiquadFilter();f.type='lowpass';f.frequency.value=900;
    this.eng=A.createOscillator();this.eng.type='sawtooth';this.eng2=A.createOscillator();this.eng2.type='square';
    this.eng.connect(f);this.eng2.connect(f);f.connect(this.eg).connect(A.destination);this.eng.start();this.eng2.start()}catch(e){}},
- vol(){if(!this.eg)return;this.eg.gain.setTargetAtTime(muted||!running||paused?0:.04,this.ac.currentTime,.1)},
+ vol(){if(this.skg&&(muted||!running||paused))this.skg.gain.value=0;if(!this.eg)return;this.eg.gain.setTargetAtTime(muted||!running||paused?0:.04,this.ac.currentTime,.1)},
  engine(rpm,load,ev){if(!this.ac)return;const f=ev?60+rpm/14:28+rpm/60;this.eng.frequency.setTargetAtTime(f,this.ac.currentTime,.05);this.eng2.frequency.setTargetAtTime(f*.5,this.ac.currentTime,.05);if(!muted&&running&&!paused)this.eg.gain.setTargetAtTime(.025+load*.03,this.ac.currentTime,.08)},
  tone(f,d,type='sine',v=.08,slide){if(!this.ac||muted)return;const A=this.ac,o=A.createOscillator(),g=A.createGain();o.type=type;o.frequency.value=f;if(slide)o.frequency.exponentialRampToValueAtTime(slide,A.currentTime+d);g.gain.value=v;g.gain.exponentialRampToValueAtTime(.0001,A.currentTime+d);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+d)},
  noise(d,v=.25){if(!this.ac||muted)return;const A=this.ac,b=A.createBuffer(1,Math.floor(A.sampleRate*d),A.sampleRate),ch=b.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=(Math.random()*2-1)*(1-i/ch.length);const s=A.createBufferSource(),g=A.createGain();s.buffer=b;g.gain.value=v;s.connect(g).connect(A.destination);s.start()},
+ skid(v){if(!this.ac)return;const A=this.ac;if(!this.sk){const b=A.createBuffer(1,A.sampleRate,A.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1;const s=A.createBufferSource();s.buffer=b;s.loop=true;const f=A.createBiquadFilter();f.type='bandpass';f.frequency.value=2100;f.Q.value=6;this.skg=A.createGain();this.skg.gain.value=0;s.connect(f).connect(this.skg).connect(A.destination);s.start();this.sk=s}
+   this.skg.gain.setTargetAtTime(muted||!running||paused?0:v*.16,A.currentTime,.05)},
  click(v=.5){this.tone(1800,.03,'square',.03*v)},grind(){this.noise(.18,.12);this.tone(140,.15,'sawtooth',.05)},
  horn(siren){if(siren){this.tone(700,.5,'sawtooth',.06,1100);setTimeout(()=>this.tone(1100,.5,'sawtooth',.06,700),480)}else{this.tone(420,.35,'square',.06);this.tone(520,.35,'square',.05)}},
  crash(){this.noise(.5,.35);this.tone(90,.4,'sawtooth',.1,40)},coin(){this.tone(988,.08,'triangle',.07);setTimeout(()=>this.tone(1319,.14,'triangle',.07),80)},
@@ -719,7 +764,12 @@ function update(dt){
   if(!G.auto&&G.gear>0&&!clutch&&G.speed>gTop*1.05)acc-=maxSpeed*.35;
   G.nitroOn=false;if(F=='nitro'){if(keys.nitro&&G.nitro>0&&G.speed>maxSpeed*.05){G.nitroOn=true;G.nitro=Math.max(0,G.nitro-dt*32);acc+=c.acc*maxSpeed/3.2;G.shake=Math.max(G.shake,1.2)}else G.nitro=Math.min(100,G.nitro+dt*7)}
   const drag=maxSpeed/22+G.speed*.06+(gas?0:G.speed*.12*(G.gear>0&&!clutch?1:.3));
-  G.speed+=acc*dt-drag*dt;if(brk)G.speed-=maxSpeed/1.45*dt;G.brakeOn=!!brk;
+  const hb=!!keys.hb&&!lock;G.speed+=acc*dt-drag*dt;if(brk)G.speed-=maxSpeed/1.45*dt;if(hb)G.speed-=maxSpeed/(G.speed>maxSpeed*.3?2.2:1.3)*dt;G.brakeOn=!!brk||hb;
+  const skidNow=(hb&&G.speed>maxSpeed*.12)||(brk&&G.speed>maxSpeed*.55);
+  if(skidNow&&!G.skid){if(hb&&G.speed>maxSpeed*.35)say('🛑',T.hardBrake,.9)}G.skid=skidNow;snd.skid(skidNow?Math.min(1,G.speed/maxSpeed+.3):0);
+  if(hb&&G.speed>maxSpeed*.1){G.x+=G.steer*dt*.9*Math.min(1,G.speed/maxSpeed);G.drift=lerp(G.drift||0,G.steer*.12,dt*6);G.shake=Math.max(G.shake,1.5)}else G.drift=lerp(G.drift||0,0,dt*5);
+  if(skidNow&&Math.random()<.7)(G.smoke||(G.smoke=[])).push({x:rnd(-1,1),life:1,r:rnd(.6,1)});
+  if(G.smoke)for(let i=G.smoke.length-1;i>=0;i--){G.smoke[i].life-=dt*1.4;if(G.smoke[i].life<=0)G.smoke.splice(i,1)}
   const offRoad=Math.abs(G.x)>1;if(offRoad&&G.speed>maxSpeed/4.5){G.speed-=maxSpeed*.9*dt;G.shake=Math.max(G.shake,2.5)}
   G.speed=clamp(G.speed,0,maxSpeed*1.66);
   const kmh=KMH(G.speed),sp=G.speed/maxSpeed;
@@ -738,7 +788,7 @@ function update(dt){
   for(const s of segs)s.cars.length=0;
   const pz=G.pos+playerZ;
   for(const t of G.cars){
-    t.laneT-=dt;if(t.laneT<=0){t.laneT=rnd(5,14);if(Math.random()<.5){t.lane=clamp(t.lane+pick([-1,1]),0,2);t.tOff=laneOff[t.lane]}}
+    t.laneT-=dt;if(t.laneT<=0){t.laneT=rnd(5,14);if(t.type!='rick'&&Math.random()<.5){t.lane=clamp(t.lane+pick([-1,1]),0,2);t.tOff=laneOff[t.lane]}}
     t.off=lerp(t.off,t.tOff,Math.min(1,dt*1.2));
     const prevRel=t.prev;
     t.z=(t.z+t.speed*dt)%trackLen;
@@ -787,11 +837,14 @@ function render(){
     xo+=dx;dx+=s.curve;
     if(s.p1.camera.z<=camDepth||s.p2.screen.y>=s.p1.screen.y||s.p2.screen.y>=maxy)continue;
     const x1=s.p1.screen.x,y1=s.p1.screen.y,w1=s.p1.screen.w,x2=s.p2.screen.x,y2=s.p2.screen.y,w2=s.p2.screen.w,f=c=>mix(c,C.fog,fog);
-    x.fillStyle=f(s.dark?C.grass1:C.grass2);x.fillRect(-20,y2,W+40,y1-y2+1);
+    x.fillStyle=f(s.zone=='river'?(s.dark?C.water1:C.water2):(s.dark?C.grass1:C.grass2));x.fillRect(-20,y2,W+40,y1-y2+1);
+    if(s.zone=='river'&&s.index%5==0){x.fillStyle=`rgba(255,255,255,${.08*(1-fog)})`;x.fillRect(x1-w1*4+((s.index*37)%9)*w1*.6,y2,w1*.5,Math.max(1,(y1-y2)*.4))}
     const r1=w1/(lanes*2.2),r2=w2/(lanes*2.2);
     poly(x1-w1-r1,y1,x1-w1,y1,x2-w2,y2,x2-w2-r2,y2,f(s.dark?C.rum1:C.rum2));
     poly(x1+w1+r1,y1,x1+w1,y1,x2+w2,y2,x2+w2+r2,y2,f(s.dark?C.rum1:C.rum2));
     poly(x1-w1,y1,x1+w1,y1,x2+w2,y2,x2-w2,y2,f(s.dark?C.road1:C.road2));
+    if(s.index%37<2){poly(x1-w1*.55,y1,x1-w1*.05,y1,x2-w2*.05,y2,x2-w2*.55,y2,f(mixA(C.road1,[30,32,34],.25)))}
+    if(s.zone=='bazaar'||s.zone=='village'){x.fillStyle=f(mixA(C.grass1,[170,140,100],.55));const sh1=w1*.18,sh2=w2*.18;poly(x1-w1-sh1-w1/(lanes*2.2),y1,x1-w1,y1,x2-w2,y2,x2-w2-sh2-w2/(lanes*2.2),y2,x.fillStyle);poly(x1+w1,y1,x1+w1+sh1+w1/(lanes*2.2),y1,x2+w2+sh2+w2/(lanes*2.2),y2,x2+w2,y2,x.fillStyle)}
     if(s.dark){const l1=w1/40,l2=w2/40,lw1=w1*2/lanes,lw2=w2*2/lanes;let lx1=x1-w1+lw1,lx2=x2-w2+lw2;for(let l=1;l<lanes;l++){poly(lx1-l1/2,y1,lx1+l1/2,y1,lx2+l2/2,y2,lx2-l2/2,y2,f(C.lane));lx1+=lw1;lx2+=lw2}}
     poly(x1-w1,y1,x1-w1+w1/45,y1,x2-w2+w2/45,y2,x2-w2,y2,f(C.lane));poly(x1+w1-w1/45,y1,x1+w1,y1,x2+w2,y2,x2+w2-w2/45,y2,f(C.lane));
     if(zone){let d=(s.index-zone.idx+N)%N;if(d>N/2)d-=N;if(Math.abs(d)<=5){const a=.5+.25*Math.sin(perf/150),ia=zone.side>0?.35:-1,ib=zone.side>0?1:-.35;poly(x1+w1*ia,y1,x1+w1*ib,y1,x2+w2*ib,y2,x2+w2*ia,y2,`rgba(${zone.col},${a})`)}}
@@ -806,7 +859,8 @@ function render(){
     for(const t of s.cars){const pct=(t.z%segL)/segL,hh=lerp(s.p1.screen.scale,s.p2.screen.scale,pct)*roadW*W/2;const X=lerp(s.p1.screen.x,s.p2.screen.x,pct)+t.off*hh,Y=lerp(s.p1.screen.y,s.p2.screen.y,pct);const w=t.w*hh;if(w<2)continue;drawCar(X,Y,w,{type:t.type,c:t.c,c2:t.c2,night:nt})}
     x.restore()}
   if(cam!=2){const pd=playerZ-camOff,psc=camDepth/pd,half=psc*roadW*W/2;const w=Math.min(G.car.w*half,H*.55,W*.42);const py=Math.min(H-6,H/2+psc*camH*H/2);const bounce=Math.abs(G.x)>1?Math.sin(perf/40)*2:0;
-    drawCar(W/2,py+bounce,w,{type:G.car.type,c:G.car.c,c2:G.car.c2,night:nt,brake:G.brakeOn,tilt:G.steer*.05,siren:G.car.type=='police'&&nt>.2});
+    if(G.smoke)for(const sm of G.smoke){const a=sm.life,rad=w*(.12+(1-a)*.35)*sm.r;x.fillStyle=`rgba(225,225,225,${a*.45})`;x.beginPath();x.arc(W/2+sm.x*w*.42+(1-a)*sm.x*w*.3,py-w*.05-(1-a)*w*.25,rad,0,7);x.fill()}
+    drawCar(W/2,py+bounce,w,{type:G.car.type,c:G.car.c,c2:G.car.c2,night:nt,brake:G.brakeOn,tilt:G.steer*.05+(G.drift||0),siren:G.car.type=='police'&&nt>.2});
     if(G.nitroOn){for(const k of[-.045,.045]){const fx=W/2+k*w,fy=py-w*.42*.24,fl=w*rnd(.12,.22);const fg=x.createLinearGradient(fx,fy,fx,fy+fl);fg.addColorStop(0,'rgba(255,255,255,.95)');fg.addColorStop(.3,'rgba(120,170,255,.9)');fg.addColorStop(1,'rgba(80,90,255,0)');x.fillStyle=fg;x.beginPath();x.ellipse(fx,fy+fl/2,w*.03,fl/2,0,0,7);x.fill();glows.push({x:fx,y:fy+fl*.3,r:w*.25,c:'110,150,255',a:.6})}}
     if(keys.gas&&G.rpm>4500&&Math.random()<.5){x.fillStyle='rgba(210,210,210,.25)';x.beginPath();x.arc(W/2-w*.3+rnd(-4,4),py-w*.04+rnd(-3,3),w*.05,0,7);x.fill()}}
   if(nt>0){x.fillStyle=G.world=='neon'?`rgba(10,2,24,${G.lights?.12:.3})`:`rgba(2,8,16,${nt*(G.lights?.4:.72)})`;x.fillRect(-20,-20,W+40,H+40);
@@ -893,6 +947,35 @@ function cockpit(){
   x.fillStyle='#161413';for(const a of[Math.PI*.97,Math.PI*2.03]){x.save();x.rotate(a);rr(0,-sr*.07,sr,sr*.14,sr*.05);x.fill();x.restore()}
   const hb=x.createRadialGradient(-sr*.06,-sr*.08,2,0,0,sr*.3);hb.addColorStop(0,'#3a3532');hb.addColorStop(1,'#121010');x.fillStyle=hb;x.beginPath();x.arc(0,0,sr*.3,0,7);x.fill();
   x.strokeStyle='#EAAC8B';x.lineWidth=sr*.035;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(-sr*.1,-sr*.09);x.lineTo(0,sr*.08);x.lineTo(sr*.1,-sr*.09);x.stroke();x.lineCap='butt';
+  x.restore();
+  // ---- driver's hands: on the wheel, left hand reaches for the gear lever when shifting ----
+  if(G.handT>0)G.handT=Math.max(0,G.handT-1/60/.65);
+  const rot=G.steer*1.2,reach=G.handT>0?Math.sin(Math.PI*(1-G.handT)):0;
+  const rim=a=>[wx+Math.cos(a+rot)*sr,swy+Math.sin(a+rot)*sr,a+rot];
+  const L0=rim(-Math.PI*.8),R0=rim(-Math.PI*.2);
+  const kpx=kx+G.knob.x,kpy=ky+G.knob.y-gw*.05;
+  const LH=[lerp(L0[0],kpx,reach),lerp(L0[1],kpy,reach),lerp(L0[2],-Math.PI/2,reach)];
+  const arm=(hx,hy,ex,ey)=>{const g=x.createLinearGradient(ex,ey,hx,hy);g.addColorStop(0,'#1d2f44');g.addColorStop(1,'#2e4a66');x.strokeStyle=g;x.lineCap='round';x.lineWidth=sr*.3;x.beginPath();x.moveTo(ex,ey);x.quadraticCurveTo((ex+hx)/2,(ey+hy)/2+sr*.15,hx,hy+sr*.02);x.stroke();
+    x.strokeStyle='#C68B5F';x.lineWidth=sr*.16;x.beginPath();x.moveTo(lerp(ex,hx,.86),lerp(ey,hy,.86)+sr*.02);x.lineTo(hx,hy);x.stroke();x.lineCap='butt'};
+  const hand=(hx,hy,a)=>{x.save();x.translate(hx,hy);x.rotate(a+Math.PI/2);x.fillStyle='#C68B5F';x.beginPath();x.ellipse(0,0,sr*.12,sr*.1,0,0,7);x.fill();
+    x.fillStyle='#b07a52';for(let i=-1.5;i<=1.5;i++){x.beginPath();x.ellipse(i*sr*.05,-sr*.07,sr*.028,sr*.045,0,0,7);x.fill()}
+    x.fillStyle='rgba(255,255,255,.12)';x.beginPath();x.ellipse(-sr*.03,sr*.02,sr*.05,sr*.03,0,0,7);x.fill();x.restore()};
+  arm(LH[0],LH[1],wx-sr*1.05,H+sr*.5);arm(R0[0],R0[1],wx+sr*1.1,H+sr*.5);hand(LH[0],LH[1],LH[2]);hand(R0[0],R0[1],R0[2]);
+  // ---- footwell: see the driver's feet on clutch, brake and accelerator ----
+  const fw=Math.min(W*.2,230),fh=fw*.62,fx=W-fw-14,fy=touch?H*.2:H*.13;
+  x.fillStyle='rgba(4,8,10,.88)';rr(fx,fy,fw,fh,14);x.fill();x.strokeStyle='rgba(234,172,139,.35)';x.lineWidth=1;x.stroke();
+  x.save();rr(fx,fy,fw,fh,14);x.clip();const fg=x.createLinearGradient(0,fy,0,fy+fh);fg.addColorStop(0,'#1b1d20');fg.addColorStop(1,'#0b0c0d');x.fillStyle=fg;x.fillRect(fx,fy,fw,fh);
+  x.fillStyle='#232528';x.beginPath();x.moveTo(fx,fy+fh);x.lineTo(fx+fw*.12,fy+fh*.55);x.lineTo(fx+fw*.88,fy+fh*.55);x.lineTo(fx+fw,fy+fh);x.fill();
+  const manual=!G.auto&&F!='ev',P_=[];if(manual)P_.push(['C',keys.clutch?1:0,.22,.13]);P_.push(['B',(keys.brake||keys.hb)?1:0,manual?.48:.4,.17]);P_.push(['A',keys.gas?1:0,manual?.76:.7,.11]);
+  G.pd=G.pd||{};for(const q of P_){G.pd[q[0]]=lerp(G.pd[q[0]]||0,q[1],.35)}
+  for(const q of P_){const px_=fx+fw*q[2],pw_=fw*q[3],down=G.pd[q[0]],ph=q[0]=='A'?fh*.42:fh*.26,py_=fy+fh*.18+down*fh*.12;
+    x.fillStyle='#3a3d41';x.fillRect(px_-pw_*.08,fy,pw_*.16,py_-fy);x.fillStyle=down>.5?(q[0]=='B'?'#b23a3a':'#5a6066'):'#4a4f54';rr(px_-pw_/2,py_,pw_,ph*(1-down*.25),5);x.fill();
+    x.fillStyle='rgba(0,0,0,.35)';for(let r=1;r<4;r++)x.fillRect(px_-pw_*.4,py_+ph*(1-down*.25)*r/4,pw_*.8,1.5);
+    x.fillStyle='rgba(244,237,230,.7)';x.font=`700 ${fw*.06}px Outfit`;x.textAlign='center';x.textBaseline='top';x.fillText(q[0],px_,fy+fh*.86)}
+  const shoe=(cx_,cy_,pr)=>{x.save();x.translate(cx_,cy_+pr*fh*.1);x.fillStyle='#1b1b1b';x.beginPath();x.ellipse(0,0,fw*.075,fh*.2,0,0,7);x.fill();x.fillStyle='#e9e9e9';x.fillRect(-fw*.075,fh*.1,fw*.15,fh*.04);x.fillStyle='#2e4a66';x.fillRect(-fw*.06,fh*.17,fw*.12,fh*.2);x.restore()};
+  const rTarget=(keys.brake||keys.hb)?(manual?.48:.4):(manual?.76:.7);G.rf=lerp(G.rf||rTarget,rTarget,.3);shoe(fx+fw*G.rf,fy+fh*.36,(keys.brake||keys.hb)?G.pd.B:G.pd.A);
+  if(manual)shoe(fx+fw*(keys.clutch?.22:.08),fy+fh*.4,keys.clutch?G.pd.C:0);
+  if(keys.hb){x.fillStyle='#E56B6F';x.font=`800 ${fw*.07}px Outfit`;x.textAlign='left';x.textBaseline='top';x.fillText('HANDBRAKE',fx+10,fy+8)}
   x.restore()}
 function dial(cx,cy,r,v,big,unit,ticks,red){
   x.fillStyle='rgba(5,20,26,.88)';x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.strokeStyle='rgba(228,208,172,.4)';x.lineWidth=2;x.stroke();
@@ -947,7 +1030,7 @@ function pkStart(){const L=PK_LV[setLv];G.pk={lv:setLv,x:L.s.x,y:L.s.y,a:L.s.a,v
   cols:L.cars.map((c,i)=>pick(TCOL))};
   say('🅿️',(L=='bn'?'':'')+T.pkLevel+' '+num(setLv+1)+' · '+T.pkLv[setLv],2.4)}
 function pkUpdate(dt){const k=G.pk,L=k.L;G.time+=dt;perf+=dt*1000;if(k.done)return;k.t+=dt;if(k.cool>0)k.cool-=dt;
-  const gas=keys.gas?1:0,brk=keys.brake?1:0;
+  const gas=keys.gas?1:0,brk=keys.brake||keys.hb?1:0;
   if(G.auto&&Math.abs(k.v)<.15){if(brk&&k.gear=='D'&&!gas){k.gear='R';syncUI();snd.click(.5)}else if(gas&&k.gear=='R'&&!k.revHold){k.gear='D';syncUI();snd.click(.5)}}
   const dir=k.gear=='D'?1:k.gear=='R'?-1:0;let accel=0;
   if(G.auto&&k.gear=='R'){if(brk)accel=-2.6;if(gas)accel=k.v<-.05?6:0}
@@ -1103,7 +1186,7 @@ function setCarIdle(){newGame();G.speed=maxSpeed*.35;G.lights=true;G.clock=.6}
 buildTrack();buildMenu();buildPk();
 {const rm=new URLSearchParams(location.search).get('room');if(rm&&/^\d{5}$/.test(rm)){setMode='friend';buildMenu();openLobby(rm);if(myName)setTimeout(netJoin,300)}}
 import('/showroom.js').then(m=>{SR=m.init($('show'));SR.setWorld(setWorld);carInfo();window.__SR=SR}).catch(e=>{console.warn('3D showroom unavailable',e);$('menu').style.background='transparent';$('show').style.display='none';idle()});
-window.__dbg={get G(){return G},keys,startGame};
+window.__dbg={get G(){return G},keys,startGame,get segs(){return segs},get segL(){return segL}};
 })();
 </script>
 </body>
