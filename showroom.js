@@ -214,3 +214,5 @@ export function init(canvas) {
     snapshot() { renderer.render(scene, cam); return canvas.toDataURL('image/png') },
   };
 }
+
+export { buildCar, P as CAR_PARAMS };
