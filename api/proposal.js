@@ -1,7 +1,7 @@
 // Public: visitors ask for a customized project proposal. Saved for the admin inbox.
 import { saveProposal } from './_store.js';
 
-const ORIGINS = ['https://adnanbinsayeed.vercel.app', 'https://adnanbinsayeed.netlify.app'];
+const ORIGINS = ['https://www.adnanbinsayeed.site', 'https://adnanbinsayeed.site', 'https://adnanbinsayeed.vercel.app', 'https://adnanbinsayeed.netlify.app'];
 const s = (v, max) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, max);
 
 export default async function handler(req, res) {

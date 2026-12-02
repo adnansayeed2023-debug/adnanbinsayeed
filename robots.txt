@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /api/
 
-Sitemap: https://adnanbinsayeed.vercel.app/sitemap.xml
+Sitemap: https://www.adnanbinsayeed.site/sitemap.xml

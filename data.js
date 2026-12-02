@@ -1536,7 +1536,7 @@ window.SITE_DEFAULTS={
    "cover": "portfolio",
    "href": "",
    "tag": "Web · Design",
-   "link": "adnanbinsayeed.vercel.app",
+   "link": "adnanbinsayeed.site",
    "live": true,
    "t": {
     "en": "This website",

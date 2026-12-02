@@ -389,7 +389,7 @@ function drawSprite(s,X,Y,w,nt){
   else if(s.t=='bill'){x.fillStyle='#5a6266';x.fillRect(X+w*.2,Y-h*.5,w*.04,h*.5);x.fillRect(X+w*.76,Y-h*.5,w*.04,h*.5);
     const g=x.createLinearGradient(X,Y-h,X+w,Y-h*.5);g.addColorStop(0,'#0F4454');g.addColorStop(1,'#05222A');x.fillStyle=g;x.fillRect(X,Y-h,w,h*.52);x.fillStyle='#EAAC8B';x.fillRect(X,Y-h*.5,w,h*.03);
     if(w>50){x.textAlign='left';x.textBaseline='middle';x.fillStyle='#F4EDE6';x.font=`800 ${w*.085}px Outfit,sans-serif`;x.fillText('Adnan Bin Sayeed',X+w*.06,Y-h*.86);
-      x.fillStyle='#EAAC8B';x.font=`600 ${w*.05}px Outfit,sans-serif`;x.fillText('Web Developer · Web Designer',X+w*.06,Y-h*.74);x.fillStyle='#E4D0AC';x.fillText('adnanbinsayeed.vercel.app',X+w*.06,Y-h*.64)}
+      x.fillStyle='#EAAC8B';x.font=`600 ${w*.05}px Outfit,sans-serif`;x.fillText('Web Developer · Web Designer',X+w*.06,Y-h*.74);x.fillStyle='#E4D0AC';x.fillText('adnanbinsayeed.site',X+w*.06,Y-h*.64)}
     if(nt>.2)glows.push({x:X+w/2,y:Y-h*.75,r:w*.7,c:'234,172,139',a:.25*nt})}
   else if(s.t=='person'){const px=X+w/2;x.fillStyle=s.c;rr(px-w*.2,Y-h*.62,w*.4,h*.45,w*.1);x.fill();x.fillStyle='#2b2b2b';x.fillRect(px-w*.16,Y-h*.2,w*.12,h*.2);x.fillRect(px+w*.04,Y-h*.2,w*.12,h*.2);
     x.fillStyle='#C68B5F';x.beginPath();x.arc(px,Y-h*.74,w*.16,0,7);x.fill();x.strokeStyle=s.c;x.lineWidth=Math.max(1,w*.1);x.lineCap='round';const wave=Math.sin(perf/160)*w*.08;x.beginPath();x.moveTo(px+w*.18,Y-h*.55);x.lineTo(px+w*.38+wave,Y-h*.95);x.stroke();

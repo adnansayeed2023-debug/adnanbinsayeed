@@ -10,15 +10,15 @@
 <meta name="google-site-verification" content="sv7Xpfj4L_FCkenDig7QFcFTjwz894_u1hSGs-wAeWo">
 <title>Adnan Bin Sayeed</title>
 <meta name="description" content="Adnan Bin Sayeed: web developer and designer from Sylhet, Bangladesh. Custom websites, landing pages and online shops.">
-<link rel="canonical" href="https://adnanbinsayeed.vercel.app/">
+<link rel="canonical" href="https://www.adnanbinsayeed.site/">
 <meta property="og:title" content="Adnan Bin Sayeed">
 <meta property="og:description" content="Web developer, web designer and custom web builder from Sylhet, Bangladesh.">
-<meta property="og:url" content="https://adnanbinsayeed.vercel.app/">
+<meta property="og:url" content="https://www.adnanbinsayeed.site/">
 <meta name="theme-color" content="#FCF3E3" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#05222A" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:image" content="https://adnanbinsayeed.vercel.app/og.jpg">
+<meta property="og:image" content="https://www.adnanbinsayeed.site/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -1147,8 +1147,8 @@ html.paused .live::before{animation-play-state:paused!important}
       const art=x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`:(COVERS[x.cover]||'');
       const inner=`<div class="cv">${art}${x.live?'<span class="cvtag">Live</span>':''}</div><div class="cb"><span class="cvk">${esc(x.tag)}</span><h3>${esc(tx(x.t))}</h3><p>${esc(tx(x.d))}</p>${x.link?`<span class="wlink">${esc(x.link)}${x.href?' ↗':''}</span>`:''}</div>`;
       return x.href?`<a class="card cov" href="${esc(x.href)}">${inner}</a>`:`<div class="card cov">${inner}</div>`}).join('')};
-  const API=/\.vercel\.app$/.test(location.hostname)||location.hostname=='localhost'?'':'https://adnanbinsayeed.vercel.app';
-  const applyContent=c=>{if(!c||typeof c!='object')return;
+  const API=/(\.vercel\.app|adnanbinsayeed\.site)$/.test(location.hostname)||location.hostname=='localhost'?'':'https://www.adnanbinsayeed.site';
+  const applyContent=c=>{if(!c||typeof c!='object')return;try{c=JSON.parse(JSON.stringify(c).split('adnanbinsayeed.vercel.app').join('adnanbinsayeed.site'))}catch(e){}
     if(c.texts)for(const l of ['en','bn','ar'])if(c.texts[l])Object.assign(T[l],c.texts[l]);
     const sw=(a,b)=>{if(Array.isArray(b)){const extra=a.filter(x=>x.since&&(!c.savedAt||x.since>c.savedAt)&&!b.some(y=>(y.href||y.img)&&(y.href||y.img)==(x.href||x.img)));a.splice(0,a.length,...b,...extra)}};
     sw(awards,c.awards);sw(tl,c.timeline);sw(GAL,c.gallery);sw(PROJ,c.projects);};
@@ -1309,7 +1309,7 @@ html.paused .live::before{animation-play-state:paused!important}
     hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--px',((e.clientX-r.left)/r.width*2-1).toFixed(3));hero.style.setProperty('--py',((e.clientY-r.top)/r.height*2-1).toFixed(3))});
     hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--px',0);hero.style.setProperty('--py',0)});
   }
-  const URL='https://adnanbinsayeed.vercel.app/';
+  const URL='https://www.adnanbinsayeed.site/';
   $('share').addEventListener('click',async()=>{
     const lb=$('share').querySelector('span');
     try{await navigator.clipboard.writeText(URL);lb.textContent=T[lang].shared}catch(e){lb.textContent=URL}
