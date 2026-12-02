@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Sylhet Highway Rush · Adnan Bin Sayeed</title>
+<meta name="description" content="A fast little car game by Adnan Bin Sayeed. Dodge traffic, grab coins and use nitro on the Sylhet highway.">
+<link rel="icon" href="logo.svg">
+<meta name="theme-color" content="#05222A">
+<style>
+:root{--bg:#05222A;--ink:#F4EDE6;--soft:#AEBFBE;--sand:#E4D0AC;--tum:#EAAC8B;--cor:#E56B6F;--fm:"Outfit","Hind Siliguri",system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--fm);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#wrap{position:fixed;inset:0;display:grid;place-items:center}
+canvas{display:block;height:100%;max-width:100%;aspect-ratio:9/16;background:#0B3440;box-shadow:0 0 0 1px rgba(228,208,172,.15),0 40px 80px -30px #000}
+.hud{position:fixed;top:max(12px,env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:center;pointer-events:none}
+.hud .in{width:min(100vw,calc(100vh*9/16));display:flex;align-items:center;justify-content:space-between;padding:0 14px;gap:8px}
+.pill{background:rgba(5,34,42,.72);backdrop-filter:blur(8px);border:1px solid rgba(228,208,172,.22);border-radius:999px;padding:7px 13px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.pill b{color:var(--sand);font-size:16px}
+.pill.btn{pointer-events:auto;cursor:pointer;color:var(--ink);text-decoration:none}
+.nitro{width:64px;height:7px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
+.nitro i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--tum),var(--cor))}
+.screen{position:fixed;inset:0;display:grid;place-items:center;background:rgba(3,20,26,.62);backdrop-filter:blur(6px);z-index:5;padding:20px}
+.screen[hidden]{display:none}
+.card{width:min(380px,100%);text-align:center;background:linear-gradient(170deg,#0F4454,#082E38);border:1px solid rgba(228,208,172,.25);border-radius:28px;padding:30px 24px;box-shadow:0 30px 60px -20px #000}
+.card h1{margin:6px 0 4px;font-size:30px;line-height:1.1;letter-spacing:-.01em}
+.card h1 i{font-style:normal;color:var(--tum)}
+.card p{color:var(--soft);margin:8px 0 18px;font-size:15px;line-height:1.5}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 20px;font-size:13.5px;color:var(--ink);text-align:left}
+.keys span{background:rgba(228,208,172,.08);border:1px solid rgba(228,208,172,.16);border-radius:12px;padding:8px 10px}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;width:100%;border:0;border-radius:999px;background:linear-gradient(120deg,var(--tum),var(--cor));color:#2a1416;font:800 18px var(--fm);cursor:pointer;box-shadow:0 16px 30px -14px rgba(229,107,111,.8)}
+.go:focus-visible,.pill.btn:focus-visible,.ctl:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+.big{font-size:52px;font-weight:800;color:var(--sand);line-height:1;margin:10px 0 2px}
+.best{color:var(--soft);font-size:14px;margin-bottom:18px}
+.best b{color:var(--tum)}
+.new{display:inline-block;background:var(--cor);color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800;margin-bottom:8px}
+.back{display:block;margin-top:14px;color:var(--soft);font-size:14px;text-decoration:none}
+.ctls{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;pointer-events:none;z-index:3}
+.ctls .in{width:min(100vw,calc(100vh*9/16));display:flex;justify-content:space-between;align-items:center;padding:0 16px}
+.ctl{pointer-events:auto;width:76px;height:76px;border-radius:50%;border:1px solid rgba(228,208,172,.3);background:rgba(5,34,42,.55);backdrop-filter:blur(6px);color:var(--ink);display:grid;place-items:center;font:800 15px var(--fm);cursor:pointer}
+.ctl:active,.ctl.on{background:rgba(234,172,139,.35)}
+.ctl.n{width:64px;height:64px;background:linear-gradient(120deg,rgba(234,172,139,.4),rgba(229,107,111,.4))}
+.ctl svg{width:30px;height:30px}
+@media (hover:hover) and (pointer:fine){.ctls{display:none}}
+.board{width:min(420px,100%);max-height:calc(100vh - 40px);overflow:auto;text-align:left}
+.board h1{text-align:center}
+.prog{display:flex;align-items:center;gap:10px;margin:6px 0 16px;color:var(--soft);font-size:14px}
+.prog .bar{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}.prog .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--tum),var(--cor))}
+.ach{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.ach div{border-radius:16px;padding:12px;background:rgba(228,208,172,.06);border:1px solid rgba(228,208,172,.14);display:grid;gap:3px}
+.ach div.on{background:linear-gradient(150deg,rgba(234,172,139,.22),rgba(229,107,111,.12));border-color:rgba(234,172,139,.5)}
+.ach .ic{font-size:26px;filter:grayscale(1);opacity:.35}.ach .on .ic{filter:none;opacity:1}
+.ach b{font-size:14.5px}.ach span{font-size:12.5px;color:var(--soft);line-height:1.35}
+.lb{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:6px;counter-reset:r}
+.lb li{counter-increment:r;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:rgba(228,208,172,.06);font-size:14.5px}
+.lb li::before{content:counter(r);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(228,208,172,.15);font-weight:800;font-size:13px;flex:none}
+.lb li:first-child::before{background:#E9B949;color:#3a2600}.lb li:nth-child(2)::before{background:#C9D1D3;color:#222}.lb li:nth-child(3)::before{background:#C98A4B;color:#2a1400}
+.lb li b{margin-left:auto;color:var(--sand)}.lb li small{color:var(--soft)}
+.lb .empty{justify-content:center;color:var(--soft)}.lb .empty::before{display:none}
+.sec{font-weight:800;font-size:15px;margin:4px 0 10px;color:var(--sand)}
+.ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;width:100%;margin-top:10px;border-radius:999px;border:1px solid rgba(228,208,172,.35);background:transparent;color:var(--ink);font:700 16px var(--fm);cursor:pointer}
+.toast{position:fixed;top:72px;left:50%;transform:translate(-50%,-30px);opacity:0;z-index:9;background:linear-gradient(120deg,#0F4454,#082E38);border:1px solid rgba(234,172,139,.6);border-radius:16px;padding:10px 16px;display:flex;gap:10px;align-items:center;transition:.4s cubic-bezier(.16,1,.3,1);box-shadow:0 20px 40px -16px #000;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}.toast .ic{font-size:26px}.toast small{display:block;color:var(--tum);font-size:12px;font-weight:700}.toast b{font-size:15px}
+.ul{margin:0 0 14px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.ul span{background:rgba(234,172,139,.2);border-radius:999px;padding:5px 10px;font-size:13px}
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="c" width="450" height="800" aria-label="Car game"></canvas></div>
+
+<div class="hud"><div class="in">
+  <a class="pill btn" href="/" id="home" aria-label="Home">← <span data-t="home">সাইট</span></a>
+  <div class="pill"><span data-t="score">স্কোর</span> <b id="sc">0</b></div>
+  <div class="pill">🪙 <b id="co">0</b></div>
+  <div class="pill" title="Nitro">⚡<span class="nitro"><i id="ni"></i></span></div>
+  <button class="pill btn" id="pz" aria-label="Pause" style="border:1px solid rgba(228,208,172,.22);font:inherit">⏸</button>
+</div></div>
+
+<div class="ctls"><div class="in">
+  <button class="ctl" id="bl" aria-label="Left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="ctl n" id="bn" aria-label="Nitro">⚡</button>
+  <button class="ctl" id="br" aria-label="Right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</div></div>
+
+<div class="screen" id="start"><div class="card">
+  <div style="font-size:42px">🏎️</div>
+  <h1>Sylhet <i>Highway Rush</i></h1>
+  <p data-t="intro">গাড়ি বাঁচিয়ে চালাও, কয়েন তোলো, নাইট্রো দিয়ে ছুটে যাও। যত এগোবে, গতি তত বাড়বে!</p>
+  <div class="keys" id="keys"></div>
+  <button class="go" id="play"><span data-t="play">খেলা শুরু</span> ▶</button>
+  <button class="ghost" id="ob1">🏆 <span data-t="board">অ্যাচিভমেন্ট বোর্ড</span></button>
+  <div class="best" style="margin:14px 0 0"><span data-t="best">সেরা স্কোর</span>: <b id="hb">0</b></div>
+  <a class="back" href="/" data-t="back">← Adnan Bin Sayeed-এর সাইটে ফিরে যাও</a>
+</div></div>
+
+<div class="screen" id="over" hidden><div class="card">
+  <div id="nb" class="new" hidden data-t="newbest">নতুন রেকর্ড!</div>
+  <div style="font-size:15px;color:var(--soft)" data-t="crash">ধাক্কা লেগেছে! তোমার স্কোর</div>
+  <div class="big" id="fs">0</div>
+  <div class="best"><span data-t="best">সেরা স্কোর</span>: <b id="fb">0</b> · 🪙 <b id="fc">0</b></div>
+  <div class="ul" id="ul"></div>
+  <button class="go" id="again"><span data-t="again">আবার খেলো</span> ↻</button>
+  <button class="ghost" id="ob2">🏆 <span data-t="board">অ্যাচিভমেন্ট বোর্ড</span></button>
+  <a class="back" href="/#work" data-t="back2">← আমার কাজগুলো দেখো</a>
+</div></div>
+
+<div class="screen" id="boardS" hidden><div class="card board">
+  <h1>🏆 <span data-t="board">অ্যাচিভমেন্ট বোর্ড</span></h1>
+  <div class="prog"><span id="pc"></span><span class="bar"><i id="pb"></i></span></div>
+  <div class="sec" data-t="badges">ব্যাজ</div>
+  <div class="ach" id="ach"></div>
+  <div class="sec" data-t="top">সেরা ৫টা দৌড়</div>
+  <ol class="lb" id="lb"></ol>
+  <div class="keys" id="stats" style="margin-bottom:6px"></div>
+  <button class="go" id="bclose"><span data-t="close">ফিরে যাও</span></button>
+</div></div>
+<div class="toast" id="toast"><span class="ic" id="tic"></span><div><small data-t="unlocked">ব্যাজ আনলক!</small><b id="tnm"></b></div></div>
+
+<div class="screen" id="pause" hidden><div class="card">
+  <h1 data-t="paused">থামানো আছে</h1>
+  <p data-t="pausedD">তৈরি হলে আবার শুরু করো।</p>
+  <button class="go" id="resume"><span data-t="resume">চালিয়ে যাও</span> ▶</button>
+</div></div>
+
+<script>
+(()=>{
+/* ---------- language (follows the main site) ---------- */
+let L='bn';try{const s=localStorage.getItem('abs-lang');if(s=='en'||s=='bn')L=s}catch(e){}
+const TX={bn:{home:'সাইট',score:'স্কোর',intro:'গাড়ি বাঁচিয়ে চালাও, কয়েন তোলো, নাইট্রো দিয়ে ছুটে যাও। যত এগোবে, গতি তত বাড়বে!',play:'খেলা শুরু',best:'সেরা স্কোর',back:'← সাইটে ফিরে যাও',newbest:'নতুন রেকর্ড!',crash:'ধাক্কা লেগেছে! তোমার স্কোর',again:'আবার খেলো',back2:'← আমার কাজগুলো দেখো',paused:'থামানো আছে',board:'অ্যাচিভমেন্ট বোর্ড',badges:'ব্যাজ',top:'সেরা ৫টা দৌড়',close:'ফিরে যাও',unlocked:'ব্যাজ আনলক!',of:'টা আনলক',runs:'মোট দৌড়',tcoins:'মোট কয়েন',tdist:'মোট দূরত্ব',none:'এখনো কোনো দৌড় নেই। প্রথমটা শুরু করো!',pausedD:'তৈরি হলে আবার শুরু করো।',resume:'চালিয়ে যাও',
+  kd:['← → বা A D: লেন বদল','Space বা ↑: নাইট্রো','P: থামাও','কয়েন = +৫০'],kt:['◀ ▶ বোতাম বা সোয়াইপ','⚡ বোতাম: নাইট্রো','কয়েন = +৫০','নাইট্রো ভরতে কয়েন তোলো']},
+ en:{home:'Site',score:'Score',intro:'Dodge the traffic, grab coins and hit nitro to fly. The further you go, the faster it gets!',play:'Start race',best:'Best',back:'← Back to the site',newbest:'New record!',crash:'Crash! Your score',again:'Play again',back2:'← See my work',paused:'Paused',board:'Achievement board',badges:'Badges',top:'Top 5 runs',close:'Back',unlocked:'Badge unlocked!',of:' unlocked',runs:'Total runs',tcoins:'Total coins',tdist:'Total distance',none:'No runs yet. Start your first one!',pausedD:'Ready when you are.',resume:'Resume',
+  kd:['← → or A D: change lane','Space or ↑: nitro','P: pause','Coin = +50'],kt:['◀ ▶ buttons or swipe','⚡ button: nitro','Coin = +50','Coins fill your nitro']}};
+const T=TX[L];document.documentElement.lang=L;
+document.querySelectorAll('[data-t]').forEach(e=>{if(T[e.dataset.t])e.textContent=T[e.dataset.t]});
+const touch=matchMedia('(hover:none),(pointer:coarse)').matches;
+document.getElementById('keys').innerHTML=(touch?T.kt:T.kd).map(k=>`<span>${k}</span>`).join('');
+const num=n=>L=='bn'?String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]):String(n);
+
+/* ---------- setup ---------- */
+const cv=document.getElementById('c'),x=cv.getContext('2d'),W=450,H=800;
+const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;x.scale(dpr,dpr);
+const $=id=>document.getElementById(id);
+const LANES=3,RL=55,RR=W-55,LW=(RR-RL)/LANES,laneX=i=>RL+LW*(i+.5);
+let best=0;try{best=+localStorage.getItem('abs-car-best')||0}catch(e){}
+$('hb').textContent=num(best);
+const COLORS=['#E56B6F','#EAAC8B','#8DD3CE','#B56576','#F4A258','#6D597A','#E4D0AC','#708C69'];
+
+let st,raf=0,last=0,running=false,paused=false;
+function reset(){st={t:0,speed:330,dist:0,score:0,coins:0,nitro:0,boost:0,lane:1,px:laneX(1),tilt:0,cars:[],items:[],parts:[],nitros:0,smash:0,topv:0,chk:0,spawn:.9,cspawn:1.6,shake:0,roadY:0,trees:[],flash:0};
+  for(let i=0;i<14;i++)st.trees.push({side:i%2,y:i*(H/7)-H*.5+Math.random()*40,k:Math.random()})}
+
+/* ---------- input ---------- */
+const move=d=>{if(!running||paused)return;st.lane=Math.max(0,Math.min(LANES-1,st.lane+d));beep(520+d*60,.05,'square',.04)};
+const nitro=()=>{if(!running||paused)return;if(st.nitro>=1&&st.boost<=0){st.nitro=0;st.boost=2.6;st.nitros++;beep(180,.4,'sawtooth',.06);setTimeout(()=>beep(320,.3,'sawtooth',.05),80)}};
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();
+  if(['arrowleft','a'].includes(k)){move(-1);e.preventDefault()}
+  else if(['arrowright','d'].includes(k)){move(1);e.preventDefault()}
+  else if([' ','arrowup','w'].includes(k)){if(!running&&!$('start').hidden)start();else if(!running&&!$('over').hidden)start();else nitro();e.preventDefault()}
+  else if(k=='p'||k=='escape'){if(!$('boardS').hidden)$('boardS').hidden=true;else togglePause()}});
+const hold=(el,fn)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();el.classList.add('on');fn()});['pointerup','pointerleave','pointercancel'].forEach(t=>el.addEventListener(t,()=>el.classList.remove('on')))};
+hold($('bl'),()=>move(-1));hold($('br'),()=>move(1));hold($('bn'),nitro);
+let sx=null,sy=null;
+cv.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+cv.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)>30&&Math.abs(dx)>Math.abs(dy))move(dx>0?1:-1);else if(dy<-40)nitro();
+  else{const r=cv.getBoundingClientRect();move(e.changedTouches[0].clientX<r.left+r.width/2?-1:1)}sx=null},{passive:true});
+$('play').onclick=start;$('again').onclick=start;$('resume').onclick=()=>togglePause(false);$('pz').onclick=()=>togglePause();
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running&&!paused)togglePause(true)});
+function togglePause(v){if(!running)return;paused=v===undefined?!paused:v;$('pause').hidden=!paused;if(!paused){last=performance.now();loop(last)}}
+
+/* ---------- tiny sound ---------- */
+let ac=null;const beep=(f,d,type='sine',v=.05)=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}};
+
+
+/* ---------- achievements & board ---------- */
+const ACH=[
+ ['first','🚗','প্রথম দৌড়','First drive','একটা দৌড় শেষ করো','Finish one run',(r,P)=>P.runs>=1],
+ ['s1k','🥉','১০০০ পয়েন্ট','1,000 points','এক দৌড়ে ১০০০ স্কোর','Score 1,000 in one run',r=>r.score>=1000],
+ ['s5k','🥈','৫০০০ পয়েন্ট','5,000 points','এক দৌড়ে ৫০০০ স্কোর','Score 5,000 in one run',r=>r.score>=5000],
+ ['s10k','🥇','১০,০০০ পয়েন্ট','10,000 points','এক দৌড়ে ১০,০০০ স্কোর','Score 10,000 in one run',r=>r.score>=10000],
+ ['c10','🪙','কয়েন শিকারি','Coin hunter','এক দৌড়ে ১০টা কয়েন','10 coins in one run',r=>r.coins>=10],
+ ['c50','💰','কয়েনের রাজা','Coin king','এক দৌড়ে ৫০টা কয়েন','50 coins in one run',r=>r.coins>=50],
+ ['nitro','⚡','প্রথম নাইট্রো','First nitro','নাইট্রো ব্যবহার করো','Use nitro once',r=>r.nitros>=1],
+ ['smash','💥','বুলডোজার','Bulldozer','নাইট্রোতে ৫টা গাড়ি ভাঙো','Smash 5 cars on nitro',r=>r.smash>=5],
+ ['speed','🏁','তুফান গতি','Top speed','২০০ km/h ছাড়াও','Go past 200 km/h',r=>r.top>=200],
+ ['surv','⏱️','টিকে থাকা','Survivor','এক দৌড়ে ১ মিনিট','Survive 1 minute',r=>r.time>=60],
+ ['runs10','🔁','নাছোড়বান্দা','Never give up','মোট ১০টা দৌড়','Play 10 runs',(r,P)=>P.runs>=10],
+ ['tc200','🏦','সঞ্চয়ী','Saver','মোট ২০০ কয়েন','Collect 200 coins total',(r,P)=>P.coins>=200]];
+let P={runs:0,coins:0,dist:0,got:[],top:[]};try{Object.assign(P,JSON.parse(localStorage.getItem('abs-car-prog')||'{}'))}catch(e){}
+const saveP=()=>{try{localStorage.setItem('abs-car-prog',JSON.stringify(P))}catch(e){}};
+const nm=a=>L=='bn'?a[2]:a[3],ds=a=>L=='bn'?a[4]:a[5];
+let tq=[],tbusy=false;
+const toast=a=>{tq.push(a);if(tbusy)return;const next=()=>{const b=tq.shift();if(!b){tbusy=false;return}tbusy=true;$('tic').textContent=b[1];$('tnm').textContent=nm(b);$('toast').classList.add('on');beep(1200,.08,'triangle',.05);setTimeout(()=>beep(1600,.12,'triangle',.05),90);setTimeout(()=>{$('toast').classList.remove('on');setTimeout(next,400)},2200)};next()};
+const check=(r,final)=>{const fresh=[];ACH.forEach(a=>{if(!P.got.includes(a[0])&&a[6](r,P)){P.got.push(a[0]);fresh.push(a);if(!final)toast(a)}});if(fresh.length)saveP();return fresh};
+const runStats=()=>({score:Math.floor(st.score),coins:st.coins,nitros:st.nitros,smash:st.smash,top:Math.round(st.topv/5),time:st.t});
+function openBoard(){const g=P.got.length;$('pc').textContent=num(g)+' / '+num(ACH.length)+(T.of||'');$('pb').style.width=(g/ACH.length*100)+'%';
+  $('ach').innerHTML=ACH.map(a=>`<div class="${P.got.includes(a[0])?'on':''}"><span class="ic">${a[1]}</span><b>${nm(a)}</b><span>${ds(a)}</span></div>`).join('');
+  $('lb').innerHTML=P.top.length?P.top.map(t=>`<li><span>🪙 ${num(t.c)}</span><small>${new Date(t.d).toLocaleDateString(L=='bn'?'bn-BD':'en-GB',{day:'numeric',month:'short'})}</small><b>${num(t.s)}</b></li>`).join(''):`<li class="empty">${T.none}</li>`;
+  $('stats').innerHTML=`<span>${T.runs}: <b>${num(P.runs)}</b></span><span>${T.tcoins}: <b>${num(P.coins)}</b></span><span style="grid-column:1/-1">${T.tdist}: <b>${num((P.dist/5000).toFixed(1))} km</b></span>`;
+  $('boardS').hidden=false;$('bclose').focus()}
+$('ob1').onclick=openBoard;$('ob2').onclick=openBoard;$('bclose').onclick=()=>$('boardS').hidden=true;
+/* ---------- game ---------- */
+function start(){reset();running=true;paused=false;$('start').hidden=true;$('over').hidden=true;$('pause').hidden=true;last=performance.now();cancelAnimationFrame(raf);loop(last);beep(440,.08);setTimeout(()=>beep(660,.12),90)}
+function over(){running=false;st.shake=18;beep(90,.6,'sawtooth',.09);
+  for(let i=0;i<40;i++)st.parts.push({x:st.px,y:H-150,vx:(Math.random()-.5)*500,vy:(Math.random()-.5)*500,l:1,c:Math.random()<.5?'#EAAC8B':'#E56B6F'});
+  const s=Math.floor(st.score);const nb=s>best;P.runs++;P.coins+=st.coins;P.dist+=st.dist;P.top.push({s,c:st.coins,d:Date.now()});P.top.sort((a,b)=>b.s-a.s);P.top=P.top.slice(0,5);const fresh=check(runStats(),true);saveP();$('ul').innerHTML=fresh.map(a=>`<span>${a[1]} ${nm(a)}</span>`).join('');if(nb){best=s;try{localStorage.setItem('abs-car-best',best)}catch(e){}}
+  let f=0;const fade=()=>{draw(1/60);if(++f<45)requestAnimationFrame(fade);else{$('fs').textContent=num(s);$('fb').textContent=num(best);$('fc').textContent=num(st.coins);$('nb').hidden=!nb;$('hb').textContent=num(best);$('over').hidden=false;$('again').focus()}};fade()}
+function loop(now){if(!running||paused)return;const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);draw(dt);raf=requestAnimationFrame(loop)}
+function update(dt){
+  st.t+=dt;st.speed=Math.min(900,330+st.t*9);const boost=st.boost>0;if(boost)st.boost-=dt;
+  const v=st.speed*(boost?1.75:1);st.topv=Math.max(st.topv,v);st.chk-=dt;if(st.chk<=0){st.chk=.5;check(runStats(),false)}st.dist+=v*dt;st.score+=v*dt*.05*(boost?1.5:1);st.roadY=(st.roadY+v*dt)%80;
+  const tx=laneX(st.lane);const prev=st.px;st.px+=(tx-st.px)*Math.min(1,dt*14);st.tilt=(st.px-prev)/dt*.0009;
+  st.trees.forEach(t=>{t.y+=v*dt;if(t.y>H+60){t.y-=H+160;t.k=Math.random()}});
+  // spawn traffic
+  st.spawn-=dt;if(st.spawn<=0){const busy=new Set(st.cars.filter(c=>c.y<140).map(c=>c.lane));const free=[0,1,2].filter(l=>!busy.has(l));
+    if(free.length>1){const n=Math.random()<Math.min(.5,st.t/80)&&free.length>2?2:1;for(let i=0;i<n;i++){const k=free.splice(Math.floor(Math.random()*free.length),1)[0];
+      const truck=Math.random()<.18;st.cars.push({lane:k,x:laneX(k),y:-120,v:90+Math.random()*120,c:COLORS[Math.floor(Math.random()*COLORS.length)],truck,h:truck?150:96})}}
+    st.spawn=Math.max(.38,1.05-st.t/70)*(.7+Math.random()*.6)}
+  st.cspawn-=dt;if(st.cspawn<=0){const k=Math.floor(Math.random()*3);for(let i=0;i<4;i++)st.items.push({x:laneX(k),y:-60-i*56,r:13,spin:Math.random()*6});st.cspawn=1.4+Math.random()*1.8}
+  st.cars.forEach(c=>c.y+=(v-c.v)*dt);st.cars=st.cars.filter(c=>c.y<H+200);
+  st.items.forEach(i=>{i.y+=v*dt;i.spin+=dt*6});
+  // collisions
+  const pw=46,ph=88,py=H-150;
+  for(const c of st.cars){if(Math.abs(c.x-st.px)<(pw+44)/2-6&&Math.abs(c.y-py)<(ph+c.h)/2-10){if(boost){c.dead=true;st.smash++;st.score+=100;st.shake=8;for(let i=0;i<16;i++)st.parts.push({x:c.x,y:c.y,vx:(Math.random()-.5)*600,vy:(Math.random()-.5)*600,l:1,c:c.c});beep(140,.2,'square',.06)}else{over();return}}}
+  st.cars=st.cars.filter(c=>!c.dead);
+  st.items=st.items.filter(i=>{if(Math.abs(i.x-st.px)<34&&Math.abs(i.y-py)<56){st.coins++;st.score+=50;st.nitro=Math.min(1,st.nitro+.17);beep(980,.07,'triangle',.05);for(let k=0;k<6;k++)st.parts.push({x:i.x,y:i.y,vx:(Math.random()-.5)*220,vy:(Math.random()-.5)*220,l:.6,c:'#FFD27A'});return false}return i.y<H+40});
+  st.parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt*1.6});st.parts=st.parts.filter(p=>p.l>0);
+  if(st.shake>0)st.shake-=dt*30;
+  $('sc').textContent=num(Math.floor(st.score));$('co').textContent=num(st.coins);$('ni').style.width=(boost?st.boost/2.6:st.nitro)*100+'%';
+}
+/* ---------- drawing ---------- */
+const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect(X,Y,w,h,r)};
+function car(cx,cy,col,w,h,tilt=0,me=false,truck=false){
+  x.save();x.translate(cx,cy);x.rotate(tilt);
+  x.fillStyle='rgba(0,0,0,.35)';rr(-w/2+4,-h/2+8,w,h,12);x.fill();
+  if(truck){x.fillStyle='#E4D0AC';rr(-w/2,-h/2,w,h*.7,6);x.fill();x.fillStyle=col;rr(-w/2+2,h*.2-h/2+h*.5,w-4,h*.3,10);x.fill();x.fillStyle='#0b2a33';rr(-w/2+7,h/2-h*.22,w-14,h*.1,4);x.fill();x.restore();return}
+  const g=x.createLinearGradient(-w/2,0,w/2,0);g.addColorStop(0,col);g.addColorStop(.5,'#ffffff55');g.addColorStop(.51,col);g.addColorStop(1,col);
+  x.fillStyle=col;rr(-w/2,-h/2,w,h,14);x.fill();x.fillStyle=g;x.globalAlpha=.35;rr(-w/2,-h/2,w,h,14);x.fill();x.globalAlpha=1;
+  x.fillStyle='#0b2a33';rr(-w/2+6,-h/2+(me?20:h*.56),w-12,h*.2,6);x.fill();rr(-w/2+7,me?h*.08:-h/2+12,w-14,h*.14,5);x.fill();
+  x.fillStyle=me?'#FFF4D6':'#ff5a5a';const ly=me?-h/2+3:h/2-7;x.fillRect(-w/2+6,ly,9,4);x.fillRect(w/2-15,ly,9,4);
+  if(me){x.fillStyle='#E4D0AC';x.fillRect(-2,-h/2+4,4,h-8)}
+  x.restore()}
+function draw(dt){
+  x.save();if(st.shake>0)x.translate((Math.random()-.5)*st.shake,(Math.random()-.5)*st.shake);
+  // grass + trees
+  x.fillStyle='#0F4454';x.fillRect(0,0,W,H);
+  x.fillStyle='#14505f';for(let y=-80+st.roadY%80;y<H;y+=80){x.fillRect(0,y,RL-10,40);x.fillRect(RR+10,y,W-RR-10,40)}
+  st.trees.forEach(t=>{const tx=t.side?W-24:24;x.fillStyle='rgba(0,0,0,.25)';x.beginPath();x.arc(tx+5,t.y+6,16+t.k*6,0,7);x.fill();x.fillStyle=t.k>.5?'#708C69':'#3F7A6B';x.beginPath();x.arc(tx,t.y,16+t.k*6,0,7);x.fill();x.fillStyle='#8DB58A';x.beginPath();x.arc(tx-4,t.y-4,6+t.k*3,0,7);x.fill()});
+  // road
+  x.fillStyle='#2b3a40';x.fillRect(RL-8,0,RR-RL+16,H);
+  x.fillStyle='#E4D0AC';for(let y=-80+st.roadY;y<H;y+=40){x.fillRect(RL-8,y,6,20);x.fillRect(RR+2,y,6,20)}
+  x.fillStyle='#E56B6F';for(let y=-80+st.roadY+20;y<H;y+=40){x.fillRect(RL-8,y,6,20);x.fillRect(RR+2,y,6,20)}
+  x.fillStyle='rgba(244,237,230,.7)';for(let l=1;l<LANES;l++){const lx=RL+LW*l-2;for(let y=-80+st.roadY;y<H;y+=80)x.fillRect(lx,y,4,40)}
+  // speed lines when boosting
+  if(st.boost>0){x.strokeStyle='rgba(234,172,139,.45)';x.lineWidth=2;for(let i=0;i<14;i++){const lx=RL+Math.random()*(RR-RL),ly=Math.random()*H;x.beginPath();x.moveTo(lx,ly);x.lineTo(lx,ly+60+Math.random()*80);x.stroke()}}
+  // coins
+  st.items.forEach(i=>{const sc=Math.abs(Math.cos(i.spin));x.save();x.translate(i.x,i.y);x.scale(.35+sc*.65,1);x.fillStyle='#C98A2B';x.beginPath();x.arc(0,2,i.r,0,7);x.fill();x.fillStyle='#FFD27A';x.beginPath();x.arc(0,0,i.r,0,7);x.fill();x.fillStyle='#C98A2B';x.font='800 14px Outfit,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('৳',0,1);x.restore()});
+  // traffic
+  st.cars.forEach(c=>car(c.x,c.y,c.c,44,c.h,0,false,c.truck));
+  // player
+  const py=H-150;
+  if(st.boost>0){const g=x.createRadialGradient(st.px,py+56,2,st.px,py+56,40);g.addColorStop(0,'rgba(255,220,150,.95)');g.addColorStop(.4,'rgba(229,107,111,.7)');g.addColorStop(1,'rgba(229,107,111,0)');x.fillStyle=g;x.beginPath();x.ellipse(st.px,py+70,18,46+Math.random()*12,0,0,7);x.fill()}
+  if(running||st.parts.length)car(st.px,py,'#EAAC8B',46,88,Math.max(-.25,Math.min(.25,st.tilt)),true);
+  // particles
+  st.parts.forEach(p=>{if(!running){p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt*1.4}x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.c;x.fillRect(p.x-3,p.y-3,6,6)});x.globalAlpha=1;
+  // speed text
+  x.fillStyle='rgba(5,34,42,.6)';rr(W-108,H-54,94,36,18);x.fill();x.fillStyle='#E4D0AC';x.font='800 17px Outfit,sans-serif';x.textAlign='center';x.textBaseline='middle';
+  x.fillText(num(Math.round(st.speed*(st.boost>0?1.75:1)/5))+' km/h',W-61,H-36);
+  x.restore()}
+reset();draw(0);
+// gentle idle scroll behind the start screen
+(function idle(){if(running)return;if(!$('start').hidden){st.roadY=(st.roadY+3)%80;st.trees.forEach(t=>{t.y+=3;if(t.y>H+60)t.y-=H+160});draw(0)}requestAnimationFrame(idle)})();
+})();
+</script>
+</body>
+</html>

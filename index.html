@@ -697,6 +697,29 @@ html.paused .hw{opacity:1}
 @keyframes swing{15%{transform:rotate(14deg)}35%{transform:rotate(-10deg)}55%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.hw{opacity:1}.arch{transform:none}.award:hover .ath .md{animation:none}.status i::after{animation:none}}
 @media(max-width:640px){.giant{font-size:min(10vw,64px);letter-spacing:-.045em}}
+
+/* game teaser */
+.playz{padding-top:0}
+.gcard{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:stretch;border-radius:32px;overflow:hidden;text-decoration:none;color:#F4EDE6;background:radial-gradient(circle at 0 0,rgba(234,172,139,.3),transparent 50%),linear-gradient(140deg,#0F4454,#05222A);border:1px solid rgba(228,208,172,.25);box-shadow:var(--shadow);transition:transform .5s var(--ease)}
+.gcard:hover{transform:translateY(-4px)}
+.gtxt{padding:clamp(26px,4vw,46px)}
+.gk{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid rgba(228,208,172,.35);font-size:13px;font-weight:700;color:#EAAC8B}
+.gcard h2{color:#F4EDE6;margin:14px 0 10px;font-size:clamp(28px,3.4vw,44px)}
+.gcard p{color:#BFD0CD;margin:0 0 22px;max-width:46ch}
+.gbtn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:linear-gradient(120deg,#EAAC8B,#E56B6F);color:#2a1416;font-weight:800}
+.groad{position:relative;background:#2b3a40;min-height:240px;overflow:hidden;border-inline-start:6px solid #E4D0AC}
+.gl{position:absolute;top:-80px;bottom:0;left:33%;width:4px;background:repeating-linear-gradient(#F4EDE6 0 30px,transparent 30px 70px);animation:road 0.9s linear infinite}
+.gl.l2{left:66%}
+@keyframes road{to{transform:translateY(70px)}}
+.gcar{position:absolute;bottom:22%;left:50%;font-size:46px;transform:translateX(-50%) rotate(-90deg);animation:weave 3.2s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+@keyframes weave{0%,100%{left:50%}30%{left:20%}65%{left:80%}}
+.gcoin{position:absolute;top:-40px;left:20%;font-size:24px;animation:fall 2.4s linear infinite}.gcoin.c2{left:78%;animation-delay:1.2s}
+@keyframes fall{to{top:110%}}
+.gbadge{position:absolute;top:14px;right:14px;font-size:30px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(8deg)}}
+html.paused .groad *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.groad *{animation:none}}
+@media(max-width:760px){.gcard{grid-template-columns:minmax(0,1fr)}.groad{min-height:170px;border-inline-start:0;border-top:6px solid #E4D0AC}}
 /* responsive */
 @media(max-width:1000px){
   .hgrid{grid-template-columns:minmax(0,1fr);text-align:start;padding-top:10px}
@@ -1005,6 +1028,18 @@ html.paused .live::before{animation-play-state:paused!important}
   <ol class="timeline" id="tl"></ol>
 </div></section>
 
+<section class="playz" id="play"><div class="wrap">
+  <a class="gcard" href="/game">
+    <div class="gtxt">
+      <span class="gk" data-k="gmK">নতুন · খেলে দেখো</span>
+      <h2 data-k="gmT">Sylhet Highway Rush</h2>
+      <p data-k="gmD">আমার বানানো ছোট্ট কার রেসিং গেম। গাড়ি বাঁচিয়ে চালাও, কয়েন তোলো, নাইট্রো দিয়ে ছোটো আর ১২টা ব্যাজ আনলক করো।</p>
+      <span class="gbtn"><span data-k="gmB">খেলা শুরু করো</span> ▶</span>
+    </div>
+    <div class="groad" aria-hidden="true"><i class="gl"></i><i class="gl l2"></i><span class="gcar">🏎️</span><span class="gcoin">🪙</span><span class="gcoin c2">🪙</span><span class="gbadge">🏆</span></div>
+  </a>
+</div></section>
+
 <section class="contact" id="contact">
   <svg class="crescent" viewBox="0 0 60 60" aria-hidden="true"><path d="M38 6a24 24 0 1 0 16 38A20 20 0 1 1 38 6Z" fill="#EADCCF"/><path d="M48 12l1.6 3.4 3.6.4-2.7 2.4.8 3.6-3.3-1.9-3.3 1.9.8-3.6-2.7-2.4 3.6-.4Z" fill="#EAAC8B"/></svg>
   <svg class="pat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#tile)"/></svg>
@@ -1053,7 +1088,7 @@ html.paused .live::before{animation-play-state:paused!important}
     </div>
     <div>
       <h4 data-k="fNav"></h4>
-      <ul><li><a href="#about" data-k="nAbout">About</a></li><li><a href="#story" data-k="nStory">Biography</a></li><li><a href="#services" data-k="nServ">Services</a></li><li><a href="#work" data-k="nWork">Work</a></li><li><a href="#awards" data-k="nAwards">Achievements</a></li><li><a href="#gallery" data-k="nGal">Gallery</a></li><li><a href="#contact" data-k="nContact">Contact</a></li></ul>
+      <ul><li><a href="#about" data-k="nAbout">About</a></li><li><a href="#story" data-k="nStory">Biography</a></li><li><a href="#services" data-k="nServ">Services</a></li><li><a href="#work" data-k="nWork">Work</a></li><li><a href="#awards" data-k="nAwards">Achievements</a></li><li><a href="#gallery" data-k="nGal">Gallery</a></li><li><a href="/game">🏎️ Game</a></li><li><a href="#contact" data-k="nContact">Contact</a></li></ul>
     </div>
     <div>
       <h4 data-k="fCon"></h4>

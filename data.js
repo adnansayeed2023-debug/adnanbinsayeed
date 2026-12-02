@@ -231,7 +231,11 @@ window.SITE_DEFAULTS={
    "waT": "Chat on WhatsApp",
    "waD": "Scan the code, or tap the button.",
    "waB": "Message me",
-   "avail": "Available for work"
+   "avail": "Available for work",
+   "gmK": "New · Play it",
+   "gmT": "Sylhet Highway Rush",
+   "gmD": "A little car racing game I built. Dodge traffic, grab coins, hit nitro and unlock 12 badges on the achievement board.",
+   "gmB": "Start playing"
   },
   "bn": {
    "ch1": "আরবি কোর্সে ১ম",
@@ -463,7 +467,11 @@ window.SITE_DEFAULTS={
    "waT": "WhatsApp-এ কথা বলুন",
    "waD": "কোড স্ক্যান করুন, অথবা বোতাম চাপুন।",
    "waB": "মেসেজ করুন",
-   "avail": "কাজের জন্য প্রস্তুত"
+   "avail": "কাজের জন্য প্রস্তুত",
+   "gmK": "নতুন · খেলে দেখো",
+   "gmT": "Sylhet Highway Rush",
+   "gmD": "আমার বানানো ছোট্ট কার রেসিং গেম। গাড়ি বাঁচিয়ে চালাও, কয়েন তোলো, নাইট্রো দিয়ে ছোটো আর ১২টা ব্যাজ আনলক করো।",
+   "gmB": "খেলা শুরু করো"
   },
   "ar": {
    "ch1": "الأول · دورة العربية",
@@ -695,7 +703,11 @@ window.SITE_DEFAULTS={
    "waT": "تواصل عبر واتساب",
    "waD": "امسح الرمز، أو اضغط على الزر.",
    "waB": "راسلني",
-   "avail": "متاح للعمل"
+   "avail": "متاح للعمل",
+   "gmK": "جديد · العبها",
+   "gmT": "Sylhet Highway Rush",
+   "gmD": "لعبة سباق سيارات صغيرة صنعتها.",
+   "gmB": "ابدأ اللعب"
   }
  },
  "awards": [
