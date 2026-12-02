@@ -5,12 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Velmora · Adnan Bin Sayeed</title>
 <meta name="description" content="A 3D driving game by Adnan Bin Sayeed: highway and taxi modes, gears, clutch, headlights, day and night on the roads of Sylhet.">
+<link rel="preload" href="/fonts/hind-siliguri-bengali-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/bangla.css">
 <link rel="icon" href="logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@400;600;700;800&family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#05222A">
 <style>
-:root{--ink:#F4EDE6;--soft:#AEBFBE;--sand:#E4D0AC;--tum:#EAAC8B;--cor:#E56B6F;--deep:#05222A;--fm:"Outfit","Hind Siliguri",system-ui,sans-serif}
+:root{--ink:#F4EDE6;--soft:#AEBFBE;--sand:#E4D0AC;--tum:#EAAC8B;--cor:#E56B6F;--deep:#05222A;--fm:"Outfit","Hind Siliguri","Nirmala UI","Noto Sans Bengali",system-ui,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:var(--fm);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 #c{position:fixed;inset:0;display:block}
@@ -448,7 +450,7 @@ function drawCar(cx,by,w,o){
   if(t=='sports'){x.fillStyle='#222';x.fillRect(-w*.42,ct-h*.02,w*.84,h*.05)}
   lights(-w*.47,bt+h*.06,w*.16,h*.1);
   x.fillStyle='#E4D0AC';rr(-w*.11,bt+h*.22,w*.22,h*.09,2);x.fill();
-  if(w>70){x.fillStyle='#333';x.font=`700 ${w*.05}px "Hind Siliguri",Outfit,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText('সিলেট',0,bt+h*.265)}
+  if(w>70){x.fillStyle='#333';x.font=`700 ${w*.05}px "Hind Siliguri","Nirmala UI","Noto Sans Bengali",Outfit,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText('সিলেট',0,bt+h*.265)}
   x.restore();
 }
 
@@ -511,7 +513,7 @@ function drawSprite(s,X,Y,w,nt){
     if(nt>.2){glows.push({x:hx,y:Y-h+w*.06,r:w*1.2,c:'255,225,160',a:.55*nt});glows.push({x:hx,y:Y,r:w*1.8,c:'255,225,160',a:.2*nt,flat:1})}}
   else if(s.t=='sign'){x.fillStyle='#5a6266';x.fillRect(X+w*.15,Y-h*.55,w*.05,h*.55);x.fillRect(X+w*.8,Y-h*.55,w*.05,h*.55);
     x.fillStyle='#1F6E46';rr(X,Y-h,w,h*.5,w*.04);x.fill();x.strokeStyle='#F4EDE6';x.lineWidth=Math.max(1,w*.015);rr(X+w*.03,Y-h+w*.03,w*.94,h*.5-w*.06,w*.03);x.stroke();
-    if(w>40){x.fillStyle='#F4EDE6';x.textAlign='center';x.textBaseline='middle';x.font=`700 ${w*.1}px "Hind Siliguri",Outfit,sans-serif`;x.fillText(pl(s.p),X+w/2,Y-h*.82);x.font=`800 ${w*.11}px Outfit,sans-serif`;x.fillText('↑ '+num(s.km)+' km',X+w/2,Y-h*.62)}}
+    if(w>40){x.fillStyle='#F4EDE6';x.textAlign='center';x.textBaseline='middle';x.font=`700 ${w*.1}px "Hind Siliguri","Nirmala UI","Noto Sans Bengali",Outfit,sans-serif`;x.fillText(pl(s.p),X+w/2,Y-h*.82);x.font=`800 ${w*.11}px Outfit,sans-serif`;x.fillText('↑ '+num(s.km)+' km',X+w/2,Y-h*.62)}}
   else if(s.t=='bill'){x.fillStyle='#5a6266';x.fillRect(X+w*.2,Y-h*.5,w*.04,h*.5);x.fillRect(X+w*.76,Y-h*.5,w*.04,h*.5);
     const g=x.createLinearGradient(X,Y-h,X+w,Y-h*.5);g.addColorStop(0,'#0F4454');g.addColorStop(1,'#05222A');x.fillStyle=g;x.fillRect(X,Y-h,w,h*.52);x.fillStyle='#EAAC8B';x.fillRect(X,Y-h*.5,w,h*.03);
     if(w>50){x.textAlign='left';x.textBaseline='middle';x.fillStyle='#F4EDE6';x.font=`800 ${w*.085}px Outfit,sans-serif`;x.fillText('Adnan Bin Sayeed',X+w*.06,Y-h*.86);
