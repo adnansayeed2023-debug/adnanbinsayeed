@@ -233,8 +233,8 @@ window.SITE_DEFAULTS={
    "waB": "Message me",
    "avail": "Available for work",
    "gmK": "New · Play it",
-   "gmT": "Halo Game",
-   "gmD": "A 3D driving game I built: taxi and highway modes, gears with clutch, headlights, day and night, 5 cars and 14 badges on the achievement board.",
+   "gmT": "Velmora",
+   "gmD": "Velmora, a 3D driving game I built: 10 cars (hypercar, luxury limo, GT, electric and more), taxi and highway modes, gears with clutch, nitro, day and night, and 16 badges.",
    "gmB": "Start playing"
   },
   "bn": {
@@ -469,8 +469,8 @@ window.SITE_DEFAULTS={
    "waB": "মেসেজ করুন",
    "avail": "কাজের জন্য প্রস্তুত",
    "gmK": "নতুন · খেলে দেখো",
-   "gmT": "Halo Game",
-   "gmD": "আমার বানানো 3D ড্রাইভিং গেম: ট্যাক্সি আর হাইওয়ে মোড, ক্লাচসহ গিয়ার, হেডলাইট, দিন-রাত, ৫টা গাড়ি আর অ্যাচিভমেন্ট বোর্ডে ১৪টা ব্যাজ।",
+   "gmT": "Velmora",
+   "gmD": "Velmora, আমার বানানো 3D ড্রাইভিং গেম: হাইপারকার, লাক্সারি লিমো, GT, ইলেকট্রিক সহ ১০টা গাড়ি, ট্যাক্সি আর হাইওয়ে মোড, ক্লাচসহ গিয়ার, নাইট্রো, দিন-রাত আর ১৬টা ব্যাজ।",
    "gmB": "খেলা শুরু করো"
   },
   "ar": {
@@ -705,7 +705,7 @@ window.SITE_DEFAULTS={
    "waB": "راسلني",
    "avail": "متاح للعمل",
    "gmK": "جديد · العبها",
-   "gmT": "Halo Game",
+   "gmT": "Velmora",
    "gmD": "لعبة سباق سيارات صغيرة صنعتها.",
    "gmB": "ابدأ اللعب"
   }
