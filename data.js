@@ -234,12 +234,12 @@ window.SITE_DEFAULTS={
    "avail": "Available for work",
    "gmK": "New · Play it",
    "gmT": "Velmora",
-   "gmD": "A 3D driving game I built from scratch. Spin 10 original cars in a 3D showroom, pick a world, then drive Sylhet as a taxi driver, chase the highway or just cruise.",
+   "gmD": "A 3D driving game I built from scratch. Spin 10 original cars in a 3D showroom, pick a world, then drive a taxi, park in tight spots or race a friend online with a room code.",
    "gmS": "Drive Sylhet, beyond the horizon.",
    "gmF1": "10 cars",
    "gmF2": "3 worlds",
    "gmF3": "Gears & clutch",
-   "gmF4": "Taxi mode",
+   "gmF4": "Parking & friends",
    "gmB": "Start playing"
   },
   "bn": {
@@ -475,12 +475,12 @@ window.SITE_DEFAULTS={
    "avail": "কাজের জন্য প্রস্তুত",
    "gmK": "নতুন · খেলে দেখো",
    "gmT": "Velmora",
-   "gmD": "শূন্য থেকে নিজে বানানো 3D ড্রাইভিং গেম। 3D শোরুমে ১০টা নিজস্ব গাড়ি ঘুরিয়ে দেখো, জগৎ বেছে নাও, তারপর ট্যাক্সি চালাও, হাইওয়েতে ছোটো বা শুধু ঘুরে বেড়াও।",
+   "gmD": "শূন্য থেকে নিজে বানানো 3D ড্রাইভিং গেম। 3D শোরুমে ১০টা নিজস্ব গাড়ি ঘুরিয়ে দেখো, জগৎ বেছে নাও, তারপর ট্যাক্সি চালাও, পার্কিং করো, বা রুম কোড দিয়ে বন্ধুর সাথে অনলাইনে রেস দাও।",
    "gmS": "সিলেটের রাস্তায়, দিগন্ত ছাড়িয়ে।",
    "gmF1": "১০টা গাড়ি",
    "gmF2": "৩টা জগৎ",
    "gmF3": "গিয়ার ও ক্লাচ",
-   "gmF4": "ট্যাক্সি মোড",
+   "gmF4": "পার্কিং ও বন্ধুর সাথে",
    "gmB": "খেলা শুরু করো"
   },
   "ar": {
@@ -716,12 +716,12 @@ window.SITE_DEFAULTS={
    "avail": "متاح للعمل",
    "gmK": "جديد · العبها",
    "gmT": "Velmora",
-   "gmD": "A 3D driving game I built from scratch. Spin 10 original cars in a 3D showroom, pick a world, then drive Sylhet as a taxi driver, chase the highway or just cruise.",
+   "gmD": "A 3D driving game I built from scratch. Spin 10 original cars in a 3D showroom, pick a world, then drive a taxi, park in tight spots or race a friend online with a room code.",
    "gmS": "Drive Sylhet, beyond the horizon.",
    "gmF1": "10 cars",
    "gmF2": "3 worlds",
    "gmF3": "Gears & clutch",
-   "gmF4": "Taxi mode",
+   "gmF4": "Parking & friends",
    "gmB": "ابدأ اللعب"
   }
  },
@@ -1650,9 +1650,9 @@ window.SITE_DEFAULTS={
     "ar": "Velmora"
    },
    "d": {
-    "en": "A 3D driving game I built from scratch: a 3D showroom with 10 original cars, three worlds, taxi, highway and free-drive modes, real gears with clutch, nitro and 16 badges.",
-    "bn": "শূন্য থেকে নিজে বানানো 3D ড্রাইভিং গেম: ১০টা নিজস্ব গাড়ির 3D শোরুম, তিনটা জগৎ, ট্যাক্সি, হাইওয়ে আর ফ্রি ড্রাইভ মোড, ক্লাচসহ আসল গিয়ার, নাইট্রো আর ১৬টা ব্যাজ।",
-    "ar": "A 3D driving game I built from scratch: a 3D showroom with 10 original cars, three worlds, taxi, highway and free-drive modes, real gears with clutch, nitro and 16 badges."
+    "en": "A 3D driving game I built from scratch: a 3D showroom with 10 original cars, three worlds, taxi, highway, free-drive and parking modes, online races with a friend by room code, real gears with clutch, nitro and 19 badges.",
+    "bn": "শূন্য থেকে নিজে বানানো 3D ড্রাইভিং গেম: ১০টা নিজস্ব গাড়ির 3D শোরুম, তিনটা জগৎ, ট্যাক্সি, হাইওয়ে, ফ্রি ড্রাইভ আর পার্কিং মোড, রুম কোড দিয়ে বন্ধুর সাথে অনলাইন রেস, ক্লাচসহ আসল গিয়ার, নাইট্রো আর ১৯টা ব্যাজ।",
+    "ar": "A 3D driving game I built from scratch: a 3D showroom with 10 original cars, three worlds, taxi, highway, free-drive and parking modes, online races with a friend by room code, real gears with clutch, nitro and 19 badges."
    }
   }
  ],
