@@ -976,7 +976,7 @@ function cockpit(){
     x.fillStyle='rgba(255,255,255,.12)';x.beginPath();x.ellipse(-sr*.03,sr*.02,sr*.05,sr*.03,0,0,7);x.fill();x.restore()};
   arm(LH[0],LH[1],wx-sr*1.05,H+sr*.5);arm(R0[0],R0[1],wx+sr*1.1,H+sr*.5);hand(LH[0],LH[1],LH[2]);hand(R0[0],R0[1],R0[2]);
   // ---- footwell: see the driver's feet on clutch, brake and accelerator ----
-  const fw=NR?Math.min(W*.44,210):Math.min(W*.2,230),fh=fw*.62,fx=NR?12:W-fw-14,fy=NR?H*.4:touch?H*.2:H*.13;
+  const fw=NR?Math.min(W*.4,210):Math.min(W*.2,230),fh=fw*.62,fx=W-fw-12,fy=NR?64:touch?H*.2:H*.13;
   x.fillStyle='rgba(4,8,10,.88)';rr(fx,fy,fw,fh,14);x.fill();x.strokeStyle='rgba(234,172,139,.35)';x.lineWidth=1;x.stroke();
   x.save();rr(fx,fy,fw,fh,14);x.clip();const fg=x.createLinearGradient(0,fy,0,fy+fh);fg.addColorStop(0,'#1b1d20');fg.addColorStop(1,'#0b0c0d');x.fillStyle=fg;x.fillRect(fx,fy,fw,fh);
   x.fillStyle='#232528';x.beginPath();x.moveTo(fx,fy+fh);x.lineTo(fx+fw*.12,fy+fh*.55);x.lineTo(fx+fw*.88,fy+fh*.55);x.lineTo(fx+fw,fy+fh);x.fill();
