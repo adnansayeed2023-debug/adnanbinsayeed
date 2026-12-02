@@ -700,26 +700,23 @@ html.paused .hw{opacity:1}
 
 /* game teaser */
 .playz{padding-top:0}
-.gcard{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:stretch;border-radius:32px;overflow:hidden;text-decoration:none;color:#F4EDE6;background:radial-gradient(circle at 0 0,rgba(234,172,139,.3),transparent 50%),linear-gradient(140deg,#0F4454,#05222A);border:1px solid rgba(228,208,172,.25);box-shadow:var(--shadow);transition:transform .5s var(--ease)}
-.gcard:hover{transform:translateY(-4px)}
-.gtxt{padding:clamp(26px,4vw,46px)}
-.gk{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid rgba(228,208,172,.35);font-size:13px;font-weight:700;color:#EAAC8B}
-.gcard h2{color:#F4EDE6;margin:14px 0 10px;font-size:clamp(28px,3.4vw,44px)}
-.gcard p{color:#BFD0CD;margin:0 0 22px;max-width:46ch}
-.gbtn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:linear-gradient(120deg,#EAAC8B,#E56B6F);color:#2a1416;font-weight:800}
-.groad{position:relative;background:#2b3a40;min-height:240px;overflow:hidden;border-inline-start:6px solid #E4D0AC}
-.gl{position:absolute;top:-80px;bottom:0;left:33%;width:4px;background:repeating-linear-gradient(#F4EDE6 0 30px,transparent 30px 70px);animation:road 0.9s linear infinite}
-.gl.l2{left:66%}
-@keyframes road{to{transform:translateY(70px)}}
-.gcar{position:absolute;bottom:22%;left:50%;font-size:46px;transform:translateX(-50%) rotate(-90deg);animation:weave 3.2s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
-@keyframes weave{0%,100%{left:50%}30%{left:20%}65%{left:80%}}
-.gcoin{position:absolute;top:-40px;left:20%;font-size:24px;animation:fall 2.4s linear infinite}.gcoin.c2{left:78%;animation-delay:1.2s}
-@keyframes fall{to{top:110%}}
-.gbadge{position:absolute;top:14px;right:14px;font-size:30px;animation:bob 2s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-6px) rotate(8deg)}}
-html.paused .groad *{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){.groad *{animation:none}}
-@media(max-width:760px){.gcard{grid-template-columns:minmax(0,1fr)}.groad{min-height:170px;border-inline-start:0;border-top:6px solid #E4D0AC}}
+.gcard{position:relative;display:block;min-height:clamp(420px,46vw,560px);border-radius:32px;overflow:hidden;text-decoration:none;color:#F4EDE6;background:#0a0518;border:1px solid rgba(246,215,176,.25);box-shadow:var(--shadow);isolation:isolate}
+.gcard img.gpost{position:absolute;top:0;bottom:0;right:0;left:auto;width:78%;height:100%;object-fit:cover;object-position:50% 78%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%);z-index:-2;transform:scale(1.04);transition:transform 1.2s var(--ease)}
+.gcard:hover img.gpost{transform:scale(1.09)}
+.gcard::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 80% at 0 0,rgba(255,62,165,.18),transparent 60%),linear-gradient(90deg,rgba(8,3,20,.9) 0,rgba(8,3,20,.55) 34%,transparent 55%),linear-gradient(0deg,rgba(8,3,20,.7),transparent 40%)}
+.gtxt{position:relative;padding:clamp(26px,4.5vw,56px);max-width:600px}
+.gk{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid rgba(41,227,255,.45);font-size:13px;font-weight:700;color:#8ff1ff;background:rgba(41,227,255,.08)}
+.gk::before{content:"";width:7px;height:7px;border-radius:50%;background:#29E3FF;box-shadow:0 0 10px #29E3FF}
+.gcard h2{margin:16px 0 4px;font:700 clamp(46px,7vw,92px)/.95 "Fraunces",Georgia,serif;letter-spacing:.01em;background:linear-gradient(100deg,#F6D7B0,#EAAC8B 40%,#FF7AB8 70%,#8ff1ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gsub{display:block;font-size:clamp(17px,1.8vw,22px);font-weight:700;color:#fff;margin-bottom:12px}
+.gcard p{color:#cbd2e0;margin:0 0 20px;max-width:46ch;font-size:15.5px}
+.gfeat{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 24px;padding:0;list-style:none}
+.gfeat li{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:#F4EDE6}
+.gfeat li span{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.gbtn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:linear-gradient(120deg,#EAAC8B,#E56B6F);color:#2a1416;font-weight:800;box-shadow:0 14px 30px -12px rgba(229,107,111,.9)}
+.gsign{position:absolute;right:clamp(16px,3vw,32px);bottom:clamp(14px,2.4vw,26px);font-size:12px;font-weight:700;color:rgba(244,237,230,.75)}
+@media(prefers-reduced-motion:reduce){.gcard img.gpost{transition:none}}
+@media(max-width:760px){.gcard{min-height:0;padding-top:52%}.gcard img.gpost{left:0;width:100%;height:62%;bottom:auto;object-position:60% 70%;-webkit-mask-image:none;mask-image:none}.gcard::before{background:linear-gradient(0deg,#0a0518 40%,rgba(10,5,24,.3) 65%,transparent)}.gtxt{padding:22px}.gsign{display:none}}
 /* responsive */
 @media(max-width:1000px){
   .hgrid{grid-template-columns:minmax(0,1fr);text-align:start;padding-top:10px}
@@ -1030,13 +1027,21 @@ html.paused .live::before{animation-play-state:paused!important}
 
 <section class="playz" id="play"><div class="wrap">
   <a class="gcard" href="/game">
+    <img class="gpost" src="velmora-poster.jpg" srcset="velmora-poster-sm.jpg 800w, velmora-poster.jpg 1600w" sizes="(max-width:760px) 100vw, 1200px" alt="Velmora: a purple hypercar racing through a neon city at night" loading="lazy" decoding="async">
     <div class="gtxt">
       <span class="gk" data-k="gmK">নতুন · খেলে দেখো</span>
       <h2 data-k="gmT">Velmora</h2>
-      <p data-k="gmD">Velmora, আমার বানানো 3D ড্রাইভিং গেম: হাইপারকার, লাক্সারি লিমো, GT, ইলেকট্রিক সহ ১০টা গাড়ি, ট্যাক্সি আর হাইওয়ে মোড, ক্লাচসহ গিয়ার, নাইট্রো, দিন-রাত আর ১৬টা ব্যাজ।</p>
-      <span class="gbtn"><span data-k="gmB">খেলা শুরু করো</span> ▶</span>
+      <span class="gsub" data-k="gmS">সিলেটের রাস্তায়, দিগন্ত ছাড়িয়ে।</span>
+      <p data-k="gmD">শূন্য থেকে নিজে বানানো 3D ড্রাইভিং গেম। 3D শোরুমে ১০টা নিজস্ব গাড়ি ঘুরিয়ে দেখো, জগৎ বেছে নাও, তারপর ট্যাক্সি চালাও, হাইওয়েতে ছোটো বা শুধু ঘুরে বেড়াও।</p>
+      <ul class="gfeat">
+        <li><span>🏎️</span><b data-k="gmF1">১০টা গাড়ি</b></li>
+        <li><span>🌆</span><b data-k="gmF2">৩টা জগৎ</b></li>
+        <li><span>⚙️</span><b data-k="gmF3">গিয়ার ও ক্লাচ</b></li>
+        <li><span>🚕</span><b data-k="gmF4">ট্যাক্সি মোড</b></li>
+      </ul>
+      <span class="gbtn"><span data-k="gmB">খেলা শুরু করো</span> <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
     </div>
-    <div class="groad" aria-hidden="true"><i class="gl"></i><i class="gl l2"></i><span class="gcar">🏎️</span><span class="gcoin">🪙</span><span class="gcoin c2">🪙</span><span class="gbadge">🏆</span></div>
+    <span class="gsign">Made by Adnan Bin Sayeed</span>
   </a>
 </div></section>
 
@@ -1144,7 +1149,7 @@ html.paused .live::before{animation-play-state:paused!important}
   const esc=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
   const tx=o=>o?(o[lang]||o.en||o.bn||''):'';
   const renderProj=()=>{const g=$('projGrid');if(!g)return;g.innerHTML=PROJ.filter(x=>!x.hidden).map(x=>{
-      const art=x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`:(COVERS[x.cover]||'');
+      const art=x.img?`<img src="${esc(x.img)}" alt="" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block">`:(COVERS[x.cover]||'');
       const inner=`<div class="cv">${art}${x.live?'<span class="cvtag">Live</span>':''}</div><div class="cb"><span class="cvk">${esc(x.tag)}</span><h3>${esc(tx(x.t))}</h3><p>${esc(tx(x.d))}</p>${x.link?`<span class="wlink">${esc(x.link)}${x.href?' ↗':''}</span>`:''}</div>`;
       return x.href?`<a class="card cov" href="${esc(x.href)}">${inner}</a>`:`<div class="card cov">${inner}</div>`}).join('')};
   const API=/(\.vercel\.app|adnanbinsayeed\.site)$/.test(location.hostname)||location.hostname=='localhost'?'':'https://www.adnanbinsayeed.site';

@@ -100,14 +100,16 @@
   /* ---- photos: wipe up into view ---- */
   const ioP = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
-    const el = e.target; ioP.unobserve(el);
+    const el = e.target.__w || e.target; ioP.unobserve(e.target);
     el.classList.add('on');
     setTimeout(() => el.classList.remove('wipe', 'on'), 1700);
   }), { threshold: 0.2 });
   const armPhotos = () => $$('.ath img, .gitem img, .card.cov .cv > svg, .card.cov .cv > img, .feat .pic > svg').forEach(el => {
     if (el.dataset.wiped) return; el.dataset.wiped = 1;
     if (paused() || el.getBoundingClientRect().top < innerHeight) return;
-    el.classList.add('wipe'); ioP.observe(el);
+    // watch the frame, not the clipped photo: a fully clipped element never counts as visible
+    const box = el.parentNode || el; box.__w = el;
+    el.classList.add('wipe'); ioP.observe(box);
   });
   armPhotos();
   // project cards and awards can be redrawn later (saved content, filters)

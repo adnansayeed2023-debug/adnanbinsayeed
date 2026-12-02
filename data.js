@@ -234,7 +234,12 @@ window.SITE_DEFAULTS={
    "avail": "Available for work",
    "gmK": "New · Play it",
    "gmT": "Velmora",
-   "gmD": "Velmora, a 3D driving game I built: 10 cars (hypercar, luxury limo, GT, electric and more), taxi and highway modes, gears with clutch, nitro, day and night, and 16 badges.",
+   "gmD": "A 3D driving game I built from scratch. Spin 10 original cars in a 3D showroom, pick a world, then drive Sylhet as a taxi driver, chase the highway or just cruise.",
+   "gmS": "Drive Sylhet, beyond the horizon.",
+   "gmF1": "10 cars",
+   "gmF2": "3 worlds",
+   "gmF3": "Gears & clutch",
+   "gmF4": "Taxi mode",
    "gmB": "Start playing"
   },
   "bn": {
@@ -470,7 +475,12 @@ window.SITE_DEFAULTS={
    "avail": "কাজের জন্য প্রস্তুত",
    "gmK": "নতুন · খেলে দেখো",
    "gmT": "Velmora",
-   "gmD": "Velmora, আমার বানানো 3D ড্রাইভিং গেম: হাইপারকার, লাক্সারি লিমো, GT, ইলেকট্রিক সহ ১০টা গাড়ি, ট্যাক্সি আর হাইওয়ে মোড, ক্লাচসহ গিয়ার, নাইট্রো, দিন-রাত আর ১৬টা ব্যাজ।",
+   "gmD": "শূন্য থেকে নিজে বানানো 3D ড্রাইভিং গেম। 3D শোরুমে ১০টা নিজস্ব গাড়ি ঘুরিয়ে দেখো, জগৎ বেছে নাও, তারপর ট্যাক্সি চালাও, হাইওয়েতে ছোটো বা শুধু ঘুরে বেড়াও।",
+   "gmS": "সিলেটের রাস্তায়, দিগন্ত ছাড়িয়ে।",
+   "gmF1": "১০টা গাড়ি",
+   "gmF2": "৩টা জগৎ",
+   "gmF3": "গিয়ার ও ক্লাচ",
+   "gmF4": "ট্যাক্সি মোড",
    "gmB": "খেলা শুরু করো"
   },
   "ar": {
@@ -706,7 +716,12 @@ window.SITE_DEFAULTS={
    "avail": "متاح للعمل",
    "gmK": "جديد · العبها",
    "gmT": "Velmora",
-   "gmD": "لعبة سباق سيارات صغيرة صنعتها.",
+   "gmD": "A 3D driving game I built from scratch. Spin 10 original cars in a 3D showroom, pick a world, then drive Sylhet as a taxi driver, chase the highway or just cruise.",
+   "gmS": "Drive Sylhet, beyond the horizon.",
+   "gmF1": "10 cars",
+   "gmF2": "3 worlds",
+   "gmF3": "Gears & clutch",
+   "gmF4": "Taxi mode",
    "gmB": "ابدأ اللعب"
   }
  },
@@ -1619,6 +1634,25 @@ window.SITE_DEFAULTS={
     "en": "A demo real-estate website to buy, rent and sell property: search filters, featured listings, neighbourhood guides, agents, favourites and side-by-side comparison.",
     "bn": "বাড়ি কেনা, ভাড়া আর বিক্রির একটা ডেমো রিয়েল এস্টেট ওয়েবসাইট: সার্চ ফিল্টার, বাছাই করা প্রপার্টি, এলাকার গাইড, এজেন্ট, পছন্দের তালিকা আর পাশাপাশি তুলনা।",
     "ar": "موقع عقاري تجريبي للشراء والإيجار والبيع: فلاتر بحث وعقارات مميزة وأدلة للأحياء ووكلاء وقائمة مفضلة ومقارنة جنبًا إلى جنب."
+   }
+  },
+  {
+   "cover": "velmora",
+   "img": "velmora-cover.jpg",
+   "href": "/game",
+   "tag": "Web game · 3D",
+   "link": "adnanbinsayeed.site/game",
+   "live": true,
+   "since": "2026-12-02T09:40:00Z",
+   "t": {
+    "en": "Velmora",
+    "bn": "Velmora",
+    "ar": "Velmora"
+   },
+   "d": {
+    "en": "A 3D driving game I built from scratch: a 3D showroom with 10 original cars, three worlds, taxi, highway and free-drive modes, real gears with clutch, nitro and 16 badges.",
+    "bn": "শূন্য থেকে নিজে বানানো 3D ড্রাইভিং গেম: ১০টা নিজস্ব গাড়ির 3D শোরুম, তিনটা জগৎ, ট্যাক্সি, হাইওয়ে আর ফ্রি ড্রাইভ মোড, ক্লাচসহ আসল গিয়ার, নাইট্রো আর ১৬টা ব্যাজ।",
+    "ar": "A 3D driving game I built from scratch: a 3D showroom with 10 original cars, three worlds, taxi, highway and free-drive modes, real gears with clutch, nitro and 16 badges."
    }
   }
  ],
