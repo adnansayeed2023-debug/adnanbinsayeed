@@ -2,14 +2,36 @@
   "cleanUrls": true,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/",
       "has": [
         {
           "type": "host",
           "value": "adnanbinsayeed.vercel.app"
         }
       ],
-      "destination": "https://www.adnanbinsayeed.site/:path*",
+      "destination": "https://www.adnanbinsayeed.site/",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "adnanbinsayeed.vercel.app"
+        }
+      ],
+      "destination": "https://www.adnanbinsayeed.site/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "adnanbinsayeed.vercel.app"
+        }
+      ],
+      "destination": "https://www.adnanbinsayeed.site/:path+",
       "statusCode": 301
     }
   ],
