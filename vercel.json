@@ -3,12 +3,29 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "adnanbinsayeed.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "adnanbinsayeed.vercel.app"
+        }
+      ],
       "destination": "https://www.adnanbinsayeed.site/:path*",
-      "permanent": true
+      "statusCode": 301
     }
   ],
   "headers": [
-    { "source": "/admin", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }, { "key": "Cache-Control", "value": "no-store" }] }
+    {
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
   ]
 }
