@@ -112,6 +112,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
   <p class="tag" style="margin:-6px 0 14px;font-size:13px">Tip: ram drones at full speed in vehicle mode. Cyan cells refill energy, green kits repair, gold chips overclock your blaster.</p>
   <button class="go" id="bPlay">START MISSION</button>
   <button class="ghost" id="bTeam">👥 TEAM PLAY · UP TO 10</button>
+  <button class="ghost" id="bAdm">🔑 ADMIN</button>
   <button class="ghost" id="bIdea">✨ DESIGN YOUR ROBOT FROM AN IDEA</button>
   <a class="ghost" href="/">← Back to portfolio</a>
 </div></div>
@@ -515,8 +516,9 @@ function transform() {
   if (P.mode === 'vehicle') { P.v = Math.hypot(P.vx, P.vz) } else { P.vx = Math.sin(P.h) * P.v; P.vz = Math.cos(P.h) * P.v }
   $('mR').classList.toggle('on', P.mode === 'robot'); $('mV').classList.toggle('on', P.mode === 'vehicle');
 }
+const isAdmin = () => { try { return localStorage.getItem('abs-admin') === '1' } catch (e) { return false } };
 function hurt(d) {
-  if (!P.alive || P.inv > 0 || G.over) return; P.hp -= d; P.inv = .35; A.hurt(); shake(.35);
+  if (!P.alive || P.inv > 0 || G.over || isAdmin()) return; P.hp -= d; P.inv = .35; A.hurt(); shake(.35);
   $('hitfx').style.boxShadow = 'inset 0 0 140px rgba(255,60,90,.55)'; setTimeout(() => $('hitfx').style.boxShadow = 'inset 0 0 0 rgba(255,60,90,0)', 180);
   if (P.hp <= 0) { P.hp = 0; P.alive = false; blast(new THREE.Vector3(P.x, 1, P.z), 5, '#4fe3ff'); A.boom(1.5); player.visible = false;
     if (NET.role === 'solo') setTimeout(() => endGame(false), 1200); else { toast('UNIT DOWN · REBOOTING IN 6'); setTimeout(() => { if (G.over || state === 'menu') return; Object.assign(P, { x: rnd(-6, 6), z: 34, hp: 100, en: 100, alive: true, inv: 2, v: 0, vx: 0, vz: 0 }); player.visible = true; toast('BACK ONLINE') }, 6000) } }
@@ -524,6 +526,7 @@ function hurt(d) {
 const ray = new THREE.Raycaster(), groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -1.2);
 function updPlayer(dt) {
   if (!P.alive) return;
+  if (isAdmin()) { P.hp = 100; P.en = 100; P.over = Math.max(P.over || 0, 1) }
   P.inv -= dt; P.fireT -= dt; P.dashT -= dt; P.dashCd -= dt; if (P.over > 0) P.over -= dt; if (P.tfT > 0) P.tfT -= dt;
   $('mO').hidden = !(P.over > 0);
   const ix = (K.right ? 1 : 0) - (K.left ? 1 : 0) + stick.x, iy = (K.up ? 1 : 0) - (K.down ? 1 : 0) - stick.y;
@@ -755,6 +758,13 @@ $('iGo').onclick = () => { const d = parseIdea($('iTxt').value, 'robot', 'en'); 
   $('iOut').innerHTML = 'Built! ' + d.got.filter(([k]) => IL[k]).map(([k, v]) => `<b>${IL[k]}</b>: ${escH(k === 'size' ? (v > 1 ? 'giant' : 'small') : v === true ? 'yes' : v === false ? 'no' : v)}`).join(' · ') };
 $('iReset').onclick = () => { SAVE.robot = null; persist(); applyStyle(RIGP, null); $('iOut').textContent = 'Back to the original look.' };
 $('iDone').onclick = () => { $('idea').hidden = true; $('start').hidden = false; idCam = null };
+function admBtn() { $('bAdm').textContent = isAdmin() ? '🔑 ADMIN MODE ON · TAP TO TURN OFF' : '🔑 ADMIN' }
+admBtn();
+$('bAdm').onclick = async () => {
+  if (isAdmin()) { try { localStorage.removeItem('abs-admin') } catch (e) {} admBtn(); return }
+  const pw = prompt('Admin password'); if (!pw) return;
+  let ok = false; try { ok = (await fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-password': pw }, body: JSON.stringify({ action: 'check' }) })).ok } catch (e) {}
+  if (ok) { try { localStorage.setItem('abs-admin', '1') } catch (e) {} admBtn(); toast('ADMIN MODE ON') } else toast('WRONG PASSWORD') };
 $('bTeam').onclick = () => { $('start').hidden = true; $('team').hidden = false; $('tName').focus() }; $('tBack').onclick = () => { netReset(); $('team').hidden = true; $('start').hidden = false };
 $('tHost').onclick = netHost; $('tJoin').onclick = netJoin; $('tStart').onclick = () => { if (NET.role !== 'host') return; broadcast({ t: 'start' }); $('team').hidden = true; startGame() }; $('bRestart').onclick = () => { if (NET.role === 'client') return; if (NET.role === 'host') broadcast({ t: 'start' }); startGame() }; $('bPause').onclick = () => pause(true);
 $('bQuit').onclick = () => { netReset(); state = 'menu'; $('pause').hidden = true; $('hud').hidden = true; $('touch').hidden = true; $('ret').hidden = true; $('start').hidden = false; core.userData.body.visible = true; core.userData.shield.visible = true };
