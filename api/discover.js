@@ -19,9 +19,10 @@ function blocks(html, base) {
       continue;
     }
     for (const im of m[2].matchAll(/<img\b[^>]*>/gi)) { let src = ent((im[0].match(/\ssrc="([^"]+)"/i) || [])[1]); if (src.startsWith('/')) src = base + src; if (/^https:\/\//.test(src)) out.push({ t: 'img', src, cap: decode((im[0].match(/\salt="([^"]*)"/i) || [])[1]).slice(0, 200) }) }
-    const x = decode(m[2]); const kind = m[1].toLowerCase(); if (x.length < 2 || (kind === 'li' && x.length < 40) || (kind === 'p' && x.length < 25 && !out.some(b => b.t === 'p'))) continue;
+    const x = decode(m[2]); if (/^(To view this video please enable JavaScript|-end-$|Share$)/i.test(x)) continue; const kind = m[1].toLowerCase(); if (x.length < 2 || (kind === 'li' && x.length < 40) || (kind === 'p' && x.length < 25 && !out.some(b => b.t === 'p'))) continue;
     out.push({ t: /^h/i.test(m[1]) ? 'h' : m[1].toLowerCase() === 'blockquote' ? 'q' : m[1].toLowerCase() === 'li' ? 'li' : 'p', x: x.slice(0, 2000) });
     if (out.length > 60) break;
+    if (out[out.length - 1].t === 'h' && /^(Share|Details|Related Terms|Explore More|You may also|Discover More|Keep Exploring|Related Stories)/i.test(out[out.length - 1].x)) { out.pop(); break }
   }
   return out;
 }
@@ -42,13 +43,14 @@ function parse(xml, source, base, lic) {
 export default async function handler(req, res) {
   const origin = req.headers.origin || '';
   if (ORIGINS.includes(origin) || /^http:\/\/localhost(:\d+)?$/.test(origin)) { res.setHeader('Access-Control-Allow-Origin', origin); res.setHeader('Vary', 'Origin') }
+  const STAT = [];
   const got = await Promise.all(FEEDS.map(async ([src, url, base, lic]) => {
-    try { const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 9000); const r = await fetch(url, { signal: ctl.signal, headers: { 'User-Agent': 'Mozilla/5.0 (compatible; AdnanBinSayeedSite/1.0; +https://www.adnanbinsayeed.site)', 'Accept': 'application/rss+xml, application/xml, text/xml, */*' } }); clearTimeout(t); return r.ok ? parse(await r.text(), src, base, lic) : [] } catch (e) { return [] }
+    try { const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 9000); const r = await fetch(url, { signal: ctl.signal, headers: { 'User-Agent': 'Mozilla/5.0 (compatible; AdnanBinSayeedSite/1.0; +https://www.adnanbinsayeed.site)', 'Accept': 'application/rss+xml, application/xml, text/xml, */*' } }); clearTimeout(t); if (!r.ok) { STAT.push(src + ':' + r.status); return [] } const its = parse(await r.text(), src, base, lic); STAT.push(src + ':' + its.length); return its } catch (e) { STAT.push(src + ':err ' + (e.name || '')); return [] }
   }));
   const seen = new Set(), items = got.flat().filter(i => { const k = i.title.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true })
     .sort((a, b) => b.date - a.date);
-  const per = {}; const mixed = items.filter(i => (per[i.source] = (per[i.source] || 0) + 1) <= 7).slice(0, 12);
+  const multi = new Set(items.map(i => i.source)).size > 1, per = {}; const mixed = items.filter(i => !multi || (per[i.source] = (per[i.source] || 0) + 1) <= 7).slice(0, 12);
   for (const i of mixed) i.site = new URL(i.link).hostname.replace(/^www\./, '');
   res.setHeader('Cache-Control', mixed.length ? 's-maxage=21600, stale-while-revalidate=86400' : 's-maxage=300');
-  res.status(200).json({ updated: Date.now(), items: mixed, feeds: got.map(g => g.length) });
+  res.status(200).json({ updated: Date.now(), items: mixed, feeds: STAT });
 }
