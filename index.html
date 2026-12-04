@@ -382,7 +382,7 @@ html[dir=rtl] .serv .card:hover{background:linear-gradient(270deg,rgba(234,172,1
 .dcard .di svg{position:absolute;inset:0;margin:auto;width:56px;height:56px;opacity:.75}
 .dcard .dsrc{position:absolute;left:12px;top:12px;padding:4px 10px;border-radius:999px;background:rgba(8,16,22,.7);color:#fff;font:700 12px Outfit,sans-serif}
 .dcard .db{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
-.dcard time{font-size:13px;color:var(--soft)}
+.dcard time{font-size:13px;color:var(--soft)}.dcard .dcol{font-size:12.5px;font-weight:700;color:var(--coral,#E56B6F)}
 .dcard h3{margin:0;font-size:19px;line-height:1.35}
 .dcard p{margin:0;color:var(--soft);font-size:15px;line-height:1.55}
 .dcard .dgo{margin-top:auto;padding-top:8px;font-weight:700;font-size:14px}
@@ -1087,7 +1087,7 @@ nav .bar{flex-wrap:wrap;border-radius:26px;row-gap:2px}.links,html:not([lang=bn]
 
 <section class="playz" id="play"><div class="wrap">
   <a class="gcard" href="/race">
-    <img class="gpost" src="velmora-poster.jpg?v=3d" srcset="velmora-poster-sm.jpg?v=3d 800w, velmora-poster.jpg?v=3d 1600w" sizes="(max-width:760px) 100vw, 1200px" alt="Velmora: a purple hypercar racing through a neon city at night" loading="lazy" decoding="async">
+    <img class="gpost" src="velmora-poster.jpg?v=3d" srcset="velmora-poster-sm.jpg?v=3d 800w, velmora-poster.jpg?v=3d 1600w" sizes="(max-width:760px) 100vw, 1200px" alt="Velmora Racing: a purple hypercar on a 3D highway at sunset" loading="lazy" decoding="async">
     <div class="gtxt">
       <span class="gk" data-k="gmK">নতুন · খেলে দেখো</span>
       <h2 data-k="gmT">Velmora</h2>
@@ -1317,13 +1317,13 @@ nav .bar{flex-wrap:wrap;border-radius:26px;row-gap:2px}.links,html:not([lang=bn]
     if(!DISC){g.innerHTML='<div class="dcard sk"></div>'.repeat(3);return}
     if(!DISC.items.length){g.innerHTML=`<p class="kicker">${t.dNone}</p>`;$('dUpd').textContent='';return}
     $('dUpd').textContent=t.dUpd.replace('%',dAgo(DISC.updated));
-    g.innerHTML=DISC.items.slice(0,dShow).map((x,i)=>`<button type="button" class="dcard" data-i="${i}"><div class="di">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${x.img?'':dIcon}<span class="dsrc">${esc(x.source)}</span></div><div class="db">${x.date?`<time datetime="${new Date(x.date).toISOString()}">${dAgo(x.date)}</time>`:''}<h3 lang="en">${esc(x.title)}</h3>${x.sum?`<p lang="en">${esc(x.sum)}</p>`:''}<span class="dgo">${t.dRead} →</span></div></button>`).join('');
+    g.innerHTML=DISC.items.slice(0,dShow).map((x,i)=>`<button type="button" class="dcard" data-i="${i}"><div class="di">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${x.img?'':dIcon}<span class="dsrc">${esc(x.source)}</span></div><div class="db"><span class="dcol">${t.dCol.replace('%',esc(x.source)+(x.site?' · '+esc(x.site):''))}</span>${x.date?`<time datetime="${new Date(x.date).toISOString()}">${dAgo(x.date)}</time>`:''}<h3 lang="en">${esc(x.title)}</h3>${x.sum?`<p lang="en">${esc(x.sum)}</p>`:''}<span class="dgo">${t.dRead} →</span></div></button>`).join('');
     $('dMore').hidden=DISC.items.length<=dShow};
   window.__rd=()=>{if(DISC)renderDisc()};
   let rdLast=null;
   const openRead=(i,push=true)=>{const x=DISC&&DISC.items[i];if(!x)return;const t=T[lang];rdLast=document.activeElement;
     const body=(x.body||[]).filter((b,k)=>!(k==0&&b.t=='img'&&b.src==x.img)).map(b=>b.t=='img'?`<figure><img src="${esc(b.src)}" alt="${esc(b.cap)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()">${b.cap?`<figcaption>${esc(b.cap)}</figcaption>`:''}</figure>`:b.t=='h'?`<h3>${esc(b.x)}</h3>`:b.t=='q'?`<blockquote>${esc(b.x)}</blockquote>`:b.t=='li'?`<p>• ${esc(b.x)}</p>`:`<p>${esc(b.x)}</p>`).join('');
-    $('rdA').innerHTML=`${x.img?`<div class="rhero"><img src="${esc(x.img)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>`:'<div style="height:40px"></div>'}<div class="rin"><div class="rmeta">${esc(x.source)}${x.date?' · '+new Date(x.date).toLocaleDateString(lang=='bn'?'bn-BD':lang=='ar'?'ar':'en-GB',{day:'numeric',month:'long',year:'numeric'}):''}</div><h1 id="rdT" lang="en">${esc(x.title)}</h1><div lang="en">${body||`<p>${esc(x.sum)}</p>`}</div><div class="rsrc">${t.dSrc.replace('%',esc(x.source))} · ${esc(x.lic||'')} · <a href="${esc(x.link)}" target="_blank" rel="noopener">${t.dOrig} ↗</a></div></div>`;
+    $('rdA').innerHTML=`${x.img?`<div class="rhero"><img src="${esc(x.img)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>`:'<div style="height:40px"></div>'}<div class="rin"><div class="rmeta">${esc(x.source)}${x.date?' · '+new Date(x.date).toLocaleDateString(lang=='bn'?'bn-BD':lang=='ar'?'ar':'en-GB',{day:'numeric',month:'long',year:'numeric'}):''}</div><h1 id="rdT" lang="en">${esc(x.title)}</h1><div lang="en">${body||`<p>${esc(x.sum)}</p>`}</div><div class="rsrc">${t.dCol.replace('%',esc(x.source)+(x.site?' ('+esc(x.site)+')':''))} · ${esc(x.lic||'')} · <a href="${esc(x.link)}" target="_blank" rel="noopener">${t.dOrig} ↗</a></div></div>`;
     $('rd').hidden=false;document.documentElement.style.overflow='hidden';$('rdBox').scrollTop=0;$('rdx').focus();if(push)try{history.pushState({rd:i},'','#news-'+(i+1))}catch(e){}};
   const closeRead=(back=true)=>{if($('rd').hidden)return;$('rd').hidden=true;document.documentElement.style.overflow='';if(back&&history.state&&history.state.rd!=null)history.back();if(rdLast)rdLast.focus()};
   $('dGrid').addEventListener('click',e=>{const b=e.target.closest('.dcard[data-i]');if(b)openRead(+b.dataset.i)});
