@@ -64,7 +64,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .arw{width:74px;height:74px;border-radius:18px;font-size:30px}
 .pd{width:64px;height:88px}.pd.gas{height:116px;width:64px}.nos{width:64px;height:64px;border-radius:50%;background:rgba(40,90,220,.45);font-size:13px}
 .cockpit .cluster{display:none}
-.gate{position:fixed;z-index:4;right:max(12px,env(safe-area-inset-right));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 132px);width:150px;height:114px;border-radius:18px;padding:4px;touch-action:none;cursor:grab}
+.gate{position:fixed;z-index:4;right:max(12px,env(safe-area-inset-right));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 132px);width:168px;height:126px;border-radius:18px;padding:2px;touch-action:none;cursor:grab;background:rgba(10,12,14,.35)}
 @media (hover:hover) and (pointer:fine){.gate{bottom:24px;right:24px;width:130px;height:100px}}
 @media (hover:none) and (orientation:landscape),(pointer:coarse) and (orientation:landscape){.gate{right:calc(max(12px,env(safe-area-inset-right)) + 232px);bottom:max(12px,env(safe-area-inset-bottom));width:128px;height:98px}}
 .swc{width:min(36vw,148px);height:min(36vw,148px);border-radius:50%;touch-action:none;transition:transform .25s cubic-bezier(.2,.9,.3,1.2);filter:drop-shadow(0 8px 16px rgba(0,0,0,.5))}.swc.drag{transition:none}
@@ -134,6 +134,26 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 @media (hover:hover) and (pointer:fine){#hud .cluster{left:auto;right:24px;transform:none;bottom:20px;width:200px;height:200px;border-radius:50%;padding:0;display:grid;place-content:center;backdrop-filter:none;border:2px solid rgba(255,215,106,.35);background:radial-gradient(circle,rgba(6,20,26,.82) 58%,transparent 59%),conic-gradient(from 225deg,var(--cy) 0 calc(var(--rp,0)*270deg),rgba(255,255,255,.1) 0 270deg,transparent 0)}
  #hud .cluster .rpmbar{display:none}#hud .cluster .sp{flex-direction:column;gap:2px;margin:0}#hud .cluster .sp b{font-size:50px}#hud .cluster .sp .gr{border:0;padding:0;font-size:20px;color:#ffd76a}#hud .cluster .bars{width:110px;margin:6px auto 0}
  .gate{right:auto!important;left:24px}}
+
+@media (max-width:640px) and (orientation:portrait){body:has(#gate:not([hidden])) #hud .cluster{left:10px;transform:none;width:calc(100vw - 200px)}}
+/* compact phone HUD: one info line, tools behind one button */
+.strip,#bMore{display:none}
+@media (hover:none),(pointer:coarse){
+ .strip{pointer-events:auto;display:flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:12px;font:800 13px var(--fm);color:#fff;white-space:nowrap;max-width:calc(100vw - 150px);overflow:hidden;cursor:pointer}
+ .strip::after{content:"▾";opacity:.65;font-size:11px}
+ body.hudmore .strip::after{content:"▴"}
+ .strip .sp1{color:#ffd76a}
+ body:not(.hudmore) #hud .stat,body:not(.hudmore) #hud #obj,body:not(.hudmore) #hud #board,#hud .posb{display:none!important}
+ body.hudmore #hud .posb{top:calc(56px + env(safe-area-inset-top));left:auto;right:max(12px,env(safe-area-inset-right));transform:none}
+ body.hudmore #hud .posb b{font-size:38px}
+ #hud .tr .col{flex-direction:row;gap:6px}
+ #hud .tr .col .ib{display:none;min-width:38px;height:36px;font-size:14px;padding:0 8px}
+ #hud .tr .col #bPause,#hud .tr .col #bTrans,#hud .tr .col #bMore{display:inline-grid}
+ #bMore.on{background:rgba(234,172,139,.45)}
+ body.toolsopen #hud .tr .col{position:fixed;top:calc(54px + env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 20px);z-index:6}
+ body.toolsopen #hud .tr .col .ib{display:inline-grid}
+ #hud .tr{flex-direction:row-reverse}
+}
 </style>
 </head>
 <body>
@@ -141,13 +161,13 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 <div class="loading" id="loading">Velmora 3D …</div>
 
 <div class="hud" id="hud" hidden>
-  <div class="tl">
+  <div class="tl"><button class="strip glass" id="strip" aria-label="Race info"></button>
     <div class="stat glass"><div><small data-t="score"></small><b id="hScore">0</b></div><div><small data-t="dist"></small><b id="hDist">0.00<i>km</i></b></div><div><small data-t="best"></small><b id="hBest">0</b></div><div><small data-t="coinsS"></small><b id="hCoins" style="color:#ffd76a">0</b></div></div>
     <div class="objective glass" id="obj"><span id="objT"></span><i id="objF"></i></div>
     <ol class="board glass" id="board" hidden></ol>
   </div>
   <div class="tr"><canvas class="map glass" id="map" width="224" height="224"></canvas>
-    <div class="col"><button class="ib glass" id="bPause" aria-label="Pause">⏸</button><button class="ib glass" id="bCam" aria-label="Camera">🎥</button><button class="ib glass" id="bLight" aria-label="Lights">💡</button><button class="ib glass" id="bSnd" aria-label="Sound">🔊</button><button class="ib glass" id="bMus" aria-label="Music">🎵</button><button class="ib glass" id="bFs" aria-label="Full screen">⛶</button><button class="ib glass" id="bTrans" aria-label="Gearbox">A</button></div></div>
+    <div class="col"><button class="ib glass" id="bPause" aria-label="Pause">⏸</button><button class="ib glass" id="bMore" aria-label="More buttons">⋯</button><button class="ib glass" id="bCam" aria-label="Camera">🎥</button><button class="ib glass" id="bLight" aria-label="Lights">💡</button><button class="ib glass" id="bSnd" aria-label="Sound">🔊</button><button class="ib glass" id="bMus" aria-label="Music">🎵</button><button class="ib glass" id="bFs" aria-label="Full screen">⛶</button><button class="ib glass" id="bTrans" aria-label="Gearbox">A</button></div></div>
   <div class="cluster glass"><div class="rpmbar" id="rpm"></div><div class="sp"><div><b id="hSpd">0</b><small>KM/H</small></div><div class="gr" id="hGear">1</div></div>
     <div class="bars"><span>NOS</span><i id="hNos" style="--c:linear-gradient(90deg,#4f8bff,#8ff1ff)"></i><span>HP</span><i id="hHp"></i></div></div>
   <div class="posb" id="posb" hidden></div><div class="pop" id="pop"></div><div class="big" id="big"></div><div class="msg glass" id="msg"></div>
@@ -156,7 +176,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
   <div class="swc" id="swc" role="slider" aria-label="Steering wheel"><svg viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true"><defs><radialGradient id="swg" cx="40%" cy="35%"><stop offset="0" stop-color="#3a3532"/><stop offset="1" stop-color="#0e0c0b"/></radialGradient></defs><circle cx="60" cy="60" r="52" fill="none" stroke="#141110" stroke-width="13"/><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(234,172,139,.55)" stroke-width="2" stroke-dasharray="4 4"/><rect x="57" y="2" width="6" height="14" rx="2" fill="#EAAC8B"/><path d="M14 64 L46 60 M106 64 L74 60 M60 74 L60 106" stroke="#1d1a18" stroke-width="12" stroke-linecap="round"/><circle cx="60" cy="62" r="17" fill="url(#swg)"/><path d="M53 56 L60 68 L67 56" fill="none" stroke="#EAAC8B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <button class="pb arw glass" id="kL" aria-label="Steer left">‹</button><button class="pb arw glass" id="kR" aria-label="Steer right">›</button>
 </div>
-<div class="gate glass" id="gate" hidden><svg viewBox="0 0 160 120" width="100%" height="100%"><path d="M20 22V98M60 22V98M100 22V98M140 22V98M20 60H140" stroke="rgba(255,255,255,.35)" stroke-width="7" stroke-linecap="round" fill="none"/><g font-family="Outfit,sans-serif" font-weight="800" font-size="15" fill="#F4EDE6" text-anchor="middle"><text x="20" y="15">R</text><text x="60" y="15">1</text><text x="100" y="15">3</text><text x="140" y="15">5</text><text x="60" y="116">2</text><text x="100" y="116">4</text><text x="140" y="116">6</text><text x="80" y="55" font-size="11" fill="#AEBFBE">N</text></g><circle id="gknob" cx="80" cy="60" r="13" fill="#EAAC8B" stroke="#2a1416" stroke-width="3"/></svg></div>
+<div class="gate glass" id="gate" hidden><svg viewBox="0 0 160 120" width="100%" height="100%"><defs><linearGradient id="gplate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5056"/><stop offset=".5" stop-color="#2a2f34"/><stop offset="1" stop-color="#1a1d20"/></linearGradient><radialGradient id="gball" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#5b5552"/><stop offset=".55" stop-color="#1c1917"/><stop offset="1" stop-color="#050404"/></radialGradient></defs><rect x="4" y="4" width="152" height="112" rx="14" fill="url(#gplate)" stroke="rgba(255,255,255,.12)"/><path d="M20 22V60M60 22V98M100 22V98M140 22V98M20 60H140" stroke="#07090b" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M20 22V60M60 22V98M100 22V98M140 22V98M20 60H140" stroke="rgba(255,255,255,.07)" stroke-width="2" fill="none" transform="translate(0 4)"/><line id="gstick" x1="80" y1="60" x2="80" y2="60" stroke="#0d0d0d" stroke-width="7" stroke-linecap="round"/><g font-family="Outfit,sans-serif" font-weight="800" font-size="15" fill="#F4EDE6" text-anchor="middle"><text x="20" y="15">R</text><text x="60" y="15">1</text><text x="100" y="15">3</text><text x="140" y="15">5</text><text x="60" y="116">2</text><text x="100" y="116">4</text><text x="140" y="116">6</text><text x="80" y="55" font-size="11" fill="#AEBFBE">N</text></g><circle cx="80" cy="60" r="11" fill="rgba(0,0,0,.5)" id="gboot"/><circle id="gknob" cx="80" cy="60" r="14" fill="url(#gball)" stroke="#EAAC8B" stroke-width="2.5"/></svg></div>
 <div class="ctl r" id="ctlR" hidden><div style="display:flex;flex-direction:column;gap:8px;align-items:center"><button class="pb nos glass" id="kN">NOS</button><button class="pb glass" id="kH" style="width:56px;height:44px;border-radius:12px">HB</button></div><button class="pb pd glass" id="kB" data-t="brakeB"></button><button class="pb pd gas glass" id="kG" data-t="gasB"></button></div>
 
 <div class="screen menu" id="menu" hidden>
@@ -174,6 +194,13 @@ button{font-family:inherit;cursor:pointer;color:inherit}
     <div class="gcard glass" id="gcard"></div></div>
 </div>
 
+<div class="modal" id="mIdea" hidden><div class="mbox glass"><h2 data-t="ideaT"></h2><p class="help" data-t="ideaHelp"></p>
+  <textarea id="iTxt" rows="3" maxlength="400" style="width:100%;border-radius:14px;border:1px solid rgba(228,208,172,.3);background:rgba(255,255,255,.06);color:var(--ink);font:600 16px var(--fm);padding:12px;resize:vertical"></textarea>
+  <div id="iEx" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px"></div>
+  <button class="go" id="iGo" data-t="ideaGo"></button>
+  <div id="iOut" class="help" style="min-height:24px;margin-top:10px"></div>
+  <div style="display:flex;gap:8px;margin-top:6px"><button class="ghost" id="iReset" data-t="ideaReset" style="flex:1"></button><button class="ghost" id="iClose" style="flex:1">✓ OK</button></div>
+</div></div>
 <div class="modal" id="mNet" hidden><div class="mbox glass"><h2 data-t="friendT"></h2><p class="help" data-t="friendHelp"></p>
   <button class="go" id="nHost" data-t="nHost"></button>
   <div style="display:flex;gap:8px;margin-top:10px"><input id="nCode" inputmode="numeric" maxlength="5" placeholder="12345" aria-label="Code" style="flex:1;min-height:52px;border-radius:14px;border:1px solid rgba(228,208,172,.3);background:rgba(255,255,255,.06);color:var(--ink);font:800 22px Outfit;letter-spacing:.2em;text-align:center"><button class="go" id="nJoin" data-t="nJoin" style="width:auto;margin:0"></button></div>
@@ -191,6 +218,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 import * as THREE from './vendor/three.module.min.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
 import { buildCar } from './showroom.js';
+import { parseIdea } from './idea.js';
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
 
@@ -198,7 +226,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,rnd=(a,b)
 const SKEY='abs-velmora3d';
 const SAVE=Object.assign({coins:300,lvl:1,up:{},owned:['taxi','sedan'],best:{},ach:[],stats:{nm:0,nitro:0,coinsTotal:0,runs:0,km:0,modes:[]},car:'sedan',paint:0,glow:0,mode:'career',diff:'normal',time:'day',weather:'clear',
   set:{sound:true,music:true,quality:'auto',steer:'wheel',cam:0,lang:null}},(()=>{try{return JSON.parse(localStorage.getItem(SKEY)||'{}')}catch(e){return{}}})());
-SAVE.set=Object.assign({sound:true,music:true,quality:'auto',steer:'wheel',cam:0,lang:null,trans:'auto'},SAVE.set||{});SAVE.stats=Object.assign({nm:0,nitro:0,coinsTotal:0,runs:0,km:0,modes:[]},SAVE.stats||{});
+SAVE.set=Object.assign({sound:true,music:true,quality:'auto',steer:'wheel',cam:0,lang:null,trans:'auto',sens:'normal'},SAVE.set||{});SAVE.stats=Object.assign({nm:0,nitro:0,coinsTotal:0,runs:0,km:0,modes:[]},SAVE.stats||{});
 const persist=()=>{try{localStorage.setItem(SKEY,JSON.stringify(SAVE))}catch(e){}};
 
 /* ============ language ============ */
@@ -210,7 +238,7 @@ const TX={bn:{score:'স্কোর',dist:'দূরত্ব',best:'সের�
  nearMiss:'কাছ ঘেঁষে!',taxiIn:'যাত্রী উঠেছে! 🚕',taxiPaid:'ভাড়া পেলে!',taxiStop:'যাত্রীর জন্য থামো',taxiMissed:'জায়গাটা পেরিয়ে গেছ, সামনে নতুন জায়গা',objTaxiPick:(m,f,t)=>`যাত্রী তোলো · ${m} মি সামনে · ভাড়া ${f} · ⏱ ${t}s`,objTaxiDrop:(m,t)=>`যাত্রী নামাও · ${m} মি · বোনাস ⏱ ${t}s`,parked:'দারুণ পার্কিং! 🅿️',parkCone:n=>`কোনে লেগেছে (${n}/৩)`,parkFail:'৩টা কোনে লেগেছে!',objPark:(l,m,t,h)=>`পার্কিং লেভেল ${l} · ${m} মি · ⏱ ${t}s · কোন ${h}/৩`,objFriend:d=>`বন্ধুর সাথে রেস · ফিনিশ ${d} কিমি`,friendT:'বন্ধুর সাথে খেলো',friendHelp:'একজন “রুম বানাও” চেপে ৫ সংখ্যার কোডটা বন্ধুকে পাঠাও। বন্ধু কোডটা লিখে “জয়েন” চাপবে। দুজন যুক্ত হলে রুম যে বানিয়েছে সে “রেস শুরু” চাপবে।',nHost:'রুম বানাও',nJoin:'জয়েন',nStart:'রেস শুরু ▶',netIdle:'রুম বানাও অথবা বন্ধুর কোড দিয়ে জয়েন করো',netMaking:'রুম তৈরি হচ্ছে…',netCode:c=>`তোমার কোড: ${c} · বন্ধুকে পাঠাও`,netJoining:'যুক্ত হচ্ছে…',netOk:'বন্ধু যুক্ত হয়েছে! ✅',netWait:'যুক্ত হয়েছ, বন্ধু রেস শুরু করার অপেক্ষা…',netLost:'বন্ধুর সাথে সংযোগ কেটে গেছে',netErr:'সংযোগে সমস্যা, আবার চেষ্টা করো',netNoRoom:'এই কোডের কোনো রুম পাওয়া যায়নি',netBad:'৫ সংখ্যার কোড লেখো',netNo:'ইন্টারনেট সংযোগ লাগবে',sTrans:'গিয়ারবক্স',tAuto:'অটো',tMan:'ম্যানুয়াল (H গিয়ার)',manualOn:'ম্যানুয়াল গিয়ার চালু',autoOn:'অটো গিয়ার চালু',stopFirst:'রিভার্সের আগে গাড়ি থামাও',jump:'জাম্প!',boost:'বুস্ট!',place:'পজিশন',nextRace:'পরের লেভেল ▶',top3:'পরের লেভেলে যেতে প্রথম ৩-এ থাকো',bossNeed:'বস রেসে প্রথম হতে হবে',lvlUp:n=>`লেভেল ${n} আনলক!`,placeT:p=>['১ম হয়েছ! 🏆','২য় হয়েছ! 🥈','৩য় হয়েছ! 🥉','৪র্থ হয়েছ','৫ম হয়েছ','৬ষ্ঠ হয়েছ'][p-1],objCareer:(l,d,b)=>`${b?'👑 বস · ':''}লেভেল ${l} · ফিনিশ ${d} কিমি`,upg:'আপগ্রেড',upE:'ইঞ্জিন',upA:'অ্যাক্সেল',upN:'নাইট্রো',maxed:'সর্বোচ্চ',lvlS:'লেভেল',overtake:'ওভারটেক',crash:'ধাক্কা!',nitroGo:'নাইট্রো!',cp:'চেকপয়েন্ট +',go:'চলো!',timeUp:'সময় শেষ!',wrecked:'গাড়ি ভেঙে গেছে!',finished:'শেষ করেছ! 🏁',runEnd:'রেস শেষ',newBest:'নতুন রেকর্ড!',
  objEndless:'যত দূর পারো চালাও · ধাক্কা কম',objTT:(d,t)=>`${d} কিমি বাকি · ⏱ ${t}s`,objTraffic:t=>`⏱ ${t}s · কাছ ঘেঁষে পয়েন্ট`,objSurv:(l,t)=>`লেভেল ${l} · ${t}s টিকে আছ`,objFree:'ফ্রি ড্রাইভ · ইচ্ছেমতো ঘোরো',
  maxSpd:'সর্বোচ্চ গতি',coinsGot:'কয়েন পেলে',pb:'তোমার সেরা',nms:'কাছ ঘেঁষে',timeS:'সময়',
- sSound:'সাউন্ড ইফেক্ট',sMusic:'মিউজিক',sQual:'গ্রাফিক্স',sSteer:'ফোনে স্টিয়ারিং',sCam:'শুরুর ক্যামেরা',sLang:'ভাষা',q:{auto:'অটো',low:'লো (দ্রুত)',high:'হাই (সুন্দর)'},st:{wheel:'স্টিয়ারিং হুইল',buttons:'বাটন ‹ ›',tilt:'ফোন কাত করে'},cams:['পেছনের ক্যামেরা','ড্রাইভারের সিট','বনেট ক্যামেরা','দূরের ক্যামেরা'],on:'চালু',off:'বন্ধ',
+ sSound:'সাউন্ড ইফেক্ট',sMusic:'মিউজিক',sQual:'গ্রাফিক্স',sSteer:'ফোনে স্টিয়ারিং',ideaB:'✨ নিজের আইডিয়া দিয়ে গাড়ি বানাও',ideaT:'তোমার আইডিয়ার গাড়ি',ideaHelp:'যেমন গাড়ি চাও লিখে দাও: রং, স্ট্রাইপ, চাকার রং, নিয়ন আলো, ম্যাট বা ক্রোম, উইং, গাড়ির ধরন আর নাম। বাংলা বা ইংরেজি দুটোতেই লেখা যাবে।',ideaPh:'যেমন: হলুদ সুপারকার, কালো স্ট্রাইপ, সোনালি চাকা, নীল নিয়ন, বড় উইং, নাম বজ্র',ideaGo:'বানাও',ideaReset:'আগের ডিজাইনে ফেরো',ideaNone:'কিছু বুঝতে পারিনি। রং বা অংশের নাম লিখে আবার চেষ্টা করো, যেমন “লাল গাড়ি, সাদা স্ট্রাইপ”।',ideaGot:'তৈরি! যা বসিয়েছি:',ideaLock:'এই গাড়িটা এখনো কেনা হয়নি, কিনলে এই ডিজাইনে চালাতে পারবে।',ideaEx:['লাল সুপারকার, সাদা স্ট্রাইপ, কালো চাকা','ম্যাট কালো রেস কার, লাল নিয়ন, বড় উইং','সোনালি লাক্সারি গাড়ি, ক্রোম, নাম রাজা','আকাশি স্পোর্টস কার, কমলা স্ট্রাইপ, সাদা চাকা'],ip:{main:'রং',second:'দ্বিতীয় রং',stripe:'স্ট্রাইপ',rim:'চাকা',glow:'নিয়ন',accent:'এক্সেন্ট',finish:'ফিনিশ',wing:'উইং',type:'ধরন',name:'নাম'},fin:{matte:'ম্যাট',chrome:'ক্রোম',pearl:'মেটালিক'},yes:'আছে',no:'নেই',sSens:'স্টিয়ারিং কত দ্রুত ঘুরবে',sens:{low:'ধীরে',normal:'স্বাভাবিক',high:'দ্রুত'},sCam:'শুরুর ক্যামেরা',sLang:'ভাষা',q:{auto:'অটো',low:'লো (দ্রুত)',high:'হাই (সুন্দর)'},st:{wheel:'স্টিয়ারিং হুইল',buttons:'বাটন ‹ ›',tilt:'ফোন কাত করে'},cams:['পেছনের ক্যামেরা','ড্রাইভারের সিট','বনেট ক্যামেরা','দূরের ক্যামেরা'],on:'চালু',off:'বন্ধ',
  lights:['হেডলাইট বন্ধ','হেডলাইট চালু'],tiltNo:'এই ডিভাইসে টিল্ট পাওয়া যায়নি',offroad:'রাস্তায় ফিরে যাও',
  help:'<b>কম্পিউটারে:</b> ↑/W গ্যাস · ↓/S ব্রেক · ←→ / A D স্টিয়ারিং · <b>Space</b> হ্যান্ডব্রেক/ড্রিফট · <b>Shift</b> নাইট্রো · <b>E/Q</b> গিয়ার ওপরে/নিচে, <b>1-6, R, 0</b> সরাসরি গিয়ার, <b>M</b> অটো/ম্যানুয়াল · C ক্যামেরা · L লাইট · <b>Esc</b> পজ · F ফুল স্ক্রিন<br><b>ফোনে:</b> বাঁয়ে স্টিয়ারিং হুইল বা ‹ › বাটন (সেটিংসে টিল্টও আছে), ডানে গ্যাস, ব্রেক, NOS আর HB।<br><br><b>পয়েন্ট:</b> দ্রুত গতিতে অন্য গাড়ির খুব কাছ দিয়ে বের হলে "কাছ ঘেঁষে" বোনাস, পরপর করলে কম্বো বাড়ে আর নাইট্রো ভরে। রাস্তায় সোনালি কয়েন তোলো।<br><b>কয়েন</b> দিয়ে গ্যারেজে নতুন গাড়ি কেনো। ধাক্কা খেলে HP কমে, শূন্য হলে রেস শেষ।<br><br><b>মোড:</b> ক্যারিয়ার রেস: ৫ জন প্রতিপক্ষের সাথে ফিনিশ লাইন পর্যন্ত রেস। হলুদ র‍্যাম্পে জাম্প দাও, নীল প্যাডে বুস্ট নাও, লাল-সাদা ব্যারিয়ার এড়াও। প্রথম ৩-এ থাকলে পরের লেভেল, প্রতি ৫ লেভেলে বস রেস। এন্ডলেস: যত দূর পারো। টাইম ট্রায়াল: চেকপয়েন্টে বাড়তি সময় নিয়ে লক্ষ্য দূরত্ব শেষ করো। ট্রাফিক চ্যালেঞ্জ: ৯০ সেকেন্ডে সবচেয়ে বেশি পয়েন্ট। সারভাইভাল: প্রতি ২০ সেকেন্ডে ট্রাফিক বাড়ে। ফ্রি ড্রাইভ: কোনো চাপ নেই।'},
 en:{score:'Score',dist:'Distance',best:'Best',coinsS:'Coins',brakeB:'BRAKE',gasB:'GAS',settings:'Settings',howto:'How to play',achs:'Achievements',mode:'Game mode',diff:'Difficulty',time:'Time',weather:'Weather',playNow:'PLAY NOW',backPf:'← Back to portfolio',classic:'Velmora classic',done:'Done',paused:'Paused',resume:'Resume',restart:'Restart',mainMenu:'Main menu',retry:'Retry',
@@ -220,7 +248,7 @@ en:{score:'Score',dist:'Distance',best:'Best',coinsS:'Coins',brakeB:'BRAKE',gasB
  nearMiss:'NEAR MISS!',taxiIn:'Passenger in! 🚕',taxiPaid:'Fare paid!',taxiStop:'Stop for the passenger',taxiMissed:'You passed the spot, new one ahead',objTaxiPick:(m,f,t)=>`Pick up · ${m} m ahead · fares ${f} · ⏱ ${t}s`,objTaxiDrop:(m,t)=>`Drop off · ${m} m · bonus ⏱ ${t}s`,parked:'Perfect parking! 🅿️',parkCone:n=>`Cone hit (${n}/3)`,parkFail:'Hit 3 cones!',objPark:(l,m,t,h)=>`Parking level ${l} · ${m} m · ⏱ ${t}s · cones ${h}/3`,objFriend:d=>`Racing a friend · finish in ${d} km`,friendT:'Play with a friend',friendHelp:'One player taps “Create room” and sends the 5-digit code. The friend types it and taps “Join”. When you are connected, the room creator taps “Start race”.',nHost:'Create room',nJoin:'Join',nStart:'Start race ▶',netIdle:'Create a room or join with your friend’s code',netMaking:'Creating room…',netCode:c=>`Your code: ${c} · send it to your friend`,netJoining:'Connecting…',netOk:'Friend connected! ✅',netWait:'Connected, waiting for your friend to start…',netLost:'Connection to your friend was lost',netErr:'Connection problem, try again',netNoRoom:'No room found with that code',netBad:'Type the 5-digit code',netNo:'An internet connection is needed',sTrans:'Gearbox',tAuto:'Auto',tMan:'Manual (H-pattern)',manualOn:'Manual gears on',autoOn:'Automatic gears on',stopFirst:'Stop before reverse',jump:'JUMP!',boost:'BOOST!',place:'POSITION',nextRace:'Next level ▶',top3:'Finish top 3 to unlock the next level',bossNeed:'Win the boss race to move on',lvlUp:n=>`Level ${n} unlocked!`,placeT:p=>['1st place! 🏆','2nd place! 🥈','3rd place! 🥉','4th place','5th place','6th place'][p-1],objCareer:(l,d,b)=>`${b?'👑 Boss · ':''}Level ${l} · finish in ${d} km`,upg:'Upgrades',upE:'Engine',upA:'Accel',upN:'Nitro',maxed:'Max',lvlS:'Level',overtake:'Overtake',crash:'Crash!',nitroGo:'NITRO!',cp:'Checkpoint +',go:'GO!',timeUp:'Time up!',wrecked:'Car wrecked!',finished:'Finished! 🏁',runEnd:'Run over',newBest:'New best!',
  objEndless:'Drive as far as you can · avoid crashes',objTT:(d,t)=>`${d} km to go · ⏱ ${t}s`,objTraffic:t=>`⏱ ${t}s · near misses score big`,objSurv:(l,t)=>`Level ${l} · survived ${t}s`,objFree:'Free drive · cruise anywhere',
  maxSpd:'Max speed',coinsGot:'Coins earned',pb:'Personal best',nms:'Near misses',timeS:'Time',
- sSound:'Sound effects',sMusic:'Music',sQual:'Graphics',sSteer:'Phone steering',sCam:'Start camera',sLang:'Language',q:{auto:'Auto',low:'Low (fast)',high:'High (pretty)'},st:{wheel:'Steering wheel',buttons:'Buttons ‹ ›',tilt:'Tilt phone'},cams:['Chase camera','Driver seat','Hood camera','Far camera'],on:'On',off:'Off',
+ sSound:'Sound effects',sMusic:'Music',sQual:'Graphics',sSteer:'Phone steering',ideaB:'✨ Build a car from your idea',ideaT:'Your idea car',ideaHelp:'Describe the car you want: colour, stripes, wheel colour, neon, matte or chrome, wing, car type and a name. Bangla or English both work.',ideaPh:'e.g. yellow supercar, black stripes, gold wheels, blue neon, big wing, name Thunder',ideaGo:'Build it',ideaReset:'Back to the old design',ideaNone:'I could not find anything to build. Try colours or parts, like “red car, white stripes”.',ideaGot:'Done! Here is what I set:',ideaLock:'You do not own this car yet. Buy it to drive this design.',ideaEx:['red supercar, white stripes, black wheels','matte black race car, red neon, big wing','gold luxury car, chrome, name King','sky blue sports car, orange stripes, white wheels'],ip:{main:'Paint',second:'Second colour',stripe:'Stripes',rim:'Wheels',glow:'Neon',accent:'Accent',finish:'Finish',wing:'Wing',type:'Type',name:'Name'},fin:{matte:'Matte',chrome:'Chrome',pearl:'Metallic'},yes:'yes',no:'no',sSens:'Steering sensitivity',sens:{low:'Gentle',normal:'Normal',high:'Quick'},sCam:'Start camera',sLang:'Language',q:{auto:'Auto',low:'Low (fast)',high:'High (pretty)'},st:{wheel:'Steering wheel',buttons:'Buttons ‹ ›',tilt:'Tilt phone'},cams:['Chase camera','Driver seat','Hood camera','Far camera'],on:'On',off:'Off',
  lights:['Headlights off','Headlights on'],tiltNo:'Tilt is not available on this device',offroad:'Get back on the road',
  help:'<b>Keyboard:</b> ↑/W gas · ↓/S brake · ←→ / A D steer · <b>Space</b> handbrake/drift · <b>Shift</b> nitro · <b>E/Q</b> gear up/down, <b>1-6, R, 0</b> pick a gear, <b>M</b> auto/manual · C camera · L lights · <b>Esc</b> pause · F full screen<br><b>Phone:</b> steering wheel or ‹ › buttons on the left (tilt in settings), gas, brake, NOS and HB on the right.<br><br><b>Points:</b> pass other cars very closely at speed for a near-miss bonus; chain them for a combo and to fill nitro. Grab the gold coins on the road.<br><b>Coins</b> buy new cars in the garage. Crashes cost HP; at zero the run ends.<br><br><b>Modes:</b> Career Race: race 5 rivals to the finish line. Jump off yellow ramps, hit blue pads for a boost, dodge red-white barriers. Top 3 unlocks the next level; every 5th level is a boss race. Endless: as far as you can. Time Trial: reach the distance, checkpoints add time. Traffic Challenge: most points in 90 s. Survival: traffic grows every 20 s. Free Drive: no pressure.'}};
 let T=TX[L];
@@ -250,6 +278,9 @@ const CARS=[
  ['sports','স্যান্ড ভাইপার','Sand Viper','#E4D0AC',290,11,.82,5,900,'স্পোর্টস কার','Sports car','sport'],
  ['gt','কমেট GT','Comet GT','#B5532F',320,13,.9,7,5000,'গ্র্যান্ড ট্যুরার','Grand tourer','super'],
  ['hyper','ভর্টেক্স V12','Vortex V12','#6A3FD0',350,14.5,.92,8,8000,'হাইপারকার','Hypercar','super'],
+ ['wedge','কেস্ট্রেল V10','Kestrel V10','#F2C230',345,14.2,.9,8,6500,'সুপারকার','Supercar','super'],
+ ['track','স্পেকট্রা LMR','Spectra LMR','#C8102E',380,15,.96,9,10000,'ট্র্যাক হাইপারকার','Track hypercar','super'],
+ ['aero','অরিয়ন HX','Aurion HX','#1F4E8C',420,15.6,.88,9,12000,'হাইপারকার','Hypercar','super'],
  ['limo','রয়্যাল ক্রেস্ট','Royal Crest','#C9CED3',250,8.6,.66,5,3500,'লাক্সারি','Luxury','special'],
  ['police','নাইট প্যাট্রোল','Night Patrol','#1E3A5F',255,9.6,.78,6,1500,'পুলিশ ইন্টারসেপ্টর','Police interceptor','special']];
 const PAINTS=['#F4F1EC','#15191D','#B23A48','#2A6F97','#C8A165','#3E7C59','#FFB000'];
@@ -470,10 +501,12 @@ const interior=new THREE.Group();pitch.add(interior);interior.visible=false;
  const lev=new THREE.Group();lev.position.set(.36,.72,-.06);lev.scale.setScalar(1.3);interior.add(lev);const rod=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,.14,6),new THREE.MeshStandardMaterial({color:'#333',metalness:.6}));rod.position.y=.07;lev.add(rod);
  const knob=new THREE.Mesh(new THREE.SphereGeometry(.022,10,8),new THREE.MeshStandardMaterial({color:'#EAAC8B',metalness:.5,roughness:.3}));knob.position.y=.15;knob.scale.set(1.25,1.05,1.25);knob.material.color.set('#1a1a1c');knob.material.metalness=.3;{const ring=new THREE.Mesh(new THREE.TorusGeometry(.024,.004,8,24),silver);ring.rotation.x=Math.PI/2;ring.position.y=.135;lev.add(ring)}lev.add(knob);P.lever=lev}
 const car=()=>CARS[carIdx(SAVE.car)];
-const paintOf=()=>SAVE.paint==0?car()[3]:PAINTS[SAVE.paint-1];
-function setPlayerCar(){if(P.body){pitch.remove(P.body);P.body.traverse(o=>{if(o.geometry)o.geometry.dispose()})}const c=car();P.body=buildCar(c[0],paintOf(),c[0]=='limo'?'#1E2A44':null);P.paintMats=[];
+const escH=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const styleOf=t=>(SAVE.style||{})[t||car()[0]]||null;
+const paintOf=()=>{const st=styleOf();return st&&st.main?st.main:SAVE.paint==0?car()[3]:PAINTS[SAVE.paint-1]};
+function setPlayerCar(){if(P.body){pitch.remove(P.body);P.body.traverse(o=>{if(o.geometry)o.geometry.dispose()})}const c=car();const st=styleOf()||{};P.body=buildCar(c[0],paintOf(),st.second||(c[0]=='limo'?'#1E2A44':null),{stripe:st.stripe,rim:st.rim,finish:st.finish,wing:st.wing,carbon:st.carbon});P.paintMats=[];
   P.body.traverse(o=>{if(o.isMesh){o.castShadow=QUAL!='low';for(const mm of [].concat(o.material||[]))if(mm.clearcoat==1&&!P.paintMats.includes(mm)){P.paintMats.push(mm);mm.userData.base=mm.color.clone()}}});pitch.add(P.body);
-  const gl=GLOWS[SAVE.glow];glowPlane.visible=!!gl;if(gl)glowPlane.material.color.set(gl);if(P.body)P.body.visible=camMode==0||camMode==3||state=='menu'}
+  const gl=(styleOf()||{}).glow||GLOWS[SAVE.glow];glowPlane.visible=!!gl;if(gl)glowPlane.material.color.set(gl);if(P.body)P.body.visible=camMode==0||camMode==3||state=='menu'}
 function placeAt(i,lat){P.ti=i;P.x=RX[i]-TZ[i]*lat;P.z=RZ[i]+TX_[i]*lat;P.h=Math.atan2(-TZ[i],TX_[i]);P.vh=P.h;P.v=0;P.y=RY[i];P.s=i;P.lat=lat;P.grp.position.set(P.x,P.y,P.z);P.grp.rotation.y=P.h;pitch.rotation.set(0,0,0)}
 
 /* ============ input ============ */
@@ -487,9 +520,9 @@ addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(KMAP[k])K[KMAP[k]]=0
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state=='drive')pauseGame(true)});
 const hold=(id,k)=>{const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){}K[k]=1;el.classList.add('on')});['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,()=>{K[k]=0;el.classList.remove('on')}));el.addEventListener('contextmenu',e=>e.preventDefault())};
 hold('kL','left');hold('kR','right');hold('kG','gas');hold('kB','brake');hold('kN','nitro');hold('kH','hb');
-(function(){const el=$('swc');let a0=0,rot=0,cx=0,cy=0,id=null;const MAX=120;const ang=e=>Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI;
+(function(){const el=$('swc');let a0=0,rot=0,cx=0,cy=0,id=null;const MAX=135;const ang=e=>Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI;
   el.addEventListener('pointerdown',e=>{e.preventDefault();const r=el.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;a0=ang(e)-rot;id=e.pointerId;try{el.setPointerCapture(id)}catch(_){}el.classList.add('drag')});
-  el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;let d=ang(e)-a0;d=((d+540)%360)-180;rot=clamp(d,-MAX,MAX);el.style.transform=`rotate(${rot}deg)`;K.steerA=rot/MAX});
+  el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;let d=ang(e)-a0;d=((d+540)%360)-180;rot=clamp(d,-MAX,MAX);el.style.transform=`rotate(${rot}deg)`;const u=rot/MAX,a=Math.max(0,Math.abs(u)-.03)/.97;K.steerA=Math.sign(u)*Math.pow(a,1.35)});
   const end=e=>{if(e.pointerId!==id)return;id=null;rot=0;el.classList.remove('drag');el.style.transform='rotate(0deg)';K.steerA=null};['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,end))})();
 let tilt=null;function onTilt(e){const land=Math.abs(window.orientation||screen.orientation?.angle||0)==90;let v=land?(e.beta||0)*((screen.orientation?.angle||window.orientation)==90?1:-1):(e.gamma||0);tilt=clamp(v/22,-1,1)}
 async function enableTilt(){try{if(typeof DeviceOrientationEvent!='undefined'&&DeviceOrientationEvent.requestPermission){const r=await DeviceOrientationEvent.requestPermission();if(r!='granted')throw 0}addEventListener('deviceorientation',onTilt);return true}catch(e){say(T.tiltNo);return false}}
@@ -802,8 +835,8 @@ function physics(dt){const c=car(),U=upOf(c[0]),vmax0=c[4]/3.6*(1+.035*U.e),accB
   if(G.weatherRain)a*=.92;P.v+=a*dt;if(hb)P.v-=Math.sign(P.v)*Math.min(Math.abs(P.v),7*dt);if(P.v>vmax)P.v-=(P.v-vmax)*Math.min(1,dt*2);
   const tr=track(P.x,P.z,P.ti);P.ti=tr.i;P.lat=tr.lat;const off=Math.abs(tr.lat)>RW+.6;if(off)P.v-=Math.sign(P.v)*Math.min(Math.abs(P.v),(6+Math.abs(P.v)*.25)*dt);
   const proj=(P.x-RX[P.ti])*TX_[P.ti]+(P.z-RZ[P.ti])*TZ[P.ti];const ns=(P.ti+proj/SEG+NS)%NS;let dS=ns-P.s;if(dS<-NS/2)dS+=NS;if(dS>NS/2)dS-=NS;if(dS>0)G.dist+=dS*SEG;P.s=ns;
-  P.steer+=(st*(1-Math.min(.62,Math.abs(P.v)/95))-P.steer)*Math.min(1,dt*(5+hand*4));const yaw=P.v/2.7*Math.tan(P.steer*(.42+hand*.18))*(hb?1.4:1);P.h-=yaw*dt;
-  const grip=(hb&&Math.abs(P.v)>8?1.2:(Math.abs(P.v)>45&&Math.abs(st)>.5?4+hand*3:9+hand*6))*(G.weatherRain?.7:1);let dh=P.h-P.vh;dh=Math.atan2(Math.sin(dh),Math.cos(dh));P.vh+=dh*Math.min(1,grip*dt);P.drift=Math.abs(dh);
+  const sens={low:.75,normal:1,high:1.25}[SAVE.set.sens]||1,stT=clamp(st*sens,-1,1)*(1-Math.min(.6,Math.pow(Math.abs(P.v)/88,1.2)*.6));P.steer+=(stT-P.steer)*Math.min(1,dt*(Math.abs(stT)<.02?9:Math.sign(stT)!=Math.sign(P.steer)?8:4.5+hand*4));const yaw=P.v/2.7*Math.tan(P.steer*(.42+hand*.18))*(hb?1.4:1);P.h-=yaw*dt;
+  let dh=P.h-P.vh;dh=Math.atan2(Math.sin(dh),Math.cos(dh));const counter=Math.abs(dh)>.08&&Math.sign(-P.steer)==Math.sign(dh)?1.8:1;const grip=(hb&&Math.abs(P.v)>8?1.2:(Math.abs(P.v)>45&&Math.abs(st)>.5?4+hand*3:9+hand*6))*(G.weatherRain?.7:1)*(hb?1:counter);P.vh+=dh*Math.min(1,grip*dt);P.drift=Math.abs(dh);
   if(P.drift>.16&&Math.abs(P.v)>10){if(Math.random()<.6)puff(P.x-Math.cos(P.h)*2,P.y+.3,P.z+Math.sin(P.h)*2)}
   P.x+=Math.cos(P.vh)*P.v*dt;P.z-=Math.sin(P.vh)*P.v*dt;
   const t2=track(P.x,P.z,P.ti),lim=RAIL-1.1;if(Math.abs(t2.lat)>lim){const i=t2.i,s=Math.sign(t2.lat);P.x=RX[i]-TZ[i]*s*lim;P.z=RZ[i]+TX_[i]*s*lim;if(Math.abs(P.v)>14&&G.crashCD<=0){G.crashCD=.6;const d=clamp(Math.abs(P.v)*.25,3,14)*G.diff.dmg*(soft()?.3:1);P.hp-=d;A.crash(.3);shake=.3;sparks(P.x,P.y+.5,P.z,8);say(T.crash+' −'+num(Math.round(d))+' HP',.8);if(P.hp<=0){P.hp=soft()?100:0;if(!soft())endRun('wreck')}}P.v*=.9;const rh=Math.atan2(-TZ[i],TX_[i]);let d=rh-P.h;d=Math.atan2(Math.sin(d),Math.cos(d));P.h+=d*.3;P.vh=P.h}
@@ -839,6 +872,13 @@ function toggleCam(){camMode=(camMode+1)%4;document.body.classList.toggle('cockp
 function toggleLights(){P.lights=!P.lights;$('bLight').classList.toggle('on',P.lights);say(T.lights[P.lights?1:0])}
 function toggleFs(){try{if(!document.fullscreenElement){(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen).call(document.documentElement).then?.(()=>{try{screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}})}else(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}
 document.addEventListener('fullscreenchange',()=>$('bFs').classList.toggle('on',!!document.fullscreenElement));
+$('strip').onclick=()=>{document.body.classList.toggle('hudmore')};
+$('bMore').onclick=()=>{const o=document.body.classList.toggle('toolsopen');$('bMore').classList.toggle('on',o)};
+document.querySelectorAll('#hud .tr .col .ib').forEach(b=>{if(b.id!='bMore')b.addEventListener('click',()=>{document.body.classList.remove('toolsopen');$('bMore').classList.remove('on')})});
+function updStrip(){if(!touch)return;const pl=(G.mode=='career'?`<span class="sp1">${num(CR.place)}/${num(6)}</span>`:G.mode=='friend'?`<span class="sp1">${num(CR.place)}/${num(2)}</span>`:'');
+  const lap=G.mode=='career'?`<span>${L=='bn'?'ল্যাপ':'LAP'} ${num(Math.min(CR.laps,G.lapNo||1))}/${num(CR.laps)}</span>`:'';
+  const left=(G.mode=='career'||G.mode=='friend')?Math.max(0,(CR.D-G.dist)/1000):G.dist/1000;
+  $('strip').innerHTML=[pl,lap,`<span>⏱ ${num(fmtT(G.time))}</span>`,`<span>${num(left.toFixed(2))} ${L=='bn'?'কিমি':'km'}</span>`].filter(Boolean).join('<i style="opacity:.4">·</i>')}
 $('bCam').onclick=toggleCam;$('bLight').onclick=toggleLights;$('bFs').onclick=toggleFs;$('bPause').onclick=()=>pauseGame(true);
 const syncSndBtns=()=>{$('bSnd').textContent=SAVE.set.sound?'🔊':'🔇';$('bMus').classList.toggle('on',SAVE.set.music);$('bMus').style.opacity=SAVE.set.music?1:.5};syncSndBtns();
 $('bSnd').onclick=()=>{SAVE.set.sound=!SAVE.set.sound;persist();syncSndBtns();A.applyMute()};$('bMus').onclick=()=>{SAVE.set.music=!SAVE.set.music;persist();syncSndBtns();A.init();A.applyMute()};
@@ -846,14 +886,24 @@ $('pResume').onclick=()=>pauseGame(false);$('pRestart').onclick=()=>startRun();$
 
 /* ============ H-gate shifter ============ */
 const GXY={R:[20,22],1:[60,22],2:[60,98],3:[100,22],4:[100,98],5:[140,22],6:[140,98],N:[80,60]};
-function syncGate(){const p=GXY[P.gear]||GXY.N;$('gknob').setAttribute('cx',p[0]);$('gknob').setAttribute('cy',p[1])}
+let syncGate=function(){};
 function syncTrans(){$('bTrans').textContent=SAVE.set.trans=='manual'?'M':'A';$('bTrans').classList.toggle('on',SAVE.set.trans=='manual');$('gate').hidden=state!='drive'||SAVE.set.trans!='manual';if(SAVE.set.trans=='manual'&&typeof P.gear!='number'&&P.gear!='R')P.gear=P.gear||1;syncGate()}
 $('bTrans').onclick=()=>{SAVE.set.trans=SAVE.set.trans=='manual'?'auto':'manual';persist();syncTrans();say(SAVE.set.trans=='manual'?T.manualOn:T.autoOn)};
-(function(){const el=$('gate');let id=null;const pt=e=>{const r=el.getBoundingClientRect();return[(e.clientX-r.left)/r.width*160,(e.clientY-r.top)/r.height*120]};
-  const near=([x,y])=>{let b='N',bd=1e9;for(const k in GXY){const d=Math.hypot(GXY[k][0]-x,GXY[k][1]-y);if(d<bd){bd=d;b=k}}return b=='N'||b=='R'?b:+b};
-  el.addEventListener('pointerdown',e=>{e.preventDefault();id=e.pointerId;try{el.setPointerCapture(id)}catch(_){}});
-  el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const [x,y]=pt(e);$('gknob').setAttribute('cx',clamp(x,14,146));$('gknob').setAttribute('cy',clamp(y,16,104))});
-  const up=e=>{if(e.pointerId!==id)return;id=null;shiftTo(near(pt(e)));syncGate()};['pointerup','pointercancel'].forEach(t=>el.addEventListener(t,up))})();
+(function(){const el=$('gate');let id=null,kx=80,ky=60;const COLS=[20,60,100,140];
+  const pt=e=>{const r=el.getBoundingClientRect();return[(e.clientX-r.left)/r.width*160,(e.clientY-r.top)/r.height*120]};
+  const draw=()=>{$('gknob').setAttribute('cx',kx);$('gknob').setAttribute('cy',ky);$('gstick').setAttribute('x2',kx);$('gstick').setAttribute('y2',ky)};
+  const slot=()=>{for(const k in GXY){if(k=='N')continue;if(Math.abs(GXY[k][0]-kx)<2&&Math.abs(GXY[k][1]-ky)<9)return k=='R'?'R':+k}return null};
+  // move the knob toward (tx,ty) but only along the gate's grooves
+  const move=(tx,ty)=>{for(let n=0;n<4;n++){if(Math.abs(ky-60)<.5){ky=60;const c=COLS.reduce((a,b)=>Math.abs(b-kx)<Math.abs(a-kx)?b:a);
+        if(Math.abs(tx-c)<16&&Math.abs(ty-60)>9&&Math.abs(kx-c)<16&&!(c==20&&ty>60)){kx=c}else{kx=clamp(tx,20,140);break}}
+      const lo=22,hi=kx==20?60:98;ky=clamp(ty,lo,hi);if(Math.abs(ky-60)<7&&Math.abs(tx-kx)>10){ky=60;continue}break}
+    draw();const g=slot();if(g!==null&&g!==P.gear){shiftTo(g);if(P.gear===g&&navigator.vibrate)try{navigator.vibrate(18)}catch(_){}}};
+  window.__gate={move,set:(x,y)=>{kx=x;ky=y;draw()}};
+  el.addEventListener('pointerdown',e=>{e.preventDefault();id=e.pointerId;try{el.setPointerCapture(id)}catch(_){}el.classList.add('drag')});
+  el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const [x,y]=pt(e);move(x,y)});
+  const up=e=>{if(e.pointerId!==id)return;id=null;el.classList.remove('drag');const g=slot();if(g===null){if(Math.abs(ky-60)<20||kx%40!=20){ky=60;if(P.gear!=='N'&&typeof P.gear=='number'){P.gear='N';A.shift()}}else{const k=ky<60?22:(kx==20?60:98);ky=k;const g2=slot();if(g2!==null)shiftTo(g2)}}draw()};
+  ['pointerup','pointercancel'].forEach(t=>el.addEventListener(t,up));
+  syncGate=function(){if(id!==null)return;const p=GXY[P.gear]||GXY.N;kx=p[0];ky=p[1];draw()}})();
 function drawCluster(){const c=P.clusX,W=512,H=200;c.fillStyle='#05080b';c.fillRect(0,0,W,H);const kmh=Math.abs(P.v)*3.6,mx=Math.ceil(car()[4]/40)*40;
   const dial=(cx,cy,r,val,max,ticks,red,label,fmt)=>{c.lineWidth=3;c.strokeStyle='#1d2a33';c.beginPath();c.arc(cx,cy,r,Math.PI*.75,Math.PI*2.25);c.stroke();
     for(let i=0;i<=ticks;i++){const a=Math.PI*.75+i/ticks*Math.PI*1.5,big=true;c.strokeStyle=red&&i/ticks>=red?'#ff4d4d':'#cfe6ff';c.lineWidth=i%2?2:3;c.beginPath();c.moveTo(cx+Math.cos(a)*(r-4),cy+Math.sin(a)*(r-4));c.lineTo(cx+Math.cos(a)*(r-(i%2?12:18)),cy+Math.sin(a)*(r-(i%2?12:18)));c.stroke();
@@ -882,10 +932,11 @@ function buildMenu(){$('mCoins').textContent=num(SAVE.coins);
   $('thumbs').innerHTML=CARS.map((c,i)=>c[11]==cat?`<button class="glass ${SAVE.owned.includes(c[0])?'':'lk'}" data-i="${i}" aria-pressed="${c[0]==SAVE.car}" style="color:${c[3]}" title="${L=='bn'?c[1]:c[2]}">●</button>`:'').join('');
   const c=car(),own=SAVE.owned.includes(c[0]),li=L=='bn';
   const bar=(lbl,v,txt)=>`<span>${lbl}</span><i style="--v:${clamp(v,0,1)*100}%"></i><b>${txt}</b>`;
-  $('gcard').innerHTML=`<div class="cls">${li?c[9]:c[10]} · ${num(carIdx(c[0])+1)}/${num(CARS.length)}</div><h2>${li?c[1]:c[2]}</h2>
+  $('gcard').innerHTML=`<div class="cls">${li?c[9]:c[10]} · ${num(carIdx(c[0])+1)}/${num(CARS.length)}</div><h2>${styleOf()&&styleOf().name?escH(styleOf().name)+' <small style="font-size:13px;opacity:.7">'+(li?c[1]:c[2])+'</small>':(li?c[1]:c[2])}</h2>
    <div class="stbar">${bar(T.top,c[4]/350,num(c[4]))}${bar(T.acc,c[5]/14.5,num(c[5]))}${bar(T.hand,c[6],num(Math.round(c[6]*100)))}${bar(T.nos,c[7]/8,num(c[7])+'s')}</div>
    <div class="sws" style="margin-top:10px"><small>${T.paint}</small>${[c[3],...PAINTS].map((p,k)=>`<button class="sw" data-p="${k}" style="background:${p}" aria-pressed="${SAVE.paint==k}" aria-label="${T.paint} ${k+1}"></button>`).join('')}</div>
    <div class="sws" style="margin-top:6px"><small>${T.glow}</small>${GLOWS.map((g,k)=>`<button class="sw" data-g="${k}" style="background:${g||'transparent'}" aria-pressed="${SAVE.glow==k}" aria-label="${T.glow} ${k}">${g?'':'✕'}</button>`).join('')}</div>
+   <button class="ghost" id="ideaBtn" style="width:100%;margin:10px 0 2px;min-height:44px;font-weight:800">${T.ideaB}</button>
    ${own?`<div class="upg">${[['e',T.upE],['a',T.upA],['n',T.upN]].map(([k,l])=>{const u=upOf(c[0])[k],cost=upCost(c[0],u);return `<span>${l}</span><i>${[0,1,2,3,4].map(q=>`<em class="${q<u?'on':''}"></em>`).join('')}</i>${u>=5?`<b>${T.maxed}</b>`:`<button class="ub" data-u="${k}" ${SAVE.coins<cost?'disabled':''}>⬆ ${num(cost)}</button>`}`}).join('')}</div><div class="lock" style="color:var(--ok);font-weight:700;font-size:13px">✓ ${T.owned}</div>`:`<div class="lock"><span class="coins">${num(c[8])}</span><button class="buy" id="buyBtn" ${SAVE.coins<c[8]?'disabled':''}>${T.buy}</button>${SAVE.coins<c[8]?`<small style="color:var(--soft)">${num(c[8]-SAVE.coins)} ${T.need}</small>`:''}</div>`}`;
   $('play').disabled=!own;const b=$('buyBtn');if(b)b.onclick=()=>{if(SAVE.coins>=c[8]){SAVE.coins-=c[8];SAVE.owned.push(c[0]);checkAch();persist();A.init();A.coin();buildMenu()}}}
 $('modes').addEventListener('click',e=>{const b=e.target.closest('.mc');if(!b)return;SAVE.mode=b.dataset.m;persist();buildMenu()});
@@ -894,15 +945,25 @@ $('times').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('weathers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SAVE.weather=b.dataset.v;persist();buildMenu();setEnv(SAVE.time,SAVE.weather)});
 const pickCar=i=>{SAVE.car=CARS[(i+CARS.length)%CARS.length][0];SAVE.paint=0;persist();buildMenu();setPlayerCar()};
 $('thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickCar(+b.dataset.i)});$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=CARS.findIndex(c=>c[11]==b.dataset.c&&SAVE.owned.includes(c[0])),j=i>=0?i:CARS.findIndex(c=>c[11]==b.dataset.c);pickCar(j)});$('cPrev').onclick=()=>pickCar(carIdx(SAVE.car)-1);$('cNext').onclick=()=>pickCar(carIdx(SAVE.car)+1);
-$('gcard').addEventListener('click',e=>{const ub=e.target.closest('.ub');if(ub){const c=car(),u=upOf(c[0]),k=ub.dataset.u,cost=upCost(c[0],u[k]);if(u[k]<5&&SAVE.coins>=cost){SAVE.coins-=cost;u[k]++;SAVE.up=SAVE.up||{};SAVE.up[c[0]]=u;persist();A.init();A.coin();buildMenu()}return}const b=e.target.closest('.sw');if(!b)return;if(b.dataset.p!=null)SAVE.paint=+b.dataset.p;if(b.dataset.g!=null)SAVE.glow=+b.dataset.g;persist();buildMenu();setPlayerCar()});
+$('gcard').addEventListener('click',e=>{const ub=e.target.closest('.ub');if(ub){const c=car(),u=upOf(c[0]),k=ub.dataset.u,cost=upCost(c[0],u[k]);if(u[k]<5&&SAVE.coins>=cost){SAVE.coins-=cost;u[k]++;SAVE.up=SAVE.up||{};SAVE.up[c[0]]=u;persist();A.init();A.coin();buildMenu()}return}if(e.target.closest('#ideaBtn')){openIdea();return}const b=e.target.closest('.sw');if(!b)return;const st=styleOf();if(b.dataset.p!=null){SAVE.paint=+b.dataset.p;if(st)delete st.main}if(b.dataset.g!=null){SAVE.glow=+b.dataset.g;if(st)delete st.glow}persist();buildMenu();setPlayerCar()});
 $('play').onclick=startRun;
+function openIdea(){$('mIdea').hidden=false;$('iOut').textContent='';$('iEx').innerHTML=T.ideaEx.map(x=>`<button class="ghost" style="min-height:34px;padding:4px 10px;font-size:13px">${x}</button>`).join('');$('iTxt').placeholder=T.ideaPh;setTimeout(()=>$('iTxt').focus(),50)}
+$('iEx').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('iTxt').value=b.textContent;$('iGo').click()}});
+$('iGo').onclick=()=>{const d=parseIdea($('iTxt').value,'car',L);if(!d.ok){$('iOut').textContent=T.ideaNone;return}
+  if(d.type&&CARS.some(c=>c[0]==d.type)&&d.type!=SAVE.car){SAVE.car=d.type;SAVE.paint=0}
+  const t=car()[0];SAVE.style=SAVE.style||{};const st={};for(const k of ['main','second','stripe','rim','glow','accent','finish','wing','carbon','name'])if(d[k]!=null)st[k]=d[k];
+  if(st.accent&&!st.stripe){st.stripe=st.accent}delete st.accent;SAVE.style[t]=st;persist();buildMenu();setPlayerCar();A.init();A.coin();
+  const lab=([k,v])=>`<b>${T.ip[k]||k}</b>: ${k=='finish'?T.fin[v]:k=='wing'?(v?T.yes:T.no):k=='type'?escH(L=='bn'?CARS[carIdx(v)][1]:CARS[carIdx(v)][2]):escH(String(v))}`;
+  $('iOut').innerHTML=T.ideaGot+'<br>'+d.got.filter(([k])=>k!='accent'||!d.stripe).map(lab).join(' · ')+(SAVE.owned.includes(t)?'':'<br><span style="color:#ffd76a">'+T.ideaLock+'</span>')};
+$('iReset').onclick=()=>{if(SAVE.style)delete SAVE.style[car()[0]];persist();buildMenu();setPlayerCar();$('iOut').textContent=''};
+$('iClose').onclick=()=>{$('mIdea').hidden=true};
 function closeModals(){['mSet','mHelp','mAch','mNet'].forEach(i=>$(i).hidden=true)}
 $('nHost').onclick=netHost;$('nJoin').onclick=netJoin;$('nStart').onclick=()=>{NET.D=3000;try{NET.conn&&NET.conn.send({t:'start',D:NET.D})}catch(e){}closeModals();startRun(true)};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModals);
 $('oHelp').onclick=()=>{$('mHelp').hidden=false};
 $('oAch').onclick=()=>{$('achL').innerHTML=ACH.map(a=>`<div class="${SAVE.ach.includes(a[0])?'on':''}"><span>${a[1]}</span><b>${L=='bn'?a[2]:a[3]}</b>${L=='bn'?a[4]:a[5]}</div>`).join('');$('mAch').hidden=false};
 function buildSettings(){const S=SAVE.set,opt=(k,vals,lbl)=>`<span>${lbl}</span><span class="pills">${vals.map(([v,t])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${String(S[k])==String(v)}">${t}</button>`).join('')}</span>`;
-  $('setList').innerHTML=opt('sound',[[true,T.on],[false,T.off]],T.sSound)+opt('music',[[true,T.on],[false,T.off]],T.sMusic)+opt('quality',Object.entries(T.q),T.sQual)+opt('steer',Object.entries(T.st),T.sSteer)+opt('trans',[['auto',T.tAuto],['manual',T.tMan]],T.sTrans)+opt('cam',T.cams.map((c,i)=>[i,c]),T.sCam)+opt('lang',[['bn','বাংলা'],['en','English']],T.sLang)}
+  $('setList').innerHTML=opt('sound',[[true,T.on],[false,T.off]],T.sSound)+opt('music',[[true,T.on],[false,T.off]],T.sMusic)+opt('quality',Object.entries(T.q),T.sQual)+opt('steer',Object.entries(T.st),T.sSteer)+opt('sens',Object.entries(T.sens),T.sSens)+opt('trans',[['auto',T.tAuto],['manual',T.tMan]],T.sTrans)+opt('cam',T.cams.map((c,i)=>[i,c]),T.sCam)+opt('lang',[['bn','বাংলা'],['en','English']],T.sLang)}
 $('oSet').onclick=()=>{buildSettings();$('mSet').hidden=false};
 $('setList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;let v=b.dataset.v;if(v=='true')v=true;else if(v=='false')v=false;else if(k=='cam')v=+v;
   SAVE.set[k]=v;persist();if(k=='sound'||k=='music'){syncSndBtns();A.init();A.applyMute()}if(k=='cam')camMode=v;if(k=='lang'){L=v;try{localStorage.setItem('abs-lang',v)}catch(e){}applyTexts();buildMenu()}if(k=='steer'&&v=='tilt')enableTilt();
@@ -936,7 +997,7 @@ function tick(dt,now){frame++;
     $('hScore').textContent=num(G.score);$('hDist').innerHTML=num((G.dist/1000).toFixed(2))+'<i>km</i>';$('hCoins').textContent=num(G.coins);
     let ot='',ov=0;if(G.mode=='endless')ot=T.objEndless;else if(G.mode=='timetrial'){ot=T.objTT(num(Math.max(0,(G.target-G.dist)/1000).toFixed(2)),num(G.timer.toFixed(1)));ov=G.dist/G.target*100}else if(G.mode=='traffic'){ot=T.objTraffic(num(G.timer.toFixed(1)));ov=(90-G.timer)/90*100}else if(G.mode=='survival'){ot=T.objSurv(num(G.level),num(Math.floor(G.time)));ov=(G.time%20)/20*100}else if(G.mode=='taxi'){const m=Math.max(0,Math.round(dsOf(TAXI.s)));ot=TAXI.stage=='pick'?T.objTaxiPick(num(m),num(TAXI.fares),num(Math.ceil(G.timer))):T.objTaxiDrop(num(m),num(Math.max(0,Math.ceil(TAXI.tleft))));ov=(240-G.timer)/240*100}else if(G.mode=='park'){ot=T.objPark(num(PARK.lvl),num(Math.max(0,Math.round(dsOf(PARK.s)))),num(Math.ceil(G.timer)),num(PARK.hits));ov=PARK.hold/1.2*100}else if(G.mode=='friend'){ot=T.objFriend(num(Math.max(0,(CR.D-G.dist)/1000).toFixed(2)));ov=Math.min(100,G.dist/CR.D*100);$('posb').innerHTML=`<b>${num(CR.place)}</b>/${num(2)}<small>${T.place}</small>`}else if(G.mode=='career'){ot=T.objCareer(num(CR.lvl),num(Math.max(0,(CR.D-G.dist)/1000).toFixed(2)),CR.boss);ov=Math.min(100,G.dist/CR.D*100);const ln=Math.min(CR.laps,Math.floor(G.dist/roadLen)+1);if(ln>G.lapNo){const lt=G.time-G.lapStart;G.lapStart=G.time;G.lapNo=ln;if(!G.bestLap||lt<G.bestLap)G.bestLap=lt;pop((L=='bn'?'ল্যাপ ':'LAP ')+num(ln)+'/'+num(CR.laps),fmtT(lt),'#ffd76a');A.tone(880,.15)}$('posb').innerHTML=`<b>${num(CR.place)}</b>/${num(6)}<small>${T.place}</small><div class="lapi"><span>${L=='bn'?'ল্যাপ':'LAP'} <b>${num(ln)}/${num(CR.laps)}</b></span><span>⏱ ${num(fmtT(G.time))}</span>${G.bestLap?`<span>${L=='bn'?'সেরা':'BEST'} ${num(fmtT(G.bestLap))}</span>`:''}</div>`}else ot=T.objFree;
     $('objT').textContent=ot+(G.combo>1?`  ·  ×${num(G.combo)}`:'');$('objF').style.setProperty('--v',ov+'%');$('objF').style.display=ov?'':'none';
-    if(frame%3==0)drawMap();if(frame%10==0)updBoard();if(camMode==1&&frame%2==0){drawCluster();if(P.navT)P.navT.needsUpdate=true}if(frame%4==0)syncGate()}
+    if(frame%3==0)drawMap();if(frame%10==0){updBoard();updStrip()}if(camMode==1&&frame%2==0){drawCluster();if(P.navT)P.navT.needsUpdate=true}if(frame%4==0)syncGate()}
   else if(state=='menu'||state=='loading'){camera(dt,true);A.engine(900,0,0,0,0,false)}
   if(state=='drive'||state=='pause'||state=='over'){if(state=='drive')camera(dt,false)}
   if(msgT>0){msgT-=dt;if(msgT<=0)$('msg').style.opacity=0}if(popT>0){popT-=dt;if(popT<=0)$('pop').style.opacity=0}

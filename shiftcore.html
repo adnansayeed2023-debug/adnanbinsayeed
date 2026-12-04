@@ -112,9 +112,19 @@ button{font-family:inherit;cursor:pointer;color:inherit}
   <p class="tag" style="margin:-6px 0 14px;font-size:13px">Tip: ram drones at full speed in vehicle mode. Cyan cells refill energy, green kits repair, gold chips overclock your blaster.</p>
   <button class="go" id="bPlay">START MISSION</button>
   <button class="ghost" id="bTeam">👥 TEAM PLAY · UP TO 10</button>
+  <button class="ghost" id="bIdea">✨ DESIGN YOUR ROBOT FROM AN IDEA</button>
   <a class="ghost" href="/">← Back to portfolio</a>
 </div></div>
 
+<div class="screen" id="idea" hidden><div class="card panel" style="background:rgba(10,14,22,.82)">
+  <h2 style="margin:0 0 6px;font:700 24px var(--hd);letter-spacing:.06em">YOUR ROBOT, YOUR IDEA</h2>
+  <p class="tag" style="margin:0 0 10px">Describe it in Bangla or English: body colour, armour colour, eye or visor colour, accent colour, matte or chrome, big or small, horns, wings and a name. Your robot changes as soon as you press Build, and teammates see your design too.</p>
+  <textarea id="iTxt" rows="3" maxlength="400" placeholder="e.g. giant red robot, black armour, gold accent, blue eyes, chrome, horns, name Titan" style="width:100%;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:500 16px var(--bd,system-ui);padding:12px"></textarea>
+  <div id="iEx" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px"></div>
+  <button class="go" id="iGo">BUILD IT</button>
+  <p id="iOut" class="tag" style="min-height:22px;margin:10px 0 0"></p>
+  <div style="display:flex;gap:8px"><button class="ghost" id="iReset">RESET DESIGN</button><button class="ghost" id="iDone">✓ DONE</button></div>
+</div></div>
 <div class="screen" id="team" hidden><div class="card panel">
   <h2 class="logo" style="font-size:36px">TEAM <span>PLAY</span></h2>
   <p class="tag">Up to 10 players fight the same drones and the same core together. One player creates a room and shares the 5-digit code. Fallen units reboot after 6 seconds; the run only fails if the whole team is down at once.</p>
@@ -147,6 +157,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 <script type="module">
 import * as THREE from './vendor/three.module.min.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
+import { parseIdea } from './idea.js';
 const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t, rnd = (a, b) => a + Math.random() * (b - a);
 const touch = matchMedia('(hover:none),(pointer:coarse)').matches;
@@ -307,6 +318,22 @@ function poseRig(rig, u, walk) {
   rig.g.position.y = Math.sin(Math.PI * clamp(u, 0, 1)) * (rig.hop || 0);
 }
 const RIGP = makeRig(); player.add(RIGP.g);
+// player-designed look: swap the rig's shared materials for styled copies
+const ROLE = new Map([[metal, 'main'], [dark, 'second'], [accent, 'accent'], [glowC, 'glow'], [flameM, 'glow']]);
+function applyStyle(rig, st) {
+  st = st || {}; const made = new Map();
+  const styled = m0 => { if (made.has(m0)) return made.get(m0); const role = ROLE.get(m0), col = st[role]; let m = m0;
+    if (col || (role === 'main' && st.finish)) { m = m0.clone(); if (col) { if (role === 'glow') { m.emissive && m.emissive.set(col); m.color.set(m0.isMeshBasicMaterial ? col : '#0a0a0a') } else { m.color.set(col); if (role === 'accent') m.emissive.set(col) } }
+      if (role === 'main' && st.finish === 'matte') Object.assign(m, { metalness: .2, roughness: .75 }); if (role === 'main' && st.finish === 'chrome') Object.assign(m, { metalness: 1, roughness: .06 }); if (role === 'main' && st.finish === 'pearl') Object.assign(m, { metalness: .9, roughness: .18 }) }
+    made.set(m0, m); return m };
+  rig.g.traverse(o => { if (!o.isMesh) return; const m0 = o.userData.m0 || o.material; o.userData.m0 = m0; if (ROLE.has(m0)) o.material = styled(m0) });
+  for (const x of rig.extra || []) x.parent && x.parent.remove(x); rig.extra = [];
+  const acc = styled(accent);
+  if (st.horns) for (const sx of [-1, 1]) { const h = new THREE.Mesh(new THREE.ConeGeometry(.07, .32, 8), acc); h.position.set(sx * .17, .32, .02); h.rotation.z = -sx * .35; rig.parts.head.piv.add(h); rig.extra.push(h) }
+  if (st.wing) for (const sx of [-1, 1]) { const w = new THREE.Mesh(new THREE.BoxGeometry(.06, .7, .5), styled(dark)); w.position.set(sx * .55, .45, -.35); w.rotation.z = -sx * .5; w.castShadow = true; rig.parts.deck.piv.add(w); rig.extra.push(w) }
+  rig.g.scale.setScalar(st.size || 1);
+}
+applyStyle(RIGP, SAVE.robot);
 const RB = { armR: RIGP.parts.armR.piv };
 const vehicle = { userData: { wheels: ['wFL', 'wFR', 'wRL', 'wRR'].map(n => RIGP.parts[n].piv.children[0]), flame: RIGP.parts.flame.piv.children[0] } };
 
@@ -567,7 +594,7 @@ function netReset() { for (const c of NET.conns) try { c.close() } catch (e) {} 
 function myName() { return ($('tName').value.trim() || 'Unit').slice(0, 14) }
 function netHost() {
   if (typeof Peer === 'undefined') { nStat('An internet connection is needed for team play.'); return }
-  netReset(); NET.role = 'host'; NET.me = 'p0'; NET.code = String(Math.floor(10000 + Math.random() * 90000)); NET.players = { p0: { name: myName(), c: 0 } }; lobby();
+  netReset(); NET.role = 'host'; NET.me = 'p0'; NET.code = String(Math.floor(10000 + Math.random() * 90000)); NET.players = { p0: { name: myName(), c: 0, st: SAVE.robot || null } }; lobby();
   const pr = new Peer(NPID(NET.code), NOPT()); NET.peer = pr; nStat('Creating team room…');
   pr.on('open', () => { nStat('Team code: ' + NET.code + ' · share it with up to 9 friends'); $('tStart').hidden = false });
   pr.on('connection', c => {
@@ -595,7 +622,7 @@ function broadcast(m, except) { for (const c of NET.conns) if (c !== except && c
 function toHost(m) { if (NET.host && NET.host.open) try { NET.host.send(m) } catch (e) {} }
 function hostData(c, d) {
   if (!d || !d.t || !c.pid) return;
-  if (d.t === 'name') { NET.players[c.pid].name = String(d.n || '').slice(0, 14) || NET.players[c.pid].name; broadcast({ t: 'lobby', players: NET.players }); lobby() }
+  if (d.t === 'name') { NET.players[c.pid].name = String(d.n || '').slice(0, 14) || NET.players[c.pid].name; NET.players[c.pid].st = cleanSt(d.st); broadcast({ t: 'lobby', players: NET.players }); lobby() }
   else if (d.t === 'me') { const p = NET.players[c.pid]; if (p) Object.assign(p, { x: +d.x || 0, z: +d.z || 0, h: +d.h || 0, m: d.m === 'vehicle' ? 'vehicle' : 'robot', alive: !!d.a }) }
   else if (d.t === 'fire') { broadcast({ t: 'fire', x: d.x, z: d.z, h: d.h, o: d.o, id: c.pid }, c); remoteFire(d) }
   else if (d.t === 'hit') applyHit(d, c.pid)
@@ -609,9 +636,9 @@ function applyHit(d, who) {
 }
 function clientData(d) {
   if (!d || !d.t) return;
-  if (d.t === 'welcome') { NET.me = d.id; toHost({ t: 'name', n: myName() }) }
+  if (d.t === 'welcome') { NET.me = d.id; toHost({ t: 'name', n: myName(), st: SAVE.robot || null }) }
   else if (d.t === 'full') { nStat('That team is full or already playing.'); }
-  else if (d.t === 'lobby') { NET.players = d.players; lobby() }
+  else if (d.t === 'lobby') { NET.players = d.players; for (const id in NET.units) if (NET.players[id]) applyStyle(NET.units[id].rig, cleanSt(NET.players[id].st)); lobby() }
   else if (d.t === 'start') { $('team').hidden = true; startGame(true) }
   else if (d.t === 'snap') applySnap(d)
   else if (d.t === 'fire') remoteFire(d)
@@ -626,7 +653,7 @@ function remoteFire(d) { const dir = new THREE.Vector3(Math.sin(d.h), 0, Math.co
 // remote teammates: clones of the player model with a coloured name tag
 function unitFor(id) {
   if (NET.units[id]) return NET.units[id];
-  const p = NET.players[id] || { name: 'Unit', c: 1 }, g = new THREE.Group(), rig = makeRig(); g.add(rig.g);
+  const p = NET.players[id] || { name: 'Unit', c: 1 }, g = new THREE.Group(), rig = makeRig(); g.add(rig.g); applyStyle(rig, p.st);
   const c = document.createElement('canvas'); c.width = 256; c.height = 56; const x = c.getContext('2d'); x.fillStyle = 'rgba(6,9,15,.75)'; x.beginPath(); x.roundRect(2, 6, 252, 44, 10); x.fill(); x.fillStyle = TCOL[p.c % 10]; x.fillRect(12, 18, 20, 20); x.fillStyle = '#e9eef5'; x.font = '700 26px "Chakra Petch",Outfit,sans-serif'; x.textBaseline = 'middle'; x.fillText(p.name, 42, 29);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthWrite: false, transparent: true })); tag.scale.set(3.4, .75, 1); tag.position.y = 3.6; g.add(tag);
   const ring = new THREE.Mesh(new THREE.RingGeometry(1.1, 1.3, 32), new THREE.MeshBasicMaterial({ color: TCOL[p.c % 10], transparent: true, opacity: .7, side: THREE.DoubleSide })); ring.rotation.x = -Math.PI / 2; ring.position.y = .06; g.add(ring);
@@ -716,6 +743,18 @@ function endGame(won, why) {
   $('end').hidden = false; $('hud').hidden = true; $('touch').hidden = true; $('ret').hidden = true; setTimeout(() => $('bAgain').focus(), 50);
 }
 $('bPlay').onclick = () => { netReset(); startGame() }; $('bAgain').onclick = () => { if (NET.role === 'host') { broadcast({ t: 'start' }); startGame() } else if (NET.role === 'client') { $('end').hidden = true; $('team').hidden = false; nStat('Waiting for the host to start again…') } else startGame() }; $('bResume').onclick = () => pause(false);
+const HEX = /^#[0-9a-fA-F]{6}$/;
+function cleanSt(st) { if (!st || typeof st !== 'object') return null; const o = {}; for (const k of ['main', 'second', 'accent', 'glow']) if (HEX.test(st[k])) o[k] = st[k]; if (['matte', 'chrome', 'pearl'].includes(st.finish)) o.finish = st.finish; if (st.size) o.size = clamp(+st.size || 1, .85, 1.22); o.horns = !!st.horns; o.wing = !!st.wing; return o }
+const IEX = ['giant red robot, black armour, gold accent, blue eyes', 'small white robot, green visor, horns', 'matte black robot, orange eyes, wings, name Shadow', 'চকচকে নীল রোবট, সোনালি হাত, লাল চোখ, শিং'];
+const IL = { main: 'Body', second: 'Armour', accent: 'Accent', glow: 'Eyes & lights', finish: 'Finish', size: 'Size', horns: 'Horns', wing: 'Wings', name: 'Name' };
+let idCam = null;
+$('bIdea').onclick = () => { $('start').hidden = true; $('idea').hidden = false; $('iEx').innerHTML = IEX.map(x => `<button class="ghost" style="width:auto;min-height:34px;padding:4px 10px;font-size:13px;margin:0">${escH(x)}</button>`).join(''); idCam = true };
+$('iEx').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { $('iTxt').value = b.textContent; $('iGo').click() } });
+$('iGo').onclick = () => { const d = parseIdea($('iTxt').value, 'robot', 'en'); if (!d.ok) { $('iOut').textContent = 'I could not find anything to build. Try colours or parts, like “red robot, blue eyes”.'; return }
+  const st = cleanSt(d); if (d.name) st.name = String(d.name).slice(0, 14); SAVE.robot = st; persist(); applyStyle(RIGP, st); if (st.name && !$('tName').value) $('tName').value = st.name;
+  $('iOut').innerHTML = 'Built! ' + d.got.filter(([k]) => IL[k]).map(([k, v]) => `<b>${IL[k]}</b>: ${escH(k === 'size' ? (v > 1 ? 'giant' : 'small') : v === true ? 'yes' : v === false ? 'no' : v)}`).join(' · ') };
+$('iReset').onclick = () => { SAVE.robot = null; persist(); applyStyle(RIGP, null); $('iOut').textContent = 'Back to the original look.' };
+$('iDone').onclick = () => { $('idea').hidden = true; $('start').hidden = false; idCam = null };
 $('bTeam').onclick = () => { $('start').hidden = true; $('team').hidden = false; $('tName').focus() }; $('tBack').onclick = () => { netReset(); $('team').hidden = true; $('start').hidden = false };
 $('tHost').onclick = netHost; $('tJoin').onclick = netJoin; $('tStart').onclick = () => { if (NET.role !== 'host') return; broadcast({ t: 'start' }); $('team').hidden = true; startGame() }; $('bRestart').onclick = () => { if (NET.role === 'client') return; if (NET.role === 'host') broadcast({ t: 'start' }); startGame() }; $('bPause').onclick = () => pause(true);
 $('bQuit').onclick = () => { netReset(); state = 'menu'; $('pause').hidden = true; $('hud').hidden = true; $('touch').hidden = true; $('ret').hidden = true; $('start').hidden = false; core.userData.body.visible = true; core.userData.shield.visible = true };
