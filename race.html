@@ -314,7 +314,7 @@ function baseH(x,z){let h=(fbm(x/420+3,z/420+7)-.45)*70;const d=Math.hypot(x,z);
 /* ---------- road ---------- */
 const ctrl=[[0,-620],[420,-560],[700,-300],[760,40],[620,330],[330,470],[60,420],[-120,560],[-420,560],[-700,380],[-760,60],[-620,-260],[-360,-420],[-150,-480]];
 const curve=new THREE.CatmullRomCurve3(ctrl.map(p=>new THREE.Vector3(p[0],0,p[1])),true,'centripetal');
-const NS=3200,RW=7,RAIL=9.2;
+const NS=3200,RW=9.5,RAIL=11.7;
 const RP=curve.getSpacedPoints(NS).slice(0,NS);
 const roadLen=curve.getLength(),SEG=roadLen/NS;
 const RX=new Float32Array(NS),RZ=new Float32Array(NS),RY=new Float32Array(NS),TX_=new Float32Array(NS),TZ=new Float32Array(NS),BR=new Uint8Array(NS);
@@ -443,7 +443,7 @@ for(let k=0;k<POOLN;k++){let r=Math.random(),acc=0,tt=TTYPES[0];for(const t of T
   const type=tt[0];const m=(type=='truck'||type=='bus')?buildHeavy(type,type=='bus'?pick(['#C0392B','#1F6E8C','#2E8B57','#E07B39']):pick(['#6B3E26','#1F4E79','#7A2E2E','#e9e4da'])):buildCar(type,type=='taxi'?'#F2C230':type=='police'?'#1E3A5F':pick(TCOL),type=='limo'?'#1E2A44':null);
   if(!(type=='truck'||type=='bus'))m.traverse(o=>{if(o.isMesh)o.castShadow=QUAL!='low'});m.visible=false;world.add(m);
   POOL.push({m,type,len:tt[1],wid:tt[2],active:false,s:0,lat:0,tlat:0,lane:0,v:0,vT:0,laneT:0,crash:0,spin:0,prevDs:0,passed:false})}
-const LANES=[-5.25,-1.75,1.75,5.25];
+const LANES=[-7.125,-2.375,2.375,7.125];
 
 /* ============ coins ============ */
 const coinG=new THREE.CylinderGeometry(.55,.55,.12,20);coinG.rotateX(Math.PI/2);const coinM=new THREE.MeshStandardMaterial({color:'#ffcf3f',emissive:'#a97900',emissiveIntensity:.5,metalness:1,roughness:.25});
@@ -528,7 +528,7 @@ addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(KMAP[k])K[KMAP[k]]=0
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state=='drive')pauseGame(true)});
 const hold=(id,k)=>{const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){}K[k]=1;el.classList.add('on')});['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,()=>{K[k]=0;el.classList.remove('on')}));el.addEventListener('contextmenu',e=>e.preventDefault())};
 hold('kL','left');hold('kR','right');hold('kG','gas');hold('kB','brake');hold('kN','nitro');hold('kH','hb');
-(function(){const el=$('swc');let a0=0,rot=0,cx=0,cy=0,id=null;const MAX=135;const ang=e=>Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI;
+(function(){const el=$('swc');let a0=0,rot=0,cx=0,cy=0,id=null;const MAX=165;const ang=e=>Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI;
   el.addEventListener('pointerdown',e=>{e.preventDefault();const r=el.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;a0=ang(e)-rot;id=e.pointerId;try{el.setPointerCapture(id)}catch(_){}el.classList.add('drag')});
   el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;let d=ang(e)-a0;d=((d+540)%360)-180;rot=clamp(d,-MAX,MAX);el.style.transform=`rotate(${rot}deg)`;const u=rot/MAX,a=Math.max(0,Math.abs(u)-.03)/.97;K.steerA=Math.sign(u)*Math.pow(a,1.35)});
   const end=e=>{if(e.pointerId!==id)return;id=null;rot=0;el.classList.remove('drag');el.style.transform='rotate(0deg)';K.steerA=null};['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,end))})();
@@ -844,7 +844,7 @@ function physics(dt){const c=car(),U=upOf(c[0]),vmax0=c[4]/3.6*(1+.035*U.e),accB
   if(G.weatherRain)a*=.92;P.v+=a*dt;if(hb)P.v-=Math.sign(P.v)*Math.min(Math.abs(P.v),7*dt);if(P.v>vmax)P.v-=(P.v-vmax)*Math.min(1,dt*2);
   const CITY=G.mode=='city';const tr=CITY?{i:P.ti,lat:0}:track(P.x,P.z,P.ti);P.ti=tr.i;P.lat=tr.lat;const off=Math.abs(tr.lat)>RW+.6;if(off)P.v-=Math.sign(P.v)*Math.min(Math.abs(P.v),(6+Math.abs(P.v)*.25)*dt);
   if(CITY)G.dist+=Math.abs(P.v)*dt;else{const proj=(P.x-RX[P.ti])*TX_[P.ti]+(P.z-RZ[P.ti])*TZ[P.ti];const ns=(P.ti+proj/SEG+NS)%NS;let dS=ns-P.s;if(dS<-NS/2)dS+=NS;if(dS>NS/2)dS-=NS;if(dS>0)G.dist+=dS*SEG;P.s=ns}
-  const sens={low:.75,normal:1,high:1.25}[SAVE.set.sens]||1,stT=clamp(st*sens,-1,1)*(1-Math.min(.6,Math.pow(Math.abs(P.v)/88,1.2)*.6));P.steer+=(stT-P.steer)*Math.min(1,dt*(Math.abs(stT)<.02?9:Math.sign(stT)!=Math.sign(P.steer)?8:4.5+hand*4));const yaw=P.v/2.7*Math.tan(P.steer*(.42+hand*.18))*(hb?1.4:1);P.h-=yaw*dt;
+  const sens={low:.55,normal:.72,high:.95}[SAVE.set.sens]||.72,stT=clamp(st*sens,-1,1)*(1-Math.min(.6,Math.pow(Math.abs(P.v)/88,1.2)*.6));P.steer+=(stT-P.steer)*Math.min(1,dt*(Math.abs(stT)<.02?9:Math.sign(stT)!=Math.sign(P.steer)?8:3+hand*3));const yaw=P.v/2.7*Math.tan(P.steer*(.42+hand*.18))*(hb?1.4:1);P.h-=yaw*dt;
   let dh=P.h-P.vh;dh=Math.atan2(Math.sin(dh),Math.cos(dh));const counter=Math.abs(dh)>.08&&Math.sign(-P.steer)==Math.sign(dh)?1.8:1;const grip=(hb&&Math.abs(P.v)>8?1.2:(Math.abs(P.v)>45&&Math.abs(st)>.5?4+hand*3:9+hand*6))*(G.weatherRain?.7:1)*(hb?1:counter);P.vh+=dh*Math.min(1,grip*dt);P.drift=Math.abs(dh);
   if(P.drift>.16&&Math.abs(P.v)>10){if(Math.random()<.6)puff(P.x-Math.cos(P.h)*2,P.y+.3,P.z+Math.sin(P.h)*2)}
   P.x+=Math.cos(P.vh)*P.v*dt;P.z-=Math.sin(P.vh)*P.v*dt;
