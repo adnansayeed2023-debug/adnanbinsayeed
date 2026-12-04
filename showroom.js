@@ -35,6 +35,19 @@ function curveAt(pts, x) {
   for (let i = 1; i < pts.length; i++) if (x <= pts[i][0]) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], t = (x - x0) / Math.max(1e-6, x1 - x0); return y0 + (y1 - y0) * (1 - Math.cos(Math.PI * t)) / 2 }
   return pts[pts.length - 1][1];
 }
+// smooth monotone cubic through points (no bumps or overshoot)
+function mono(pts) {
+  const n = pts.length, xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), d = [], m = [];
+  for (let i = 0; i < n - 1; i++) d.push((ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]));
+  m[0] = d[0]; m[n - 1] = d[n - 2];
+  for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : 3 * (xs[i + 1] - xs[i - 1]) / ((2 * xs[i + 1] - xs[i] - xs[i - 1]) / d[i - 1] + (xs[i + 1] - 2 * xs[i] + xs[i - 1]) / d[i]);
+  return x => {
+    if (x <= xs[0]) return ys[0]; if (x >= xs[n - 1]) return ys[n - 1];
+    let i = 0; while (x > xs[i + 1]) i++;
+    const h = xs[i + 1] - xs[i], t = (x - xs[i]) / h, t2 = t * t, t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * ys[i] + (t3 - 2 * t2 + t) * h * m[i] + (-2 * t3 + 3 * t2) * ys[i + 1] + (t3 - t2) * h * m[i + 1];
+  };
+}
 const sstep = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t) };
 // loft: sections along x; sec(x) -> {w, yb, yt, mid, n, tumble, bulge(zn), arch(zn)}
 function loft(x0, x1, nx, nr, sec) {
@@ -75,13 +88,16 @@ function carGeo(type, p) {
   const L = p.L, hl = L / 2, [c0, c1, c2, c3] = p.c, [pe, sn, tb, mnW] = STYLE[type] || STYLE.sedan;
   const R = p.r + .055, xw = [-p.wb / 2, p.wb / 2];
   const archTop = x => { let m = 0; for (const w of xw) { const d = Math.abs(x - w); if (d < R) m = Math.max(m, p.r + Math.sqrt(R * R - d * d)) } return m };
-  const topPts = [[-hl, p.tail - .2], [-hl + .03, p.tail - .07], [-hl + .16, p.tail], [c0 - .12, p.belt], [c3 + .18, p.belt - .01], [hl - .24, p.nose], [hl - .04, p.nose - .06], [hl, p.nose - .19]];
+  const wc = 2 * p.r + .07, xf = p.wb / 2, xr = -p.wb / 2;
+  const noseH = Math.max(p.nose, wc - .16), tailH = Math.max(p.tail, wc - .02);
+  const hoodF = Math.max(wc, Math.min(p.belt, p.belt + (noseH - p.belt) * (xf - c3) / (hl - c3))), deckR = Math.max(wc, (p.belt + tailH) / 2);
+  const topPts = [[-hl, tailH - .16], [-hl + .1, tailH - .02], [xr, deckR], [c0 - .12, p.belt], [c3 + .18, Math.max(p.belt - .01, Math.abs(c3 + .18 - xf) < .4 ? wc : 0)], [xf, hoodF], [hl - .12, noseH], [hl, noseH - .14]].sort((a, b) => a[0] - b[0]).filter((q, i, a) => i == 0 || q[0] > a[i - 1][0] + .05);
+  const topF = mono(topPts);
   const botPts = [[-hl, p.gc + .17], [-hl + .07, p.gc + .07], [-hl + .32, p.gc], [hl - .36, p.gc], [hl - .06, p.gc + .06], [hl, p.gc + .13]];
   const planW = (x, a, b, W, e, mn = 0) => { const m = (a + b) / 2, h = (b - a) / 2, u = Math.min(1, Math.abs(x - m) / h); return W * (mn + (1 - mn) * Math.pow(Math.max(0, 1 - Math.pow(u, e)), 1 / e)) };
   const body = loft(-hl, hl, 72, 40, x => {
     const yb = curveAt(botPts, x), at = archTop(x);
-    let cover = 0; for (const w of xw) { const d = Math.abs(x - w) / (R * 2.6); if (d < 1) cover = Math.max(cover, (2 * p.r + .07) * Math.pow(.5 + .5 * Math.cos(Math.PI * d), .6)) }
-    const yt0 = curveAt(topPts, x), yt = yt0 + Math.max(0, cover - yt0) * (yt0 < cover ? 1 : 0);
+    const yt = topF(x);
     const mid = (yt + yb) / 2;
     const bulgeH = 0;
     return { w: planW(x, -hl, hl, p.W, pe, mnW), yb, yt, mid, n: sn, tumble: tb,
