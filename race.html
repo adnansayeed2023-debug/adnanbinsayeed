@@ -391,7 +391,7 @@ const interior=new THREE.Group();pitch.add(interior);interior.visible=false;
 const car=()=>CARS[carIdx(SAVE.car)];
 const paintOf=()=>SAVE.paint==0?car()[3]:PAINTS[SAVE.paint-1];
 function setPlayerCar(){if(P.body){pitch.remove(P.body);P.body.traverse(o=>{if(o.geometry)o.geometry.dispose()})}const c=car();P.body=buildCar(c[0],paintOf(),c[0]=='limo'?'#1E2A44':null);P.paintMats=[];
-  P.body.traverse(o=>{if(o.isMesh){o.castShadow=QUAL!='low';if(o.material&&o.material.clearcoat==1&&!P.paintMats.includes(o.material)){P.paintMats.push(o.material);o.material.userData.base=o.material.color.clone()}}});pitch.add(P.body);
+  P.body.traverse(o=>{if(o.isMesh){o.castShadow=QUAL!='low';for(const mm of [].concat(o.material||[]))if(mm.clearcoat==1&&!P.paintMats.includes(mm)){P.paintMats.push(mm);mm.userData.base=mm.color.clone()}}});pitch.add(P.body);
   const gl=GLOWS[SAVE.glow];glowPlane.visible=!!gl;if(gl)glowPlane.material.color.set(gl);if(P.body)P.body.visible=camMode==0||camMode==3||state=='menu'}
 function placeAt(i,lat){P.ti=i;P.x=RX[i]-TZ[i]*lat;P.z=RZ[i]+TX_[i]*lat;P.h=Math.atan2(-TZ[i],TX_[i]);P.vh=P.h;P.v=0;P.y=RY[i];P.s=i;P.lat=lat;P.grp.position.set(P.x,P.y,P.z);P.grp.rotation.y=P.h;pitch.rotation.set(0,0,0)}
 
