@@ -50,6 +50,42 @@ function mono(pts) {
 }
 const sstep = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t) };
 // loft: sections along x; sec(x) -> {w, yb, yt, mid, n, tumble, bulge(zn), arch(zn)}
+function surfPt(S, x, th) {
+  const c = Math.cos(th), s = Math.sin(th);
+  const zn = Math.sign(c) * Math.pow(Math.abs(c), 2 / S.n), yn = Math.sign(s) * Math.pow(Math.abs(s), 2 / S.n);
+  let y, z = zn * S.w / 2;
+  if (yn >= 0) { y = S.mid + yn * (S.yt - S.mid); z *= 1 - S.tumble * yn }
+  else { const bot = S.yb + (S.arch ? S.arch(Math.abs(zn)) : 0); y = S.mid + yn * (S.mid - Math.min(bot, S.mid - .015)) }
+  return new THREE.Vector3(x, y, z);
+}
+// a patch that lies exactly on the body surface (for lights), pushed out a few millimetres
+function patchGeo(sec, xa, xb, thr, nx, nt, off, hl) {
+  const pos = [], idx = [], P = (x, th) => surfPt(sec(Math.max(-hl, Math.min(hl, x))), x, th);
+  for (let i = 0; i <= nx; i++) {
+    const t = i / nx, x = xa + (xb - xa) * t, [ta, tb] = thr(t);
+    for (let j = 0; j <= nt; j++) {
+      const th = ta + (tb - ta) * j / nt, p0 = P(x, th);
+      const ex = P(x + .01, th).sub(P(x - .01, th)), et = P(x, th + .01).sub(P(x, th - .01));
+      const n = new THREE.Vector3().crossVectors(ex, et).normalize();
+      const out = new THREE.Vector3(Math.abs(x) > hl - .4 ? Math.sign(x) * .6 : 0, p0.y - sec(x).mid, p0.z);
+      if (n.dot(out) < 0) n.negate();
+      pos.push(p0.x + n.x * off, p0.y + n.y * off, p0.z + n.z * off);
+    }
+  }
+  for (let i = 0; i < nx; i++) for (let j = 0; j < nt; j++) { const a = i * (nt + 1) + j, b = a + 1, c = a + nt + 1, d = c + 1; idx.push(a, c, b, b, c, d) }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+// a strip on the flat end face of the body, following its outline (lights that wrap onto the nose or tail)
+function faceStrip(sec, xe, ta, tb, inset0, inset1, n, dx) {
+  const S = sec(xe), c = new THREE.Vector3(xe, S.mid, 0), pos = [], idx = [];
+  for (let j = 0; j <= n; j++) {
+    const th = ta + (tb - ta) * j / n, o = surfPt(S, xe, th);
+    const a = o.clone().lerp(c, inset0), b = o.clone().lerp(c, inset1);
+    pos.push(a.x + dx, a.y, a.z, b.x + dx, b.y, b.z);
+  }
+  for (let j = 0; j < n; j++) { const a = j * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2) }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
 function loft(x0, x1, nx, nr, sec) {
   const pos = [], idx = [], uv = [], NR = nr + 1;
   for (let i = 0; i <= nx; i++) {
@@ -95,7 +131,7 @@ function carGeo(type, p) {
   const topF = mono(topPts);
   const botPts = [[-hl, p.gc + .17], [-hl + .07, p.gc + .07], [-hl + .32, p.gc], [hl - .36, p.gc], [hl - .06, p.gc + .06], [hl, p.gc + .13]];
   const planW = (x, a, b, W, e, mn = 0) => { const m = (a + b) / 2, h = (b - a) / 2, u = Math.min(1, Math.abs(x - m) / h); return W * (mn + (1 - mn) * Math.pow(Math.max(0, 1 - Math.pow(u, e)), 1 / e)) };
-  const body = loft(-hl, hl, 72, 40, x => {
+  const bodySec = x => {
     const yb = curveAt(botPts, x), at = archTop(x);
     const yt = topF(x);
     const mid = (yt + yb) / 2;
@@ -103,13 +139,31 @@ function carGeo(type, p) {
     return { w: planW(x, -hl, hl, p.W, pe, mnW), yb, yt, mid, n: sn, tumble: tb,
       bulge: bulgeH > 0 ? zn => bulgeH * sstep(.45, .9, zn) : null,
       arch: at ? zn => (at - yb) * sstep(.55, .86, zn) : null };
-  });
+  };
+  const body = loft(-hl, hl, 72, 40, bodySec);
   const roofPts = [[c0, p.belt - .03], [c1, p.roof], [c2, p.roof], [c3, p.belt - .03]];
   const cabW = p.W * .9;
   const cabin = loft(c0, c3, 40, 32, x => ({ w: planW(x, c0 - .15, c3 + .15, cabW, 7, .5), yb: p.belt - .06, yt: curveAt(roofPts, x), mid: p.belt + .02, n: 5, tumble: .26 }));
   const rx0 = c1 - .08, rx1 = c2 + .06;
   const roof = loft(rx0, rx1, 20, 28, x => { const t = curveAt(roofPts, x); return { w: planW(x, rx0 - .05, rx1 + .05, cabW * .76, 8, .6), yb: t - .07, yt: t + .02, mid: t - .02, n: 6, tumble: .04 } });
-  return GEO[type] = { body, cabin, roof, cabW, roofPts };
+  // big lights shaped by the body itself
+  const lerp = (a, b, t) => a + (b - a) * t, L2 = [];
+  const fx0 = hl - (SUPER[type] ? .62 : .5), tx1 = -hl + (SUPER[type] ? .5 : .42);
+  for (const s of [1, -1]) {
+    const m = th => s > 0 ? th : Math.PI - th, pr = (a, b) => s > 0 ? [a, b] : [m(b), m(a)];
+    const hA = t => lerp(.5, -.02, Math.pow(t, .6)), hB = .82;
+    L2.push({ k: 'head', g: patchGeo(bodySec, fx0, hl, t => pr(hA(t), hB), 18, 14, .006, hl) });
+    L2.push({ k: 'drl', g: patchGeo(bodySec, fx0 + .03, hl, t => pr(hA(t) - .05, hA(t) - .01), 18, 2, .011, hl) });
+    L2.push({ k: 'head', g: faceStrip(bodySec, hl, ...pr(-.02, hB), 0, .4, 14, .006) });
+    L2.push({ k: 'drl', g: faceStrip(bodySec, hl, ...pr(-.07, -.02), 0, .4, 3, .009) });
+    const tA = t => lerp(-.04, .3, t), tB = t => lerp(.62, .55, t);
+    L2.push({ k: 'tail', g: patchGeo(bodySec, -hl, tx1, t => pr(tA(t), tB(t)), 14, 12, .006, hl) });
+    L2.push({ k: 'led', g: patchGeo(bodySec, -hl, tx1 - .03, t => pr(tB(t) - .05, tB(t) - .01), 14, 2, .011, hl) });
+    L2.push({ k: 'tail', g: faceStrip(bodySec, -hl, ...pr(-.04, .62), 0, .35, 14, -.006) });
+    L2.push({ k: 'led', g: faceStrip(bodySec, -hl, ...pr(.56, .62), .02, .3, 3, -.009) });
+  }
+  const tailY = surfPt(bodySec(-hl), -hl, .59).y * .82 + bodySec(-hl).mid * .18, tailZ = surfPt(bodySec(-hl), -hl, .59).z * .7;
+  return GEO[type] = { body, cabin, roof, cabW, roofPts, lights: L2, bodySec, tailY, tailZ };
 }
 const tex = {};
 function canvasTex(key, w, h, draw) { if (tex[key]) return tex[key]; const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return tex[key] = t }
@@ -143,10 +197,10 @@ function mats() {
   M.chrome = new THREE.MeshStandardMaterial({ color: '#e3e7ea', metalness: 1, roughness: .1 });
   M.tire = new THREE.MeshStandardMaterial({ color: '#141414', roughness: .92 });
   M.disc = new THREE.MeshStandardMaterial({ color: '#7b7f83', metalness: .9, roughness: .35 });
-  M.red = new THREE.MeshStandardMaterial({ color: '#ff2a2a', emissive: '#ff1010', emissiveIntensity: 2.2, roughness: .3 });
-  M.redLens = new THREE.MeshPhysicalMaterial({ color: '#6a0508', roughness: .1, clearcoat: 1, emissive: '#8a0000', emissiveIntensity: .6 });
-  M.white = new THREE.MeshStandardMaterial({ color: '#fffaf0', emissive: '#fff4dc', emissiveIntensity: 2.6 });
-  M.lens = new THREE.MeshPhysicalMaterial({ color: '#cfd8dc', metalness: .2, roughness: .05, clearcoat: 1, transmission: 0, envMapIntensity: 2 });
+  M.red = new THREE.MeshStandardMaterial({ color: '#ff2a2a', emissive: '#ff1010', emissiveIntensity: 2.2, roughness: .3, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4 });
+  M.redLens = new THREE.MeshPhysicalMaterial({ color: '#8a0a10', roughness: .08, clearcoat: 1, emissive: '#c00010', emissiveIntensity: .9, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 });
+  M.white = new THREE.MeshStandardMaterial({ color: '#fffaf0', emissive: '#fff4dc', emissiveIntensity: 2.6, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4 });
+  M.lens = new THREE.MeshPhysicalMaterial({ color: '#2a3238', metalness: .85, roughness: .08, clearcoat: 1, emissive: '#cfe6ff', emissiveIntensity: .12, envMapIntensity: 2.2, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 });
   M.amber = new THREE.MeshStandardMaterial({ color: '#ffae2a', emissive: '#ff9a00', emissiveIntensity: 1.2 });
   M.grille = new THREE.MeshStandardMaterial({ map: grilleTex(), roughness: .6, metalness: .4 });
   M.plate = new THREE.MeshStandardMaterial({ map: plateTex(), roughness: .5 });
@@ -190,25 +244,12 @@ function buildCar(type, color, color2) {
     w.position.set(x, p.r, z * (p.W / 2 - .13)); g.add(w); g.wheels.push(w);
   }
   // front: headlights, DRL strip, grille, lower intake, plate
-  const fy = p.nose - .13, lz = p.W * .34;
-  for (const s of [-1, 1]) {
-    const hw = p.W * (sup ? .26 : sporty ? .2 : .22), hh = sup ? .03 : sporty ? .05 : .075, rot = s * (sup ? .55 : sporty ? .38 : .22);
-    const lg = new THREE.Group(); lg.position.set(hl - (sup ? .17 : .1), fy, s * lz * (sup ? .92 : 1)); lg.rotation.y = rot; lg.rotation.z = sporty ? -.12 : -.04; g.add(lg);
-    const house = new THREE.Mesh(new THREE.BoxGeometry(.1, hh + .02, hw + .02), mt.trim); lg.add(house);
-    const lens = new THREE.Mesh(new THREE.BoxGeometry(.02, hh, hw), mt.lens); lens.position.x = .05; lg.add(lens);
-    for (const k of [-1, 1]) { const pr = new THREE.Mesh(new THREE.CylinderGeometry(hh * .36, hh * .36, .02, 16).rotateZ(Math.PI / 2), mt.white); pr.position.set(.055, 0, k * hw * .22 + s * hw * .1); lg.add(pr) }
-    const drl = new THREE.Mesh(new THREE.BoxGeometry(.012, .012, hw * .95), mt.white); drl.position.set(.062, -hh / 2 + .006, 0); lg.add(drl);
-    const ind = new THREE.Mesh(new THREE.BoxGeometry(.012, .016, hw * .22), mt.amber); ind.position.set(.06, hh / 2 - .01, s * hw * .38); lg.add(ind);
-  }
+  const LM = { head: mt.lens, drl: mt.white, tail: mt.redLens, led: mt.red };
+  for (const l of G.lights) { const m = new THREE.Mesh(l.g, LM[l.k]); g.add(m) }
+  for (const s of [-1, 1]) for (const th of [.5, .3]) { const S = G.bodySec(hl), q = surfPt(S, hl, s > 0 ? th : Math.PI - th).lerp(new THREE.Vector3(hl, S.mid, 0), .2); const b = new THREE.Mesh(new THREE.CircleGeometry(.03, 18), mt.white); b.position.copy(q); b.position.x += .012; b.rotation.y = Math.PI / 2; g.add(b) }
   // rear: light bar or clusters, plate, diffuser, exhausts
   const ry = p.tail - .1;
-  if (type === 'hyper' || type === 'ev' || type === 'gt' || type === 'sports') { const bar = new THREE.Mesh(new THREE.BoxGeometry(.03, .035, p.W * .86), mt.red); bar.position.set(-hl + .04, ry, 0); g.add(bar) }
-  for (const s of [-1, 1]) {
-    const tg = new THREE.Group(); tg.position.set(-hl + .06, ry, s * p.W * .34); tg.rotation.y = -s * .25; g.add(tg);
-    const cl = new THREE.Mesh(new THREE.BoxGeometry(.08, type === 'limo' ? .16 : .07, p.W * .26), mt.redLens); tg.add(cl);
-    const led = new THREE.Mesh(new THREE.BoxGeometry(.02, .014, p.W * .24), mt.red); led.position.set(-.045, .012, 0); tg.add(led);
-    const led2 = led.clone(); led2.position.y = -.016; tg.add(led2);
-  }
+  { const bar = new THREE.Mesh(new THREE.BoxGeometry(.01, .022, G.tailZ * 2), mt.red); bar.position.set(-hl - .01, G.tailY, 0); if (sporty || type === 'ev') g.add(bar) }
   const pr = new THREE.Mesh(new THREE.BoxGeometry(.01, .11, .44), mt.plate); pr.rotation.y = Math.PI; pr.position.set(-hl + .01, p.tail - .32, 0); g.add(pr);
   const diff = new THREE.Mesh(new THREE.BoxGeometry(.06, .07, p.W * .5), mt.black); diff.position.set(-hl + .05, p.gc + .2, 0); g.add(diff);
   if (type !== 'ev') for (const s of (sporty ? [-1, 1] : [1])) for (const k of (type === 'hyper' ? [0] : [0])) { const ex = new THREE.Mesh(new THREE.CylinderGeometry(.045, .05, .12, 14).rotateZ(Math.PI / 2), mt.chrome); ex.position.set(-hl + .06, p.gc + .12, s * p.W * (sporty ? .22 : .3)); g.add(ex) }
