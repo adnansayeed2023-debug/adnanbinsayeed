@@ -611,9 +611,9 @@ function startRun(fromNet){msgT=0;popT=0;$('msg').style.opacity=0;$('pop').style
   if(G.mode=='career'){setupCareer();for(let k=0;k<trafficTarget();k++)spawnTraffic(rnd(250,700))}
   else if(G.mode=='friend'){setupFriend()}
   else if(G.mode=='park'){PARK.lvl=SAVE.parkLvl||1;PARK.hits=0;parkPlace()}
-  else if(G.mode=='taxi'){TAXI.fares=0;taxiPlace('pick');for(let k=0;k<6;k++)spawnTraffic(rnd(120,600))}
+  else if(G.mode=='taxi'){TAXI.fares=0;taxiPlace('pick');for(let k=0;k<6;k++)spawnTraffic(rnd(120,600));setupRacers()}
   else if(G.mode=='city'){setupCity()}
-  else{for(let k=0;k<Math.round(8*G.diff.dens*(G.mode=='traffic'?1.5:1)*(G.mode=='free'?.6:1));k++)spawnTraffic(rnd(70,600))}
+  else{for(let k=0;k<Math.round(8*G.diff.dens*(G.mode=='traffic'?1.5:1)*(G.mode=='free'?.6:1));k++)spawnTraffic(rnd(70,600));if(RACER_MODES.includes(G.mode))setupRacers()}
   G.nextCp=G.mode=='timetrial'?cps.map(c2=>c2.userData.i).sort((a,b)=>((a-30+NS)%NS)-((b-30+NS)%NS))[0]:null;cps.forEach(c2=>c2.visible=G.mode=='timetrial');
   ['menu','over','pause','mSet','mHelp','mAch','mNet'].forEach(i=>$(i).hidden=true);$('hud').hidden=false;$('ctlL').hidden=$('ctlR').hidden=!touch;layoutControls();
   interior.visible=camMode==1;document.body.classList.toggle('cockpit',camMode==1);if(P.body)P.body.visible=camMode!=1&&camMode!=2;state='drive';P.gear=1;P.shiftT=0;P.rpm=900;syncTrans();$('hBest').textContent=num(SAVE.best[BKEY()]||0);A.applyMute();persist()}
@@ -727,6 +727,15 @@ function setupCareer(){const lvl=SAVE.lvl||1;CR.lvl=lvl;CR.boss=lvl%5==0;CR.laps
     r.lane=k==4?2:(k%2?0:3);if(k==4)r.lane=1;r.dist=row*9+10+(k==4?-0:0);if(k==4){r.dist=24;r.lane=2}r.lat=r.tlat=LANES[r.lane];r.v=0;r.y=0;r.vy=0;r.fin=0;r.spin=0;r.boost=0;r.onRamp=0;r.laneT=rnd(1,3);
     const pf=CARS[carIdx(SAVE.car)][4]/3.6*(1+.035*upOf(SAVE.car).e);r.vt=Math.min(r.top,pf)*clamp(.8+lvl*.014,.8,.98)*(boss?1.07:1)*rnd(.97,1.02);r.m.visible=true}
   $('posb').hidden=false}
+// racers ahead in the other modes: three rival cars that stay around the player
+const RACER_MODES=['endless','timetrial','traffic','taxi','survival','free'];
+function setupRacers(){CR.s0=G.startS||30;CR.D=1e12;CR.finished=0;const pool=CARS.map(c=>c[0]),pc=carIdx(SAVE.car);
+  const pf=CARS[pc][4]/3.6*(1+.035*upOf(SAVE.car).e);
+  for(let k=0;k<3;k++){const type=pool[clamp(pc+Math.floor(rnd(-2,2.5)),0,pool.length-1)];makeRival(k,type,RCOL[k],RNAMES[(k+Math.floor(rnd(0,9)))%RNAMES.length],false);const r=RIVALS[k];
+    r.lane=[2,0,3][k];r.dist=[22,40,62][k];r.lat=r.tlat=LANES[r.lane];r.v=0;r.y=0;r.vy=0;r.fin=0;r.spin=0;r.boost=0;r.onRamp=0;r.laneT=rnd(1,3);
+    r.vt=Math.min(r.top,pf)*(G.mode=='taxi'?.55:G.mode=='free'?.62:.8)*rnd(.95,1.03);r.m.visible=true}}
+function keepRacersNear(){for(const r of RIVALS){if(!r.m.visible)continue;const gap=r.dist-G.dist;
+    if(gap<-160||gap>420){r.dist=G.dist+rnd(110,190);r.v=Math.max(8,Math.abs(P.v)*.9);r.y=0;r.vy=0;r.spin=0;const s=(CR.s0+r.dist/SEG)%NS;const free=[0,1,2,3].filter(l=>!laneBlockedAhead(s-10/SEG,LANES[l],30));r.lane=free.length?pick(free):r.lane;r.lat=r.tlat=LANES[r.lane]}}}
 function laneBlockedAhead(s,lat,range){for(const p of PROPS)if(p.active&&p.type=='bar'&&Math.abs(p.lat-lat)<2){const d=((p.s-s+NS*1.5)%NS-NS/2)*SEG;if(d>0&&d<range)return true}
   for(const t of POOL)if(t.active&&Math.abs(t.lat-lat)<2.2){const d=((t.s-s+NS*1.5)%NS-NS/2)*SEG;if(d>0&&d<range)return true}return false}
 function updRivals(dt){const lock=G.cd>0;
@@ -1122,7 +1131,7 @@ function tick(dt,now){frame++;
   if(state=='drive'){G.weatherRain=SAVE.weather=='rain';
     if(G.cd>0){const b=Math.ceil(G.cd);G.cd-=dt;const a=Math.ceil(G.cd);$('big').textContent=G.cd>0?num(a):T.go;if(a!=b)A.tone(a>0?660:990,.18);if(G.cd<=0)setTimeout(()=>{if($('big').textContent==T.go)$('big').textContent=''},700)}
     else{G.time+=dt;if(G.crashCD>0)G.crashCD-=dt;if(G.comboT>0){G.comboT-=dt;if(G.comboT<=0)G.combo=1}}
-    physics(dt);if(state!='drive'){R.render(scene,cam);return}updTraffic(dt);if(G.mode=='career')updRivals(dt);if(G.mode=='friend'&&G.cd<=0)updFriend(dt,now);if(G.mode!='free'&&G.mode!='park'&&G.mode!='friend'&&G.mode!='city')updCoins(dt);if(G.mode=='city')updCity(dt,now);
+    physics(dt);if(state!='drive'){R.render(scene,cam);return}updTraffic(dt);if(G.mode=='career')updRivals(dt);else if(RACER_MODES.includes(G.mode)&&RIVALS.some(r=>r.m.visible)){updRivals(dt);keepRacersNear()}if(G.mode=='friend'&&G.cd<=0)updFriend(dt,now);if(G.mode!='free'&&G.mode!='park'&&G.mode!='friend'&&G.mode!='city')updCoins(dt);if(G.mode=='city')updCity(dt,now);
     if(G.cd<=0&&!G.over){if(G.weatherRain&&SAVE.time=='night')G.rainKm+=Math.max(0,P.v)*dt/1000;
       if(soft()){P.hp=Math.min(100,P.hp+dt*4)}
       if(G.mode=='taxi'){updTaxi(dt,now);G.timer-=dt;if(G.timer<=0){G.timer=0;endRun('time')}}
