@@ -375,7 +375,7 @@ html[dir=rtl] .serv .card:hover{background:linear-gradient(270deg,rgba(234,172,1
 @keyframes dpulse{70%{box-shadow:0 0 0 10px rgba(63,191,127,0)}100%{box-shadow:0 0 0 0 rgba(63,191,127,0)}}
 @media (prefers-reduced-motion:reduce){.dlive i{animation:none}}
 .dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.dcard{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none;transition:transform .35s,border-color .35s}
+.dcard{font:inherit;text-align:start;padding:0;width:100%;cursor:pointer;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none;transition:transform .35s,border-color .35s}
 .dcard:hover{transform:translateY(-4px);border-color:var(--tum,#EAAC8B)}
 .dcard .di{aspect-ratio:16/9;position:relative;overflow:hidden;background:linear-gradient(135deg,#1d3b44,#3a2b45 60%,#6b3a3e)}
 .dcard .di img{width:100%;height:100%;object-fit:cover;display:block}
@@ -388,6 +388,21 @@ html[dir=rtl] .serv .card:hover{background:linear-gradient(270deg,rgba(234,172,1
 .dcard .dgo{margin-top:auto;padding-top:8px;font-weight:700;font-size:14px}
 .dcard.sk{min-height:300px;background:linear-gradient(100deg,var(--card) 30%,rgba(255,255,255,.06) 50%,var(--card) 70%);background-size:300% 100%;animation:dsk 1.6s infinite}
 @keyframes dsk{to{background-position:-150% 0}}
+.rd{position:fixed;inset:0;z-index:200;background:rgba(6,14,18,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px}
+.rd[hidden]{display:none}
+.rdbox{position:relative;width:min(780px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;border-radius:26px;background:var(--bg,#fbf7f2);color:var(--ink);box-shadow:var(--shadow);overscroll-behavior:contain}
+html[data-theme=dark] .rdbox{background:#0f1c21}
+.rdx{position:sticky;top:12px;float:right;margin:12px 12px -54px 0;width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:var(--glass);backdrop-filter:blur(10px);font-size:24px;line-height:1;cursor:pointer;color:var(--ink);z-index:2}
+#rdA .rin{padding:0 clamp(18px,5vw,48px) 36px}
+#rdA .rhero{margin:0 0 4px;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,#1d3b44,#3a2b45 60%,#6b3a3e)}
+#rdA .rhero img{width:100%;height:100%;object-fit:cover;display:block}
+#rdA .rmeta{font-size:14px;color:var(--soft);margin:18px 0 8px}
+#rdA h1{font-size:clamp(26px,4vw,38px);line-height:1.2;margin:0 0 18px}
+#rdA p,#rdA li{font-size:17.5px;line-height:1.75;margin:0 0 16px}
+#rdA h3{font-size:21px;margin:26px 0 10px}
+#rdA blockquote{margin:18px 0;padding:6px 0 6px 18px;border-inline-start:3px solid var(--coral,#E56B6F);font-style:italic}
+#rdA figure{margin:20px 0}#rdA figure img{width:100%;border-radius:16px;display:block}#rdA figcaption{font-size:13.5px;color:var(--soft);margin-top:6px}
+#rdA .rsrc{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}#rdA .rsrc a{color:inherit}
 .dmore{min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
 @media(max-width:980px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.dgrid{grid-template-columns:minmax(0,1fr)}}
@@ -818,6 +833,13 @@ html.paused .live::before{animation-play-state:paused!important}
   .pre,.cur{display:none!important}
   .mtrack{animation:none!important}
 }
+
+/* nav links always sit in the top bar; on narrower screens they get their own row inside the bar */
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none}
+nav .bar{flex-wrap:wrap;border-radius:26px;row-gap:2px}.links,html:not([lang=bn]) .links,html[lang=bn] .links{display:flex;order:3;flex:1 0 100%;justify-content:center;overflow-x:auto;scrollbar-width:none;padding:0 2px 2px}.menu,html:not([lang=bn]) .menu{display:none!important}
+@media(max-width:900px){.links,html:not([lang=bn]) .links{justify-content:flex-start;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.links a{font-size:13.5px;padding:0 10px;min-height:36px}}
+.drawer.on{display:none!important}
 </style>
 </head>
 <body>
@@ -1061,6 +1083,7 @@ html.paused .live::before{animation-play-state:paused!important}
   <div class="dtools"><span class="dlive"><i></i><span id="dUpd" data-k="dLoad"></span></span><button type="button" class="dmore" id="dMore" hidden data-k="dMoreB"></button></div>
   <div class="dgrid" id="dGrid" aria-live="polite"></div>
 </div></section>
+<div class="rd" id="rd" role="dialog" aria-modal="true" aria-labelledby="rdT" hidden><div class="rdbox" id="rdBox"><button type="button" class="rdx" id="rdx" aria-label="Close">×</button><article id="rdA"></article></div></div>
 
 <section class="playz" id="play"><div class="wrap">
   <a class="gcard" href="/race">
@@ -1278,7 +1301,7 @@ html.paused .live::before{animation-play-state:paused!important}
   const onScroll=()=>{const h=document.documentElement;const m=h.scrollHeight-h.clientHeight;pg.style.width=(m>0?h.scrollTop/m*100:0)+'%';
     navEl.classList.toggle('scrolled',h.scrollTop>10);tt.classList.toggle('show',h.scrollTop>700);
     let cur='';for(const s of secs){if(s.getBoundingClientRect().top<=140)cur=s.id}
-    if(cur!==curSec){curSec=cur;navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+cur))}};
+    if(cur!==curSec){curSec=cur;navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+cur));const lk=document.querySelector('.links'),on=lk&&lk.querySelector('a.on');if(on&&lk.scrollWidth>lk.clientWidth)lk.scrollTo({left:on.offsetLeft-lk.clientWidth/2+on.offsetWidth/2,behavior:'smooth'})}};
   tt.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
   addEventListener('scroll',onScroll,{passive:true});onScroll();
   const isDark=()=>{const d=document.documentElement.dataset.theme;return d?d=="dark":matchMedia('(prefers-color-scheme: dark)').matches};
@@ -1295,9 +1318,18 @@ html.paused .live::before{animation-play-state:paused!important}
     if(!DISC){g.innerHTML='<div class="dcard sk"></div>'.repeat(3);return}
     if(!DISC.items.length){g.innerHTML=`<p class="kicker">${t.dNone}</p>`;$('dUpd').textContent='';return}
     $('dUpd').textContent=t.dUpd.replace('%',dAgo(DISC.updated));
-    g.innerHTML=DISC.items.slice(0,dShow).map(x=>`<a class="dcard" href="${esc(x.link)}" target="_blank" rel="noopener"><div class="di">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${x.img?'':dIcon}<span class="dsrc">${esc(x.source)}</span></div><div class="db">${x.date?`<time datetime="${new Date(x.date).toISOString()}">${dAgo(x.date)}</time>`:''}<h3 lang="en">${esc(x.title)}</h3>${x.sum?`<p lang="en">${esc(x.sum)}</p>`:''}<span class="dgo">${t.dRead} ↗</span></div></a>`).join('');
+    g.innerHTML=DISC.items.slice(0,dShow).map((x,i)=>`<button type="button" class="dcard" data-i="${i}"><div class="di">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${x.img?'':dIcon}<span class="dsrc">${esc(x.source)}</span></div><div class="db">${x.date?`<time datetime="${new Date(x.date).toISOString()}">${dAgo(x.date)}</time>`:''}<h3 lang="en">${esc(x.title)}</h3>${x.sum?`<p lang="en">${esc(x.sum)}</p>`:''}<span class="dgo">${t.dRead} →</span></div></button>`).join('');
     $('dMore').hidden=DISC.items.length<=dShow};
   window.__rd=()=>{if(DISC)renderDisc()};
+  let rdLast=null;
+  const openRead=(i,push=true)=>{const x=DISC&&DISC.items[i];if(!x)return;const t=T[lang];rdLast=document.activeElement;
+    const body=(x.body||[]).filter((b,k)=>!(k==0&&b.t=='img'&&b.src==x.img)).map(b=>b.t=='img'?`<figure><img src="${esc(b.src)}" alt="${esc(b.cap)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()">${b.cap?`<figcaption>${esc(b.cap)}</figcaption>`:''}</figure>`:b.t=='h'?`<h3>${esc(b.x)}</h3>`:b.t=='q'?`<blockquote>${esc(b.x)}</blockquote>`:b.t=='li'?`<p>• ${esc(b.x)}</p>`:`<p>${esc(b.x)}</p>`).join('');
+    $('rdA').innerHTML=`${x.img?`<div class="rhero"><img src="${esc(x.img)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>`:'<div style="height:40px"></div>'}<div class="rin"><div class="rmeta">${esc(x.source)}${x.date?' · '+new Date(x.date).toLocaleDateString(lang=='bn'?'bn-BD':lang=='ar'?'ar':'en-GB',{day:'numeric',month:'long',year:'numeric'}):''}</div><h1 id="rdT" lang="en">${esc(x.title)}</h1><div lang="en">${body||`<p>${esc(x.sum)}</p>`}</div><div class="rsrc">${t.dSrc.replace('%',esc(x.source))} · ${esc(x.lic||'')} · <a href="${esc(x.link)}" target="_blank" rel="noopener">${t.dOrig} ↗</a></div></div>`;
+    $('rd').hidden=false;document.documentElement.style.overflow='hidden';$('rdBox').scrollTop=0;$('rdx').focus();if(push)try{history.pushState({rd:i},'','#news-'+(i+1))}catch(e){}};
+  const closeRead=(back=true)=>{if($('rd').hidden)return;$('rd').hidden=true;document.documentElement.style.overflow='';if(back&&history.state&&history.state.rd!=null)history.back();if(rdLast)rdLast.focus()};
+  $('dGrid').addEventListener('click',e=>{const b=e.target.closest('.dcard[data-i]');if(b)openRead(+b.dataset.i)});
+  $('rdx').addEventListener('click',()=>closeRead());$('rd').addEventListener('click',e=>{if(e.target.id=='rd')closeRead()});
+  addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('rd').hidden)closeRead()});addEventListener('popstate',()=>closeRead(false));
   $('dMore').addEventListener('click',()=>{dShow+=6;renderDisc()});
   renderDisc();
   fetch(API+'/api/discover').then(r=>r.ok?r.json():{items:[]}).then(d=>{DISC=d&&d.items?d:{items:[]};renderDisc()}).catch(()=>{DISC={items:[]};renderDisc()});
