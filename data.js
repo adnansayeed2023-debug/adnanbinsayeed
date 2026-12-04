@@ -255,7 +255,16 @@ window.SITE_DEFAULTS={
    "gmF2": "5 game modes",
    "gmF3": "Nitro & traffic",
    "gmF4": "Rain, fog & night",
-   "gmB": "Start racing"
+   "gmB": "Start racing",
+   "scK": "New · SHIFT//CORE",
+   "scT": "SHIFT//CORE",
+   "scS": "Robot. Vehicle. One button apart.",
+   "scD": "A 3D sci-fi action game I built: a robot that transforms into a fast vehicle. Blast drones, drift through a neon city block, knock out three shield pylons and bring down the reactor core.",
+   "scF1": "Robot ↔ vehicle",
+   "scF2": "3 drone types",
+   "scF3": "Drift & boost",
+   "scF4": "Phone & keyboard",
+   "scB": "Start mission"
   },
   "bn": {
    "ch1": "আরবি কোর্সে ১ম",
@@ -511,7 +520,16 @@ window.SITE_DEFAULTS={
    "gmF2": "৫টা গেম মোড",
    "gmF3": "নাইট্রো ও ট্রাফিক",
    "gmF4": "বৃষ্টি, কুয়াশা, রাত",
-   "gmB": "রেস শুরু করো"
+   "gmB": "রেস শুরু করো",
+   "scK": "নতুন · SHIFT//CORE",
+   "scT": "SHIFT//CORE",
+   "scS": "রোবট আর গাড়ি, এক বাটনের দূরত্বে।",
+   "scD": "নিজে বানানো 3D সাই-ফাই অ্যাকশন গেম: একটা রোবট যে মুহূর্তে দ্রুতগামী গাড়ি হয়ে যায়। ড্রোন গুলি করে নামাও, নিয়ন শহরে ড্রিফট করো, তিনটা শিল্ড পাইলন ভেঙে রিঅ্যাক্টর কোর ধ্বংস করো।",
+   "scF1": "রোবট ↔ গাড়ি",
+   "scF2": "৩ ধরনের ড্রোন",
+   "scF3": "ড্রিফট ও বুস্ট",
+   "scF4": "ফোন ও কিবোর্ড",
+   "scB": "মিশন শুরু করো"
   },
   "ar": {
    "ch1": "الأول · دورة العربية",
@@ -767,7 +785,16 @@ window.SITE_DEFAULTS={
    "gmF2": "5 game modes",
    "gmF3": "Nitro & traffic",
    "gmF4": "Rain, fog & night",
-   "gmB": "ابدأ اللعب"
+   "gmB": "ابدأ اللعب",
+   "scK": "جديد · SHIFT//CORE",
+   "scT": "SHIFT//CORE",
+   "scS": "روبوت ومركبة بضغطة زر.",
+   "scD": "لعبة حركة ثلاثية الأبعاد صنعتها بنفسي: روبوت يتحوّل إلى مركبة سريعة. أسقط الطائرات المسيّرة، انجرف في مدينة نيون، دمّر ثلاثة أبراج درع ثم المفاعل.",
+   "scF1": "روبوت ↔ مركبة",
+   "scF2": "3 أنواع طائرات",
+   "scF3": "انجراف وتسارع",
+   "scF4": "هاتف ولوحة مفاتيح",
+   "scB": "ابدأ المهمة"
   }
  },
  "awards": [
