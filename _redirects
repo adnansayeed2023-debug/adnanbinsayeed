@@ -1,1 +1,5 @@
 https://adnanbinsayeed.netlify.app/* https://www.adnanbinsayeed.site/:splat 301!
+/game /race 301
+/drive /race 301
+/game.html /race 301
+/drive.html /race 301

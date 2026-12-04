@@ -33,6 +33,16 @@
       ],
       "destination": "https://www.adnanbinsayeed.site/:path+",
       "statusCode": 301
+    },
+    {
+      "source": "/game",
+      "destination": "/race",
+      "statusCode": 301
+    },
+    {
+      "source": "/drive",
+      "destination": "/race",
+      "statusCode": 301
     }
   ],
   "headers": [

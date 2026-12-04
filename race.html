@@ -157,18 +157,25 @@ button{font-family:inherit;cursor:pointer;color:inherit}
     <div class="lbl" data-t="time"></div><div class="pills" id="times"></div>
     <div class="lbl" data-t="weather"></div><div class="pills" id="weathers"></div>
     <button class="play" id="play"><span data-t="playNow"></span><span>▶</span></button>
-    <div class="row"><a class="ghost" href="/" data-t="backPf"></a><a class="ghost" href="/game" data-t="classic"></a></div>
+    <div class="row"><a class="ghost" href="/" data-t="backPf"></a><a class="ghost" href="/classic" data-t="classic"></a></div>
   </div>
   <div class="garage"><div class="cats" id="cats"></div><div class="carnav"><button class="cn ib glass" id="cPrev" aria-label="Previous car">‹</button><div class="thumbs" id="thumbs"></div><button class="cn ib glass" id="cNext" aria-label="Next car">›</button></div>
     <div class="gcard glass" id="gcard"></div></div>
 </div>
 
+<div class="modal" id="mNet" hidden><div class="mbox glass"><h2 data-t="friendT"></h2><p class="help" data-t="friendHelp"></p>
+  <button class="go" id="nHost" data-t="nHost"></button>
+  <div style="display:flex;gap:8px;margin-top:10px"><input id="nCode" inputmode="numeric" maxlength="5" placeholder="12345" aria-label="Code" style="flex:1;min-height:52px;border-radius:14px;border:1px solid rgba(228,208,172,.3);background:rgba(255,255,255,.06);color:var(--ink);font:800 22px Outfit;letter-spacing:.2em;text-align:center"><button class="go" id="nJoin" data-t="nJoin" style="width:auto;margin:0"></button></div>
+  <p id="nStat" style="min-height:24px;font-weight:700;color:var(--sand);text-align:center"></p>
+  <button class="go" id="nStart" hidden data-t="nStart" style="background:linear-gradient(120deg,#9be36a,#3fbf7f)"></button>
+  <button class="go" data-close="mNet" data-t="done" style="background:rgba(255,255,255,.1);color:var(--ink)"></button></div></div>
 <div class="modal" id="mSet" hidden><div class="mbox glass"><h2 data-t="settings"></h2><div class="set" id="setList"></div><button class="go" data-close="mSet" data-t="done"></button></div></div>
 <div class="modal" id="mHelp" hidden><div class="mbox glass"><h2 data-t="howto"></h2><div class="help" id="helpT"></div><button class="go" data-close="mHelp" data-t="done"></button></div></div>
 <div class="modal" id="mAch" hidden><div class="mbox glass"><h2 data-t="achs"></h2><div class="achl" id="achL"></div><button class="go" data-close="mAch" data-t="done"></button></div></div>
 <div class="screen center" id="pause" hidden><div class="ovc glass"><h2 data-t="paused"></h2><button class="go" id="pResume" data-t="resume"></button><button class="go" id="pRestart" style="background:rgba(255,255,255,.1);color:var(--ink)" data-t="restart"></button><button class="go" id="pMenu" style="background:rgba(255,255,255,.1);color:var(--ink)" data-t="mainMenu"></button></div></div>
 <div class="screen center" id="over" hidden><div class="ovc glass"><span class="tag" id="oNew" hidden></span><h2 id="oT"></h2><div class="sc" id="oS"></div><div class="ovs" id="oStats"></div><div class="ul" id="oUl"></div><button class="go" id="oRetry" data-t="retry"></button><button class="go" id="oMenu" style="background:rgba(255,255,255,.1);color:var(--ink)" data-t="mainMenu"></button></div></div>
 
+<script src="/vendor/peerjs.min.js" defer></script>
 <script type="module">
 import * as THREE from './vendor/three.module.min.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
@@ -186,20 +193,20 @@ const persist=()=>{try{localStorage.setItem(SKEY,JSON.stringify(SAVE))}catch(e){
 /* ============ language ============ */
 let L=SAVE.set.lang||'bn';try{if(!SAVE.set.lang){const s=localStorage.getItem('abs-lang');if(s=='en'||s=='bn')L=s}}catch(e){}
 const TX={bn:{score:'স্কোর',dist:'দূরত্ব',best:'সেরা',coinsS:'কয়েন',brakeB:'ব্রেক',gasB:'গ্যাস',settings:'সেটিংস',howto:'কীভাবে খেলবে',achs:'অ্যাচিভমেন্ট',mode:'গেম মোড',diff:'কঠিনতা',time:'সময়',weather:'আবহাওয়া',playNow:'এখনই খেলো',backPf:'← পোর্টফোলিওতে ফিরে যাও',classic:'Velmora ক্লাসিক',done:'ঠিক আছে',paused:'থামানো আছে',resume:'চালিয়ে যাও',restart:'আবার শুরু',mainMenu:'মেইন মেনু',retry:'আবার চেষ্টা',
- modes:{career:['ক্যারিয়ার রেস','৫ প্রতিপক্ষ, জাম্প, বুস্ট, বস'],endless:['এন্ডলেস রেস','ভাঙা পর্যন্ত যত দূর পারো'],timetrial:['টাইম ট্রায়াল','সময়ের মধ্যে দূরত্ব শেষ করো'],traffic:['ট্রাফিক চ্যালেঞ্জ','ভারী ট্রাফিকে ৯০ সেকেন্ডে পয়েন্ট'],survival:['সারভাইভাল','প্রতি ২০ সেকেন্ডে ট্রাফিক বাড়ে'],free:['ফ্রি ড্রাইভ','কোনো টাইমার নেই, শুধু চালাও']},
+ modes:{career:['ক্যারিয়ার রেস','৫ প্রতিপক্ষ, জাম্প, বুস্ট, বস'],taxi:['ট্যাক্সি ড্রাইভার','যাত্রী তুলে নামিয়ে ভাড়া কামাও'],park:['পার্কিং','কোনে না লাগিয়ে ঠিক জায়গায় পার্ক করো'],friend:['বন্ধুর সাথে খেলো','কোড শেয়ার করে বন্ধুর সাথে রেস'],endless:['এন্ডলেস রেস','ভাঙা পর্যন্ত যত দূর পারো'],timetrial:['টাইম ট্রায়াল','সময়ের মধ্যে দূরত্ব শেষ করো'],traffic:['ট্রাফিক চ্যালেঞ্জ','ভারী ট্রাফিকে ৯০ সেকেন্ডে পয়েন্ট'],survival:['সারভাইভাল','প্রতি ২০ সেকেন্ডে ট্রাফিক বাড়ে'],free:['ফ্রি ড্রাইভ','কোনো টাইমার নেই, শুধু চালাও']},
  diffs:{easy:'সহজ',normal:'সাধারণ',hard:'কঠিন',extreme:'এক্সট্রিম'},times:{day:'☀️ দিন',sunset:'🌅 সন্ধ্যা',night:'🌙 রাত'},weathers:{clear:'🌤 পরিষ্কার',rain:'🌧 বৃষ্টি',fog:'🌫 কুয়াশা'},
  top:'টপ স্পিড',acc:'অ্যাক্সেলারেশন',hand:'হ্যান্ডলিং',nos:'নাইট্রো',paint:'রং',glow:'নিয়ন',locked:'লকড',buy:'কিনে নাও',need:'আরও দরকার',owned:'তোমার গাড়ি',lockedPlay:'আগে গাড়িটা কিনে নাও',
- nearMiss:'কাছ ঘেঁষে!',sTrans:'গিয়ারবক্স',tAuto:'অটো',tMan:'ম্যানুয়াল (H গিয়ার)',manualOn:'ম্যানুয়াল গিয়ার চালু',autoOn:'অটো গিয়ার চালু',stopFirst:'রিভার্সের আগে গাড়ি থামাও',jump:'জাম্প!',boost:'বুস্ট!',place:'পজিশন',nextRace:'পরের লেভেল ▶',top3:'পরের লেভেলে যেতে প্রথম ৩-এ থাকো',bossNeed:'বস রেসে প্রথম হতে হবে',lvlUp:n=>`লেভেল ${n} আনলক!`,placeT:p=>['১ম হয়েছ! 🏆','২য় হয়েছ! 🥈','৩য় হয়েছ! 🥉','৪র্থ হয়েছ','৫ম হয়েছ','৬ষ্ঠ হয়েছ'][p-1],objCareer:(l,d,b)=>`${b?'👑 বস · ':''}লেভেল ${l} · ফিনিশ ${d} কিমি`,upg:'আপগ্রেড',upE:'ইঞ্জিন',upA:'অ্যাক্সেল',upN:'নাইট্রো',maxed:'সর্বোচ্চ',lvlS:'লেভেল',overtake:'ওভারটেক',crash:'ধাক্কা!',nitroGo:'নাইট্রো!',cp:'চেকপয়েন্ট +',go:'চলো!',timeUp:'সময় শেষ!',wrecked:'গাড়ি ভেঙে গেছে!',finished:'শেষ করেছ! 🏁',runEnd:'রেস শেষ',newBest:'নতুন রেকর্ড!',
+ nearMiss:'কাছ ঘেঁষে!',taxiIn:'যাত্রী উঠেছে! 🚕',taxiPaid:'ভাড়া পেলে!',taxiStop:'যাত্রীর জন্য থামো',taxiMissed:'জায়গাটা পেরিয়ে গেছ, সামনে নতুন জায়গা',objTaxiPick:(m,f,t)=>`যাত্রী তোলো · ${m} মি সামনে · ভাড়া ${f} · ⏱ ${t}s`,objTaxiDrop:(m,t)=>`যাত্রী নামাও · ${m} মি · বোনাস ⏱ ${t}s`,parked:'দারুণ পার্কিং! 🅿️',parkCone:n=>`কোনে লেগেছে (${n}/৩)`,parkFail:'৩টা কোনে লেগেছে!',objPark:(l,m,t,h)=>`পার্কিং লেভেল ${l} · ${m} মি · ⏱ ${t}s · কোন ${h}/৩`,objFriend:d=>`বন্ধুর সাথে রেস · ফিনিশ ${d} কিমি`,friendT:'বন্ধুর সাথে খেলো',friendHelp:'একজন “রুম বানাও” চেপে ৫ সংখ্যার কোডটা বন্ধুকে পাঠাও। বন্ধু কোডটা লিখে “জয়েন” চাপবে। দুজন যুক্ত হলে রুম যে বানিয়েছে সে “রেস শুরু” চাপবে।',nHost:'রুম বানাও',nJoin:'জয়েন',nStart:'রেস শুরু ▶',netIdle:'রুম বানাও অথবা বন্ধুর কোড দিয়ে জয়েন করো',netMaking:'রুম তৈরি হচ্ছে…',netCode:c=>`তোমার কোড: ${c} · বন্ধুকে পাঠাও`,netJoining:'যুক্ত হচ্ছে…',netOk:'বন্ধু যুক্ত হয়েছে! ✅',netWait:'যুক্ত হয়েছ, বন্ধু রেস শুরু করার অপেক্ষা…',netLost:'বন্ধুর সাথে সংযোগ কেটে গেছে',netErr:'সংযোগে সমস্যা, আবার চেষ্টা করো',netNoRoom:'এই কোডের কোনো রুম পাওয়া যায়নি',netBad:'৫ সংখ্যার কোড লেখো',netNo:'ইন্টারনেট সংযোগ লাগবে',sTrans:'গিয়ারবক্স',tAuto:'অটো',tMan:'ম্যানুয়াল (H গিয়ার)',manualOn:'ম্যানুয়াল গিয়ার চালু',autoOn:'অটো গিয়ার চালু',stopFirst:'রিভার্সের আগে গাড়ি থামাও',jump:'জাম্প!',boost:'বুস্ট!',place:'পজিশন',nextRace:'পরের লেভেল ▶',top3:'পরের লেভেলে যেতে প্রথম ৩-এ থাকো',bossNeed:'বস রেসে প্রথম হতে হবে',lvlUp:n=>`লেভেল ${n} আনলক!`,placeT:p=>['১ম হয়েছ! 🏆','২য় হয়েছ! 🥈','৩য় হয়েছ! 🥉','৪র্থ হয়েছ','৫ম হয়েছ','৬ষ্ঠ হয়েছ'][p-1],objCareer:(l,d,b)=>`${b?'👑 বস · ':''}লেভেল ${l} · ফিনিশ ${d} কিমি`,upg:'আপগ্রেড',upE:'ইঞ্জিন',upA:'অ্যাক্সেল',upN:'নাইট্রো',maxed:'সর্বোচ্চ',lvlS:'লেভেল',overtake:'ওভারটেক',crash:'ধাক্কা!',nitroGo:'নাইট্রো!',cp:'চেকপয়েন্ট +',go:'চলো!',timeUp:'সময় শেষ!',wrecked:'গাড়ি ভেঙে গেছে!',finished:'শেষ করেছ! 🏁',runEnd:'রেস শেষ',newBest:'নতুন রেকর্ড!',
  objEndless:'যত দূর পারো চালাও · ধাক্কা কম',objTT:(d,t)=>`${d} কিমি বাকি · ⏱ ${t}s`,objTraffic:t=>`⏱ ${t}s · কাছ ঘেঁষে পয়েন্ট`,objSurv:(l,t)=>`লেভেল ${l} · ${t}s টিকে আছ`,objFree:'ফ্রি ড্রাইভ · ইচ্ছেমতো ঘোরো',
  maxSpd:'সর্বোচ্চ গতি',coinsGot:'কয়েন পেলে',pb:'তোমার সেরা',nms:'কাছ ঘেঁষে',timeS:'সময়',
  sSound:'সাউন্ড ইফেক্ট',sMusic:'মিউজিক',sQual:'গ্রাফিক্স',sSteer:'ফোনে স্টিয়ারিং',sCam:'শুরুর ক্যামেরা',sLang:'ভাষা',q:{auto:'অটো',low:'লো (দ্রুত)',high:'হাই (সুন্দর)'},st:{wheel:'স্টিয়ারিং হুইল',buttons:'বাটন ‹ ›',tilt:'ফোন কাত করে'},cams:['পেছনের ক্যামেরা','ড্রাইভারের সিট','বনেট ক্যামেরা','দূরের ক্যামেরা'],on:'চালু',off:'বন্ধ',
  lights:['হেডলাইট বন্ধ','হেডলাইট চালু'],tiltNo:'এই ডিভাইসে টিল্ট পাওয়া যায়নি',offroad:'রাস্তায় ফিরে যাও',
  help:'<b>কম্পিউটারে:</b> ↑/W গ্যাস · ↓/S ব্রেক · ←→ / A D স্টিয়ারিং · <b>Space</b> হ্যান্ডব্রেক/ড্রিফট · <b>Shift</b> নাইট্রো · <b>E/Q</b> গিয়ার ওপরে/নিচে, <b>1-6, R, 0</b> সরাসরি গিয়ার, <b>M</b> অটো/ম্যানুয়াল · C ক্যামেরা · L লাইট · <b>Esc</b> পজ · F ফুল স্ক্রিন<br><b>ফোনে:</b> বাঁয়ে স্টিয়ারিং হুইল বা ‹ › বাটন (সেটিংসে টিল্টও আছে), ডানে গ্যাস, ব্রেক, NOS আর HB।<br><br><b>পয়েন্ট:</b> দ্রুত গতিতে অন্য গাড়ির খুব কাছ দিয়ে বের হলে "কাছ ঘেঁষে" বোনাস, পরপর করলে কম্বো বাড়ে আর নাইট্রো ভরে। রাস্তায় সোনালি কয়েন তোলো।<br><b>কয়েন</b> দিয়ে গ্যারেজে নতুন গাড়ি কেনো। ধাক্কা খেলে HP কমে, শূন্য হলে রেস শেষ।<br><br><b>মোড:</b> ক্যারিয়ার রেস: ৫ জন প্রতিপক্ষের সাথে ফিনিশ লাইন পর্যন্ত রেস। হলুদ র‍্যাম্পে জাম্প দাও, নীল প্যাডে বুস্ট নাও, লাল-সাদা ব্যারিয়ার এড়াও। প্রথম ৩-এ থাকলে পরের লেভেল, প্রতি ৫ লেভেলে বস রেস। এন্ডলেস: যত দূর পারো। টাইম ট্রায়াল: চেকপয়েন্টে বাড়তি সময় নিয়ে লক্ষ্য দূরত্ব শেষ করো। ট্রাফিক চ্যালেঞ্জ: ৯০ সেকেন্ডে সবচেয়ে বেশি পয়েন্ট। সারভাইভাল: প্রতি ২০ সেকেন্ডে ট্রাফিক বাড়ে। ফ্রি ড্রাইভ: কোনো চাপ নেই।'},
 en:{score:'Score',dist:'Distance',best:'Best',coinsS:'Coins',brakeB:'BRAKE',gasB:'GAS',settings:'Settings',howto:'How to play',achs:'Achievements',mode:'Game mode',diff:'Difficulty',time:'Time',weather:'Weather',playNow:'PLAY NOW',backPf:'← Back to portfolio',classic:'Velmora classic',done:'Done',paused:'Paused',resume:'Resume',restart:'Restart',mainMenu:'Main menu',retry:'Retry',
- modes:{career:['Career Race','5 rivals, jumps, boosts, bosses'],endless:['Endless Racing','Drive as far as you can'],timetrial:['Time Trial','Finish the distance in time'],traffic:['Traffic Challenge','Heavy traffic, 90 s for points'],survival:['Survival','Traffic grows every 20 s'],free:['Free Drive','No timer, no pressure']},
+ modes:{career:['Career Race','5 rivals, jumps, boosts, bosses'],taxi:['Taxi Driver','Pick up passengers, earn fares'],park:['Parking','Park in the bay without hitting cones'],friend:['Play with a friend','Share a code and race a friend'],endless:['Endless Racing','Drive as far as you can'],timetrial:['Time Trial','Finish the distance in time'],traffic:['Traffic Challenge','Heavy traffic, 90 s for points'],survival:['Survival','Traffic grows every 20 s'],free:['Free Drive','No timer, no pressure']},
  diffs:{easy:'Easy',normal:'Normal',hard:'Hard',extreme:'Extreme'},times:{day:'☀️ Day',sunset:'🌅 Sunset',night:'🌙 Night'},weathers:{clear:'🌤 Clear',rain:'🌧 Rain',fog:'🌫 Fog'},
  top:'Top speed',acc:'Acceleration',hand:'Handling',nos:'Nitro',paint:'Paint',glow:'Neon',locked:'Locked',buy:'Buy',need:'more needed',owned:'Owned',lockedPlay:'Buy this car first',
- nearMiss:'NEAR MISS!',sTrans:'Gearbox',tAuto:'Auto',tMan:'Manual (H-pattern)',manualOn:'Manual gears on',autoOn:'Automatic gears on',stopFirst:'Stop before reverse',jump:'JUMP!',boost:'BOOST!',place:'POSITION',nextRace:'Next level ▶',top3:'Finish top 3 to unlock the next level',bossNeed:'Win the boss race to move on',lvlUp:n=>`Level ${n} unlocked!`,placeT:p=>['1st place! 🏆','2nd place! 🥈','3rd place! 🥉','4th place','5th place','6th place'][p-1],objCareer:(l,d,b)=>`${b?'👑 Boss · ':''}Level ${l} · finish in ${d} km`,upg:'Upgrades',upE:'Engine',upA:'Accel',upN:'Nitro',maxed:'Max',lvlS:'Level',overtake:'Overtake',crash:'Crash!',nitroGo:'NITRO!',cp:'Checkpoint +',go:'GO!',timeUp:'Time up!',wrecked:'Car wrecked!',finished:'Finished! 🏁',runEnd:'Run over',newBest:'New best!',
+ nearMiss:'NEAR MISS!',taxiIn:'Passenger in! 🚕',taxiPaid:'Fare paid!',taxiStop:'Stop for the passenger',taxiMissed:'You passed the spot, new one ahead',objTaxiPick:(m,f,t)=>`Pick up · ${m} m ahead · fares ${f} · ⏱ ${t}s`,objTaxiDrop:(m,t)=>`Drop off · ${m} m · bonus ⏱ ${t}s`,parked:'Perfect parking! 🅿️',parkCone:n=>`Cone hit (${n}/3)`,parkFail:'Hit 3 cones!',objPark:(l,m,t,h)=>`Parking level ${l} · ${m} m · ⏱ ${t}s · cones ${h}/3`,objFriend:d=>`Racing a friend · finish in ${d} km`,friendT:'Play with a friend',friendHelp:'One player taps “Create room” and sends the 5-digit code. The friend types it and taps “Join”. When you are connected, the room creator taps “Start race”.',nHost:'Create room',nJoin:'Join',nStart:'Start race ▶',netIdle:'Create a room or join with your friend’s code',netMaking:'Creating room…',netCode:c=>`Your code: ${c} · send it to your friend`,netJoining:'Connecting…',netOk:'Friend connected! ✅',netWait:'Connected, waiting for your friend to start…',netLost:'Connection to your friend was lost',netErr:'Connection problem, try again',netNoRoom:'No room found with that code',netBad:'Type the 5-digit code',netNo:'An internet connection is needed',sTrans:'Gearbox',tAuto:'Auto',tMan:'Manual (H-pattern)',manualOn:'Manual gears on',autoOn:'Automatic gears on',stopFirst:'Stop before reverse',jump:'JUMP!',boost:'BOOST!',place:'POSITION',nextRace:'Next level ▶',top3:'Finish top 3 to unlock the next level',bossNeed:'Win the boss race to move on',lvlUp:n=>`Level ${n} unlocked!`,placeT:p=>['1st place! 🏆','2nd place! 🥈','3rd place! 🥉','4th place','5th place','6th place'][p-1],objCareer:(l,d,b)=>`${b?'👑 Boss · ':''}Level ${l} · finish in ${d} km`,upg:'Upgrades',upE:'Engine',upA:'Accel',upN:'Nitro',maxed:'Max',lvlS:'Level',overtake:'Overtake',crash:'Crash!',nitroGo:'NITRO!',cp:'Checkpoint +',go:'GO!',timeUp:'Time up!',wrecked:'Car wrecked!',finished:'Finished! 🏁',runEnd:'Run over',newBest:'New best!',
  objEndless:'Drive as far as you can · avoid crashes',objTT:(d,t)=>`${d} km to go · ⏱ ${t}s`,objTraffic:t=>`⏱ ${t}s · near misses score big`,objSurv:(l,t)=>`Level ${l} · survived ${t}s`,objFree:'Free drive · cruise anywhere',
  maxSpd:'Max speed',coinsGot:'Coins earned',pb:'Personal best',nms:'Near misses',timeS:'Time',
  sSound:'Sound effects',sMusic:'Music',sQual:'Graphics',sSteer:'Phone steering',sCam:'Start camera',sLang:'Language',q:{auto:'Auto',low:'Low (fast)',high:'High (pretty)'},st:{wheel:'Steering wheel',buttons:'Buttons ‹ ›',tilt:'Tilt phone'},cams:['Chase camera','Driver seat','Hood camera','Far camera'],on:'On',off:'Off',
@@ -236,7 +243,7 @@ const CARS=[
  ['police','নাইট প্যাট্রোল','Night Patrol','#1E3A5F',255,9.6,.78,6,1500,'পুলিশ ইন্টারসেপ্টর','Police interceptor','special']];
 const PAINTS=['#F4F1EC','#15191D','#B23A48','#2A6F97','#C8A165','#3E7C59','#FFB000'];
 const GLOWS=[null,'#29E3FF','#FF3EA5','#9BE36A','#FFB000'];
-const MODES=[['career','🏁'],['endless','♾️'],['timetrial','⏱️'],['traffic','🚦'],['survival','💀'],['free','🌿']];
+const MODES=[['career','🏁'],['endless','♾️'],['timetrial','⏱️'],['traffic','🚦'],['taxi','🚕'],['park','🅿️'],['friend','👥'],['survival','💀'],['free','🌿']];
 const DIFF={easy:{dens:.65,v:[17,25],dmg:.6,coin:1,tt:1.3,km:3},normal:{dens:1,v:[19,29],dmg:1,coin:1.25,tt:1,km:4},hard:{dens:1.4,v:[22,33],dmg:1.4,coin:1.6,tt:.85,km:5},extreme:{dens:1.9,v:[26,38],dmg:2,coin:2.2,tt:.75,km:6}};
 const carIdx=t=>Math.max(0,CARS.findIndex(c=>c[0]==t));
 if(!CARS.some(c=>c[0]==SAVE.car))SAVE.car='sedan';
@@ -424,7 +431,7 @@ function placeAt(i,lat){P.ti=i;P.x=RX[i]-TZ[i]*lat;P.z=RZ[i]+TX_[i]*lat;P.h=Math
 const K={};
 const KMAP={arrowup:'gas',w:'gas',arrowdown:'brake',s:'brake',arrowleft:'left',a:'left',arrowright:'right',d:'right',' ':'hb',shift:'nitro',n:'nitro'};
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(KMAP[k]){K[KMAP[k]]=1;if(state=='drive')e.preventDefault()}if(e.repeat)return;
-  if(k=='escape'){if(!$('mSet').hidden||!$('mHelp').hidden||!$('mAch').hidden){closeModals()}else if(state=='drive')pauseGame(true);else if(state=='pause')pauseGame(false)}
+  if(k=='escape'){if(!$('mSet').hidden||!$('mHelp').hidden||!$('mAch').hidden||!$('mNet').hidden){closeModals()}else if(state=='drive')pauseGame(true);else if(state=='pause')pauseGame(false)}
   else if((k=='e'||k=='pageup')&&state=='drive')shiftStep(1);else if((k=='q'||k=='pagedown')&&state=='drive')shiftStep(-1);else if(/^[1-6]$/.test(k)&&state=='drive')shiftTo(+k);else if(k=='r'&&state=='drive')shiftTo('R');else if(k=='0'&&state=='drive')shiftTo('N');else if(k=='m'&&state=='drive'){SAVE.set.trans=SAVE.set.trans=='manual'?'auto':'manual';persist();syncTrans();say(SAVE.set.trans=='manual'?T.manualOn:T.autoOn)}
   else if(k=='c'&&state=='drive')toggleCam();else if(k=='l'&&state=='drive')toggleLights();else if(k=='f')toggleFs();else if(k=='enter'&&state=='menu'&&$('mSet').hidden)startRun()});
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(KMAP[k])K[KMAP[k]]=0});addEventListener('blur',()=>{for(const k in K)K[k]=0;if(state=='drive')pauseGame(true)});
@@ -468,6 +475,7 @@ const mapC=$('map').getContext('2d');
 function drawMap(){const c=mapC,r=112,sc=.11;c.clearRect(0,0,224,224);c.save();c.beginPath();c.arc(r,r,r-2,0,7);c.clip();c.fillStyle='rgba(10,24,30,.5)';c.fillRect(0,0,224,224);
   c.translate(r,r+30);c.rotate(P.h-Math.PI/2);c.strokeStyle='rgba(244,237,230,.6)';c.lineWidth=8;c.beginPath();let first=true;for(let k=-300;k<=900;k+=6){const i=(P.ti+k+NS)%NS,x=(RX[i]-P.x)*sc,y=(RZ[i]-P.z)*sc;if(first){c.moveTo(x,y);first=false}else c.lineTo(x,y)}c.stroke();
   for(const t of POOL)if(t.active){c.fillStyle=t.crash?'#E56B6F':'rgba(255,255,255,.75)';c.fillRect((t.m.position.x-P.x)*sc-2,(t.m.position.z-P.z)*sc-2,4,4)}
+  if(G.mode=='taxi'||G.mode=='park'){const tp=trackAt(G.mode=='taxi'?TAXI.s:PARK.s,G.mode=='taxi'?TAXI.lat:PARK.lat);c.fillStyle=G.mode=='park'?'#2a6fdb':'#ffd76a';c.beginPath();c.arc((tp.x-P.x)*sc,(tp.z-P.z)*sc,7,0,7);c.fill()}
   if(G.mode=='timetrial'&&G.nextCp!=null){const i=G.nextCp;c.fillStyle='#ffd76a';c.beginPath();c.arc((RX[i]-P.x)*sc,(RZ[i]-P.z)*sc,6,0,7);c.fill()}
   c.restore();c.fillStyle='#9be36a';c.beginPath();c.moveTo(r,r+30-10);c.lineTo(r+7,r+30+7);c.lineTo(r-7,r+30+7);c.closePath();c.fill();c.strokeStyle='rgba(255,215,106,.7)';c.lineWidth=3;c.beginPath();c.arc(r,r,r-3,0,7);c.stroke()}
 
@@ -491,19 +499,23 @@ function setEnv(time,weather){ENV=TIMES[time];const sky=weather=='rain'?['#4b586
 let state='loading',camMode=SAVE.set.cam||0;
 const G={mode:'endless',diff:DIFF.normal,score:0,dist:0,coins:0,time:0,timer:0,maxV:0,nm:0,combo:1,comboT:0,level:1,cd:0,crashCD:0,over:false,nextCp:null,cpi:0,startS:0,nosUses:0,rainKm:0,spawnT:0,coinT:0};
 const BKEY=()=>G.mode+'_'+SAVE.diff;
-function startRun(){const c=car();if(!SAVE.owned.includes(c[0])){say(T.lockedPlay);return}A.init();A.applyMute();
+function startRun(fromNet){msgT=0;popT=0;$('msg').style.opacity=0;$('pop').style.opacity=0;if(SAVE.mode=='friend'&&fromNet!==true){$('mNet').hidden=false;if(!NET.conn)nStat(T.netIdle);return}const c=car();if(!SAVE.owned.includes(c[0])){say(T.lockedPlay);return}A.init();A.applyMute();
   G.mode=SAVE.mode;G.diff=DIFF[SAVE.diff];Object.assign(G,{score:0,dist:0,coins:0,time:0,maxV:0,nm:0,combo:1,comboT:0,level:1,cd:3.2,crashCD:0,over:false,cpi:0,nosUses:0,rainKm:0,spawnT:0,coinT:0});
-  G.timer=G.mode=='timetrial'?Math.round(55*G.diff.tt):G.mode=='traffic'?90:0;G.target=G.diff.km*1000;
+  G.timer=G.mode=='timetrial'?Math.round(55*G.diff.tt):G.mode=='traffic'?90:G.mode=='taxi'?240:0;G.target=G.diff.km*1000;
   setEnv(SAVE.time,SAVE.weather);setPlayerCar();placeAt(30,LANES[1]);G.startS=30;P.hp=100;P.nitro=100;P.drift=0;
   for(const t of POOL){t.active=false;t.m.visible=false}for(const c2 of COINS){c2.active=false;c2.m.visible=false}
   P.air=false;P.vy=0;P.onRamp=false;P.boostT=0;for(const r of RIVALS)r.m.visible=false;for(const p of PROPS){p.active=false;p.m.visible=false}finish.visible=false;$('posb').hidden=true;
+  taxiRing.visible=taxiArrow.visible=person.visible=false;bay.visible=false;clearCones();
   if(G.mode=='career'){setupCareer();for(let k=0;k<trafficTarget();k++)spawnTraffic(rnd(250,700))}
+  else if(G.mode=='friend'){setupFriend()}
+  else if(G.mode=='park'){PARK.lvl=SAVE.parkLvl||1;PARK.hits=0;parkPlace()}
+  else if(G.mode=='taxi'){TAXI.fares=0;taxiPlace('pick');for(let k=0;k<6;k++)spawnTraffic(rnd(120,600))}
   else{for(let k=0;k<Math.round(8*G.diff.dens*(G.mode=='traffic'?1.5:1)*(G.mode=='free'?.6:1));k++)spawnTraffic(rnd(70,600))}
   G.nextCp=G.mode=='timetrial'?cps.map(c2=>c2.userData.i).sort((a,b)=>((a-30+NS)%NS)-((b-30+NS)%NS))[0]:null;cps.forEach(c2=>c2.visible=G.mode=='timetrial');
-  ['menu','over','pause','mSet','mHelp','mAch'].forEach(i=>$(i).hidden=true);$('hud').hidden=false;$('ctlL').hidden=$('ctlR').hidden=!touch;layoutControls();
+  ['menu','over','pause','mSet','mHelp','mAch','mNet'].forEach(i=>$(i).hidden=true);$('hud').hidden=false;$('ctlL').hidden=$('ctlR').hidden=!touch;layoutControls();
   interior.visible=camMode==1;document.body.classList.toggle('cockpit',camMode==1);if(P.body)P.body.visible=camMode!=1&&camMode!=2;state='drive';P.gear=1;P.shiftT=0;P.rpm=900;syncTrans();$('hBest').textContent=num(SAVE.best[BKEY()]||0);A.applyMute();persist()}
 function pauseGame(v){if(v&&state=='drive'){state='pause';$('pause').hidden=false;$('gate').hidden=true;A.engine(900,0,0,0,0,false);A.applyMute()}else if(!v&&state=='pause'){state='drive';$('pause').hidden=true;last=performance.now();syncTrans();A.applyMute()}}
-function toMenu(){state='menu';['hud','pause','over','ctlL','ctlR','gate'].forEach(i=>$(i).hidden=true);$('menu').hidden=false;interior.visible=false;setEnv(SAVE.time,SAVE.weather);setPlayerCar();placeAt(30,LANES[1]);if(P.body)P.body.visible=true;
+function toMenu(){state='menu';taxiRing.visible=taxiArrow.visible=person.visible=false;bay.visible=false;clearCones();['hud','pause','over','ctlL','ctlR','gate'].forEach(i=>$(i).hidden=true);$('menu').hidden=false;interior.visible=false;setEnv(SAVE.time,SAVE.weather);setPlayerCar();placeAt(30,LANES[1]);if(P.body)P.body.visible=true;
   for(const t of POOL){t.active=false;t.m.visible=false}for(const c2 of COINS){c2.active=false;c2.m.visible=false}cps.forEach(c2=>c2.visible=false);for(const r of RIVALS)r.m.visible=false;for(const p of PROPS){p.active=false;p.m.visible=false}finish.visible=false;P.air=false;buildMenu();A.engine(900,0,0,0,0,false);A.applyMute()}
 const ACH=[['first','🚗','প্রথম রেস','First run','একটা রেস শেষ করো','Finish a run',()=>SAVE.stats.runs>=1],['nm50','😮','সাহসী চালক','Daredevil','মোট ৫০ বার কাছ ঘেঁষে','50 near misses in total',()=>SAVE.stats.nm>=50],
  ['km10','🛣️','লম্বা পথ','Long haul','এক রেসে ১০ কিমি','10 km in one run',()=>G.dist>=10000],['s300','🚀','৩০০ ক্লাব','300 club','৩০০ কিমি/ঘণ্টা ছোঁও','Reach 300 km/h',()=>G.maxV*3.6>=300],['nos25','🔥','নাইট্রো মাস্টার','Nitro master','মোট ২৫ বার নাইট্রো','Use nitro 25 times',()=>SAVE.stats.nitro>=25],
@@ -515,12 +527,12 @@ function endRun(reason){if(G.over)return;G.over=true;state='over';$('gate').hidd
     if(G.won){SAVE.lvl=(SAVE.lvl||1)+1;SAVE.stats.wins=(SAVE.stats.wins||0)+1;if(CR.boss)SAVE.stats.boss=(SAVE.stats.boss||0)+1;lvlMsg=T.lvlUp(num(SAVE.lvl))}else lvlMsg=CR.boss?T.bossNeed:T.top3}
   const earned=G.coins+bonus+Math.floor(G.score/250*G.diff.coin);SAVE.coins+=earned;SAVE.stats.coinsTotal+=earned;SAVE.stats.runs++;SAVE.stats.km+=G.dist/1000;if(!SAVE.stats.modes.includes(G.mode))SAVE.stats.modes.push(G.mode);
   const key=BKEY(),prev=SAVE.best[key]||0,nb=G.score>prev&&G.mode!='free';if(nb)SAVE.best[key]=G.score;const fresh=checkAch();persist();
-  $('oT').textContent=reason=='race'?T.placeT(CR.myPlace):reason=='win'?T.finished:reason=='time'?T.timeUp:reason=='wreck'?T.wrecked:T.runEnd;$('oS').textContent=num(G.score);$('oNew').hidden=!nb;$('oNew').textContent=T.newBest;
+  $('oT').textContent=reason=='race'||reason=='friend'?T.placeT(CR.myPlace):reason=='parkfail'?T.parkFail:reason=='netlost'?T.netLost:reason=='win'?T.finished:reason=='time'?T.timeUp:reason=='wreck'?T.wrecked:T.runEnd;$('oS').textContent=num(G.score);$('oNew').hidden=!nb;$('oNew').textContent=T.newBest;
   $('oStats').innerHTML=[[T.dist,num((G.dist/1000).toFixed(2))+' km'],[T.maxSpd,num(Math.round(G.maxV*3.6))+' km/h'],[T.coinsGot,'+'+num(earned)],[T.pb,num(Math.max(prev,G.score))],[T.nms,num(G.nm)],[T.timeS,num(Math.round(G.time))+' s']].map(s=>`<span>${s[0]}<b>${s[1]}</b></span>`).join('');
   $('oUl').innerHTML=(lvlMsg?`<span style="background:${G.won?'rgba(155,227,106,.2)':'rgba(229,107,111,.2)'}">${lvlMsg}</span>`:'')+fresh.map(a=>`<span>${a[1]} ${L=='bn'?a[2]:a[3]}</span>`).join('');setTimeout(()=>{$('over').hidden=false;$('oRetry').focus()},900);$('oRetry').textContent=reason=='race'&&G.won?T.nextRace:T.retry}
 
 /* traffic */
-function trafficTarget(){if(G.mode=='career')return (SAVE.lvl||1)<3?0:Math.min(8,Math.round(1+(SAVE.lvl||1)*.4*G.diff.dens));const base=G.mode=='traffic'?15:G.mode=='free'?6:10;let n=base*G.diff.dens;if(G.mode=='survival')n*=1+(G.level-1)*.12;return Math.min(POOL.length,Math.round(n))}
+function trafficTarget(){if(G.mode=='park'||G.mode=='friend')return 0;if(G.mode=='taxi')return Math.round(7*G.diff.dens);if(G.mode=='career')return (SAVE.lvl||1)<3?0:Math.min(8,Math.round(1+(SAVE.lvl||1)*.4*G.diff.dens));const base=G.mode=='traffic'?15:G.mode=='free'?6:10;let n=base*G.diff.dens;if(G.mode=='survival')n*=1+(G.level-1)*.12;return Math.min(POOL.length,Math.round(n))}
 function laneBusy(s,lane,range){for(const t of POOL)if(t.active&&t.lane==lane){let d=((t.s-s+NS*1.5)%NS)-NS/2;if(Math.abs(d*SEG)<range)return true}return false}
 function spawnTraffic(aheadM){const t=POOL.find(p=>!p.active&&!p.m.visible);if(!t)return;const s=(P.s+aheadM/SEG)%NS;
   const free=[0,1,2,3].filter(l=>!laneBusy(s,l,t.len+16));if(free.length<2)return; // always leave at least one open lane
@@ -566,7 +578,7 @@ function sparks(x,y,z,n){for(let k=0;k<n;k++){let s=sparkArr.find(s=>!s.visible)
 let shake=0;
 
 /* ============ career race (rivals, ramps, boost pads, barriers, bosses) ============ */
-const soft=()=>G.mode=='free'||G.mode=='career';
+const soft=()=>G.mode=='free'||G.mode=='career'||G.mode=='park'||G.mode=='friend'||G.mode=='taxi';
 const RCOL=['#ff4d6d','#3a86ff','#ffbe0b','#8338ec','#06d6a0'];const RNAMES=['Rafi','Tanvir','Nabil','Sami','Arif','Zayan','Fahim','Rayan','Imran','Tamim'];
 function tagSprite(txt,col){const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');x.fillStyle='rgba(8,16,22,.72)';x.beginPath();x.roundRect(4,8,248,48,24);x.fill();x.fillStyle=col;x.beginPath();x.arc(34,32,10,0,7);x.fill();x.fillStyle='#fff';x.font='800 30px Outfit,sans-serif';x.textBaseline='middle';x.fillText(txt,54,33);
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthWrite:false,transparent:true}));s.scale.set(3.6,.9,1);s.position.y=2.7;return s}
@@ -649,6 +661,64 @@ const GT=[.21,.36,.51,.66,.83,1],GM=[1.5,1.28,1.12,1,.9,.82];
 const GPOS={R:[-1.5,1],1:[-.5,1],2:[-.5,-1],3:[.5,1],4:[.5,-1],5:[1.5,1],6:[1.5,-1],N:[0,0]};
 function shiftTo(g){if(state!='drive')return;if(SAVE.set.trans!='manual'){SAVE.set.trans='manual';persist();syncTrans();say(T.manualOn)}if(g===P.gear)return;if(g=='R'&&P.v>3){say(T.stopFirst);return}P.gear=g;P.shiftT=.18;A.shift();syncGate()}
 function shiftStep(d){const order=['R','N',1,2,3,4,5,6];let i=order.indexOf(P.gear);if(i<0)i=1;shiftTo(order[clamp(i+d,0,7)])}
+/* ============ taxi, parking and friend modes (from Velmora classic, now in 3D) ============ */
+function placeFinish(D){const fs=(CR.s0+D/SEG)%NS,fi=Math.floor(fs);finish.position.set(RX[fi],RY[fi],RZ[fi]);finish.rotation.y=Math.atan2(-TZ[fi],TX_[fi]);finish.visible=true}
+const trackAt=(s,lat)=>{const i=Math.floor(((s%NS)+NS)%NS);return{x:RX[i]-TZ[i]*lat,y:RY[i],z:RZ[i]+TX_[i]*lat,yaw:Math.atan2(-TZ[i],TX_[i])}};
+// --- taxi ---
+const TAXI={stage:'pick',s:0,lat:0,lane:3,fares:0,tleft:0,d0:0};
+const taxiRing=new THREE.Mesh(new THREE.CylinderGeometry(2.3,2.3,1.4,40,1,true),new THREE.MeshBasicMaterial({color:'#ffd76a',transparent:true,opacity:.4,side:THREE.DoubleSide,depthWrite:false}));taxiRing.visible=false;world.add(taxiRing);
+const taxiArrow=new THREE.Mesh(new THREE.ConeGeometry(.5,1.1,4),new THREE.MeshBasicMaterial({color:'#ffd76a'}));taxiArrow.rotation.x=Math.PI;taxiArrow.visible=false;world.add(taxiArrow);
+const person=new THREE.Group();{const body=new THREE.Mesh(new THREE.CylinderGeometry(.22,.26,1.1,12),new THREE.MeshStandardMaterial({color:'#2f6fa8',roughness:.7}));body.position.y=.9;const head=new THREE.Mesh(new THREE.SphereGeometry(.17,14,10),new THREE.MeshStandardMaterial({color:'#C68B5F',roughness:.7}));head.position.y=1.62;const legs=new THREE.Mesh(new THREE.CylinderGeometry(.18,.16,.4,10),new THREE.MeshStandardMaterial({color:'#222'}));legs.position.y=.2;const arm=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.6,8),body.material);arm.position.set(0,1.45,.3);arm.rotation.x=-.5;person.add(body,head,legs,arm);person.traverse(o=>{if(o.isMesh)o.castShadow=true})}person.visible=false;world.add(person);
+function taxiPlace(stage){TAXI.stage=stage;const d=stage=='pick'?rnd(280,480):rnd(650,1150);TAXI.s=(P.s+d/SEG)%NS;TAXI.lane=stage=='pick'?3:pick([2,3]);TAXI.lat=LANES[TAXI.lane];TAXI.d0=d;if(stage=='drop')TAXI.tleft=Math.round(d/12+10);
+  const a=trackAt(TAXI.s,TAXI.lat);taxiRing.position.set(a.x,a.y+.7,a.z);taxiRing.material.color.set(stage=='pick'?'#ffd76a':'#9be36a');taxiArrow.material.color.copy(taxiRing.material.color);taxiArrow.position.set(a.x,a.y+4,a.z);taxiRing.visible=taxiArrow.visible=true;
+  const b=trackAt(TAXI.s,RW+1.4);person.position.set(b.x,b.y,b.z);person.rotation.y=b.yaw+Math.PI/2;person.visible=stage=='pick'}
+function updTaxi(dt,now){taxiArrow.position.y=trackAt(TAXI.s,TAXI.lat).y+3.6+Math.sin(now/250)*.4;taxiArrow.rotation.y+=dt*2;taxiRing.material.opacity=.3+Math.sin(now/200)*.12;
+  if(TAXI.stage=='drop')TAXI.tleft-=dt;const ds=dsOf(TAXI.s);
+  if(Math.abs(ds)<4.6&&Math.abs(P.lat-TAXI.lat)<2.5){if(Math.abs(P.v)<1.8){if(TAXI.stage=='pick'){A.coin();pop(T.taxiIn,'','#ffd76a');taxiPlace('drop')}else{const fare=Math.round(60+TAXI.d0*.1+Math.max(0,TAXI.tleft)*4);G.score+=fare;G.coins+=Math.round(fare/25);TAXI.fares++;A.coin();pop(T.taxiPaid,'+৳'+num(fare),'#9be36a');taxiPlace('pick')}}else if(frame%20==0)say(T.taxiStop,.6)}
+  else if(ds<-25){say(T.taxiMissed,1.6);taxiPlace(TAXI.stage)}}
+// --- parking ---
+const PARK={lvl:1,s:0,lat:0,lane:1,bw:3,bl:6,hold:0,hits:0,cones:[]};
+const bay=new THREE.Group();bay.visible=false;world.add(bay);const bayM=new THREE.MeshBasicMaterial({color:'#ffffff'});const bayFill=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:'#ffd76a',transparent:true,opacity:.18,depthWrite:false}));bayFill.rotation.x=-Math.PI/2;bayFill.position.y=.06;bay.add(bayFill);
+const bayLines=[0,1,2].map(()=>{const m=new THREE.Mesh(new THREE.BoxGeometry(1,.03,1),bayM);m.position.y=.06;bay.add(m);return m});
+const P_TXT=(()=>{const c=document.createElement('canvas');c.width=128;c.height=128;const x=c.getContext('2d');x.fillStyle='#2a6fdb';x.beginPath();x.roundRect(8,8,112,112,20);x.fill();x.fillStyle='#fff';x.font='900 90px Outfit,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('P',64,70);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t})();
+const pSign=new THREE.Mesh(new THREE.PlaneGeometry(1.2,1.2),new THREE.MeshBasicMaterial({map:P_TXT,side:THREE.DoubleSide}));pSign.position.y=2.6;bay.add(pSign);
+const coneG=new THREE.ConeGeometry(.24,.7,16),coneM=new THREE.MeshStandardMaterial({color:'#ff6a1a',roughness:.5}),bandM=new THREE.MeshStandardMaterial({color:'#ffffff'});
+function coneMesh(){const g=new THREE.Group();const c=new THREE.Mesh(coneG,coneM);c.position.y=.35;c.castShadow=true;const b=new THREE.Mesh(new THREE.CylinderGeometry(.15,.18,.1,16),bandM);b.position.y=.42;const base=new THREE.Mesh(new THREE.BoxGeometry(.5,.04,.5),coneM);base.position.y=.02;g.add(c,b,base);world.add(g);return g}
+const CONEPOOL=[];function getCone(){let c=CONEPOOL.find(c=>!c.m.visible);if(!c){c={m:coneMesh()};CONEPOOL.push(c)}c.m.visible=true;c.m.rotation.set(0,0,0);c.hit=false;return c}
+function clearCones(){for(const c of CONEPOOL)c.m.visible=false;PARK.cones=[]}
+function addCone(s,lat){const c=getCone();c.s=s;c.lat=lat;const a=trackAt(s,lat);c.m.position.set(a.x,a.y,a.z);c.m.rotation.y=a.yaw;PARK.cones.push(c)}
+function parkPlace(){const L=PARK.lvl;clearCones();PARK.bw=Math.max(2.45,3.3-L*.08);PARK.bl=Math.max(5.1,6.6-L*.12);const ahead=70+Math.min(60,L*5);PARK.s=(P.s+ahead/SEG)%NS;PARK.lane=pick([0,1,2,3]);PARK.lat=LANES[PARK.lane];PARK.hold=0;G.timer=Math.max(35,70-L*2);
+  const a=trackAt(PARK.s,PARK.lat);bay.position.set(a.x,a.y,a.z);bay.rotation.y=a.yaw;bay.visible=true;bayFill.scale.set(PARK.bl,PARK.bw,1);
+  bayLines[0].scale.set(PARK.bl,1,.12);bayLines[0].position.set(0,.06,PARK.bw/2);bayLines[1].scale.set(PARK.bl,1,.12);bayLines[1].position.set(0,.06,-PARK.bw/2);bayLines[2].scale.set(.12,1,PARK.bw);bayLines[2].position.set(PARK.bl/2,.06,0);
+  pSign.position.set(PARK.bl/2+1.2,2.6,0);pSign.rotation.y=Math.PI/2;
+  const ds=k=>(PARK.s+k/SEG)%NS,hw=PARK.bw/2+.35;
+  for(const z of[-1,1]){addCone(ds(PARK.bl/2+.3),PARK.lat+z*hw);addCone(ds(0),PARK.lat+z*hw);addCone(ds(-PARK.bl/2+.25),PARK.lat+z*hw)}
+  for(const z of[-.6,0,.6])addCone(ds(PARK.bl/2+1.4),PARK.lat+z*PARK.bw/2);
+  if(L>=3){const n=Math.min(6,1+Math.floor(L/2));for(let k=0;k<n;k++){const d=-(18+k*9),lane=(PARK.lane+(k%2?1:3))%4;addCone(ds(d),LANES[lane]);addCone(ds(d),LANES[lane]+(k%2?.9:-.9))}}}
+function updPark(dt){G.timer-=dt;
+  for(const c of PARK.cones){if(c.hit)continue;const ds=dsOf(c.s),dl=P.lat-c.lat;if(Math.abs(ds)<2.45&&Math.abs(dl)<1.15&&Math.abs(P.v)>.2){c.hit=true;c.m.rotation.z=1.4;c.m.position.y+=.15;PARK.hits++;A.crash(.15);sparks(c.m.position.x,c.m.position.y+.3,c.m.position.z,6);say(T.parkCone(num(PARK.hits)),1.2);if(PARK.hits>=3){endRun('parkfail');return}}}
+  const ds=dsOf(PARK.s),dl=P.lat-PARK.lat,ry=Math.atan2(-TZ[P.ti],TX_[P.ti]);let hd=P.h-ry;hd=Math.atan2(Math.sin(hd),Math.cos(hd));
+  const inside=Math.abs(ds)<(PARK.bl-4.5)/2+.35&&Math.abs(dl)<(PARK.bw-1.9)/2+.25&&Math.abs(hd)<.2;bayM.color.set(inside?'#9be36a':'#ffffff');bayFill.material.color.set(inside?'#9be36a':'#ffd76a');
+  if(inside&&Math.abs(P.v)<.35){PARK.hold+=dt;if(PARK.hold>=1.2){const bonus=Math.max(100,Math.round(400+G.timer*15-PARK.hits*120+PARK.lvl*50));G.score+=bonus;G.coins+=10+PARK.lvl*2;A.coin();pop(T.parked,'+'+num(bonus),'#9be36a');PARK.lvl++;SAVE.parkLvl=PARK.lvl;persist();parkPlace()}}else PARK.hold=0;
+  if(G.timer<=0){G.timer=0;endRun('time')}}
+// --- friend (two players, PeerJS) ---
+const NET={peer:null,conn:null,host:false,code:'',rem:null,remFin:false,remCar:'sports',remPaint:'#3a86ff',D:3000,sendT:0};
+const NPID=c=>'velmora-race-'+c,NOPT=()=>Object.assign({debug:0},window.__peerOpts||{});
+const nStat=t=>{$('nStat').textContent=t};
+function netLeave(){try{NET.conn&&NET.conn.close()}catch(e){}try{NET.peer&&NET.peer.destroy()}catch(e){}NET.conn=NET.peer=null;NET.rem=null;$('nStart').hidden=true}
+function netHost(){if(typeof Peer=='undefined'){nStat(T.netNo);return}netLeave();NET.host=true;NET.code=String(Math.floor(10000+Math.random()*90000));const pr=new Peer(NPID(NET.code),NOPT());NET.peer=pr;nStat(T.netMaking);
+  pr.on('open',()=>nStat(T.netCode(NET.code)));pr.on('connection',c=>{if(NET.conn){try{c.close()}catch(e){}return}netWire(c)});pr.on('error',e=>{if(e.type=='unavailable-id')netHost();else nStat(T.netErr)})}
+function netJoin(){const code=$('nCode').value.trim();if(!/^\d{5}$/.test(code)){nStat(T.netBad);return}if(typeof Peer=='undefined'){nStat(T.netNo);return}netLeave();NET.host=false;NET.code=code;const pr=new Peer(NOPT());NET.peer=pr;nStat(T.netJoining);
+  pr.on('open',()=>netWire(pr.connect(NPID(code),{reliable:true})));pr.on('error',e=>nStat(e.type=='peer-unavailable'?T.netNoRoom:T.netErr))}
+function netWire(c){NET.conn=c;c.on('open',()=>{nStat(T.netOk);c.send({t:'hi',car:SAVE.car,paint:paintOf()});$('nStart').hidden=!NET.host;if(!NET.host)nStat(T.netWait)});c.on('data',netData);
+  c.on('close',()=>{NET.conn=null;$('nStart').hidden=true;nStat(T.netLost);if(state=='drive'&&G.mode=='friend'){say(T.netLost,3);endRun('netlost')}})}
+function netData(d){if(!d||!d.t)return;if(d.t=='hi'){NET.remCar=CARS.some(c=>c[0]==d.car)?d.car:'sports';NET.remPaint=/^#[0-9a-f]{6}$/i.test(d.paint)?d.paint:'#3a86ff'}else if(d.t=='start'){NET.D=clamp(+d.D||3000,1000,5000);closeModals();startRun(true)}else if(d.t=='s'){NET.rem={d:+d.d||0,l:clamp(+d.l||0,-8,8),v:+d.v||0,at:performance.now()}}else if(d.t=='fin')NET.remFin=true}
+function setupFriend(){CR.s0=30;CR.D=NET.D;CR.finished=0;NET.rem=null;NET.remFin=false;placeFinish(NET.D);for(const r of RIVALS)r.m.visible=false;makeRival(0,NET.remCar,NET.remPaint,L=='bn'?'বন্ধু':'Friend',false);const r=RIVALS[0];r.dist=0;r.lat=r.tlat=LANES[2];r.v=0;r.y=0;r.m.visible=true;$('posb').hidden=false}
+function updFriend(dt,now){const r=RIVALS[0];if(!r)return;if(NET.rem){const tgt=NET.rem.d+NET.rem.v*Math.min(.5,(now-NET.rem.at)/1000);r.dist+=(tgt-r.dist)*Math.min(1,dt*6);r.lat+=(NET.rem.l-r.lat)*Math.min(1,dt*6);r.v=NET.rem.v}
+  r.s=(CR.s0+r.dist/SEG)%NS;const i=Math.floor(r.s),f=r.s-i,j=(i+1)%NS;r.m.position.set(RX[i]+(RX[j]-RX[i])*f-TZ[i]*r.lat,RY[i]+(RY[j]-RY[i])*f,RZ[i]+(RZ[j]-RZ[i])*f+TX_[i]*r.lat);r.m.rotation.set(0,Math.atan2(-TZ[i],TX_[i]),0);if(r.m.wheels)r.m.wheels.forEach(w=>w.rotation.z-=r.v*dt/.35);
+  CR.place=(NET.remFin||r.dist>G.dist)?2:1;NET.sendT-=dt;if(NET.sendT<=0&&NET.conn){NET.sendT=1/12;try{NET.conn.send({t:'s',d:G.dist,l:P.lat,v:P.v})}catch(e){}}
+  if(G.dist>=CR.D&&!G.over){try{NET.conn&&NET.conn.send({t:'fin'})}catch(e){}CR.myPlace=NET.remFin?2:1;G.won=CR.myPlace==1;endRun('friend')}}
+
 /* ============ physics ============ */
 function physics(dt){const c=car(),U=upOf(c[0]),vmax0=c[4]/3.6*(1+.035*U.e),accB=c[5]*(1+.06*U.a),hand=c[6],nosDur=c[7]*(1+.18*U.n);const lock=G.cd>0;
   if(window.__auto)autopilot();
@@ -764,7 +834,8 @@ const pickCar=i=>{SAVE.car=CARS[(i+CARS.length)%CARS.length][0];SAVE.paint=0;per
 $('thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickCar(+b.dataset.i)});$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=CARS.findIndex(c=>c[11]==b.dataset.c&&SAVE.owned.includes(c[0])),j=i>=0?i:CARS.findIndex(c=>c[11]==b.dataset.c);pickCar(j)});$('cPrev').onclick=()=>pickCar(carIdx(SAVE.car)-1);$('cNext').onclick=()=>pickCar(carIdx(SAVE.car)+1);
 $('gcard').addEventListener('click',e=>{const ub=e.target.closest('.ub');if(ub){const c=car(),u=upOf(c[0]),k=ub.dataset.u,cost=upCost(c[0],u[k]);if(u[k]<5&&SAVE.coins>=cost){SAVE.coins-=cost;u[k]++;SAVE.up=SAVE.up||{};SAVE.up[c[0]]=u;persist();A.init();A.coin();buildMenu()}return}const b=e.target.closest('.sw');if(!b)return;if(b.dataset.p!=null)SAVE.paint=+b.dataset.p;if(b.dataset.g!=null)SAVE.glow=+b.dataset.g;persist();buildMenu();setPlayerCar()});
 $('play').onclick=startRun;
-function closeModals(){['mSet','mHelp','mAch'].forEach(i=>$(i).hidden=true)}
+function closeModals(){['mSet','mHelp','mAch','mNet'].forEach(i=>$(i).hidden=true)}
+$('nHost').onclick=netHost;$('nJoin').onclick=netJoin;$('nStart').onclick=()=>{NET.D=3000;try{NET.conn&&NET.conn.send({t:'start',D:NET.D})}catch(e){}closeModals();startRun(true)};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModals);
 $('oHelp').onclick=()=>{$('mHelp').hidden=false};
 $('oAch').onclick=()=>{$('achL').innerHTML=ACH.map(a=>`<div class="${SAVE.ach.includes(a[0])?'on':''}"><span>${a[1]}</span><b>${L=='bn'?a[2]:a[3]}</b>${L=='bn'?a[4]:a[5]}</div>`).join('');$('mAch').hidden=false};
@@ -783,9 +854,11 @@ function tick(dt,now){frame++;
   if(state=='drive'){G.weatherRain=SAVE.weather=='rain';
     if(G.cd>0){const b=Math.ceil(G.cd);G.cd-=dt;const a=Math.ceil(G.cd);$('big').textContent=G.cd>0?num(a):T.go;if(a!=b)A.tone(a>0?660:990,.18);if(G.cd<=0)setTimeout(()=>{if($('big').textContent==T.go)$('big').textContent=''},700)}
     else{G.time+=dt;if(G.crashCD>0)G.crashCD-=dt;if(G.comboT>0){G.comboT-=dt;if(G.comboT<=0)G.combo=1}}
-    physics(dt);if(state!='drive'){R.render(scene,cam);return}updTraffic(dt);if(G.mode=='career')updRivals(dt);if(G.mode!='free')updCoins(dt);
+    physics(dt);if(state!='drive'){R.render(scene,cam);return}updTraffic(dt);if(G.mode=='career')updRivals(dt);if(G.mode=='friend'&&G.cd<=0)updFriend(dt,now);if(G.mode!='free'&&G.mode!='park'&&G.mode!='friend')updCoins(dt);
     if(G.cd<=0&&!G.over){if(G.weatherRain&&SAVE.time=='night')G.rainKm+=Math.max(0,P.v)*dt/1000;
       if(soft()){P.hp=Math.min(100,P.hp+dt*4)}
+      if(G.mode=='taxi'){updTaxi(dt,now);G.timer-=dt;if(G.timer<=0){G.timer=0;endRun('time')}}
+      if(G.mode=='park')updPark(dt);
       if(G.mode=='career'){G.score+=Math.max(0,P.v)*dt*.5;if(G.dist>=CR.D){CR.myPlace=1+RIVALS.filter(r=>r.m.visible&&r.fin).length;G.won=CR.myPlace<=(CR.boss?1:3);endRun('race')}}
       if(G.mode=='endless')G.score+=Math.max(0,P.v)*dt*(1+Math.max(0,P.v*3.6-120)/200);
       if(G.mode=='traffic'){G.timer-=dt;G.score+=Math.max(0,P.v)*dt*.4;if(G.timer<=0){G.timer=0;endRun('time')}}
@@ -799,7 +872,7 @@ function tick(dt,now){frame++;
     const kmh=Math.round(Math.abs(P.v)*3.6);$('hSpd').textContent=num(kmh);$('hGear').textContent=typeof P.gear=='number'?num(P.gear):P.gear;const on=Math.round((P.rpm-900)/6600*24);rpmDots.forEach((d,i)=>d.classList.toggle('on',i<on));
     $('hNos').style.setProperty('--v',P.nitro+'%');$('hHp').style.setProperty('--v',P.hp+'%');$('hHp').style.setProperty('--c',P.hp>50?'var(--ok)':P.hp>25?'#ffd76a':'var(--cor)');
     $('hScore').textContent=num(G.score);$('hDist').innerHTML=num((G.dist/1000).toFixed(2))+'<i>km</i>';$('hCoins').textContent=num(G.coins);
-    let ot='',ov=0;if(G.mode=='endless')ot=T.objEndless;else if(G.mode=='timetrial'){ot=T.objTT(num(Math.max(0,(G.target-G.dist)/1000).toFixed(2)),num(G.timer.toFixed(1)));ov=G.dist/G.target*100}else if(G.mode=='traffic'){ot=T.objTraffic(num(G.timer.toFixed(1)));ov=(90-G.timer)/90*100}else if(G.mode=='survival'){ot=T.objSurv(num(G.level),num(Math.floor(G.time)));ov=(G.time%20)/20*100}else if(G.mode=='career'){ot=T.objCareer(num(CR.lvl),num(Math.max(0,(CR.D-G.dist)/1000).toFixed(2)),CR.boss);ov=Math.min(100,G.dist/CR.D*100);$('posb').innerHTML=`<b>${num(CR.place)}</b>/${num(6)}<small>${T.place}</small>`}else ot=T.objFree;
+    let ot='',ov=0;if(G.mode=='endless')ot=T.objEndless;else if(G.mode=='timetrial'){ot=T.objTT(num(Math.max(0,(G.target-G.dist)/1000).toFixed(2)),num(G.timer.toFixed(1)));ov=G.dist/G.target*100}else if(G.mode=='traffic'){ot=T.objTraffic(num(G.timer.toFixed(1)));ov=(90-G.timer)/90*100}else if(G.mode=='survival'){ot=T.objSurv(num(G.level),num(Math.floor(G.time)));ov=(G.time%20)/20*100}else if(G.mode=='taxi'){const m=Math.max(0,Math.round(dsOf(TAXI.s)));ot=TAXI.stage=='pick'?T.objTaxiPick(num(m),num(TAXI.fares),num(Math.ceil(G.timer))):T.objTaxiDrop(num(m),num(Math.max(0,Math.ceil(TAXI.tleft))));ov=(240-G.timer)/240*100}else if(G.mode=='park'){ot=T.objPark(num(PARK.lvl),num(Math.max(0,Math.round(dsOf(PARK.s)))),num(Math.ceil(G.timer)),num(PARK.hits));ov=PARK.hold/1.2*100}else if(G.mode=='friend'){ot=T.objFriend(num(Math.max(0,(CR.D-G.dist)/1000).toFixed(2)));ov=Math.min(100,G.dist/CR.D*100);$('posb').innerHTML=`<b>${num(CR.place)}</b>/${num(2)}<small>${T.place}</small>`}else if(G.mode=='career'){ot=T.objCareer(num(CR.lvl),num(Math.max(0,(CR.D-G.dist)/1000).toFixed(2)),CR.boss);ov=Math.min(100,G.dist/CR.D*100);$('posb').innerHTML=`<b>${num(CR.place)}</b>/${num(6)}<small>${T.place}</small>`}else ot=T.objFree;
     $('objT').textContent=ot+(G.combo>1?`  ·  ×${num(G.combo)}`:'');$('objF').style.setProperty('--v',ov+'%');$('objF').style.display=ov?'':'none';
     if(frame%3==0)drawMap();if(camMode==1&&frame%2==0)drawCluster();if(frame%4==0)syncGate()}
   else if(state=='menu'||state=='loading'){camera(dt,true);A.engine(900,0,0,0,0,false)}
@@ -814,7 +887,7 @@ function tick(dt,now){frame++;
 setEnv(SAVE.time,SAVE.weather);setPlayerCar();placeAt(30,LANES[1]);cps.forEach(c=>c.visible=false);
 $('loading').hidden=true;state='menu';toMenu();requestAnimationFrame(loop);
 addEventListener('pointerdown',()=>{if(state=='menu'){A.init();A.applyMute()}},{once:true});
-window.__v3={P,K,G,SAVE,CR,RIVALS,PROPS,startRun,toMenu,get state(){return state},POOL,toggleCam,skip(){G.cd=0;$('big').textContent=''},endRun,pauseGame,step(dt){fakeNow+=dt*1000;tick(dt,fakeNow)},setCam(m){camMode=m;document.body.classList.toggle('cockpit',m==1);interior.visible=m==1;if(P.body)P.body.visible=m!=1&&m!=2}};
+window.__v3={P,K,G,SAVE,CR,RIVALS,PROPS,TAXI,PARK,NET,dsOf,placeAt,startRun,toMenu,get state(){return state},POOL,toggleCam,skip(){G.cd=0;$('big').textContent=''},endRun,pauseGame,step(dt){fakeNow+=dt*1000;tick(dt,fakeNow)},setCam(m){camMode=m;document.body.classList.toggle('cockpit',m==1);interior.visible=m==1;if(P.body)P.body.visible=m!=1&&m!=2}};
 </script>
 </body>
 </html>
