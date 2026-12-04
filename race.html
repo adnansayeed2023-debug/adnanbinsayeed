@@ -157,7 +157,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
     <div class="lbl" data-t="time"></div><div class="pills" id="times"></div>
     <div class="lbl" data-t="weather"></div><div class="pills" id="weathers"></div>
     <button class="play" id="play"><span data-t="playNow"></span><span>▶</span></button>
-    <div class="row"><a class="ghost" href="/" data-t="backPf"></a><a class="ghost" href="/classic" data-t="classic"></a></div>
+    <div class="row"><a class="ghost" href="/" data-t="backPf"></a></div>
   </div>
   <div class="garage"><div class="cats" id="cats"></div><div class="carnav"><button class="cn ib glass" id="cPrev" aria-label="Previous car">‹</button><div class="thumbs" id="thumbs"></div><button class="cn ib glass" id="cNext" aria-label="Next car">›</button></div>
     <div class="gcard glass" id="gcard"></div></div>
@@ -765,7 +765,7 @@ function autopilot(){const ap=window.__auto;if(ap.lane==null)ap.lane=1;let block
   const i=P.ti,rh=Math.atan2(-TZ[i],TX_[i]);let dh=rh-P.h;dh=Math.atan2(Math.sin(dh),Math.cos(dh));K.steerA=clamp(-dh*3.2-(P.lat-LANES[ap.lane])*.22,-1,1);K.gas=P.v*3.6<(ap.kmh||200)?1:0;K.brake=0}
 /* ============ camera ============ */
 const camPos=new THREE.Vector3(),camLook=new THREE.Vector3();
-function camera(dt,orbit){const fx=Math.cos(P.h),fz=-Math.sin(P.h);
+function camera(dt,orbit){const fx=Math.cos(P.h),fz=-Math.sin(P.h);if(window.__camOv){window.__camOv(cam,P,THREE);return}
   if(orbit){const a=(window.__manual?fakeNow:performance.now())/7000;camPos.set(P.x+Math.cos(a)*8.5,P.y+2.3,P.z+Math.sin(a)*8.5);cam.position.copy(camPos);cam.lookAt(P.x,P.y+.8,P.z);cam.fov=55;cam.updateProjectionMatrix();return}
   const side=new THREE.Vector3(-fz,0,fx);
   if(camMode==1||camMode==2){const lz=camMode==1?.38:0,ly=camMode==1?1.16:1.05,lx=camMode==1?.1:1.6;cam.position.set(P.x+fx*lx+side.x*lz,P.y+ly+pitch.rotation.z*.3,P.z+fz*lx+side.z*lz);cam.lookAt(cam.position.x+fx*10,cam.position.y-.25+pitch.rotation.z*8,cam.position.z+fz*10);cam.fov=(camMode==1?70:66)+(P.nosOn||P.boostT>0?8:0)}

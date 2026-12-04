@@ -1674,7 +1674,7 @@ window.SITE_DEFAULTS={
   },
   {
    "cover": "velmora",
-   "img": "velmora-cover.jpg",
+   "img": "velmora-cover.jpg?v=3d",
    "href": "/game",
    "tag": "Web game · 3D",
    "link": "adnanbinsayeed.site/game",
