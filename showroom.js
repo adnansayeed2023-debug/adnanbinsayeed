@@ -13,6 +13,13 @@ const P = {
   limo:   { L:5.4, W:1.98, gc:.24, nose:.96, tail:1.0, belt:1.08, roof:1.62, c:[-1.8,-1.5,.55,1.15], r:.4, wb:3.4 },
   gt:     { L:4.75,W:2.0,  gc:.13, nose:.56, tail:.9,  belt:.86, roof:1.22, c:[-1.5,-.72,.18,.88], r:.37, wb:2.74 },
   sport:  { L:4.7, W:1.88, gc:.2,  nose:.7,  tail:.86, belt:.94, roof:1.4, c:[-1.55,-1.0,.4,1.0], r:.35, wb:2.85 },
+  hatch:  { L:4.05,W:1.78, gc:.2,  nose:.7,  tail:1.0, belt:.94, roof:1.48, c:[-1.78,-1.62,.4,1.0], r:.32, wb:2.55 },
+  wagon:  { L:4.8, W:1.83, gc:.2,  nose:.72, tail:1.0, belt:.96, roof:1.46, c:[-2.2,-2.06,.45,1.05], r:.33, wb:2.8 },
+  mpv:    { L:4.8, W:1.88, gc:.22, nose:.86, tail:1.1, belt:1.02, roof:1.8, c:[-2.22,-2.12,.9,1.4], r:.34, wb:2.95 },
+  pickup: { L:5.3, W:1.96, gc:.34, nose:1.06,tail:1.14,belt:1.16, roof:1.86, c:[-.6,-.5,.75,1.25], r:.42, wb:3.3 },
+  coupe:  { L:4.6, W:1.86, gc:.17, nose:.64, tail:.9,  belt:.9,  roof:1.32, c:[-1.4,-.72,.32,1.05], r:.35, wb:2.7 },
+  muscle: { L:4.85,W:1.94, gc:.17, nose:.74, tail:.94, belt:.92, roof:1.3,  c:[-1.5,-.85,.2,.7], r:.37, wb:2.88 },
+  rally:  { L:4.3, W:1.86, gc:.27, nose:.74, tail:.98, belt:.97, roof:1.47, c:[-1.62,-1.42,.4,1.0], r:.35, wb:2.62 },
   ev:     { L:4.7, W:1.95, gc:.16, nose:.58, tail:.84, belt:.9,  roof:1.42, c:[-1.95,-.9,.35,1.1], r:.36, wb:2.9 },
 };
 
@@ -116,7 +123,8 @@ function loft(x0, x1, nx, nr, sec) {
 }
 const STYLE = { // plan rounding, section squareness, tumblehome
   taxi: [10, 6.5, .06, .74], sedan: [10, 6.5, .06, .74], police: [10, 6.5, .06, .74], sports: [6, 5, .1, .5], suv: [12, 8, .04, .8],
-  hyper: [5, 4.4, .12, .45], limo: [12, 7.5, .05, .8], gt: [6.5, 5.2, .1, .55], sport: [9, 6, .07, .7], ev: [8, 5.6, .07, .68] };
+  hyper: [5, 4.4, .12, .45], limo: [12, 7.5, .05, .8], gt: [6.5, 5.2, .1, .55], sport: [9, 6, .07, .7], ev: [8, 5.6, .07, .68],
+  hatch: [10, 6.5, .06, .78], wagon: [10, 6.5, .06, .76], mpv: [12, 7.5, .05, .82], pickup: [14, 8.5, .03, .86], coupe: [8, 5.6, .08, .66], muscle: [12, 7, .06, .8], rally: [10, 6.5, .06, .76] };
 const GEO = {};
 const SUPER = { hyper: 1, sports: 1, gt: 1 };
 function carGeo(type, p) {
@@ -210,7 +218,7 @@ function rod(a, b, rad, mat) { const d = new THREE.Vector3().subVectors(b, a), m
 
 function buildCar(type, color, color2) {
   const p = P[type] || P.sedan, g = new THREE.Group(), mt = mats();
-  const L = p.L, hl = L / 2, [c0, c1, c2, c3] = p.c, sporty = /hyper|sports|gt|sport/.test(type);
+  const L = p.L, hl = L / 2, [c0, c1, c2, c3] = p.c, sporty = /hyper|sports|gt|sport|coupe|muscle|rally/.test(type);
   const paint = new THREE.MeshPhysicalMaterial({ color, metalness: .6, roughness: .3, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: 1.25 });
   const sup = SUPER[type];
   const bodyM = paint;
@@ -256,7 +264,7 @@ function buildCar(type, color, color2) {
   // sides: skirts, door seams, handles, mirrors
   const sideZ = p.W / 2 - .005;
   for (const s of [-1, 1]) {
-    const doors = type === 'sports' || type === 'hyper' || type === 'gt' ? [c3 - .05, c0 + .25] : [c3 - .05, (c1 + c2) / 2 + .02, c0 + .1];
+    const doors = /sports|hyper|gt|coupe|muscle/.test(type) ? [c3 - .05, c0 + .25] : [c3 - .05, (c1 + c2) / 2 + .02, c0 + .1];
     for (const dx of doors) { const sm = new THREE.Mesh(new THREE.BoxGeometry(.008, p.belt - p.gc - .25, .006), mt.black); sm.position.set(dx, (p.belt + p.gc) / 2 + .06, s * (sideZ + .004)); g.add(sm) }
     for (let k = 0; k < doors.length - 1; k++) { const h = new THREE.Mesh(new THREE.BoxGeometry(.13, .025, .025), type === 'police' || type === 'taxi' ? mt.black : mt.chrome); h.position.set(doors[k + 1] + .3 - (k ? 0 : 0) + (doors[k] - doors[k + 1]) * .5 - .15, p.belt - .1, s * (sideZ + .01)); g.add(h) }
     const st = new THREE.Mesh(new THREE.BoxGeometry(.06, .05, .1), mt.black); st.position.set(c3 - .15, p.belt + .05, s * (cw / 2 + .02)); g.add(st);
@@ -274,6 +282,10 @@ function buildCar(type, color, color2) {
     for (const s of [-1, 1]) { const ep = new THREE.Mesh(new THREE.BoxGeometry(.4, .14, .015), mt.trim); ep.position.set(-hl + .28, p.tail + .42, s * p.W * .46); g.add(ep); g.add(rod(new THREE.Vector3(-hl + .45, p.tail - .02, s * p.W * .22), new THREE.Vector3(-hl + .3, p.tail + .44, s * p.W * .22), .018, mt.trim)) }
   }
   if (type === 'sports') { const duck = new THREE.Mesh(new THREE.BoxGeometry(.24, .03, p.W * .86), mt.trim); duck.position.set(-hl + .16, p.tail + .02, 0); duck.rotation.z = .12; g.add(duck) }
+  if (type === 'pickup') { const bed = new THREE.Mesh(new THREE.BoxGeometry(p.c[0] + hl - .35, .03, p.W * .8), mt.black); bed.position.set((p.c[0] - .1 - hl + .25) / 2, p.belt + .005, 0); g.add(bed); const tg = new THREE.Mesh(new THREE.BoxGeometry(.04, .06, p.W * .8), mt.trim); tg.position.set(-hl + .12, p.tail + .01, 0); g.add(tg) }
+  if (type === 'muscle') { const sc = new THREE.Mesh(new THREE.BoxGeometry(.6, .07, .42), paint); sc.position.set(c3 + .55, p.belt - .02, 0); g.add(sc); const sh = new THREE.Mesh(new THREE.BoxGeometry(.04, .05, .36), mt.black); sh.position.set(c3 + .86, p.belt - .01, 0); g.add(sh) }
+  if (type === 'coupe') { const lip = new THREE.Mesh(new THREE.BoxGeometry(.14, .02, p.W * .66), mt.trim); lip.position.set(-hl + .16, p.tail + .01, 0); g.add(lip) }
+  if (type === 'rally') { const w = new THREE.Mesh(new THREE.BoxGeometry(.3, .03, p.W * .82), mt.trim); w.position.set(c0 + .05, p.roof - .02, 0); g.add(w); const sc = new THREE.Mesh(new THREE.BoxGeometry(.32, .06, .3), mt.trim); sc.position.set((c1 + c2) / 2, p.roof + .04, 0); g.add(sc); for (const s of [-1, 1]) { const f = new THREE.Mesh(new THREE.BoxGeometry(.02, .22, .3), mt.black); f.position.set(-p.wb / 2 - p.r - .1, p.gc + .1, s * (p.W / 2 - .2)); g.add(f) } }
   if (type === 'sport') { const lip = new THREE.Mesh(new THREE.BoxGeometry(.12, .025, p.W * .6), mt.trim); lip.position.set(-hl + .18, p.belt + .01, 0); g.add(lip) }
   if (type === 'suv') { for (const s of [-1, 1]) { g.add(rod(new THREE.Vector3(c1 + .05, p.roof + .07, s * cw * .36), new THREE.Vector3(c2 - .05, p.roof + .07, s * cw * .36), .022, mt.chrome)); } }
   if (type === 'limo') { const strip = new THREE.Mesh(new THREE.BoxGeometry(L - .5, .02, p.W + .01), mt.chrome); strip.position.set(-.05, p.belt - .16, 0); g.add(strip); const orn = new THREE.Mesh(new THREE.ConeGeometry(.03, .1, 8), mt.chrome); orn.position.set(hl - .2, p.nose + .05, 0); g.add(orn) }

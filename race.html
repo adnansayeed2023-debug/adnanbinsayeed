@@ -93,8 +93,9 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .feat{font-size:12.5px;color:var(--sand);margin:8px 0}
 .sws{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.sws small{font-size:11px;color:var(--soft);font-weight:700;width:56px}
 .sw{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.25);padding:0}.sw[aria-pressed=true]{outline:2px solid var(--tum);outline-offset:2px}
-.carnav{pointer-events:auto;position:absolute;left:50%;top:18px;transform:translateX(-50%);display:flex;gap:8px;align-items:center}
+.carnav{pointer-events:auto;position:absolute;left:50%;top:64px;transform:translateX(-50%);display:flex;gap:8px;align-items:center}
 .carnav .cn{width:44px;height:44px;border-radius:50%;font-size:24px}
+.cats{pointer-events:auto;position:absolute;left:50%;top:18px;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:94%}.cats button{border-radius:999px;padding:7px 12px;font:700 12.5px var(--fm);border:1px solid rgba(228,208,172,.25)}.cats button small{opacity:.65;font-weight:800}.cats button[aria-pressed=true]{background:linear-gradient(120deg,var(--tum),var(--cor));color:#2a1416;border-color:transparent}
 .thumbs{display:flex;gap:6px}.thumbs button{width:30px;height:30px;border-radius:9px;font-size:11px;font-weight:800;position:relative}
 .thumbs button[aria-pressed=true]{background:rgba(234,172,139,.5)}.thumbs button.lk::after{content:"🔒";position:absolute;right:-4px;top:-6px;font-size:10px}
 .upg{display:grid;grid-template-columns:70px 1fr auto;gap:5px 8px;align-items:center;margin-top:10px;font-size:12px;font-weight:700;color:var(--soft)}.upg i{display:flex;gap:3px}.upg em{flex:1;height:7px;border-radius:2px;background:rgba(255,255,255,.12)}.upg em.on{background:linear-gradient(90deg,#ffd76a,#EAAC8B)}.upg b{color:#ffd76a;font-size:11px}.ub{border:0;border-radius:8px;padding:4px 8px;background:#ffd76a;color:#2a1416;font:800 11px var(--fm)}.ub:disabled{opacity:.45}
@@ -117,9 +118,9 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .ul{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}.ul span{padding:4px 10px;border-radius:999px;background:rgba(255,215,106,.15);font-size:12px}
 .go{min-height:52px;border:0;border-radius:14px;background:linear-gradient(120deg,var(--tum),var(--cor));color:#2a1416;font:800 17px var(--fm);padding:0 20px;width:100%;margin-top:8px}
 .loading{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#0b1a20;font-weight:700;color:var(--sand)}
-@media (max-width:820px),(max-aspect-ratio:1/1){.menu{grid-template-columns:1fr;grid-template-rows:1fr auto}.mp{order:2;margin:0 8px 8px;max-height:56vh}.garage{order:1}.gcard{top:auto;bottom:10px;right:8px;left:8px;width:auto;padding:10px 12px}.gcard h2{font-size:22px;margin-bottom:4px}.stbar,.feat{display:none}.carnav{bottom:auto;top:12px}.thumbs{display:none}}
+@media (max-width:820px),(max-aspect-ratio:1/1){.menu{grid-template-columns:1fr;grid-template-rows:1fr auto}.mp{order:2;margin:0 8px 8px;max-height:56vh}.garage{order:1}.gcard{top:auto;bottom:10px;right:8px;left:8px;width:auto;padding:10px 12px}.gcard h2{font-size:22px;margin-bottom:4px}.stbar,.feat{display:none}.carnav{bottom:auto;top:52px}.cats{top:8px;flex-wrap:nowrap;overflow-x:auto;max-width:100%;justify-content:flex-start;padding:0 8px;scrollbar-width:none}.cats button{flex:none;padding:6px 10px;font-size:12px}.thumbs{display:none}}
 :focus-visible{outline:3px solid var(--sand);outline-offset:2px}
-@media (max-height:520px) and (orientation:landscape){.mp{margin:8px 0 8px 8px;padding:12px;border-radius:18px}.logo{font-size:30px}.lbl{margin:9px 0 5px}.mc{padding:7px 8px}.mc small{display:none}.thumbs{display:none}.stbar,.feat{display:none}.gcard{width:250px;right:8px;bottom:8px;padding:10px 12px}.gcard h2{font-size:20px;margin-bottom:4px}.sw{width:22px;height:22px}.carnav{top:8px}.play{min-height:48px;font-size:17px}}
+@media (max-height:520px) and (orientation:landscape){.mp{margin:8px 0 8px 8px;padding:12px;border-radius:18px}.logo{font-size:30px}.lbl{margin:9px 0 5px}.mc{padding:7px 8px}.mc small{display:none}.thumbs{display:none}.stbar,.feat{display:none}.gcard{width:250px;right:8px;bottom:8px;padding:10px 12px}.gcard h2{font-size:20px;margin-bottom:4px}.sw{width:22px;height:22px}.carnav{top:44px}.cats{top:6px;flex-wrap:nowrap;overflow-x:auto;max-width:56%;left:auto;right:8px;transform:none;scrollbar-width:none}.cats button{flex:none;padding:5px 9px;font-size:11.5px}.play{min-height:48px;font-size:17px}}
 </style>
 </head>
 <body>
@@ -154,7 +155,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
     <button class="play" id="play"><span data-t="playNow"></span><span>▶</span></button>
     <div class="row"><a class="ghost" href="/" data-t="backPf"></a><a class="ghost" href="/game" data-t="classic"></a></div>
   </div>
-  <div class="garage"><div class="carnav"><button class="cn ib glass" id="cPrev" aria-label="Previous car">‹</button><div class="thumbs" id="thumbs"></div><button class="cn ib glass" id="cNext" aria-label="Next car">›</button></div>
+  <div class="garage"><div class="cats" id="cats"></div><div class="carnav"><button class="cn ib glass" id="cPrev" aria-label="Previous car">‹</button><div class="thumbs" id="thumbs"></div><button class="cn ib glass" id="cNext" aria-label="Next car">›</button></div>
     <div class="gcard glass" id="gcard"></div></div>
 </div>
 
@@ -209,17 +210,26 @@ const touch=matchMedia('(hover:none),(pointer:coarse)').matches;
 
 /* ============ data ============ */
 // type, bn, en, colour, top km/h, accel m/s², handling 0-1, nitro seconds, price, class bn/en
+const CATS=[['normal','সাধারণ','Everyday'],['suv','SUV ও পিকআপ','SUV & pickup'],['sport','স্পোর্টস','Sports'],['super','সুপারকার','Supercars'],['special','লাক্সারি ও বিশেষ','Luxury & special']];
+// type, bn, en, colour, top km/h, accel m/s², handling 0-1, nitro seconds, price, class bn/en, section
 const CARS=[
- ['sedan','সিটি সেডান','City Sedan','#E56B6F',210,8,.7,4,0,'সেডান','Sedan'],
- ['taxi','সিলেট ট্যাক্সি','Sylhet Taxi','#F2C230',190,7.6,.68,4,0,'ট্যাক্সি','Taxi'],
- ['suv','ফরেস্ট SUV','Forest SUV','#2F7D7A',215,8.2,.62,5,600,'SUV','SUV'],
- ['sports','স্যান্ড ভাইপার','Sand Viper','#E4D0AC',290,11,.82,5,900,'স্পোর্টস কার','Sports car'],
- ['police','নাইট প্যাট্রোল','Night Patrol','#1E3A5F',255,9.6,.78,6,1500,'পুলিশ ইন্টারসেপ্টর','Police interceptor'],
- ['sport','অ্যাপেক্স S','Apex S','#2F5D8A',280,11.5,.84,6,2200,'স্পোর্ট সেডান','Sport sedan'],
- ['ev','ভোল্ট E','Volt E','#E9EEF0',265,13.5,.8,5,3000,'ইলেকট্রিক','Electric'],
- ['limo','রয়্যাল ক্রেস্ট','Royal Crest','#C9CED3',250,8.6,.66,5,3500,'লাক্সারি','Luxury'],
- ['gt','কমেট GT','Comet GT','#B5532F',320,13,.9,7,5000,'গ্র্যান্ড ট্যুরার','Grand tourer'],
- ['hyper','ভর্টেক্স V12','Vortex V12','#6A3FD0',350,14.5,.92,8,8000,'হাইপারকার','Hypercar']];
+ ['sedan','সিটি সেডান','City Sedan','#E56B6F',210,8,.7,4,0,'সেডান','Sedan','normal'],
+ ['taxi','সিলেট ট্যাক্সি','Sylhet Taxi','#F2C230',190,7.6,.68,4,0,'ট্যাক্সি','Taxi','normal'],
+ ['hatch','পিক্সি হ্যাচ','Pixie Hatch','#4FA3D1',185,8.4,.78,4,300,'হ্যাচব্যাক','Hatchback','normal'],
+ ['wagon','ট্রেইল ওয়াগন','Trail Wagon','#7A8C5C',205,8,.7,4,450,'স্টেশন ওয়াগন','Station wagon','normal'],
+ ['mpv','ফ্যামিলি MPV','Family MPV','#D9D4C7',180,7.2,.6,4,500,'মিনিভ্যান','Minivan','normal'],
+ ['ev','ভোল্ট E','Volt E','#E9EEF0',265,13.5,.8,5,3000,'ইলেকট্রিক','Electric','normal'],
+ ['suv','ফরেস্ট SUV','Forest SUV','#2F7D7A',215,8.2,.62,5,600,'SUV','SUV','suv'],
+ ['pickup','টাইগার পিকআপ','Tiger Pickup','#C2552B',190,7.8,.58,5,900,'পিকআপ ট্রাক','Pickup truck','suv'],
+ ['sport','অ্যাপেক্স S','Apex S','#2F5D8A',280,11.5,.84,6,2200,'স্পোর্ট সেডান','Sport sedan','sport'],
+ ['coupe','স্টিলেটো কুপে','Stiletto Coupe','#8E2C48',250,10.2,.86,5,1200,'কুপে','Coupe','sport'],
+ ['muscle','থান্ডার V8','Thunder V8','#1F1F24',270,12,.72,6,1800,'মাসল কার','Muscle car','sport'],
+ ['rally','ডাস্ট র‍্যালি','Dust Rally','#F4F1EC',230,11,.92,6,2600,'র‍্যালি কার','Rally car','sport'],
+ ['sports','স্যান্ড ভাইপার','Sand Viper','#E4D0AC',290,11,.82,5,900,'স্পোর্টস কার','Sports car','sport'],
+ ['gt','কমেট GT','Comet GT','#B5532F',320,13,.9,7,5000,'গ্র্যান্ড ট্যুরার','Grand tourer','super'],
+ ['hyper','ভর্টেক্স V12','Vortex V12','#6A3FD0',350,14.5,.92,8,8000,'হাইপারকার','Hypercar','super'],
+ ['limo','রয়্যাল ক্রেস্ট','Royal Crest','#C9CED3',250,8.6,.66,5,3500,'লাক্সারি','Luxury','special'],
+ ['police','নাইট প্যাট্রোল','Night Patrol','#1E3A5F',255,9.6,.78,6,1500,'পুলিশ ইন্টারসেপ্টর','Police interceptor','special']];
 const PAINTS=['#F4F1EC','#15191D','#B23A48','#2A6F97','#C8A165','#3E7C59','#FFB000'];
 const GLOWS=[null,'#29E3FF','#FF3EA5','#9BE36A','#FFB000'];
 const MODES=[['career','🏁'],['endless','♾️'],['timetrial','⏱️'],['traffic','🚦'],['survival','💀'],['free','🌿']];
@@ -353,7 +363,7 @@ function buildHeavy(type,color){const g=new THREE.Group();const L2=type=='bus'?1
   const red=new THREE.MeshStandardMaterial({color:'#ff2a2a',emissive:'#ff1a1a',emissiveIntensity:2});for(const s of[-1,1]){const t=new THREE.Mesh(new THREE.BoxGeometry(.05,.25,.35),red);t.position.set(-L2/2-.03,1,s*(W2/2-.3));g.add(t)}
   const white=new THREE.MeshStandardMaterial({color:'#fff6e0',emissive:'#fff2d0',emissiveIntensity:2});for(const s of[-1,1]){const h=new THREE.Mesh(new THREE.BoxGeometry(.05,.2,.4),white);h.position.set(L2/2+.03,1,s*(W2/2-.35));g.add(h)}
   g.traverse(o=>{if(o.isMesh)o.castShadow=QUAL!='low'});return g}
-const TTYPES=[['sedan',4.5,1.85,.2],['suv',4.7,1.95,.16],['taxi',4.5,1.85,.1],['ev',4.7,1.92,.08],['sport',4.7,1.88,.06],['gt',4.75,1.95,.04],['police',4.6,1.85,.04],['limo',5.4,2,.04],['truck',9,2.5,.16],['bus',11,2.5,.12]];
+const TTYPES=[['sedan',4.5,1.85,.12],['suv',4.7,1.95,.1],['hatch',4.05,1.8,.08],['wagon',4.8,1.85,.05],['mpv',4.8,1.9,.05],['pickup',5.3,1.96,.04],['taxi',4.5,1.85,.1],['ev',4.7,1.92,.08],['sport',4.7,1.88,.06],['gt',4.75,1.95,.04],['police',4.6,1.85,.04],['limo',5.4,2,.04],['truck',9,2.5,.12],['bus',11,2.5,.1]];
 const TCOL=['#E56B6F','#F4EDE6','#8DD3CE','#3E5F8A','#C0C6C8','#2B2B2B','#EAAC8B','#708C69','#A33B3B','#d9d9d9','#1d1d1d'];
 const POOL=[];const POOLN=QUAL=='low'?20:30;
 for(let k=0;k<POOLN;k++){let r=Math.random(),acc=0,tt=TTYPES[0];for(const t of TTYPES){acc+=t[3];if(r<acc){tt=t;break}}
@@ -686,7 +696,8 @@ function buildMenu(){$('mCoins').textContent=num(SAVE.coins);
   $('diffs').innerHTML=Object.keys(DIFF).map(d=>`<button data-d="${d}" aria-pressed="${SAVE.diff==d}">${T.diffs[d]}</button>`).join('');
   $('times').innerHTML=Object.keys(TIMES).map(d=>`<button data-v="${d}" aria-pressed="${SAVE.time==d}">${T.times[d]}</button>`).join('');
   $('weathers').innerHTML=['clear','rain','fog'].map(d=>`<button data-v="${d}" aria-pressed="${SAVE.weather==d}">${T.weathers[d]}</button>`).join('');
-  $('thumbs').innerHTML=CARS.map((c,i)=>`<button class="glass ${SAVE.owned.includes(c[0])?'':'lk'}" data-i="${i}" aria-pressed="${c[0]==SAVE.car}" style="color:${c[3]}">●</button>`).join('');
+  const cat=car()[11];$('cats').innerHTML=CATS.map(k=>`<button class="glass" data-c="${k[0]}" aria-pressed="${k[0]==cat}">${L=='bn'?k[1]:k[2]} <small>${num(CARS.filter(c=>c[11]==k[0]).length)}</small></button>`).join('');
+  $('thumbs').innerHTML=CARS.map((c,i)=>c[11]==cat?`<button class="glass ${SAVE.owned.includes(c[0])?'':'lk'}" data-i="${i}" aria-pressed="${c[0]==SAVE.car}" style="color:${c[3]}" title="${L=='bn'?c[1]:c[2]}">●</button>`:'').join('');
   const c=car(),own=SAVE.owned.includes(c[0]),li=L=='bn';
   const bar=(lbl,v,txt)=>`<span>${lbl}</span><i style="--v:${clamp(v,0,1)*100}%"></i><b>${txt}</b>`;
   $('gcard').innerHTML=`<div class="cls">${li?c[9]:c[10]} · ${num(carIdx(c[0])+1)}/${num(CARS.length)}</div><h2>${li?c[1]:c[2]}</h2>
@@ -700,7 +711,7 @@ $('diffs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('times').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SAVE.time=b.dataset.v;persist();buildMenu();setEnv(SAVE.time,SAVE.weather)});
 $('weathers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SAVE.weather=b.dataset.v;persist();buildMenu();setEnv(SAVE.time,SAVE.weather)});
 const pickCar=i=>{SAVE.car=CARS[(i+CARS.length)%CARS.length][0];SAVE.paint=0;persist();buildMenu();setPlayerCar()};
-$('thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickCar(+b.dataset.i)});$('cPrev').onclick=()=>pickCar(carIdx(SAVE.car)-1);$('cNext').onclick=()=>pickCar(carIdx(SAVE.car)+1);
+$('thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickCar(+b.dataset.i)});$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=CARS.findIndex(c=>c[11]==b.dataset.c&&SAVE.owned.includes(c[0])),j=i>=0?i:CARS.findIndex(c=>c[11]==b.dataset.c);pickCar(j)});$('cPrev').onclick=()=>pickCar(carIdx(SAVE.car)-1);$('cNext').onclick=()=>pickCar(carIdx(SAVE.car)+1);
 $('gcard').addEventListener('click',e=>{const ub=e.target.closest('.ub');if(ub){const c=car(),u=upOf(c[0]),k=ub.dataset.u,cost=upCost(c[0],u[k]);if(u[k]<5&&SAVE.coins>=cost){SAVE.coins-=cost;u[k]++;SAVE.up=SAVE.up||{};SAVE.up[c[0]]=u;persist();A.init();A.coin();buildMenu()}return}const b=e.target.closest('.sw');if(!b)return;if(b.dataset.p!=null)SAVE.paint=+b.dataset.p;if(b.dataset.g!=null)SAVE.glow=+b.dataset.g;persist();buildMenu();setPlayerCar()});
 $('play').onclick=startRun;
 function closeModals(){['mSet','mHelp','mAch'].forEach(i=>$(i).hidden=true)}
