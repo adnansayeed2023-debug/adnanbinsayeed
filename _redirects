@@ -1,5 +1,5 @@
 https://adnanbinsayeed.netlify.app/* https://www.adnanbinsayeed.site/:splat 301!
-/game /race 301
-/drive /race 301
-/game.html /race 301
-/drive.html /race 301
+/game https://velmora-racing.vercel.app/ 301
+/drive https://velmora-racing.vercel.app/ 301
+/game.html https://velmora-racing.vercel.app/ 301
+/drive.html https://velmora-racing.vercel.app/ 301

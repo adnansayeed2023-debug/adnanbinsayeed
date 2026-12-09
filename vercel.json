@@ -35,14 +35,44 @@
       "statusCode": 301
     },
     {
+      "source": "/race",
+      "destination": "https://velmora-racing.vercel.app/",
+      "permanent": true
+    },
+    {
+      "source": "/race.html",
+      "destination": "https://velmora-racing.vercel.app/",
+      "permanent": true
+    },
+    {
       "source": "/game",
-      "destination": "/race",
-      "statusCode": 301
+      "destination": "https://velmora-racing.vercel.app/",
+      "permanent": true
+    },
+    {
+      "source": "/game.html",
+      "destination": "https://velmora-racing.vercel.app/",
+      "permanent": true
     },
     {
       "source": "/drive",
-      "destination": "/race",
-      "statusCode": 301
+      "destination": "https://velmora-racing.vercel.app/",
+      "permanent": true
+    },
+    {
+      "source": "/drive.html",
+      "destination": "https://velmora-racing.vercel.app/",
+      "permanent": true
+    },
+    {
+      "source": "/shiftcore",
+      "destination": "https://shiftcore-game.vercel.app/",
+      "permanent": true
+    },
+    {
+      "source": "/shiftcore.html",
+      "destination": "https://shiftcore-game.vercel.app/",
+      "permanent": true
     }
   ],
   "headers": [

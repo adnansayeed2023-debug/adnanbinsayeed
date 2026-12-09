@@ -1867,9 +1867,9 @@ window.SITE_DEFAULTS={
   {
    "cover": "velmora",
    "img": "velmora-cover.jpg?v=3d",
-   "href": "/race",
+   "href": "https://velmora-racing.vercel.app/",
    "tag": "Web game · 3D",
-   "link": "adnanbinsayeed.site/race",
+   "link": "velmora-racing.vercel.app",
    "live": true,
    "since": "2026-12-02T09:40:00Z",
    "t": {
@@ -1886,9 +1886,9 @@ window.SITE_DEFAULTS={
   {
    "cover": "shiftcore",
    "img": "shiftcore-cover.jpg",
-   "href": "/shiftcore",
+   "href": "https://shiftcore-game.vercel.app/",
    "tag": "Web game · 3D action",
-   "link": "adnanbinsayeed.site/shiftcore",
+   "link": "shiftcore-game.vercel.app",
    "live": true,
    "since": "2026-12-05T09:15:00Z",
    "t": {
