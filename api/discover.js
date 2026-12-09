@@ -1,11 +1,21 @@
 // Public: latest technology discoveries, gathered from science/tech news feeds and cached at the edge.
 const ORIGINS = ['https://www.adnanbinsayeed.site', 'https://adnanbinsayeed.site', 'https://adnanbinsayeed.vercel.app', 'https://adnanbinsayeed.netlify.app'];
-// Only sources whose full articles may be republished with credit: MIT News (CC BY-NC-ND 3.0) and NASA (public domain).
+// Only sources whose full articles may be republished with credit:
+// US government science agencies (public domain), The Conversation (CC BY-ND 4.0), MIT News (CC BY-NC-ND 3.0).
+// [name, feed, site base, licence, topic]
 const FEEDS = [
-  ['MIT News', 'https://news.mit.edu/rss/research', 'https://news.mit.edu', 'CC BY-NC-ND 3.0'],
-  ['NASA', 'https://www.nasa.gov/technology/feed/', 'https://www.nasa.gov', 'Public domain'],
-  ['NASA', 'https://www.nasa.gov/news-release/feed/', 'https://www.nasa.gov', 'Public domain'],
+  ['The Conversation', 'https://theconversation.com/global/topics/artificial-intelligence-ai-90/articles.atom', 'https://theconversation.com', 'CC BY-ND 4.0', 'ai'],
+  ['The Conversation', 'https://theconversation.com/global/technology/articles.atom', 'https://theconversation.com', 'CC BY-ND 4.0', 'tech'],
+  ['The Conversation', 'https://theconversation.com/global/science/articles.atom', 'https://theconversation.com', 'CC BY-ND 4.0', 'science'],
+  ['NIST', 'https://www.nist.gov/news-events/news/rss.xml', 'https://www.nist.gov', 'Public domain', 'tech'],
+  ['NSF', 'https://www.nsf.gov/rss/rss_www_news.xml', 'https://www.nsf.gov', 'Public domain', 'science'],
+  ['NIH', 'https://www.nih.gov/news-events/news-releases/feed.xml', 'https://www.nih.gov', 'Public domain', 'health'],
+  ['NOAA', 'https://www.noaa.gov/news-release/rss.xml', 'https://www.noaa.gov', 'Public domain', 'climate'],
+  ['MIT News', 'https://news.mit.edu/rss/research', 'https://news.mit.edu', 'CC BY-NC-ND 3.0', 'science'],
+  ['NASA', 'https://www.nasa.gov/technology/feed/', 'https://www.nasa.gov', 'Public domain', 'space'],
+  ['NASA', 'https://www.nasa.gov/news-release/feed/', 'https://www.nasa.gov', 'Public domain', 'space'],
 ];
+const AIRX = /\b(AI|artificial intelligence|machine learning|neural|robot|chatbot|LLM|algorithm|quantum|computer|chip|semiconductor)\b/i;
 const decode = s => String(s || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<\/?(a|em|strong|b|i|u|span|sup|sub|abbr|cite)\b[^>]*>/gi, '').replace(/<[^>]+>/g, ' ')
   .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&#8217;/g, '’').replace(/&#8216;/g, '‘').replace(/&#822[01];/g, '"').replace(/&#8211;/g, '–').replace(/&#8212;/g, '—').replace(/&nbsp;/g, ' ').replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n)).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const ent = u => String(u || '').replace(/&#0?38;|&amp;/g, '&');
@@ -26,30 +36,49 @@ function blocks(html, base) {
   }
   return out;
 }
-function parse(xml, source, base, lic) {
+function parse(xml, source, base, lic, topic) {
   const out = [];
-  for (const m of xml.matchAll(/<item[\s>][\s\S]*?<\/item>/gi)) {
-    const x = m[0], title = decode(tag(x, 'title')), link = decode(tag(x, 'link')) || (x.match(/<guid[^>]*>(https?:[^<]+)<\/guid>/i) || [])[1];
+  for (const m of xml.matchAll(/<(item|entry)[\s>][\s\S]*?<\/\1>/gi)) {
+    const x = m[0], title = decode(tag(x, 'title'));
+    const link = (x.match(/<link[^>]+rel="alternate"[^>]+href="([^"]+)"/i) || x.match(/<link[^>]+href="([^"]+)"/i) || [])[1] || decode(tag(x, 'link')) || (x.match(/<guid[^>]*>(https?:[^<]+)<\/guid>/i) || [])[1];
     if (!title || !/^https?:/.test(link || '')) continue;
     const img = ent((x.match(/<media:(?:content|thumbnail)[^>]+url="([^"]+)"/i) || x.match(/<enclosure[^>]+url="([^"]+\.(?:jpe?g|png|webp)[^"]*)"/i) || x.match(/<img[^>]+src="([^"]+)"/i) || [])[1]);
-    let sum = decode(tag(x, 'description')); if (sum.length > 220) sum = sum.slice(0, 217).replace(/\s+\S*$/, '') + '…';
-    const d = Date.parse(decode(tag(x, 'pubDate')) || decode(tag(x, 'dc:date')));
-    const body = blocks(tag(x, 'content:encoded'), base); const firstImg = (body.find(b => b.t === 'img') || {}).src || '';
-    if (body.filter(b => b.t === 'p').length < 2) continue;
-    out.push({ title: title.slice(0, 180), link, sum, img: /^https:/.test(img) ? img : firstImg, date: isNaN(d) ? 0 : d, source, lic, body });
+    const rawDesc = tag(x, 'description') || tag(x, 'summary');
+    let sum = decode(rawDesc); if (sum.length > 220) sum = sum.slice(0, 217).replace(/\s+\S*$/, '') + '…';
+    const d = Date.parse(decode(tag(x, 'pubDate')) || decode(tag(x, 'dc:date')) || decode(tag(x, 'published')) || decode(tag(x, 'updated')));
+    const html = tag(x, 'content:encoded') || tag(x, 'content') || rawDesc;
+    const body = blocks(html.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&'), base); const firstImg = (body.find(b => b.t === 'img') || {}).src || '';
+    const t2 = topic === 'tech' && AIRX.test(title + ' ' + sum) ? 'ai' : topic;
+    out.push({ title: title.slice(0, 180), link: ent(link), sum, img: /^https:/.test(img) ? img : firstImg, date: isNaN(d) ? 0 : d, source, lic, topic: t2, body });
   }
   return out;
+}
+// a feed that only gives summaries: read the article page itself and keep its paragraphs and figures
+async function fill(it, base) {
+  if (it.body.filter(b => b.t === 'p').length >= 2) return it;
+  try {
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 6000);
+    const r = await fetch(it.link, { signal: ctl.signal, headers: { 'User-Agent': 'Mozilla/5.0 (compatible; AdnanBinSayeedSite/1.0; +https://www.adnanbinsayeed.site)' } }); clearTimeout(t);
+    if (!r.ok) return null;
+    let h = await r.text();
+    const main = h.match(/<article\b[\s\S]*?<\/article>/i) || h.match(/<main\b[\s\S]*?<\/main>/i) || h.match(/<div[^>]+class="[^"]*(?:field--name-body|text-formatted|article-body|content-body)[^"]*"[\s\S]*?<\/div>\s*<\/div>/i);
+    h = main ? main[0] : '';
+    const body = blocks(h.replace(/<(nav|footer|header|aside|script|style|form)\b[\s\S]*?<\/\1>/gi, ''), base);
+    if (body.filter(b => b.t === 'p').length < 2) return null;
+    it.body = body; if (!it.img) it.img = (body.find(b => b.t === 'img') || {}).src || (h.match(/<meta property="og:image" content="([^"]+)"/i) || [])[1] || '';
+    return it;
+  } catch (e) { return null }
 }
 export default async function handler(req, res) {
   const origin = req.headers.origin || '';
   if (ORIGINS.includes(origin) || /^http:\/\/localhost(:\d+)?$/.test(origin)) { res.setHeader('Access-Control-Allow-Origin', origin); res.setHeader('Vary', 'Origin') }
   const STAT = [];
-  const got = await Promise.all(FEEDS.map(async ([src, url, base, lic]) => {
-    try { const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 9000); const r = await fetch(url, { signal: ctl.signal, headers: { 'User-Agent': 'Mozilla/5.0 (compatible; AdnanBinSayeedSite/1.0; +https://www.adnanbinsayeed.site)', 'Accept': 'application/rss+xml, application/xml, text/xml, */*' } }); clearTimeout(t); if (!r.ok) { STAT.push(src + ':' + r.status); return [] } const its = parse(await r.text(), src, base, lic); STAT.push(src + ':' + its.length); return its } catch (e) { STAT.push(src + ':err ' + (e.name || '')); return [] }
+  const got = await Promise.all(FEEDS.map(async ([src, url, base, lic, topic]) => {
+    try { const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 9000); const r = await fetch(url, { signal: ctl.signal, headers: { 'User-Agent': 'Mozilla/5.0 (compatible; AdnanBinSayeedSite/1.0; +https://www.adnanbinsayeed.site)', 'Accept': 'application/rss+xml, application/xml, text/xml, */*' } }); clearTimeout(t); if (!r.ok) { STAT.push(src + ':' + r.status); return [] } let its = parse(await r.text(), src, base, lic, topic).sort((a, b) => b.date - a.date).slice(0, 5); its = (await Promise.all(its.map(i => fill(i, base)))).filter(Boolean); STAT.push(src + '/' + topic + ':' + its.length); return its } catch (e) { STAT.push(src + ':err ' + (e.name || '')); return [] }
   }));
   const seen = new Set(), items = got.flat().filter(i => { const k = i.title.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true })
     .sort((a, b) => b.date - a.date);
-  const multi = new Set(items.map(i => i.source)).size > 1, per = {}; const mixed = items.filter(i => !multi || (per[i.source] = (per[i.source] || 0) + 1) <= 7).slice(0, 12);
+  const per = {}; const mixed = items.filter(i => (per[i.source] = (per[i.source] || 0) + 1) <= 4).slice(0, 18);
   for (const i of mixed) i.site = new URL(i.link).hostname.replace(/^www\./, '');
   res.setHeader('Cache-Control', mixed.length ? 's-maxage=21600, stale-while-revalidate=86400' : 's-maxage=300');
   res.status(200).json({ updated: Date.now(), items: mixed, feeds: STAT });

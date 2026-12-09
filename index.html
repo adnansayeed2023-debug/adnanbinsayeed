@@ -1152,6 +1152,21 @@ input:focus,textarea:focus,select:focus{border-color:var(--apri)!important;box-s
 footer{background:var(--bg2)!important}
 .totop .tring circle{stroke:var(--apri)}
 .pre{background:var(--bg)}
+
+.dtabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.dtabs button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--soft);font:600 14px var(--fd);cursor:pointer}
+.dtabs button[aria-pressed=true]{background:var(--apri);border-color:transparent;color:#1a1205}
+.dcard .dtop{position:absolute;right:12px;top:12px;padding:4px 10px;border-radius:999px;background:var(--apri);color:#1a1205;font:700 12px var(--fd)}
+html[dir=rtl] .dcard .dtop{right:auto;left:12px}
+
+.toolsec{padding:clamp(40px,6vw,72px) 0;border-top:1px solid var(--line)}
+.sthead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:22px}
+.sthead h2{font-size:clamp(22px,2.4vw,30px);margin:0}
+.sthead p{margin:0;color:var(--soft);max-width:520px}
+.techlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.techlist li{display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-radius:16px;background:var(--card);border:1px solid var(--line2);font:600 14.5px var(--fd);color:var(--ink)}
+.techlist i{flex:none;width:32px;height:32px;display:grid;place-items:center;clip-path:var(--oct);background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c);font:800 12px var(--fd);font-style:normal}
+:root[data-theme=light] .techlist i{color:color-mix(in srgb,var(--c) 70%,#000)}
 </style>
 </head>
 <body>
@@ -1378,12 +1393,18 @@ footer{background:var(--bg2)!important}
     <p class="kicker" data-k="dK"></p>
   </div>
   <div class="dtools"><span class="dlive"><i></i><span id="dUpd" data-k="dLoad"></span></span><button type="button" class="dmore" id="dMore" hidden data-k="dMoreB"></button></div>
+  <div class="dtabs" id="dTabs" role="group"></div>
   <div class="dgrid" id="dGrid" aria-live="polite"></div>
   <div class="dsrcs" id="dSrcs" hidden></div>
 </div></section>
 <div class="rd" id="rd" role="dialog" aria-modal="true" aria-labelledby="rdT" hidden><div class="rdbox" id="rdBox"><button type="button" class="rdx" id="rdx" aria-label="Close">×</button><article id="rdA"></article></div></div>
 
 <section class="playz" id="play"><div class="wrap">
+  <div class="shead">
+    <div class="eb"><b class="sn" data-s="10">10</b><span data-k="nPlay"></span></div>
+    <h2 data-k="gmT2"></h2>
+    <p class="kicker" data-k="gmK2"></p>
+  </div>
   <a class="gcard" href="/race">
     <img class="gpost" src="velmora-poster.jpg?v=3d" srcset="velmora-poster-sm.jpg?v=3d 800w, velmora-poster.jpg?v=3d 1600w" sizes="(max-width:760px) 100vw, 1200px" alt="Velmora Racing: a purple hypercar on a 3D highway at sunset" loading="lazy" decoding="async">
     <div class="gtxt">
@@ -1424,7 +1445,7 @@ footer{background:var(--bg2)!important}
   <svg class="crescent" viewBox="0 0 60 60" aria-hidden="true"><path d="M38 6a24 24 0 1 0 16 38A20 20 0 1 1 38 6Z" fill="#EADCCF"/><path d="M48 12l1.6 3.4 3.6.4-2.7 2.4.8 3.6-3.3-1.9-3.3 1.9.8-3.6-2.7-2.4 3.6-.4Z" fill="#EAAC8B"/></svg>
   <svg class="pat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#tile)"/></svg>
   <div class="wrap">
-    <div class="eb"><b class="sn" data-s="10">10</b><span data-k="nContact"></span></div>
+    <div class="eb"><b class="sn" data-s="11">11</b><span data-k="nContact"></span></div>
     <h2 data-k="cT"></h2>
     <div class="two">
     <div>
@@ -1467,6 +1488,10 @@ footer{background:var(--bg2)!important}
 </section>
 
 <button type="button" class="totop" id="totop" aria-label="Back to top"><svg class="tring" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="25" pathLength="1"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<section class="toolsec" id="stack"><div class="wrap">
+  <div class="sthead"><h2 data-k="tlT">Tools I build with</h2><p data-k="tlD"></p></div>
+  <ul class="techlist"><li><i style="--c:#E3683A">Hh</i>HTML</li><li><i style="--c:#3E8EDE">Cs</i>CSS</li><li><i style="--c:#E8C547">Js</i>JavaScript</li><li><i style="--c:#4B8BBE">Py</i>Python</li><li><i style="--c:#2BA977">Dj</i>Django</li><li><i style="--c:#E9EEF5">3D</i>Three.js</li><li><i style="--c:#7CB342">Nd</i>Node.js</li><li><i style="--c:#F05133">Gt</i>Git & GitHub</li><li><i style="--c:#F3EBDD">▲</i>Vercel</li><li><i style="--c:#EA4B71">n8</i>N8N</li><li><i style="--c:#F2A93B">AI</i>AI tools</li><li><i style="--c:#3FA2F7">VS</i>VS Code</li></ul>
+</div></section>
 <footer><div class="wrap">
   <div class="fgrid">
     <div>
@@ -1475,7 +1500,7 @@ footer{background:var(--bg2)!important}
     </div>
     <div>
       <h4 data-k="fNav"></h4>
-      <ul><li><a href="#about" data-k="nAbout">About</a></li><li><a href="#story" data-k="nStory">Biography</a></li><li><a href="#services" data-k="nServ">Services</a></li><li><a href="#work" data-k="nWork">Work</a></li><li><a href="#awards" data-k="nAwards">Achievements</a></li><li><a href="#gallery" data-k="nGal">Gallery</a></li><li><a href="/game">🏎️ Game</a></li><li><a href="#play" data-k="nPlay">Games</a></li><li><a href="#contact" data-k="nContact">Contact</a></li></ul>
+      <ul><li><a href="#about" data-k="nAbout">About</a></li><li><a href="#story" data-k="nStory">Biography</a></li><li><a href="#services" data-k="nServ">Services</a></li><li><a href="#work" data-k="nWork">Work</a></li><li><a href="#awards" data-k="nAwards">Achievements</a></li><li><a href="#gallery" data-k="nGal">Gallery</a></li><li><a href="#play" data-k="nPlay">Games</a></li><li><a href="#contact" data-k="nContact">Contact</a></li></ul>
     </div>
     <div>
       <h4 data-k="fCon"></h4>
@@ -1520,7 +1545,7 @@ footer{background:var(--bg2)!important}
       const ph=a.img?`<button type="button" class="ath" data-p="${pi++}" aria-label="${L.zoom}: ${o.t}"><img src="${a.img}" alt="${a.cap[lang]}" width="1400" height="1050" loading="lazy"><span class="cat">${L[a.c]}</span>${md}<span class="zm" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>`
         :`<div class="ath" style="cursor:default">${certArt(a.mark||"★",a.bronze)}<span class="cat">${L[a.c]}</span>${md}</div>`;
       return `<article class="award${a.img?' pic':''}${a.doc?' doc':''}"${vis?'':' hidden'}>${ph}<div class="ab"><div class="rank">${o.rank}</div><h3>${o.t}</h3><div class="meta">${o.m.map(([k,v])=>`<div>${k}: <b>${v}</b></div>`).join('')}</div></div></article>`}).join('')
-      +(awFilter=='all'?`<div class="award awmore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M12 8v6M9 11h6M8 21h8"/></svg><b>${L.more}</b><span>${L.moreD}</span></div>`:'');
+      ;
   };
   const CL={en:['Every certificate','Grouped by who gave it.','certificate','certificates','View'],bn:['সব সার্টিফিকেট','কোন প্রতিষ্ঠান দিয়েছে সেই অনুযায়ী সাজানো।','টি সার্টিফিকেট','টি সার্টিফিকেট','দেখুন'],ar:['كل الشهادات','مرتبة حسب الجهة المانحة.','شهادة','شهادات','عرض']};
   const renderCerts=()=>{const el=$('certList');if(!el)return;const L=CL[lang]||CL.en,groups={};let pi=0;const idx=new Map();awards.forEach(a=>{if(a.img)idx.set(a,pi++)});
@@ -1640,14 +1665,18 @@ footer{background:var(--bg2)!important}
   let DISC=null,dShow=6;
   const dIcon='<svg viewBox="0 0 24 24" fill="none" stroke="#F6D7B0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1.3 1.7 1.5 2.5h5c.2-.8.7-1.7 1.5-2.5A6 6 0 0 0 12 3z"/></svg>';
   const dAgo=ms=>{const t=T[lang],h=Math.max(1,Math.round((Date.now()-ms)/36e5));return h<24?t.dH.replace('%',nfx(h)):t.dD.replace('%',nfx(Math.round(h/24)))};
-  const renderDisc=()=>{const g=$('dGrid'),t=T[lang];if(!g)return;
+  const DTOP={en:{all:'All',ai:'AI',tech:'Technology',science:'Science',health:'Health',climate:'Climate',space:'Space'},bn:{all:'সব',ai:'AI',tech:'প্রযুক্তি',science:'বিজ্ঞান',health:'স্বাস্থ্য',climate:'আবহাওয়া',space:'মহাকাশ'},ar:{all:'الكل',ai:'الذكاء الاصطناعي',tech:'التقنية',science:'العلوم',health:'الصحة',climate:'المناخ',space:'الفضاء'}};
+  const DSRC=[['The Conversation','theconversation.com','CC BY-ND 4.0','ai'],['NIST','nist.gov','Public domain','tech'],['NSF','nsf.gov','Public domain','science'],['NIH','nih.gov','Public domain','health'],['NOAA','noaa.gov','Public domain','climate'],['MIT News','news.mit.edu','CC BY-NC-ND 3.0','science'],['NASA','nasa.gov','Public domain','space']];
+  let dTopic='all';
+  const renderDisc=()=>{const g=$('dGrid'),t=T[lang];if(!g)return;const TL=DTOP[lang]||DTOP.en;
     if(!DISC){g.innerHTML='<div class="dcard sk"></div>'.repeat(3);return}
     if(!DISC.items.length){g.innerHTML=`<p class="kicker">${t.dNone}</p>`;$('dUpd').textContent='';return}
     $('dUpd').textContent=t.dUpd.replace('%',dAgo(DISC.updated));
-    g.innerHTML=DISC.items.slice(0,dShow).map((x,i)=>`<button type="button" class="dcard" data-i="${i}"><div class="di">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${x.img?'':dIcon}<span class="dsrc">${esc(x.source)}</span></div><div class="db"><span class="dcol">${t.dCol.replace('%',esc(x.source)+(x.site?' · '+esc(x.site):''))}</span>${x.date?`<time datetime="${new Date(x.date).toISOString()}">${dAgo(x.date)}</time>`:''}<h3 lang="en">${esc(x.title)}</h3>${x.sum?`<p lang="en">${esc(x.sum)}</p>`:''}<span class="dgo">${t.dRead} →</span></div></button>`).join('');
-    $('dMore').hidden=DISC.items.length<=dShow;
-    const seen={},srcs=DISC.items.filter(x=>x.site&&!seen[x.site]&&(seen[x.site]=1));
-    $('dSrcs').hidden=!srcs.length;$('dSrcs').innerHTML=`<h3>${t.dVer}</h3><ul>${srcs.map(x=>`<li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3fbf7f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><a href="https://${esc(x.site)}" target="_blank" rel="noopener">${esc(x.source)} · ${esc(x.site)}</a><span>${esc(x.lic||'')}</span></li>`).join('')}</ul><p>${t.dVerNote}</p>`};
+    const tops=['all',...new Set(DISC.items.map(x=>x.topic).filter(Boolean))];$('dTabs').innerHTML=tops.length>2?tops.map(k=>`<button type="button" data-t="${k}" aria-pressed="${k==dTopic}">${TL[k]||k}</button>`).join(''):'';
+    const list=DISC.items.map((x,i)=>[x,i]).filter(([x])=>dTopic=='all'||x.topic==dTopic);
+    g.innerHTML=list.slice(0,dShow).map(([x,i])=>`<button type="button" class="dcard" data-i="${i}"><div class="di">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${x.img?'':dIcon}<span class="dsrc">${esc(x.source)}</span>${x.topic?`<span class="dtop">${TL[x.topic]||x.topic}</span>`:''}</div><div class="db"><span class="dcol">${t.dCol.replace('%',esc(x.source)+(x.site?' · '+esc(x.site):''))}</span>${x.date?`<time datetime="${new Date(x.date).toISOString()}">${dAgo(x.date)}</time>`:''}<h3 lang="en">${esc(x.title)}</h3>${x.sum?`<p lang="en">${esc(x.sum)}</p>`:''}<span class="dgo">${t.dRead} →</span></div></button>`).join('');
+    $('dMore').hidden=list.length<=dShow;
+    $('dSrcs').hidden=false;$('dSrcs').innerHTML=`<h3>${t.dVer}</h3><ul>${DSRC.map(([n,site,lic,tp])=>`<li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3fbf7f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><a href="https://${site}" target="_blank" rel="noopener">${n} · ${site}</a><span>${TL[tp]} · ${lic}</span></li>`).join('')}</ul><p>${t.dVerNote}</p>`};
   window.__rd=()=>{if(DISC)renderDisc()};
   let rdLast=null;
   const openRead=(i,push=true)=>{const x=DISC&&DISC.items[i];if(!x)return;const t=T[lang];rdLast=document.activeElement;
@@ -1659,6 +1688,7 @@ footer{background:var(--bg2)!important}
   $('rdx').addEventListener('click',()=>closeRead());$('rd').addEventListener('click',e=>{if(e.target.id=='rd')closeRead()});
   addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('rd').hidden)closeRead()});addEventListener('popstate',()=>closeRead(false));
   $('dMore').addEventListener('click',()=>{dShow+=6;renderDisc()});
+  $('dTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;dTopic=b.dataset.t;dShow=6;renderDisc()});
   renderDisc();
   fetch(API+'/api/discover').then(r=>r.ok?r.json():{items:[]}).then(d=>{DISC=d&&d.items?d:{items:[]};renderDisc()}).catch(()=>{DISC={items:[]};renderDisc()});
   $('copy').addEventListener('click',async()=>{

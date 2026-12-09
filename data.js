@@ -152,8 +152,8 @@ window.SITE_DEFAULTS={
    "jT": "My journey",
    "jK": "The road so far, newest first.",
    "nDisc": "Discover",
-   "dT": "Tech discoveries",
-   "dK": "Fresh breakthroughs from MIT News and NASA, updated every few hours. Tap a story to read it right here.",
+   "dT": "Science & AI discoveries",
+   "dK": "Fresh news on AI, science, health, climate and space from official science agencies and research writers, updated every few hours. Tap a story to read it right here.",
    "dLoad": "Loading the latest discoveries…",
    "dUpd": "Updated %",
    "dH": "% h ago",
@@ -254,7 +254,11 @@ window.SITE_DEFAULTS={
    "cvD": "A one-page summary of my education, skills, projects and certificates.",
    "cvP": "Preview CV",
    "cvDl": "Download CV",
-   "cvPr": "Print / Save as PDF"
+   "cvPr": "Print / Save as PDF",
+   "gmT2": "Games I built",
+   "gmK2": "Two 3D games made from scratch. They run right in your browser on a phone or computer, no download needed.",
+   "tlT": "Tools I build with",
+   "tlD": "The languages, frameworks and tools behind my websites and games."
   },
   "bn": {
    "ch1": "আরবি কোর্সে ১ম",
@@ -407,8 +411,8 @@ window.SITE_DEFAULTS={
    "jT": "আমার পথচলা",
    "jK": "এখন পর্যন্ত যা পেরিয়েছি, নতুনটা আগে।",
    "nDisc": "আবিষ্কার",
-   "dT": "প্রযুক্তির নতুন আবিষ্কার",
-   "dK": "MIT আর NASA-র খবর থেকে নতুন সব আবিষ্কার, কয়েক ঘণ্টা পরপর নিজে থেকেই আপডেট হয়। যেকোনো খবরে চাপ দিলে এই সাইটেই পুরোটা পড়া যাবে (খবরগুলো ইংরেজিতে)।",
+   "dT": "বিজ্ঞান ও AI-এর নতুন আবিষ্কার",
+   "dK": "AI, বিজ্ঞান, স্বাস্থ্য, আবহাওয়া আর মহাকাশের নতুন খবর, সরকারি বিজ্ঞান সংস্থা আর গবেষকদের লেখা থেকে, কয়েক ঘণ্টা পরপর নিজে থেকেই আপডেট হয়। যেকোনো খবরে চাপ দিলে এই সাইটেই পুরোটা পড়া যাবে (খবরগুলো ইংরেজিতে)।",
    "dLoad": "নতুন আবিষ্কার আনা হচ্ছে…",
    "dUpd": "আপডেট: %",
    "dH": "% ঘণ্টা আগে",
@@ -509,7 +513,11 @@ window.SITE_DEFAULTS={
    "cvD": "আমার পড়াশোনা, দক্ষতা, প্রজেক্ট আর সার্টিফিকেটের এক পাতার সারসংক্ষেপ।",
    "cvP": "সিভি দেখুন",
    "cvDl": "সিভি ডাউনলোড",
-   "cvPr": "প্রিন্ট / PDF হিসেবে সেভ"
+   "cvPr": "প্রিন্ট / PDF হিসেবে সেভ",
+   "gmT2": "আমার বানানো গেম",
+   "gmK2": "শূন্য থেকে বানানো দুটো 3D গেম। ফোন বা কম্পিউটারের ব্রাউজারেই চলে, কিছু ডাউনলোড করতে হয় না।",
+   "tlT": "যেসব টুল দিয়ে বানাই",
+   "tlD": "আমার ওয়েবসাইট আর গেমের পেছনের ভাষা, ফ্রেমওয়ার্ক আর টুল।"
   },
   "ar": {
    "ch1": "الأول · دورة العربية",
@@ -662,8 +670,8 @@ window.SITE_DEFAULTS={
    "jT": "مسيرتي",
    "jK": "الطريق حتى الآن، الأحدث أولًا.",
    "nDisc": "اكتشافات",
-   "dT": "اكتشافات تقنية",
-   "dK": "أحدث الاكتشافات من MIT وناسا، تتحدّث كل بضع ساعات. اضغط على أي خبر لتقرأه هنا.",
+   "dT": "اكتشافات العلوم والذكاء الاصطناعي",
+   "dK": "أخبار جديدة عن الذكاء الاصطناعي والعلوم والصحة والمناخ والفضاء من وكالات علمية رسمية وكتّاب باحثين، تتحدّث كل بضع ساعات. اضغط على أي خبر لتقرأه هنا.",
    "dLoad": "جارٍ تحميل أحدث الاكتشافات…",
    "dUpd": "آخر تحديث %",
    "dH": "قبل % ساعة",
@@ -764,7 +772,11 @@ window.SITE_DEFAULTS={
    "cvD": "ملخص من صفحة واحدة عن دراستي ومهاراتي ومشاريعي وشهاداتي.",
    "cvP": "معاينة السيرة",
    "cvDl": "تنزيل السيرة",
-   "cvPr": "طباعة / حفظ PDF"
+   "cvPr": "طباعة / حفظ PDF",
+   "gmT2": "ألعاب صنعتُها",
+   "gmK2": "لعبتان ثلاثيتا الأبعاد مبنيتان من الصفر، تعملان مباشرة في متصفح الهاتف أو الحاسوب دون تنزيل.",
+   "tlT": "الأدوات التي أبني بها",
+   "tlD": "اللغات والأطر والأدوات وراء مواقعي وألعابي."
   }
  },
  "awards": [
