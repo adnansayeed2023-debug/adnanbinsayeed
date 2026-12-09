@@ -15,7 +15,6 @@ const FEEDS = [
   ['MIT News', 'https://news.mit.edu/rss/research', 'https://news.mit.edu', 'CC BY-NC-ND 3.0', 'science'],
   ['U.S. Space Force', 'https://www.spaceforce.mil/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=1060&max=20', 'https://www.spaceforce.mil', 'Public domain', 'space'],
   ['USGS', 'https://www.usgs.gov/news/all/feed', 'https://www.usgs.gov', 'Public domain', 'earth'],
-  ['DOE', 'https://www.energy.gov/rss/%3Cfront%3E/2193718', 'https://www.energy.gov', 'Public domain', 'energy'],
   ['NASA', 'https://www.nasa.gov/technology/feed/', 'https://www.nasa.gov', 'Public domain', 'space'],
   ['NASA', 'https://www.nasa.gov/news-release/feed/', 'https://www.nasa.gov', 'Public domain', 'space'],
 ];
@@ -80,7 +79,7 @@ export default async function handler(req, res) {
   if (ORIGINS.includes(origin) || /^http:\/\/localhost(:\d+)?$/.test(origin)) { res.setHeader('Access-Control-Allow-Origin', origin); res.setHeader('Vary', 'Origin') }
   const STAT = [];
   const got = await Promise.all(FEEDS.map(async ([src, url, base, lic, topic]) => {
-    try { const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 9000); const r = await fetch(url, { signal: ctl.signal, headers: { 'User-Agent': 'Mozilla/5.0 (compatible; AdnanBinSayeedSite/1.0; +https://www.adnanbinsayeed.site)', 'Accept': 'application/rss+xml, application/xml, text/xml, */*' } }); clearTimeout(t); if (!r.ok) { STAT.push(src + ':' + r.status); return [] } let its = parse(await r.text(), src, base, lic, topic).sort((a, b) => b.date - a.date).slice(0, 5); its = (await Promise.all(its.map(i => fill(i, base)))).filter(Boolean); STAT.push(src + '/' + topic + ':' + its.length); return its } catch (e) { STAT.push(src + ':err ' + (e.name || '')); return [] }
+    try { const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 9000); const r = await fetch(url, { signal: ctl.signal, headers: { 'User-Agent': 'Mozilla/5.0 (compatible; AdnanBinSayeedSite/1.0; +https://www.adnanbinsayeed.site)', 'Accept': 'application/rss+xml, application/xml, text/xml, */*' } }); clearTimeout(t); if (!r.ok) { STAT.push(src + ':' + r.status); return [] } let its = parse(await r.text(), src, base, lic, topic).sort((a, b) => b.date - a.date).slice(0, 5); const n0 = its.length, why = []; its = (await Promise.all(its.map(async i => { const o = await fill(i, base); if (!o) why.push(i.why || 'short'); return o }))).filter(Boolean); STAT.push(src + '/' + topic + ':' + its.length + (its.length < n0 ? ' of ' + n0 + ' [' + [...new Set(why)].join(',') + ']' : '')); return its } catch (e) { STAT.push(src + ':err ' + (e.name || '')); return [] }
   }));
   const seen = new Set(), items = got.flat().filter(i => { const k = i.title.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true })
     .sort((a, b) => b.date - a.date);
