@@ -266,7 +266,12 @@ window.SITE_DEFAULTS={
    "scF4": "Phone & keyboard",
    "scB": "Start mission",
    "nPlay": "Games",
-   "b3": "Play my games"
+   "b3": "Play my games",
+   "cvT": "Get the full CV.",
+   "cvD": "A one-page summary of my education, skills, projects and certificates.",
+   "cvP": "Preview CV",
+   "cvDl": "Download CV",
+   "cvPr": "Print / Save as PDF"
   },
   "bn": {
    "ch1": "আরবি কোর্সে ১ম",
@@ -533,7 +538,12 @@ window.SITE_DEFAULTS={
    "scF4": "ফোন ও কিবোর্ড",
    "scB": "মিশন শুরু করো",
    "nPlay": "গেম",
-   "b3": "আমার গেম খেলুন"
+   "b3": "আমার গেম খেলুন",
+   "cvT": "পুরো সিভি নিন।",
+   "cvD": "আমার পড়াশোনা, দক্ষতা, প্রজেক্ট আর সার্টিফিকেটের এক পাতার সারসংক্ষেপ।",
+   "cvP": "সিভি দেখুন",
+   "cvDl": "সিভি ডাউনলোড",
+   "cvPr": "প্রিন্ট / PDF হিসেবে সেভ"
   },
   "ar": {
    "ch1": "الأول · دورة العربية",
@@ -800,10 +810,177 @@ window.SITE_DEFAULTS={
    "scF4": "هاتف ولوحة مفاتيح",
    "scB": "ابدأ المهمة",
    "nPlay": "ألعاب",
-   "b3": "العب ألعابي"
+   "b3": "العب ألعابي",
+   "cvT": "احصل على السيرة الذاتية كاملة.",
+   "cvD": "ملخص من صفحة واحدة عن دراستي ومهاراتي ومشاريعي وشهاداتي.",
+   "cvP": "معاينة السيرة",
+   "cvDl": "تنزيل السيرة",
+   "cvPr": "طباعة / حفظ PDF"
   }
  },
  "awards": [
+  {
+   "c": "course",
+   "img": "cert-ostad-django.jpg",
+   "cap": {
+    "en": "Ostad · certificate of completion",
+    "bn": "Ostad · কোর্স সম্পন্নের সার্টিফিকেট",
+    "ar": "Ostad · شهادة إتمام"
+   },
+   "mark": "✓",
+   "rib": [
+    "#F2B01E",
+    "#1F1F1F"
+   ],
+   "since": "2026-12-09T05:30:00Z",
+   "en": {
+    "rank": "Course completed",
+    "t": "AI-Powered Full Stack Development with Python & Django",
+    "m": [
+     [
+      "By",
+      "Ostad"
+     ],
+     [
+      "Coach",
+      "Abdullah Zayed"
+     ],
+     [
+      "Certificate ID",
+      "C50757"
+     ],
+     [
+      "Issued",
+      "December 2026"
+     ]
+    ]
+   },
+   "bn": {
+    "rank": "কোর্স সম্পন্ন",
+    "t": "AI-চালিত ফুল স্ট্যাক ডেভেলপমেন্ট: Python ও Django",
+    "m": [
+     [
+      "প্রতিষ্ঠান",
+      "Ostad"
+     ],
+     [
+      "কোচ",
+      "Abdullah Zayed"
+     ],
+     [
+      "সার্টিফিকেট আইডি",
+      "C50757"
+     ],
+     [
+      "প্রদান",
+      "ডিসেম্বর ২০২৬"
+     ]
+    ]
+   },
+   "ar": {
+    "rank": "أتمّ الدورة",
+    "t": "تطوير الويب المتكامل بالذكاء الاصطناعي مع Python وDjango",
+    "m": [
+     [
+      "الجهة",
+      "Ostad"
+     ],
+     [
+      "المدرّب",
+      "Abdullah Zayed"
+     ],
+     [
+      "رقم الشهادة",
+      "C50757"
+     ],
+     [
+      "التاريخ",
+      "ديسمبر ٢٠٢٦"
+     ]
+    ]
+   }
+  },
+  {
+   "c": "course",
+   "img": "cert-ostad-n8n.jpg",
+   "cap": {
+    "en": "Ostad · certificate of completion",
+    "bn": "Ostad · কোর্স সম্পন্নের সার্টিফিকেট",
+    "ar": "Ostad · شهادة إتمام"
+   },
+   "mark": "✓",
+   "rib": [
+    "#F2B01E",
+    "#1F1F1F"
+   ],
+   "since": "2026-12-09T05:30:00Z",
+   "en": {
+    "rank": "Course completed",
+    "t": "AI Builder: Create Agents & N8N",
+    "m": [
+     [
+      "By",
+      "Ostad"
+     ],
+     [
+      "Coach",
+      "Shourov Barua"
+     ],
+     [
+      "Certificate ID",
+      "C50756"
+     ],
+     [
+      "Issued",
+      "December 2026"
+     ]
+    ]
+   },
+   "bn": {
+    "rank": "কোর্স সম্পন্ন",
+    "t": "AI বিল্ডার: এজেন্ট ও N8N তৈরি",
+    "m": [
+     [
+      "প্রতিষ্ঠান",
+      "Ostad"
+     ],
+     [
+      "কোচ",
+      "Shourov Barua"
+     ],
+     [
+      "সার্টিফিকেট আইডি",
+      "C50756"
+     ],
+     [
+      "প্রদান",
+      "ডিসেম্বর ২০২৬"
+     ]
+    ]
+   },
+   "ar": {
+    "rank": "أتمّ الدورة",
+    "t": "بناء الذكاء الاصطناعي: إنشاء الوكلاء وN8N",
+    "m": [
+     [
+      "الجهة",
+      "Ostad"
+     ],
+     [
+      "المدرّب",
+      "Shourov Barua"
+     ],
+     [
+      "رقم الشهادة",
+      "C50756"
+     ],
+     [
+      "التاريخ",
+      "ديسمبر ٢٠٢٦"
+     ]
+    ]
+   }
+  },
   {
    "c": "course",
    "img": "ceremony.jpg",

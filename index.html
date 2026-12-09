@@ -890,6 +890,43 @@ nav .bar{background:color-mix(in srgb,var(--glass) 88%,transparent);box-shadow:0
 section.band{background-color:color-mix(in srgb,var(--bg2) 55%,transparent)}
 @media (min-width:900px){.hero .btns{gap:10px;flex-wrap:nowrap}.hero .btns .btn{padding:0 18px}}
 @media (max-height:980px){.hero .scroll{display:none}}
+
+/* ===== v8: service cards, social tiles, certificate list, CV box ===== */
+.serv{border:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.serv .card,.serv .card:hover{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:0;border:1px solid transparent;border-radius:24px;padding:30px 28px;background:linear-gradient(var(--card),var(--card)) padding-box,var(--edge) border-box;box-shadow:var(--lift)}
+html[dir=rtl] .serv .card:hover{background:linear-gradient(var(--card),var(--card)) padding-box,var(--edge) border-box}
+.serv .card{transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+@media (hover:hover){.serv .card:hover{transform:translateY(-6px)}}
+.serv .ico,.serv .card:hover .ico{order:0;justify-self:auto;width:54px;height:54px;border-radius:16px;margin-bottom:26px;display:grid;place-items:center;background:color-mix(in srgb,var(--sea) 16%,transparent);border:1px solid var(--line2);transform:none}
+.serv .ico svg,.serv .card:hover .ico svg{width:26px;height:26px;stroke:var(--acc)}
+.serv .num{position:absolute;top:28px;inset-inline-end:28px;opacity:.55}
+.serv h3{font-size:clamp(20px,1.9vw,24px);margin:0 0 10px;letter-spacing:-.01em}
+.serv p{color:var(--soft);font-size:16px}
+.socials{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
+.socials a,.sharebtn{flex-direction:column;justify-content:center;gap:10px;min-height:108px;padding:14px 10px;border-radius:20px;font-size:14.5px;color:var(--soft);border:1px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--edge) border-box;box-shadow:var(--lift)}
+.socials a svg,.sharebtn svg{width:24px!important;height:24px!important;margin:0!important;color:var(--acc)}
+.socials a:hover,.sharebtn:hover{color:var(--ink);border-color:transparent}
+.certs{margin-top:clamp(40px,5vw,64px)}
+.certs .cthead h3{font-size:clamp(24px,2.6vw,34px);margin:0 0 6px}
+.certs .cthead p{color:var(--soft);margin:0 0 22px}
+.cg{margin-top:26px}
+.cgh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line2)}
+.cgh b{font:600 17px var(--fm);color:var(--acc);letter-spacing:.02em}
+.cgh span{font-size:13.5px;color:var(--soft)}
+html[lang=bn] .cgh b,html[lang=ar] .cgh b{font-family:inherit;letter-spacing:0;font-weight:700}
+.cg ul{list-style:none;margin:0;padding:0}
+.cg li{display:flex;align-items:center;gap:14px;padding:15px 2px;border-bottom:1px solid var(--line)}
+.cg .ct{flex:1;font-weight:600}
+.cg .cm{color:var(--soft);font-size:14px;white-space:nowrap}
+.cv2{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:none;color:var(--ink);font-weight:600;font-size:13.5px;cursor:pointer}
+.cv2:hover{border-color:var(--apri)}
+@media (max-width:640px){.cg li{flex-wrap:wrap;gap:6px 12px}.cg .ct{flex-basis:100%}.cg .cm{white-space:normal}}
+.cvbox{margin-top:clamp(40px,5vw,60px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px;padding:clamp(26px,3.4vw,40px);border-radius:28px;border:1px solid transparent;
+  background:radial-gradient(600px 240px at 0% 0%,rgba(233,164,107,.16),transparent 70%) padding-box,radial-gradient(600px 260px at 100% 100%,rgba(31,140,142,.18),transparent 70%) padding-box,linear-gradient(var(--card),var(--card)) padding-box,var(--edge) border-box;box-shadow:var(--lift)}
+.cvbox h3{font-size:clamp(24px,2.6vw,32px);margin:0 0 6px}
+.cvbox p{color:var(--soft);margin:0}
+.cvb{display:flex;flex-wrap:wrap;gap:10px}
+.cvb .btn{min-height:50px}
 </style>
 </head>
 <body>
@@ -1104,6 +1141,7 @@ section.band{background-color:color-mix(in srgb,var(--bg2) 55%,transparent)}
   </div>
   <div class="awtools" id="awF" role="group"></div>
   <div class="aw wall" id="awGrid"></div>
+  <div class="certs" id="certList"></div>
 </div></section>
 
 <section id="gallery"><div class="wrap">
@@ -1188,6 +1226,8 @@ section.band{background-color:color-mix(in srgb,var(--bg2) 55%,transparent)}
         <button type="button" class="copy" id="copy" data-k="copy">Copy email</button>
       </div>
       <div class="socials">
+        <a href="https://wa.me/8801852586737" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.4Z"/></svg>WhatsApp</a>
+        <a href="mailto:adnansayeed2023@gmail.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
         <a href="https://www.youtube.com/@adnansayeed-r1g"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="margin-inline-end:6px"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg>YouTube</a>
         <a href="https://github.com/adnansayeed2023-debug"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="margin-inline-end:6px"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
         <a href="https://t.me/adnan_binsayeed"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="margin-inline-end:6px"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.4 1 11.9c-1.1-.3-1.1-1.1.2-1.6L20.6 2.8c.9-.3 1.7.2 1.3 1.5Z"/></svg>Telegram</a>
@@ -1210,7 +1250,12 @@ section.band{background-color:color-mix(in srgb,var(--bg2) 55%,transparent)}
       <button type="submit" class="send" data-k="send">Write me an email</button>
       <p class="note" id="note" role="status"></p>
     </form>
-  </div></div>
+  </div>
+  <div class="cvbox">
+    <div><h3 data-k="cvT">Get the full CV.</h3><p data-k="cvD">A one-page summary of education, skills, projects and certificates.</p></div>
+    <div class="cvb"><a class="btn main" href="/cv" target="_blank" rel="noopener" data-k="cvP">Preview CV</a><a class="btn" href="/adnan-bin-sayeed-cv.pdf" download data-k="cvDl">Download CV</a><a class="btn" href="/cv?print=1" target="_blank" rel="noopener" data-k="cvPr">Print / Save as PDF</a></div>
+  </div>
+  </div>
 </section>
 
 <button type="button" class="totop" id="totop" aria-label="Back to top"><svg class="tring" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="25" pathLength="1"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
@@ -1269,6 +1314,11 @@ section.band{background-color:color-mix(in srgb,var(--bg2) 55%,transparent)}
       return `<article class="award${a.img?' pic':''}${a.doc?' doc':''}"${vis?'':' hidden'}>${ph}<div class="ab"><div class="rank">${o.rank}</div><h3>${o.t}</h3><div class="meta">${o.m.map(([k,v])=>`<div>${k}: <b>${v}</b></div>`).join('')}</div></div></article>`}).join('')
       +(awFilter=='all'?`<div class="award awmore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M12 8v6M9 11h6M8 21h8"/></svg><b>${L.more}</b><span>${L.moreD}</span></div>`:'');
   };
+  const CL={en:['Every certificate','Grouped by who gave it.','certificate','certificates','View'],bn:['সব সার্টিফিকেট','কোন প্রতিষ্ঠান দিয়েছে সেই অনুযায়ী সাজানো।','টি সার্টিফিকেট','টি সার্টিফিকেট','দেখুন'],ar:['كل الشهادات','مرتبة حسب الجهة المانحة.','شهادة','شهادات','عرض']};
+  const renderCerts=()=>{const el=$('certList');if(!el)return;const L=CL[lang]||CL.en,groups={};let pi=0;const idx=new Map();awards.forEach(a=>{if(a.img)idx.set(a,pi++)});
+    for(const a of awards){if(a.c!='course')continue;const o=a[lang]||a.en,by=(o.m[0]||[])[1]||'';(groups[by]=groups[by]||[]).push([a,o])}
+    const n=x=>nfx(x)+(lang=='en'?' '+(x==1?L[2]:L[3]):lang=='bn'?L[2]:' '+L[3]);
+    el.innerHTML=`<div class="cthead"><h3>${L[0]}</h3><p>${L[1]}</p></div>`+Object.entries(groups).map(([by,list])=>`<div class="cg"><div class="cgh"><b>${by}</b><span>${n(list.length)}</span></div><ul>${list.map(([a,o])=>{const id=o.m.find(([k])=>/ID|আইডি|رقم/.test(k)),right=[id&&id[1],o.m[o.m.length-1][1]].filter(Boolean).join(' · ');return `<li><span class="ct">${o.t}</span><span class="cm">${right}</span>${a.img?`<button type="button" class="cv2" data-p="${idx.get(a)}">${L[4]}</button>`:''}</li>`}).join('')}</ul></div>`).join('')};
   const nfx=n=>lang=="bn"?bnNum(n):lang=="ar"?String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]):String(n);
   const LANGS={en:[["Bangla","বাংলা","Mother tongue",5],["English","English","Read & write",4],["Arabic","العربية","Studying & speaking",4]],
     bn:[["বাংলা","বাংলা","মাতৃভাষা",5],["ইংরেজি","English","পড়ি ও লিখি",4],["আরবি","العربية","শিখছি ও বলি",4]],
@@ -1327,7 +1377,7 @@ section.band{background-color:color-mix(in srgb,var(--bg2) 55%,transparent)}
     const nf=n=>lang=="bn"?bnNum(n):lang=="ar"?String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]):n;
     $('servGrid').innerHTML=t.serv.map(([h,d],i)=>`<div class="card"><span class="num">${nf('0'+(i+1))}</span><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0F4454" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${sic[i]}</svg></div><h3>${h}</h3><p>${d}</p></div>`).join('');
     
-    renderAwards();renderLangs();renderCust();renderProj();renderProp();
+    renderAwards();renderCerts();renderLangs();renderCust();renderProj();renderProp();
     $('tl').innerHTML=tl.map(o=>{const [y,h,d]=o[lang];return `<li${o.g?' class="g"':''}><span class="yr">${y}</span><div><h3>${h}</h3><p>${d}</p></div></li>`}).join('');
     ['En','Bn'].forEach(k=>{const b=$('b'+k);if(b)b.setAttribute('aria-pressed',lang==k.toLowerCase())});
     $('note').textContent='';
@@ -1432,6 +1482,7 @@ section.band{background-color:color-mix(in srgb,var(--bg2) 55%,transparent)}
     catch(err){m.className='pfm err';m.textContent=t.fErr}
     finally{b.disabled=false;b.querySelector('span').textContent=t.fSend}});
 
+  $('certList')&&$('certList').addEventListener('click',e=>{const b=e.target.closest('.cv2');if(!b)return;const t=document.querySelector(`#awGrid .ath[data-p="${b.dataset.p}"]`);if(t)t.click()});
   $('awF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;awFilter=b.dataset.c;renderAwards()});
   $('awGrid').addEventListener('click',e=>{const b=e.target.closest('.ath[data-p]');if(!b)return;const ph=awards.filter(a=>a.img).map(a=>({img:a.img,t:a[lang].t,d:a.cap[lang]}));lbOpen(ph,+b.dataset.p)});
 
