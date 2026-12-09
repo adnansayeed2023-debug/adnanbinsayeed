@@ -249,12 +249,12 @@ window.SITE_DEFAULTS={
    "avail": "Available for work",
    "gmK": "New · Velmora Racing",
    "gmT": "Velmora",
-   "gmD": "A 3D highway racing game I built from scratch. Weave through trucks, buses and cars on a four-lane highway, hit nitro, grab coins and unlock 10 original cars. Five modes, rain, fog and night.",
+   "gmD": "A 3D racing game I built from scratch. 20 original cars including supercars, career races with laps and rivals, an open city with deliveries and stunts, taxi, parking and online races with a friend. Easy steering, an H-pattern gear shifter, rain, fog and night.",
    "gmS": "Drive Sylhet, beyond the horizon.",
-   "gmF1": "10 cars to unlock",
-   "gmF2": "5 game modes",
-   "gmF3": "Nitro & traffic",
-   "gmF4": "Rain, fog & night",
+   "gmF1": "20 cars, supercars too",
+   "gmF2": "10 game modes",
+   "gmF3": "Open city to explore",
+   "gmF4": "H-gear & nitro",
    "gmB": "Start racing",
    "scK": "New · SHIFT//CORE",
    "scT": "SHIFT//CORE",
@@ -264,7 +264,9 @@ window.SITE_DEFAULTS={
    "scF2": "3 drone types",
    "scF3": "Drift & boost",
    "scF4": "Phone & keyboard",
-   "scB": "Start mission"
+   "scB": "Start mission",
+   "nPlay": "Games",
+   "b3": "Play my games"
   },
   "bn": {
    "ch1": "আরবি কোর্সে ১ম",
@@ -514,12 +516,12 @@ window.SITE_DEFAULTS={
    "avail": "কাজের জন্য প্রস্তুত",
    "gmK": "নতুন · Velmora রেসিং",
    "gmT": "Velmora",
-   "gmD": "শূন্য থেকে নিজে বানানো 3D হাইওয়ে রেসিং গেম। চার লেনের রাস্তায় ট্রাক, বাস আর গাড়ির ফাঁক দিয়ে ছুটে চলো, নাইট্রো চাপো, কয়েন তুলে ১০টা নিজস্ব গাড়ি আনলক করো। ৫টা মোড, বৃষ্টি, কুয়াশা আর রাত।",
+   "gmD": "শূন্য থেকে নিজে বানানো 3D রেসিং গেম। সুপারকারসহ ২০টা নিজস্ব গাড়ি, ল্যাপ আর প্রতিযোগীসহ ক্যারিয়ার রেস, ডেলিভারি আর স্টান্টসহ খোলা শহর, ট্যাক্সি, পার্কিং আর বন্ধুর সাথে অনলাইন রেস। সহজ স্টিয়ারিং, H-গিয়ার, বৃষ্টি, কুয়াশা আর রাত।",
    "gmS": "সিলেটের রাস্তায়, দিগন্ত ছাড়িয়ে।",
-   "gmF1": "১০টা গাড়ি আনলক",
-   "gmF2": "৫টা গেম মোড",
-   "gmF3": "নাইট্রো ও ট্রাফিক",
-   "gmF4": "বৃষ্টি, কুয়াশা, রাত",
+   "gmF1": "২০টা গাড়ি, সুপারকারও",
+   "gmF2": "১০টা গেম মোড",
+   "gmF3": "ঘোরার মতো খোলা শহর",
+   "gmF4": "H-গিয়ার ও নাইট্রো",
    "gmB": "রেস শুরু করো",
    "scK": "নতুন · SHIFT//CORE",
    "scT": "SHIFT//CORE",
@@ -529,7 +531,9 @@ window.SITE_DEFAULTS={
    "scF2": "৩ ধরনের ড্রোন",
    "scF3": "ড্রিফট ও বুস্ট",
    "scF4": "ফোন ও কিবোর্ড",
-   "scB": "মিশন শুরু করো"
+   "scB": "মিশন শুরু করো",
+   "nPlay": "গেম",
+   "b3": "আমার গেম খেলুন"
   },
   "ar": {
    "ch1": "الأول · دورة العربية",
@@ -777,14 +781,14 @@ window.SITE_DEFAULTS={
    "waD": "امسح الرمز، أو اضغط على الزر.",
    "waB": "راسلني",
    "avail": "متاح للعمل",
-   "gmK": "جديد · العبها",
+   "gmK": "جديد · Velmora Racing",
    "gmT": "Velmora",
-   "gmD": "A 3D highway racing game I built from scratch. Weave through trucks, buses and cars on a four-lane highway, hit nitro, grab coins and unlock 10 original cars. Five modes, rain, fog and night.",
+   "gmD": "لعبة سباق ثلاثية الأبعاد بنيتُها من الصفر: ٢٠ سيارة أصلية منها سيارات خارقة، وسباقات مهنية بلفّات ومنافسين، ومدينة مفتوحة للتوصيل والحركات، وتاكسي وركن وسباقات مع صديق عبر الإنترنت.",
    "gmS": "Drive Sylhet, beyond the horizon.",
-   "gmF1": "10 cars to unlock",
-   "gmF2": "5 game modes",
-   "gmF3": "Nitro & traffic",
-   "gmF4": "Rain, fog & night",
+   "gmF1": "٢٠ سيارة",
+   "gmF2": "١٠ أنماط لعب",
+   "gmF3": "مدينة مفتوحة",
+   "gmF4": "ناقل يدوي ونيترو",
    "gmB": "ابدأ اللعب",
    "scK": "جديد · SHIFT//CORE",
    "scT": "SHIFT//CORE",
@@ -794,7 +798,9 @@ window.SITE_DEFAULTS={
    "scF2": "3 أنواع طائرات",
    "scF3": "انجراف وتسارع",
    "scF4": "هاتف ولوحة مفاتيح",
-   "scB": "ابدأ المهمة"
+   "scB": "ابدأ المهمة",
+   "nPlay": "ألعاب",
+   "b3": "العب ألعابي"
   }
  },
  "awards": [
@@ -1711,20 +1717,39 @@ window.SITE_DEFAULTS={
   {
    "cover": "velmora",
    "img": "velmora-cover.jpg?v=3d",
-   "href": "/game",
+   "href": "/race",
    "tag": "Web game · 3D",
-   "link": "adnanbinsayeed.site/game",
+   "link": "adnanbinsayeed.site/race",
    "live": true,
    "since": "2026-12-02T09:40:00Z",
    "t": {
-    "en": "Velmora",
-    "bn": "Velmora",
-    "ar": "Velmora"
+    "en": "Velmora Racing",
+    "bn": "Velmora Racing",
+    "ar": "Velmora Racing"
    },
    "d": {
-    "en": "A 3D driving game I built from scratch: a 3D showroom with 10 original cars, three worlds, taxi, highway, free-drive and parking modes, online races with a friend by room code, real gears with clutch, nitro and 19 badges.",
-    "bn": "শূন্য থেকে নিজে বানানো 3D ড্রাইভিং গেম: ১০টা নিজস্ব গাড়ির 3D শোরুম, তিনটা জগৎ, ট্যাক্সি, হাইওয়ে, ফ্রি ড্রাইভ আর পার্কিং মোড, রুম কোড দিয়ে বন্ধুর সাথে অনলাইন রেস, ক্লাচসহ আসল গিয়ার, নাইট্রো আর ১৯টা ব্যাজ।",
-    "ar": "A 3D driving game I built from scratch: a 3D showroom with 10 original cars, three worlds, taxi, highway, free-drive and parking modes, online races with a friend by room code, real gears with clutch, nitro and 19 badges."
+    "en": "A 3D racing game I built from scratch: 20 original cars including supercars, career races with laps and rivals, an open city with deliveries and stunts, taxi, parking and online races with a friend, an H-pattern gear shifter and a car builder that turns your written idea into a design.",
+    "bn": "শূন্য থেকে নিজে বানানো 3D রেসিং গেম: সুপারকারসহ ২০টা নিজস্ব গাড়ি, ল্যাপ আর প্রতিযোগীসহ ক্যারিয়ার রেস, ডেলিভারি আর স্টান্টসহ খোলা শহর, ট্যাক্সি, পার্কিং, বন্ধুর সাথে অনলাইন রেস, H-গিয়ার আর লেখা আইডিয়া থেকে গাড়ি বানানোর সুবিধা।",
+    "ar": "لعبة سباق ثلاثية الأبعاد بنيتُها من الصفر: ٢٠ سيارة أصلية منها سيارات خارقة، وسباقات مهنية بلفّات ومنافسين، ومدينة مفتوحة للتوصيل والحركات، وتاكسي وركن وسباقات مع صديق عبر الإنترنت، وناقل حركة يدوي، وأداة تصمّم السيارة من فكرتك المكتوبة."
+   }
+  },
+  {
+   "cover": "shiftcore",
+   "img": "shiftcore-cover.jpg",
+   "href": "/shiftcore",
+   "tag": "Web game · 3D action",
+   "link": "adnanbinsayeed.site/shiftcore",
+   "live": true,
+   "since": "2026-12-05T09:15:00Z",
+   "t": {
+    "en": "SHIFT//CORE",
+    "bn": "SHIFT//CORE",
+    "ar": "SHIFT//CORE"
+   },
+   "d": {
+    "en": "A 3D robot action game I built: a robot that transforms part by part into a fast vehicle, three kinds of drones, a reactor core to bring down, team play for up to 10 friends and a robot designer that builds your idea.",
+    "bn": "নিজে বানানো 3D রোবট অ্যাকশন গেম: অংশে অংশে খুলে দ্রুত গাড়িতে বদলে যাওয়া রোবট, তিন ধরনের ড্রোন, ধ্বংস করার রিঅ্যাক্টর কোর, ১০ জন পর্যন্ত বন্ধুর সাথে টিম খেলা আর আইডিয়া লিখে নিজের রোবট বানানোর সুবিধা।",
+    "ar": "لعبة أكشن ثلاثية الأبعاد بنيتُها: روبوت يتحوّل جزءًا جزءًا إلى مركبة سريعة، وثلاثة أنواع من الطائرات المسيّرة، ونواة مفاعل يجب إسقاطها، ولعب جماعي حتى ١٠ أصدقاء، ومصمّم روبوت يبني فكرتك."
    }
   }
  ],

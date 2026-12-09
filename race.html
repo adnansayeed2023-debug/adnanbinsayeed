@@ -1172,7 +1172,7 @@ function tick(dt,now){frame++;
 setEnv(SAVE.time,SAVE.weather);setPlayerCar();placeAt(30,LANES[1]);cps.forEach(c=>c.visible=false);
 $('loading').hidden=true;state='menu';toMenu();requestAnimationFrame(loop);
 addEventListener('pointerdown',()=>{if(state=='menu'){A.init();A.applyMute()}},{once:true});
-window.__v3={P,K,G,SAVE,CR,RIVALS,PROPS,TAXI,PARK,NET,dsOf,placeAt,startRun,toMenu,get state(){return state},POOL,toggleCam,skip(){G.cd=0;$('big').textContent=''},endRun,pauseGame,step(dt){fakeNow+=dt*1000;tick(dt,fakeNow)},setCam(m){camMode=m;document.body.classList.toggle('cockpit',m==1);interior.visible=m==1;if(P.body)P.body.visible=m!=1&&m!=2}};
+window.__v3={cam,R,scene,P,K,G,SAVE,CR,RIVALS,PROPS,TAXI,PARK,NET,dsOf,placeAt,startRun,toMenu,get state(){return state},POOL,toggleCam,skip(){G.cd=0;$('big').textContent=''},endRun,pauseGame,step(dt){fakeNow+=dt*1000;tick(dt,fakeNow)},setCam(m){camMode=m;document.body.classList.toggle('cockpit',m==1);interior.visible=m==1;if(P.body)P.body.visible=m!=1&&m!=2}};
 </script>
 </body>
 </html>
