@@ -258,7 +258,11 @@ window.SITE_DEFAULTS={
    "gmT2": "Games I built",
    "gmK2": "Two 3D games made from scratch. They run right in your browser on a phone or computer, no download needed.",
    "tlT": "Tools I build with",
-   "tlD": "The languages, frameworks and tools behind my websites and games."
+   "tlD": "The languages, frameworks and tools behind my websites and games.",
+   "dsT": "designer",
+   "dsD": "UI/UX designer who loves making screens that look good and feel easy to use.",
+   "cdT": "<coder>",
+   "cdD": "Developer who writes clean, fast code for websites, web apps and 3D games."
   },
   "bn": {
    "ch1": "আরবি কোর্সে ১ম",
@@ -517,7 +521,11 @@ window.SITE_DEFAULTS={
    "gmT2": "আমার বানানো গেম",
    "gmK2": "শূন্য থেকে বানানো দুটো 3D গেম। ফোন বা কম্পিউটারের ব্রাউজারেই চলে, কিছু ডাউনলোড করতে হয় না।",
    "tlT": "যেসব টুল দিয়ে বানাই",
-   "tlD": "আমার ওয়েবসাইট আর গেমের পেছনের ভাষা, ফ্রেমওয়ার্ক আর টুল।"
+   "tlD": "আমার ওয়েবসাইট আর গেমের পেছনের ভাষা, ফ্রেমওয়ার্ক আর টুল।",
+   "dsT": "ডিজাইনার",
+   "dsD": "UI/UX ডিজাইনার, এমন স্ক্রিন বানাতে ভালোবাসি যা দেখতে সুন্দর আর ব্যবহারে সহজ।",
+   "cdT": "<coder>",
+   "cdD": "ডেভেলপার, ওয়েবসাইট, ওয়েব অ্যাপ আর 3D গেমের জন্য পরিষ্কার ও দ্রুত কোড লিখি।"
   },
   "ar": {
    "ch1": "الأول · دورة العربية",
@@ -776,7 +784,11 @@ window.SITE_DEFAULTS={
    "gmT2": "ألعاب صنعتُها",
    "gmK2": "لعبتان ثلاثيتا الأبعاد مبنيتان من الصفر، تعملان مباشرة في متصفح الهاتف أو الحاسوب دون تنزيل.",
    "tlT": "الأدوات التي أبني بها",
-   "tlD": "اللغات والأطر والأدوات وراء مواقعي وألعابي."
+   "tlD": "اللغات والأطر والأدوات وراء مواقعي وألعابي.",
+   "dsT": "مصمّم",
+   "dsD": "مصمّم UI/UX يحب صنع شاشات جميلة وسهلة الاستخدام.",
+   "cdT": "<coder>",
+   "cdD": "مطوّر يكتب كودًا نظيفًا وسريعًا للمواقع وتطبيقات الويب والألعاب ثلاثية الأبعاد."
   }
  },
  "awards": [

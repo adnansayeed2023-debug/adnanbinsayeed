@@ -1167,6 +1167,31 @@ html[dir=rtl] .dcard .dtop{right:auto;left:12px}
 .techlist li{display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-radius:16px;background:var(--card);border:1px solid var(--line2);font:600 14.5px var(--fd);color:var(--ink)}
 .techlist i{flex:none;width:32px;height:32px;display:grid;place-items:center;clip-path:var(--oct);background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c);font:800 12px var(--fd);font-style:normal}
 :root[data-theme=light] .techlist i{color:color-mix(in srgb,var(--c) 70%,#000)}
+
+/* ===== v11: designer | <coder> hero ===== */
+.hero{min-height:auto!important;padding-bottom:clamp(40px,6vw,80px)!important}
+.hgrid{display:block!important;text-align:center;flex:none!important;padding-bottom:0!important}
+.hgrid .htext{max-width:900px;margin:0 auto}
+.hgrid .hrow{justify-content:center}
+.hgrid h1{font-size:clamp(46px,7.4vw,104px)!important}
+.hgrid h1 span{display:inline!important}.hgrid h1 .l2{margin-inline-start:.22em}
+.hgrid .typer{justify-content:center}
+.hgrid .intro{margin-inline:auto;max-width:640px}
+.duo{display:grid;grid-template-columns:1fr minmax(300px,440px) 1fr;align-items:center;gap:clamp(16px,3vw,40px);margin-top:clamp(18px,3vw,36px)}
+.duo .awrap{position:relative;width:100%;max-width:440px;margin:0 auto;display:grid;place-items:center}
+.duo .awrap .ring{display:none}
+.dside{position:relative}
+.dside .dt{margin:0 0 12px;font:800 clamp(42px,5.4vw,78px)/.95 var(--fd)!important;letter-spacing:-.04em;color:var(--ink)!important;-webkit-text-fill-color:currentColor}
+.dside .dt.mono{font:600 clamp(34px,4.4vw,64px)/1 var(--fm)!important;letter-spacing:-.03em;color:var(--sea)!important}
+.dside p{margin:0;color:var(--soft);font-size:17px;max-width:300px}
+.dl{text-align:end}.dl p{margin-inline-start:auto}
+.dl .swash{position:absolute;inset:-30px -10px auto auto;width:220px;height:120px;z-index:-1;opacity:.55;background:radial-gradient(60% 50% at 30% 50%,rgba(217,96,63,.55),transparent 70%),radial-gradient(50% 60% at 70% 40%,rgba(242,169,59,.6),transparent 70%),radial-gradient(40% 40% at 50% 80%,rgba(143,211,182,.5),transparent 70%);filter:blur(18px)}
+.dr .dt::after{content:"";display:inline-block;width:.08em;height:.8em;margin-inline-start:.08em;vertical-align:-.05em;background:var(--apri);animation:blink 1.1s steps(1) infinite}
+html[lang=bn] .dside .dt:not(.mono){font-family:"Hind Siliguri",var(--fd)!important;letter-spacing:0}
+.hero .scroll{display:none!important}
+.hbtns .btns{justify-content:center;margin-top:clamp(20px,3vw,34px)}
+.medal .tag.t1{top:4%;left:-2%}.medal .tag.t2{bottom:8%;right:-4%}.medal .tag.t3{display:none}
+@media (max-width:900px){.duo{grid-template-columns:1fr;text-align:center}.dl,.dr{text-align:center}.dside p{margin-inline:auto}.duo .dl{order:1}.duo .awrap{order:2;max-width:340px}.duo .dr{order:3}.dl .swash{inset:-20px auto auto 50%;transform:translateX(-50%)}}
 </style>
 </head>
 <body>
@@ -1238,12 +1263,11 @@ html[dir=rtl] .dcard .dtop{right:auto;left:12px}
       <h1><span data-k="n1">Adnan Bin</span><span class="l2" data-k="n2">Sayeed</span></h1>
       <div class="typer" aria-live="polite"><span class="pre-t" data-k="tyPre"></span><span id="typ"></span><i class="caret" aria-hidden="true"></i></div>
       <p class="intro" data-k="role"></p>
-      <div class="btns">
-        <a class="btn main mag" href="#work"><span data-k="b1"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn mag" href="#contact"><span data-k="b2"></span></a>
-        <a class="btn mag play" href="#play"><span aria-hidden="true">🎮</span><span data-k="b3"></span></a>
-      </div>
     </div>
+  </div>
+  <a class="scroll" href="#about"><i></i><span data-k="scr"></span></a>
+  <div class="wrap duo">
+    <div class="dside dl"><h2 class="dt" data-k="dsT">designer</h2><p data-k="dsD"></p><span class="swash" aria-hidden="true"></span></div>
     <div class="awrap">
       <span class="ring"></span><span class="ring r2"></span>
       <div class="arch medal">
@@ -1252,15 +1276,26 @@ html[dir=rtl] .dcard .dtop{right:auto;left:12px}
             <radialGradient id="mg" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#1D3E32"/><stop offset="1" stop-color="#0E211A"/></radialGradient>
             <linearGradient id="mgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD38A"/><stop offset=".5" stop-color="#F2A93B"/><stop offset="1" stop-color="#C9781A"/></linearGradient>
             <pattern id="mtile" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M20 4l4.6 6.2 7.7-1.1-1.1 7.7L37.4 21l-6.2 4.6 1.1 7.7-7.7-1.1L20 38.4l-4.6-6.2-7.7 1.1 1.1-7.7L2.6 21l6.2-4.6-1.1-7.7 7.7 1.1z" fill="none" stroke="#F2A93B" stroke-opacity=".16"/></pattern>
+<clipPath id="hl"><rect x="0" y="0" width="200" height="400"/></clipPath><clipPath id="hr"><rect x="200" y="0" width="200" height="400"/></clipPath><clipPath id="inn"><circle cx="200" cy="200" r="91"/></clipPath>
           </defs>
           <g class="r2"><path d="M200.0 8.0L257.4 61.4L335.8 64.2L338.6 142.6L392.0 200.0L338.6 257.4L335.8 335.8L257.4 338.6L200.0 392.0L142.6 338.6L64.2 335.8L61.4 257.4L8.0 200.0L61.4 142.6L64.2 64.2L142.6 61.4Z" fill="none" stroke="url(#mgold)" stroke-opacity=".5" stroke-width="1.5"/></g>
           <g class="r1"><circle cx="200" cy="200" r="178" fill="none" stroke="#F3EBDD" stroke-opacity=".10" stroke-dasharray="2 9"/><circle cx="200" cy="22" r="5" fill="#F2A93B"/><circle cx="378" cy="200" r="4" fill="#8FD3B6"/><circle cx="200" cy="378" r="4" fill="#D9603F"/></g>
           <path d="M200.0 54.0L242.9 96.5L303.2 96.8L303.5 157.1L346.0 200.0L303.5 242.9L303.2 303.2L242.9 303.5L200.0 346.0L157.1 303.5L96.8 303.2L96.5 242.9L54.0 200.0L96.5 157.1L96.8 96.8L157.1 96.5Z" fill="url(#mg)" stroke="url(#mgold)" stroke-width="3"/>
           <path d="M200.0 54.0L242.9 96.5L303.2 96.8L303.5 157.1L346.0 200.0L303.5 242.9L303.2 303.2L242.9 303.5L200.0 346.0L157.1 303.5L96.8 303.2L96.5 242.9L54.0 200.0L96.5 157.1L96.8 96.8L157.1 96.5Z" fill="url(#mtile)"/>
-          <circle cx="200" cy="200" r="92" fill="#0E211A" stroke="url(#mgold)" stroke-width="2"/>
-          <circle cx="200" cy="200" r="82" fill="none" stroke="#F3EBDD" stroke-opacity=".18" stroke-dasharray="1 5"/>
-          <text x="200" y="198" text-anchor="middle" font-family="Amiri,serif" font-weight="700" font-size="56" fill="url(#mgold)">عدنان</text>
-          <text x="200" y="240" text-anchor="middle" font-family="Amiri,serif" font-size="30" fill="#F3EBDD" fill-opacity=".85">بن سعيد</text>
+          <g clip-path="url(#inn)"><g clip-path="url(#hl)">
+            <path d="M95 150c30-30 70-20 90 5s40 40 10 70-80 25-100-5-30-40 0-70z" fill="#D9603F" fill-opacity=".85"/>
+            <path d="M90 230c25-15 60-5 80 15s20 50-15 55-70-10-75-35 0-30 10-35z" fill="#8FD3B6" fill-opacity=".8"/>
+            <path d="M120 105c20-10 50-5 70 10s10 40-20 40-55-10-60-25 0-20 10-25z" fill="#F2A93B" fill-opacity=".9"/>
+            <path d="M110 190c40-6 70 4 90 2" stroke="#F3EBDD" stroke-width="6" stroke-linecap="round" fill="none" stroke-opacity=".7"/>
+          </g><g clip-path="url(#hr)" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#8FD3B6" fill-opacity=".75">
+            <rect x="200" y="100" width="100" height="200" fill="#0A1712"/>
+            <text x="206" y="128">&lt;html&gt;</text><text x="214" y="142">.hero {</text><text x="222" y="156" fill="#F2A93B">color: #F2A93B;</text>
+            <text x="214" y="170">}</text><text x="206" y="250">const go = () =&gt;</text><text x="214" y="264" fill="#F2A93B">build();</text><text x="206" y="278">&lt;/html&gt;</text>
+          </g><line x1="200" y1="105" x2="200" y2="295" stroke="url(#mgold)" stroke-width="2"/></g>
+          <circle cx="200" cy="200" r="92" fill="none" stroke="url(#mgold)" stroke-width="2"/>
+          <circle cx="200" cy="200" r="54" fill="#0E211A" fill-opacity=".86" stroke="url(#mgold)" stroke-width="1.5"/>
+          <text x="200" y="198" text-anchor="middle" font-family="Amiri,serif" font-weight="700" font-size="34" fill="url(#mgold)">عدنان</text>
+          <text x="200" y="226" text-anchor="middle" font-family="Amiri,serif" font-size="19" fill="#F3EBDD" fill-opacity=".85">بن سعيد</text>
         </svg>
         <a class="tag t1" href="/race"><i aria-hidden="true">🏎</i>Velmora Racing</a>
         <a class="tag t2" href="/shiftcore"><i aria-hidden="true">🤖</i>SHIFT//CORE</a>
@@ -1270,8 +1305,15 @@ html[dir=rtl] .dcard .dtop{right:auto;left:12px}
       <div class="chip c2"><span class="ce"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span><span data-k="ch2"></span></div>
       <div class="chip c3"><span class="ce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg></span><span data-k="ch3"></span></div>
     </div>
+    <div class="dside dr"><h2 class="dt mono" data-k="cdT">&lt;coder&gt;</h2><p data-k="cdD"></p></div>
   </div>
-  <a class="scroll" href="#about"><i></i><span data-k="scr"></span></a>
+  <div class="wrap hbtns">
+    <div class="btns">
+        <a class="btn main mag" href="#work"><span data-k="b1"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn mag" href="#contact"><span data-k="b2"></span></a>
+        <a class="btn mag play" href="#play"><span aria-hidden="true">🎮</span><span data-k="b3"></span></a>
+      </div>
+  </div>
 </header>
 
 <div class="mwrap" aria-hidden="true"><div class="marq"><div class="mtrack" id="mq"></div></div>
