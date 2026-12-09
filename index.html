@@ -1163,10 +1163,38 @@ html[dir=rtl] .dcard .dtop{right:auto;left:12px}
 .sthead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:22px}
 .sthead h2{font-size:clamp(22px,2.4vw,30px);margin:0}
 .sthead p{margin:0;color:var(--soft);max-width:520px}
-.techlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.techlist li{display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-radius:16px;background:var(--card);border:1px solid var(--line2);font:600 14.5px var(--fd);color:var(--ink)}
-.techlist i{flex:none;width:32px;height:32px;display:grid;place-items:center;clip-path:var(--oct);background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c);font:800 12px var(--fd);font-style:normal}
-:root[data-theme=light] .techlist i{color:color-mix(in srgb,var(--c) 70%,#000)}
+/* tools as a small galaxy: three tilted orbits around a glowing star; chips stay upright and pause on hover */
+.galaxy{--k:1;--tilt:58deg;position:relative;height:clamp(400px,46vw,560px);border-radius:28px;overflow:hidden;perspective:2000px;border:1px solid rgba(243,235,221,.1);
+  background:radial-gradient(ellipse 40% 34% at 50% 54%,rgba(242,169,59,.2),transparent 70%),radial-gradient(ellipse 50% 60% at 12% 18%,rgba(143,211,182,.13),transparent 70%),radial-gradient(ellipse 45% 55% at 90% 85%,rgba(217,96,63,.16),transparent 70%),linear-gradient(160deg,#0b1914,#060d0b 60%,#0d1210)}
+.galaxy::before,.galaxy::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(1.2px 1.2px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 28% 72%,#fff,transparent),radial-gradient(1.4px 1.4px at 44% 12%,#ffe9c2,transparent),radial-gradient(1px 1px at 63% 34%,#fff,transparent),radial-gradient(1.3px 1.3px at 81% 18%,#cfe9ff,transparent),radial-gradient(1px 1px at 92% 58%,#fff,transparent),radial-gradient(1.2px 1.2px at 7% 86%,#fff,transparent),radial-gradient(1px 1px at 55% 90%,#ffe9c2,transparent),radial-gradient(1px 1px at 37% 46%,#fff,transparent),radial-gradient(1.3px 1.3px at 73% 78%,#fff,transparent);
+  background-size:340px 260px;opacity:.75}
+.galaxy::after{background-size:210px 190px;background-position:60px 40px;opacity:.45;animation:twk 5s ease-in-out infinite alternate}
+@keyframes twk{to{opacity:.12}}
+.gstage{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(var(--tilt))}
+.gring{--r:calc(var(--rr)*var(--k));position:absolute;left:calc(var(--r)*-1);top:calc(var(--r)*-1);width:calc(var(--r)*2);height:calc(var(--r)*2);margin:0;padding:0;list-style:none;border-radius:50%;
+  border:1px dashed rgba(243,235,221,.17);box-shadow:0 0 40px rgba(242,169,59,.06) inset;transform-style:preserve-3d;animation:gspin var(--d) linear infinite var(--dir,normal)}
+.gring li{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transform:rotate(var(--a)) translateX(var(--r)) rotate(calc(var(--a)*-1))}
+.gcw{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;animation:gup var(--d) linear infinite var(--dir,normal)}
+@keyframes gspin{to{transform:rotate(360deg)}}
+@keyframes gup{from{transform:rotate(0deg) rotateX(calc(var(--tilt)*-1))}to{transform:rotate(-360deg) rotateX(calc(var(--tilt)*-1))}}
+.gchip{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:6px 13px 6px 6px;border-radius:999px;
+  background:rgba(17,36,30,.92);border:1px solid rgba(243,235,221,.14);color:#F3EBDD;font:600 14px var(--fd);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 18%,transparent);transition:transform .25s,border-color .25s}
+.gchip i{flex:none;width:30px;height:30px;display:grid;place-items:center;clip-path:var(--oct);background:color-mix(in srgb,var(--c) 26%,transparent);color:var(--c);font:800 11.5px var(--fd);font-style:normal}
+.gchip:hover{transform:translate(-50%,-50%) scale(1.12);border-color:color-mix(in srgb,var(--c) 70%,transparent)}
+.galaxy:hover .gring,.galaxy:hover .gcw,.galaxy:focus-within .gring,.galaxy:focus-within .gcw{animation-play-state:paused}
+.gsun{position:absolute;left:0;top:0;width:0;height:0;transform:rotateX(calc(var(--tilt)*-1))}
+.gsun b{position:absolute;left:0;top:0;width:calc(104px*var(--k) + 20px);aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center}
+.gsun b::before{content:"";position:absolute;inset:0;-webkit-mask:var(--star) center/contain no-repeat;mask:var(--star) center/contain no-repeat;background:radial-gradient(circle,#FFE3A8,#F2A93B 45%,#D9603F);animation:gstar 40s linear infinite;filter:drop-shadow(0 0 18px rgba(242,169,59,.7))}
+.gsun b::after{content:"";position:absolute;inset:-60%;border-radius:50%;background:radial-gradient(circle,rgba(242,169,59,.35),rgba(242,169,59,0) 60%);animation:gpulse 4s ease-in-out infinite;z-index:-1}
+.gsun span{position:relative;font:800 calc(15px*var(--k) + 6px) var(--fm,monospace);color:#2a1606;letter-spacing:-.02em}
+@keyframes gstar{to{transform:rotate(360deg)}}
+@keyframes gpulse{50%{transform:scale(1.15);opacity:.7}}
+@media(max-width:900px){.galaxy{--k:.78}}
+@media(max-width:640px){.galaxy{--k:.5;--tilt:40deg;height:460px}.gchip{font-size:12px;padding:4px 10px 4px 4px;gap:6px}.gchip i{width:24px;height:24px;font-size:10px}}
+@media(max-width:420px){.galaxy{--k:.4;--tilt:34deg;height:440px}.gchip{flex-direction:column;gap:2px;padding:5px 6px;border-radius:14px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.gring,.gcw,.gsun b::before,.gsun b::after,.galaxy::after{animation:none}.gcw{transform:rotateX(calc(var(--tilt)*-1))}}
 
 /* ===== v11: designer | <coder> hero ===== */
 .hero{min-height:auto!important;padding-bottom:clamp(40px,6vw,80px)!important}
@@ -1532,7 +1560,7 @@ html[lang=bn] .dside .dt:not(.mono){font-family:"Hind Siliguri",var(--fd)!import
 <button type="button" class="totop" id="totop" aria-label="Back to top"><svg class="tring" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="25" pathLength="1"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <section class="toolsec" id="stack"><div class="wrap">
   <div class="sthead"><h2 data-k="tlT">Tools I build with</h2><p data-k="tlD"></p></div>
-  <ul class="techlist"><li><i style="--c:#E3683A">Hh</i>HTML</li><li><i style="--c:#3E8EDE">Cs</i>CSS</li><li><i style="--c:#E8C547">Js</i>JavaScript</li><li><i style="--c:#4B8BBE">Py</i>Python</li><li><i style="--c:#2BA977">Dj</i>Django</li><li><i style="--c:#E9EEF5">3D</i>Three.js</li><li><i style="--c:#7CB342">Nd</i>Node.js</li><li><i style="--c:#F05133">Gt</i>Git & GitHub</li><li><i style="--c:#F3EBDD">▲</i>Vercel</li><li><i style="--c:#EA4B71">n8</i>N8N</li><li><i style="--c:#F2A93B">AI</i>AI tools</li><li><i style="--c:#3FA2F7">VS</i>VS Code</li></ul>
+  <div class="galaxy"><div class="gstage"><div class="gsun" aria-hidden="true"><b><span>&lt;/&gt;</span></b></div><ul class="gring" style="--rr:150px;--d:46s;--dir:normal"><li style="--a:-90deg"><span class="gcw"><span class="gchip" style="--c:#E3683A"><i aria-hidden="true">Hh</i>HTML</span></span></li><li style="--a:30deg"><span class="gcw"><span class="gchip" style="--c:#3E8EDE"><i aria-hidden="true">Cs</i>CSS</span></span></li><li style="--a:150deg"><span class="gcw"><span class="gchip" style="--c:#E8C547"><i aria-hidden="true">Js</i>JavaScript</span></span></li></ul><ul class="gring" style="--rr:268px;--d:70s;--dir:reverse"><li style="--a:-45deg"><span class="gcw"><span class="gchip" style="--c:#4B8BBE"><i aria-hidden="true">Py</i>Python</span></span></li><li style="--a:45deg"><span class="gcw"><span class="gchip" style="--c:#2BA977"><i aria-hidden="true">Dj</i>Django</span></span></li><li style="--a:135deg"><span class="gcw"><span class="gchip" style="--c:#7CB342"><i aria-hidden="true">Nd</i>Node.js</span></span></li><li style="--a:225deg"><span class="gcw"><span class="gchip" style="--c:#E9EEF5"><i aria-hidden="true">3D</i>Three.js</span></span></li></ul><ul class="gring" style="--rr:392px;--d:96s;--dir:normal"><li style="--a:-72deg"><span class="gcw"><span class="gchip" style="--c:#F05133"><i aria-hidden="true">Gt</i>Git &amp; GitHub</span></span></li><li style="--a:0deg"><span class="gcw"><span class="gchip" style="--c:#F3EBDD"><i aria-hidden="true">▲</i>Vercel</span></span></li><li style="--a:72deg"><span class="gcw"><span class="gchip" style="--c:#EA4B71"><i aria-hidden="true">n8</i>N8N</span></span></li><li style="--a:144deg"><span class="gcw"><span class="gchip" style="--c:#F2A93B"><i aria-hidden="true">AI</i>AI tools</span></span></li><li style="--a:216deg"><span class="gcw"><span class="gchip" style="--c:#3FA2F7"><i aria-hidden="true">VS</i>VS Code</span></span></li></ul></div></div>
 </div></section>
 <footer><div class="wrap">
   <div class="fgrid">
