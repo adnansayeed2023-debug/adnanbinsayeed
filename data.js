@@ -53,8 +53,8 @@ window.SITE_DEFAULTS={
      "Clean, fast personal and school websites that work well on phones."
     ],
     [
-     "Posters & social posts",
-     "Eye-catching posters and posts for events, classes and halaqahs."
+     "UI/UX design",
+     "Clear screens and smooth flows, planned around how people really use a site or app."
     ],
     [
      "Logo & branding",
@@ -150,7 +150,7 @@ window.SITE_DEFAULTS={
     ],
     [
      "Designer",
-     "I design websites, posters, logos and social media posts with clean layouts."
+     "I design websites, app screens and logos with clean layouts and easy-to-use flows."
     ],
     [
      "Learning fast",
@@ -227,7 +227,7 @@ window.SITE_DEFAULTS={
     "Online shop",
     "AI chatbot or AI tool",
     "Logo & branding",
-    "Poster or social media design",
+    "UI/UX design",
     "Something else"
    ],
    "prBud": [
@@ -325,8 +325,8 @@ window.SITE_DEFAULTS={
      "ফোনে সুন্দর চলে এমন পরিষ্কার, দ্রুত ব্যক্তিগত ও প্রতিষ্ঠানের ওয়েবসাইট।"
     ],
     [
-     "পোস্টার ও সোশ্যাল পোস্ট",
-     "অনুষ্ঠান, ক্লাস আর হালাকার জন্য নজরকাড়া পোস্টার ও পোস্ট।"
+     "UI/UX ডিজাইন",
+     "মানুষ আসলে কীভাবে সাইট বা অ্যাপ ব্যবহার করে, সেটা ভেবে পরিষ্কার স্ক্রিন আর সহজ চলাচল।"
     ],
     [
      "লোগো ও ব্র্যান্ডিং",
@@ -422,7 +422,7 @@ window.SITE_DEFAULTS={
     ],
     [
      "ডিজাইনার",
-     "ওয়েবসাইট, পোস্টার, লোগো আর সোশ্যাল মিডিয়া পোস্ট ডিজাইন করি, পরিষ্কার লেআউটে।"
+     "ওয়েবসাইট, অ্যাপের স্ক্রিন আর লোগো ডিজাইন করি, পরিষ্কার লেআউট আর সহজ ব্যবহারে।"
     ],
     [
      "দ্রুত শেখা",
@@ -499,7 +499,7 @@ window.SITE_DEFAULTS={
     "অনলাইন শপ",
     "AI চ্যাটবট বা AI টুল",
     "লোগো ও ব্র্যান্ডিং",
-    "পোস্টার বা সোশ্যাল মিডিয়া ডিজাইন",
+    "UI/UX ডিজাইন",
     "অন্য কিছু"
    ],
    "prBud": [
@@ -597,8 +597,8 @@ window.SITE_DEFAULTS={
      "مواقع شخصية ومؤسسية نظيفة وسريعة تعمل جيدًا على الهاتف."
     ],
     [
-     "الملصقات والمنشورات",
-     "ملصقات ومنشورات جذابة للفعاليات والدروس والحلقات."
+     "تصميم UI/UX",
+     "شاشات واضحة وتنقّل سلس، مبني على طريقة استخدام الناس الفعلية للموقع أو التطبيق."
     ],
     [
      "الشعار والهوية",
@@ -694,7 +694,7 @@ window.SITE_DEFAULTS={
     ],
     [
      "مصمّم",
-     "أصمّم المواقع والملصقات والشعارات ومنشورات التواصل الاجتماعي بتنسيق نظيف."
+     "أصمّم المواقع وشاشات التطبيقات والشعارات بتنسيق نظيف وسهل الاستخدام."
     ],
     [
      "التعلّم السريع",
@@ -771,7 +771,7 @@ window.SITE_DEFAULTS={
     "متجر إلكتروني",
     "روبوت محادثة أو أداة ذكاء اصطناعي",
     "شعار وهوية",
-    "تصميم ملصق أو منشورات",
+    "تصميم UI/UX",
     "شيء آخر"
    ],
    "prBud": [
