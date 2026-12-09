@@ -13,8 +13,8 @@ const FEEDS = [
   ['NIH', 'https://www.nih.gov/news-releases/feed.xml', 'https://www.nih.gov', 'Public domain', 'health'],
   ['NOAA', 'https://www.noaa.gov/news-release/rss.xml', 'https://www.noaa.gov', 'Public domain', 'climate'],
   ['MIT News', 'https://news.mit.edu/rss/research', 'https://news.mit.edu', 'CC BY-NC-ND 3.0', 'science'],
-  ['U.S. Space Force', 'https://www.spaceforce.mil/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=1060&max=20', 'https://www.spaceforce.mil', 'Public domain', 'space'],
-  ['USGS', 'https://www.usgs.gov/news/all/feed', 'https://www.usgs.gov', 'Public domain', 'earth'],
+  ['NASA Earth Observatory', 'https://earthobservatory.nasa.gov/feeds/earth-observatory.rss', 'https://earthobservatory.nasa.gov', 'Public domain', 'earth'],
+  ['Wikinews', 'https://en.wikinews.org/w/index.php?title=Special:NewsFeed&feed=atom&categories=Science_and_technology&count=15', 'https://en.wikinews.org', 'CC BY 2.5', 'science'],
   ['NASA', 'https://www.nasa.gov/technology/feed/', 'https://www.nasa.gov', 'Public domain', 'space'],
   ['NASA', 'https://www.nasa.gov/news-release/feed/', 'https://www.nasa.gov', 'Public domain', 'space'],
 ];
