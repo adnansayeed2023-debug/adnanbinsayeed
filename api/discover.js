@@ -13,6 +13,9 @@ const FEEDS = [
   ['NIH', 'https://www.nih.gov/news-releases/feed.xml', 'https://www.nih.gov', 'Public domain', 'health'],
   ['NOAA', 'https://www.noaa.gov/news-release/rss.xml', 'https://www.noaa.gov', 'Public domain', 'climate'],
   ['MIT News', 'https://news.mit.edu/rss/research', 'https://news.mit.edu', 'CC BY-NC-ND 3.0', 'science'],
+  ['U.S. Space Force', 'https://www.spaceforce.mil/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=1060&max=20', 'https://www.spaceforce.mil', 'Public domain', 'space'],
+  ['USGS', 'https://www.usgs.gov/news/all/feed', 'https://www.usgs.gov', 'Public domain', 'earth'],
+  ['DOE', 'https://www.energy.gov/rss/%3Cfront%3E/2193718', 'https://www.energy.gov', 'Public domain', 'energy'],
   ['NASA', 'https://www.nasa.gov/technology/feed/', 'https://www.nasa.gov', 'Public domain', 'space'],
   ['NASA', 'https://www.nasa.gov/news-release/feed/', 'https://www.nasa.gov', 'Public domain', 'space'],
 ];
@@ -83,8 +86,8 @@ export default async function handler(req, res) {
     .sort((a, b) => b.date - a.date);
   // balance the topics: take the newest story of each topic in turn, at most 3 per source and topic, 24 in all
   const byT = {}; for (const i of items) { const k = i.topic + '|' + i.source; (byT[i.topic] = byT[i.topic] || []).push(i) }
-  const cnt = {}, mixed = [], order = ['ai', 'science', 'space', 'health', 'tech', 'climate'].filter(t => byT[t]);
-  for (let round = 0; mixed.length < 24 && round < 12; round++) for (const t of order) { const q = byT[t]; while (q.length) { const i = q.shift(), k = t + '|' + i.source; if ((cnt[k] = (cnt[k] || 0) + 1) <= 3) { mixed.push(i); break } } }
+  const cnt = {}, mixed = [], order = ['ai', 'science', 'space', 'health', 'tech', 'energy', 'earth', 'climate'].filter(t => byT[t]);
+  for (let round = 0; mixed.length < 30 && round < 12; round++) for (const t of order) { const q = byT[t]; while (q.length) { const i = q.shift(), k = t + '|' + i.source; if ((cnt[k] = (cnt[k] || 0) + 1) <= 3) { mixed.push(i); break } } }
   for (const i of mixed) i.site = new URL(i.link).hostname.replace(/^www\./, '');
   res.setHeader('Cache-Control', mixed.length ? 's-maxage=21600, stale-while-revalidate=86400' : 's-maxage=300');
   res.status(200).json({ updated: Date.now(), items: mixed, feeds: STAT });
