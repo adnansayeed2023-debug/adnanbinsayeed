@@ -17,7 +17,7 @@
 <meta property="og:title" content="Adnan Bin Sayeed">
 <meta property="og:description" content="Web developer, web designer and custom web builder from Sylhet, Bangladesh.">
 <meta property="og:url" content="https://www.adnanbinsayeed.site/">
-<meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0A0E14" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5EFE3" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0C1A15" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -29,7 +29,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400;1,9..144,500&family=Outfit:wght@400;500;600;700;800&family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400;1,9..144,500&family=Outfit:wght@400;500;600;700;800&family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Adnan Bin Sayeed, v6: "forest & sand"
    deep forest ground, sand text, tumbleweed→coral accents, Fraunces italic for flourish,
@@ -1053,6 +1053,105 @@ footer{background:var(--bg2)!important;border-top:1px solid var(--line)}
 .serv{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important}
 :root[data-theme=light] .btn.main,:root[data-theme=light] .send,:root[data-theme=light] #pfBtn,:root[data-theme=light] .gbtn{background:var(--apri)!important;color:#fff!important}
 :root[data-theme=light] .seg button[aria-pressed=true]{color:#fff}
+
+/* =====================================================================
+   v10 "Cha-bagan Lantern" — Adnan's own identity
+   Sylhet tea-garden greens, lantern amber, henna red; the 8-point star
+   (khatim) as the system's sign: section marks, icon badges, card corners.
+   Bricolage Grotesque display, Instrument Sans text, Hind Siliguri for Bangla.
+   ===================================================================== */
+:root,:root[data-theme=dark]{color-scheme:dark;
+  --bg:#0C1A15;--bg2:#10231C;--card:#132A22;--card2:#183329;--ink:#F3EBDD;--soft:#B5C2B4;--mute:#7E8F82;
+  --line:rgba(243,235,221,.08);--line2:rgba(243,235,221,.15);
+  --acc:#F2A93B;--apri:#F2A93B;--coral:#D9603F;--sea:#8FD3B6;--glass:rgba(14,30,24,.74);--ok:#8FD3B6;
+  --edge:linear-gradient(140deg,rgba(242,169,59,.45),rgba(243,235,221,.07) 35%,rgba(243,235,221,.06) 65%,rgba(143,211,182,.35));
+  --lift:0 1px 0 rgba(255,255,255,.03) inset,0 26px 50px -30px rgba(0,0,0,.75);
+  --fd:"Bricolage Grotesque","Hind Siliguri",Cairo,system-ui,sans-serif;--ft:"Instrument Sans","Hind Siliguri",Cairo,system-ui,sans-serif;--fs:"Bricolage Grotesque",sans-serif;--r:22px;
+  --star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l3.2 4.3 5.3-.8-.8 5.3L23 12l-4.3 3.2.8 5.3-5.3-.8L12 23l-3.2-4.3-5.3.8.8-5.3L1 12l4.3-3.2-.8-5.3 5.3.8z'/%3E%3C/svg%3E");
+  --oct:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%)}
+:root[data-theme=light]{color-scheme:light;
+  --bg:#F5EFE3;--bg2:#ECE3D2;--card:#FFFBF3;--card2:#F6EEDF;--ink:#14281F;--soft:#4F6156;--mute:#8A9A8E;
+  --line:rgba(20,40,31,.09);--line2:rgba(20,40,31,.17);
+  --acc:#B36A0E;--apri:#E2951F;--coral:#B8492C;--sea:#2F7D62;--glass:rgba(255,251,243,.8);--ok:#2F7D62;
+  --edge:linear-gradient(140deg,rgba(226,149,31,.55),rgba(20,40,31,.07) 35%,rgba(20,40,31,.06) 65%,rgba(47,125,98,.4));
+  --lift:0 1px 2px rgba(20,40,31,.06),0 22px 44px -30px rgba(20,40,31,.3)}
+body{font-family:var(--ft)}
+html[lang=bn] body{font-family:"Hind Siliguri","Instrument Sans",sans-serif}
+h1,h2,h3,.logo,.btn,.links a{font-family:var(--fd)}
+::selection{background:var(--apri);color:#1a1205}
+/* backdrop: girih lattice instead of a grid, lantern glow, tea-hill haze */
+.vign{background:none!important;-webkit-mask-image:none;mask-image:none}
+.vign::before{content:"";position:absolute;inset:0;opacity:.5;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23F3EBDD' stroke-opacity='.05' stroke-width='1'%3E%3Cpath d='M60 10l14 18 22-4-4 22 18 14-18 14 4 22-22-4-14 18-14-18-22 4 4-22-18-14 18-14-4-22 22 4z'/%3E%3Cpath d='M0 0l20 20M120 0l-20 20M0 120l20-20M120 120l-20-20'/%3E%3C/g%3E%3C/svg%3E") 0 0/120px 120px;
+  -webkit-mask-image:radial-gradient(ellipse 85% 60% at 50% 0%,#000 25%,transparent 80%);mask-image:radial-gradient(ellipse 85% 60% at 50% 0%,#000 25%,transparent 80%)}
+:root[data-theme=light] .vign::before{filter:invert(1);opacity:.55}
+.bgfx::before{background:radial-gradient(circle,rgba(242,169,59,.16),transparent 62%)!important}
+.bgfx::after{background:radial-gradient(circle,rgba(143,211,182,.12),transparent 62%)!important}
+.bgfx i{background:radial-gradient(circle,rgba(217,96,63,.10),transparent 62%)!important}
+:root[data-theme=light] .bgfx::before{background:radial-gradient(circle,rgba(226,149,31,.18),transparent 62%)!important}
+:root[data-theme=light] .bgfx::after{background:radial-gradient(circle,rgba(47,125,98,.12),transparent 62%)!important}
+.cur{border-color:var(--apri)}
+.prog{background:linear-gradient(90deg,var(--sea),var(--apri),var(--coral))}
+/* nav: pill bar with a star mark on the active item */
+nav .bar{border-radius:999px}
+.links a{border-radius:999px;font-weight:600}
+.links a.on{background:color-mix(in srgb,var(--apri) 16%,transparent);color:var(--ink)}
+.seg,.ibtn,.menu{border-radius:999px}.seg button{border-radius:999px}
+.seg button[aria-pressed=true]{background:var(--apri);color:#1a1205}
+/* section sign: 8-point star + numeral, no hairline */
+.eb{gap:10px;color:var(--apri);font:700 13px/1 var(--fd);letter-spacing:.06em;text-transform:none}
+.eb::before{width:18px;height:18px;opacity:1;background:var(--apri);-webkit-mask:var(--star) center/contain no-repeat;mask:var(--star) center/contain no-repeat;animation:spin8 18s linear infinite}
+@keyframes spin8{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.eb::before{animation:none}}
+.eb .sn{color:var(--soft);font:600 13px var(--fd)}
+.eb::after{display:none!important}
+.eb .sn::after{content:"";display:inline-block;width:5px;height:5px;margin:0 8px 2px;border-radius:50%;background:var(--line2)}
+.shead h2,section h2{font-weight:800;letter-spacing:-.03em}
+html[lang=bn] .shead h2{letter-spacing:0}
+/* buttons: lantern pill with an inner glow, secondary as underlined text */
+.btn{border-radius:999px}
+.btn.main,:root[data-theme=light] .btn.main{background:radial-gradient(120% 140% at 30% 0%,#FFD38A,var(--apri) 45%,#C9781A)!important;color:#1a1205!important;box-shadow:0 14px 34px -14px rgba(242,169,59,.7),inset 0 1px 0 rgba(255,255,255,.45)!important}
+.btn:not(.main){border-color:var(--line2)}
+.send,#pfBtn,.gbtn,:root[data-theme=light] .send,:root[data-theme=light] #pfBtn,:root[data-theme=light] .gbtn{background:radial-gradient(120% 140% at 30% 0%,#FFD38A,var(--apri) 45%,#C9781A)!important;color:#1a1205!important;border-radius:999px!important}
+/* cards: notched corner (geometric cut), star appears in the notch on hover */
+.card,.serv .card,.bx,.dcard,.qcard,.award,#cf,.wacard,.cvbox{border-radius:var(--r)!important}
+.serv .card,.grid .card,.dcard{clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%);border-radius:var(--r) 0 var(--r) var(--r)!important}
+.serv .card::after,.grid .card::after{content:"";position:absolute;top:6px;right:6px;width:14px;height:14px;background:var(--apri);opacity:0;transform:scale(.4) rotate(-45deg);transition:.45s var(--ease);-webkit-mask:var(--star) center/contain no-repeat;mask:var(--star) center/contain no-repeat}
+.grid .card{position:relative}
+@media (hover:hover){.serv .card:hover::after,.grid .card:hover::after{opacity:1;transform:none}}
+@media (hover:hover){.card:hover,.serv .card:hover,.bx:hover,.dcard:hover,.socials a:hover,.sharebtn:hover{border-color:color-mix(in srgb,var(--apri) 50%,transparent)!important;box-shadow:0 30px 60px -36px rgba(242,169,59,.35)!important}}
+/* icons: every icon sits in an octagon badge */
+.serv .ico,.serv .card:hover .ico,.grid .card .ico,.chip .ce,.socials a svg{border:0!important}
+.serv .ico,.serv .card:hover .ico,.grid .card .ico{clip-path:var(--oct);border-radius:0!important;background:linear-gradient(140deg,color-mix(in srgb,var(--apri) 26%,transparent),color-mix(in srgb,var(--sea) 18%,transparent))!important}
+.serv .ico svg,.serv .card:hover .ico svg,.grid .card .ico svg{stroke:var(--apri)!important}
+.socials a svg,.sharebtn svg{box-sizing:content-box;padding:12px;clip-path:var(--oct);background:color-mix(in srgb,var(--apri) 16%,transparent);color:var(--apri)!important;width:22px!important;height:22px!important}
+.socials a,.sharebtn{border-radius:var(--r)!important}
+/* hero medallion (replaces the code window) */
+.arch.medal{position:relative;width:min(100%,460px);aspect-ratio:1;display:grid;place-items:center;background:none!important;border:0!important;box-shadow:none!important;overflow:visible}
+.arch.medal::before{display:none}
+.medal svg{width:100%;height:100%;overflow:visible}
+.medal .r1{animation:spin8 60s linear infinite;transform-origin:50% 50%}
+.medal .r2{animation:spin8 90s linear infinite reverse;transform-origin:50% 50%}
+@media (prefers-reduced-motion:reduce){.medal .r1,.medal .r2{animation:none}}
+.medal .tag{position:absolute;display:flex;align-items:center;gap:9px;padding:9px 14px 9px 9px;border-radius:999px;background:var(--glass);border:1px solid var(--line2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:700 13.5px var(--fd);color:var(--ink);text-decoration:none;white-space:nowrap;box-shadow:var(--lift)}
+.medal .tag i{width:28px;height:28px;clip-path:var(--oct);background:var(--apri);display:grid;place-items:center;font-style:normal;font-size:14px}
+.medal .tag.t1{top:8%;left:-6%}.medal .tag.t2{bottom:12%;right:-8%}.medal .tag.t3{bottom:2%;left:4%}
+.medal .tag:hover{border-color:var(--apri)}
+@media (max-width:900px){.medal .tag.t1{left:0}.medal .tag.t2{right:0}}
+.hero h1 .l2,:root[data-theme=light] .hero h1 .l2{background-image:linear-gradient(95deg,var(--apri),var(--coral) 75%)!important}
+.hero .awrap .ring{border-color:color-mix(in srgb,var(--apri) 20%,transparent)!important;border-style:dashed!important}
+.bx.b3{background:radial-gradient(120% 140% at 20% 0%,#FFD38A,var(--apri) 45%,var(--coral))!important;color:#1a1205!important}
+.bx.b3 p{color:#1a1205!important}
+.cvtag{background:var(--apri)!important;color:#1a1205!important}
+.cvk,.wlink,.cgh b{color:var(--apri)!important}
+.cgh b{font-family:var(--fd)!important;letter-spacing:0}
+.chip .ce{clip-path:var(--oct);border-radius:0!important;background:var(--apri)!important;color:#1a1205!important}
+input:focus,textarea:focus,select:focus{border-color:var(--apri)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--apri) 20%,transparent)!important}
+.marq{background:var(--bg2)!important}
+.mtrack span::after{color:var(--apri)}
+footer{background:var(--bg2)!important}
+.totop .tring circle{stroke:var(--apri)}
+.pre{background:var(--bg)}
 </style>
 </head>
 <body>
@@ -1130,20 +1229,27 @@ footer{background:var(--bg2)!important;border-top:1px solid var(--line)}
         <a class="btn mag play" href="#play"><span aria-hidden="true">🎮</span><span data-k="b3"></span></a>
       </div>
     </div>
-    <div class="awrap" aria-hidden="true">
+    <div class="awrap">
       <span class="ring"></span><span class="ring r2"></span>
-      <div class="arch code" aria-hidden="true">
-        <div class="cwbar"><i></i><i></i><i></i><span>adnan.js</span></div>
-        <pre class="cwbody"><span class="k">const</span> <span class="v">adnan</span> = {
-  <span class="p">name</span>: <span class="s">"Adnan Bin Sayeed"</span>,
-  <span class="p">role</span>: <span class="s">"Web developer &amp; designer"</span>,
-  <span class="p">based</span>: <span class="s">"Sylhet, Bangladesh"</span>,
-  <span class="p">building</span>: [<span class="s">"Velmora Racing"</span>, <span class="s">"SHIFT//CORE"</span>],
-  <span class="p">stack</span>: [<span class="s">"JS"</span>, <span class="s">"Three.js"</span>, <span class="s">"Django"</span>, <span class="s">"AI"</span>],
-  <span class="p">languages</span>: [<span class="s">"বাংলা"</span>, <span class="s">"English"</span>, <span class="s">"العربية"</span>],
-  <span class="p">available</span>: <span class="b">true</span>
-};<span class="cur2"></span></pre>
-        <div class="cwfoot"><span class="dot"></span><span>main</span><span>UTF-8</span><span>JavaScript</span></div>
+      <div class="arch medal">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <defs>
+            <radialGradient id="mg" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#1D3E32"/><stop offset="1" stop-color="#0E211A"/></radialGradient>
+            <linearGradient id="mgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD38A"/><stop offset=".5" stop-color="#F2A93B"/><stop offset="1" stop-color="#C9781A"/></linearGradient>
+            <pattern id="mtile" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M20 4l4.6 6.2 7.7-1.1-1.1 7.7L37.4 21l-6.2 4.6 1.1 7.7-7.7-1.1L20 38.4l-4.6-6.2-7.7 1.1 1.1-7.7L2.6 21l6.2-4.6-1.1-7.7 7.7 1.1z" fill="none" stroke="#F2A93B" stroke-opacity=".16"/></pattern>
+          </defs>
+          <g class="r2"><path d="M200.0 8.0L257.4 61.4L335.8 64.2L338.6 142.6L392.0 200.0L338.6 257.4L335.8 335.8L257.4 338.6L200.0 392.0L142.6 338.6L64.2 335.8L61.4 257.4L8.0 200.0L61.4 142.6L64.2 64.2L142.6 61.4Z" fill="none" stroke="url(#mgold)" stroke-opacity=".5" stroke-width="1.5"/></g>
+          <g class="r1"><circle cx="200" cy="200" r="178" fill="none" stroke="#F3EBDD" stroke-opacity=".10" stroke-dasharray="2 9"/><circle cx="200" cy="22" r="5" fill="#F2A93B"/><circle cx="378" cy="200" r="4" fill="#8FD3B6"/><circle cx="200" cy="378" r="4" fill="#D9603F"/></g>
+          <path d="M200.0 54.0L242.9 96.5L303.2 96.8L303.5 157.1L346.0 200.0L303.5 242.9L303.2 303.2L242.9 303.5L200.0 346.0L157.1 303.5L96.8 303.2L96.5 242.9L54.0 200.0L96.5 157.1L96.8 96.8L157.1 96.5Z" fill="url(#mg)" stroke="url(#mgold)" stroke-width="3"/>
+          <path d="M200.0 54.0L242.9 96.5L303.2 96.8L303.5 157.1L346.0 200.0L303.5 242.9L303.2 303.2L242.9 303.5L200.0 346.0L157.1 303.5L96.8 303.2L96.5 242.9L54.0 200.0L96.5 157.1L96.8 96.8L157.1 96.5Z" fill="url(#mtile)"/>
+          <circle cx="200" cy="200" r="92" fill="#0E211A" stroke="url(#mgold)" stroke-width="2"/>
+          <circle cx="200" cy="200" r="82" fill="none" stroke="#F3EBDD" stroke-opacity=".18" stroke-dasharray="1 5"/>
+          <text x="200" y="198" text-anchor="middle" font-family="Amiri,serif" font-weight="700" font-size="56" fill="url(#mgold)">عدنان</text>
+          <text x="200" y="240" text-anchor="middle" font-family="Amiri,serif" font-size="30" fill="#F3EBDD" fill-opacity=".85">بن سعيد</text>
+        </svg>
+        <a class="tag t1" href="/race"><i aria-hidden="true">🏎</i>Velmora Racing</a>
+        <a class="tag t2" href="/shiftcore"><i aria-hidden="true">🤖</i>SHIFT//CORE</a>
+        <span class="tag t3"><i aria-hidden="true">✦</i>Sylhet · Web & design</span>
       </div>
       <div class="chip c1"><span class="ce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span data-k="ch1"></span></div>
       <div class="chip c2"><span class="ce"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span><span data-k="ch2"></span></div>
