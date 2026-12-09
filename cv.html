@@ -92,9 +92,9 @@ p{margin:0 0 8px}
   const q=new URLSearchParams(location.search),lang=q.get('lang')=='bn'?'bn':'en',SD=window.SITE_DEFAULTS,T=SD.T[lang];
   document.documentElement.lang=lang;
   const L={en:{c:'Contact',e:'Email',w:'Website',l:'Location',loc:'Sylhet, Bangladesh',s:'Skills',lg:'Languages',p:'Profile',ed:'Education',edT:'Class VIII · Roll 2',edS:'Shahjalal Jameya Islamia Kamil (M.A.) Madrasah, Sylhet',pr:'Selected projects',ce:'Certificates',a:'Honours',role:'Student · Web developer · Designer',
-      sk:['HTML & CSS','JavaScript','3D games (Three.js)','Python & Django','AI agents & N8N','Building with AI','UI/UX design','Logo & brand design','Bangla · English · Arabic sites'],langs:[['Bangla','Native'],['English','Read & write'],['Arabic','Studying & speaking']]},
+      sk:['HTML & CSS','JavaScript','3D games (Three.js)','Python & Django','AI agents & N8N','Building with AI','UI/UX design','Web apps & dashboards','Bangla · English · Arabic sites'],langs:[['Bangla','Native'],['English','Read & write'],['Arabic','Studying & speaking']]},
     bn:{c:'যোগাযোগ',e:'ইমেইল',w:'ওয়েবসাইট',l:'ঠিকানা',loc:'সিলেট, বাংলাদেশ',s:'দক্ষতা',lg:'ভাষা',p:'পরিচিতি',ed:'পড়াশোনা',edT:'অষ্টম শ্রেণি · রোল ২',edS:'শাহজালাল জামেয়া ইসলামিয়া কামিল (এম.এ.) মাদ্রাসা, সিলেট',pr:'বাছাই করা প্রজেক্ট',ce:'সার্টিফিকেট',a:'অর্জন',role:'শিক্ষার্থী · ওয়েব ডেভেলপার · ডিজাইনার',
-      sk:['HTML ও CSS','JavaScript','3D গেম (Three.js)','Python ও Django','AI এজেন্ট ও N8N','AI দিয়ে তৈরি','UI/UX ডিজাইন','লোগো ও ব্র্যান্ড ডিজাইন','বাংলা · ইংরেজি · আরবি সাইট'],langs:[['বাংলা','মাতৃভাষা'],['ইংরেজি','পড়ি ও লিখি'],['আরবি','শিখছি ও বলি']]}}[lang];
+      sk:['HTML ও CSS','JavaScript','3D গেম (Three.js)','Python ও Django','AI এজেন্ট ও N8N','AI দিয়ে তৈরি','UI/UX ডিজাইন','ওয়েব অ্যাপ ও ড্যাশবোর্ড','বাংলা · ইংরেজি · আরবি সাইট'],langs:[['বাংলা','মাতৃভাষা'],['ইংরেজি','পড়ি ও লিখি'],['আরবি','শিখছি ও বলি']]}}[lang];
   const $=id=>document.getElementById(id),esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
   $('nm').textContent=lang=='bn'?'আদনান বিন সাঈদ':'Adnan Bin Sayeed';$('role').textContent=L.role;
   $('hC').textContent=L.c;$('kE').textContent=L.e;$('kW').textContent=L.w;$('kL').textContent=L.l;$('loc').textContent=L.loc;

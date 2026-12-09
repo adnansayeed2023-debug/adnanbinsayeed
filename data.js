@@ -47,24 +47,7 @@ window.SITE_DEFAULTS={
    "nServ": "Services",
    "svT": "Where I can help",
    "svK": "Things I can make for you, with care and clean design.",
-   "serv": [
-    [
-     "Website design",
-     "Clean, fast personal and school websites that work well on phones."
-    ],
-    [
-     "UI/UX design",
-     "Clear screens and smooth flows, planned around how people really use a site or app."
-    ],
-    [
-     "Logo & branding",
-     "Simple logos and colour sets that make a name easy to remember."
-    ],
-    [
-     "AI chatbots",
-     "A smart assistant on your website that answers your visitors."
-    ]
-   ],
+   "serv": [["Website development", "Custom, fast websites built from scratch that work beautifully on phones."], ["UI/UX design", "Clear screens and smooth flows, planned around how people really use a site or app."], ["Landing pages & online shops", "Pages that turn visitors into customers, and shops with products, cart and checkout."], ["Web apps & dashboards", "Logins, admin panels and dashboards that make data easy to manage."], ["Interactive & 3D web", "Motion, 3D scenes and browser games, like Velmora Racing and SHIFT//CORE."], ["AI chatbots", "A smart assistant on your website that answers your visitors."]],
    "lS": "Subject",
    "fAb": "Student, web developer and designer from Sylhet, Bangladesh, building custom websites.",
    "fNav": "Navigate",
@@ -150,7 +133,7 @@ window.SITE_DEFAULTS={
     ],
     [
      "Designer",
-     "I design websites, app screens and logos with clean layouts and easy-to-use flows."
+     "I design websites, app screens and dashboards with clean layouts and easy-to-use flows."
     ],
     [
      "Learning fast",
@@ -226,7 +209,7 @@ window.SITE_DEFAULTS={
     "Portfolio website",
     "Online shop",
     "AI chatbot or AI tool",
-    "Logo & branding",
+    "Web app or dashboard",
     "UI/UX design",
     "Something else"
    ],
@@ -319,24 +302,7 @@ window.SITE_DEFAULTS={
    "nServ": "সেবা",
    "svT": "যেভাবে সাহায্য করতে পারি",
    "svK": "যত্ন আর পরিষ্কার ডিজাইনে আপনার জন্য যা বানাতে পারি।",
-   "serv": [
-    [
-     "ওয়েবসাইট ডিজাইন",
-     "ফোনে সুন্দর চলে এমন পরিষ্কার, দ্রুত ব্যক্তিগত ও প্রতিষ্ঠানের ওয়েবসাইট।"
-    ],
-    [
-     "UI/UX ডিজাইন",
-     "মানুষ আসলে কীভাবে সাইট বা অ্যাপ ব্যবহার করে, সেটা ভেবে পরিষ্কার স্ক্রিন আর সহজ চলাচল।"
-    ],
-    [
-     "লোগো ও ব্র্যান্ডিং",
-     "সহজ লোগো আর রঙের সেট, যাতে নাম সহজে মনে থাকে।"
-    ],
-    [
-     "AI চ্যাটবট",
-     "আপনার ওয়েবসাইটে একটা AI সহকারী, যা ভিজিটরদের প্রশ্নের উত্তর দেয়।"
-    ]
-   ],
+   "serv": [["ওয়েবসাইট ডেভেলপমেন্ট", "শূন্য থেকে বানানো দ্রুত আর নিজস্ব ওয়েবসাইট, ফোনেও সুন্দর চলে।"], ["UI/UX ডিজাইন", "মানুষ আসলে কীভাবে সাইট বা অ্যাপ ব্যবহার করে, সেটা ভেবে পরিষ্কার স্ক্রিন আর সহজ চলাচল।"], ["ল্যান্ডিং পেজ ও অনলাইন শপ", "ভিজিটরকে ক্রেতা বানানোর পেজ, আর পণ্য, কার্ট ও চেকআউটসহ অনলাইন দোকান।"], ["ওয়েব অ্যাপ ও ড্যাশবোর্ড", "লগইন, অ্যাডমিন প্যানেল আর ড্যাশবোর্ড, যাতে তথ্য সামলানো সহজ হয়।"], ["ইন্টারঅ্যাকটিভ ও 3D ওয়েব", "নড়াচড়া, 3D দৃশ্য আর ব্রাউজার গেম, যেমন Velmora Racing আর SHIFT//CORE।"], ["AI চ্যাটবট", "আপনার ওয়েবসাইটে একটা AI সহকারী, যা ভিজিটরদের প্রশ্নের উত্তর দেয়।"]],
    "lS": "বিষয়",
    "fAb": "সিলেট, বাংলাদেশের শিক্ষার্থী, ওয়েব ডেভেলপার ও ডিজাইনার। মানুষের জন্য নিজের মতো করে ওয়েবসাইট বানাই।",
    "fNav": "পেজের অংশ",
@@ -422,7 +388,7 @@ window.SITE_DEFAULTS={
     ],
     [
      "ডিজাইনার",
-     "ওয়েবসাইট, অ্যাপের স্ক্রিন আর লোগো ডিজাইন করি, পরিষ্কার লেআউট আর সহজ ব্যবহারে।"
+     "ওয়েবসাইট, অ্যাপের স্ক্রিন আর ড্যাশবোর্ড ডিজাইন করি, পরিষ্কার লেআউট আর সহজ ব্যবহারে।"
     ],
     [
      "দ্রুত শেখা",
@@ -498,7 +464,7 @@ window.SITE_DEFAULTS={
     "পোর্টফোলিও ওয়েবসাইট",
     "অনলাইন শপ",
     "AI চ্যাটবট বা AI টুল",
-    "লোগো ও ব্র্যান্ডিং",
+    "ওয়েব অ্যাপ বা ড্যাশবোর্ড",
     "UI/UX ডিজাইন",
     "অন্য কিছু"
    ],
@@ -591,24 +557,7 @@ window.SITE_DEFAULTS={
    "nServ": "خدماتي",
    "svT": "كيف أساعدك",
    "svK": "أشياء أصنعها لك بعناية وتصميم نظيف.",
-   "serv": [
-    [
-     "تصميم المواقع",
-     "مواقع شخصية ومؤسسية نظيفة وسريعة تعمل جيدًا على الهاتف."
-    ],
-    [
-     "تصميم UI/UX",
-     "شاشات واضحة وتنقّل سلس، مبني على طريقة استخدام الناس الفعلية للموقع أو التطبيق."
-    ],
-    [
-     "الشعار والهوية",
-     "شعارات بسيطة وألوان متناسقة تجعل الاسم سهل التذكّر."
-    ],
-    [
-     "روبوتات محادثة ذكية",
-     "مساعد ذكي في موقعك يجيب عن أسئلة زوّارك."
-    ]
-   ],
+   "serv": [["تطوير المواقع", "مواقع سريعة ومخصّصة مبنية من الصفر وتعمل بشكل جميل على الهاتف."], ["تصميم UI/UX", "شاشات واضحة وتنقّل سلس، مبني على طريقة استخدام الناس الفعلية للموقع أو التطبيق."], ["صفحات هبوط ومتاجر", "صفحات تحوّل الزوار إلى عملاء، ومتاجر بمنتجات وسلة ودفع."], ["تطبيقات ويب ولوحات تحكم", "تسجيل دخول ولوحات إدارة تجعل البيانات سهلة الإدارة."], ["ويب تفاعلي وثلاثي الأبعاد", "حركة ومشاهد ثلاثية الأبعاد وألعاب متصفح مثل Velmora Racing وSHIFT//CORE."], ["روبوتات محادثة بالذكاء الاصطناعي", "مساعد ذكي على موقعك يجيب عن أسئلة الزوار."]],
    "lS": "الموضوع",
    "fAb": "طالب ومطوّر ومصمّم مواقع من سلهت، بنغلاديش، أبني مواقع مخصّصة.",
    "fNav": "تصفّح",
@@ -694,7 +643,7 @@ window.SITE_DEFAULTS={
     ],
     [
      "مصمّم",
-     "أصمّم المواقع وشاشات التطبيقات والشعارات بتنسيق نظيف وسهل الاستخدام."
+     "أصمّم المواقع وشاشات التطبيقات ولوحات التحكم بتنسيق نظيف وسهل الاستخدام."
     ],
     [
      "التعلّم السريع",
@@ -770,7 +719,7 @@ window.SITE_DEFAULTS={
     "موقع شخصي (بورتفوليو)",
     "متجر إلكتروني",
     "روبوت محادثة أو أداة ذكاء اصطناعي",
-    "شعار وهوية",
+    "تطبيق ويب أو لوحة تحكم",
     "تصميم UI/UX",
     "شيء آخر"
    ],
