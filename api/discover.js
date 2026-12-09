@@ -6,10 +6,11 @@ const ORIGINS = ['https://www.adnanbinsayeed.site', 'https://adnanbinsayeed.site
 const FEEDS = [
   ['The Conversation', 'https://theconversation.com/global/topics/artificial-intelligence-ai-90/articles.atom', 'https://theconversation.com', 'CC BY-ND 4.0', 'ai'],
   ['The Conversation', 'https://theconversation.com/global/technology/articles.atom', 'https://theconversation.com', 'CC BY-ND 4.0', 'tech'],
-  ['The Conversation', 'https://theconversation.com/global/science/articles.atom', 'https://theconversation.com', 'CC BY-ND 4.0', 'science'],
+  ['The Conversation', 'https://theconversation.com/global/environment/articles.atom', 'https://theconversation.com', 'CC BY-ND 4.0', 'climate'],
+  ['The Conversation', 'https://theconversation.com/global/health/articles.atom', 'https://theconversation.com', 'CC BY-ND 4.0', 'health'],
   ['NIST', 'https://www.nist.gov/news-events/news/rss.xml', 'https://www.nist.gov', 'Public domain', 'tech'],
   ['NSF', 'https://www.nsf.gov/rss/rss_www_news.xml', 'https://www.nsf.gov', 'Public domain', 'science'],
-  ['NIH', 'https://www.nih.gov/news-events/news-releases/feed.xml', 'https://www.nih.gov', 'Public domain', 'health'],
+  ['NIH', 'https://www.nih.gov/news-releases/feed.xml', 'https://www.nih.gov', 'Public domain', 'health'],
   ['NOAA', 'https://www.noaa.gov/news-release/rss.xml', 'https://www.noaa.gov', 'Public domain', 'climate'],
   ['MIT News', 'https://news.mit.edu/rss/research', 'https://news.mit.edu', 'CC BY-NC-ND 3.0', 'science'],
   ['NASA', 'https://www.nasa.gov/technology/feed/', 'https://www.nasa.gov', 'Public domain', 'space'],
@@ -59,11 +60,13 @@ async function fill(it, base) {
   try {
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 6000);
     const r = await fetch(it.link, { signal: ctl.signal, headers: { 'User-Agent': 'Mozilla/5.0 (compatible; AdnanBinSayeedSite/1.0; +https://www.adnanbinsayeed.site)' } }); clearTimeout(t);
-    if (!r.ok) return null;
+    if (!r.ok) { it.why = 'page ' + r.status; return null }
     let h = await r.text();
-    const main = h.match(/<article\b[\s\S]*?<\/article>/i) || h.match(/<main\b[\s\S]*?<\/main>/i) || h.match(/<div[^>]+class="[^"]*(?:field--name-body|text-formatted|article-body|content-body)[^"]*"[\s\S]*?<\/div>\s*<\/div>/i);
-    h = main ? main[0] : '';
-    const body = blocks(h.replace(/<(nav|footer|header|aside|script|style|form)\b[\s\S]*?<\/\1>/gi, ''), base);
+    const clean = x => x.replace(/<(nav|footer|header|aside|script|style|form)\b[\s\S]*?<\/\1>/gi, '');
+    let body = [];
+    for (const re of [/<article\b[\s\S]*?<\/article>/i, /<main\b[\s\S]*?<\/main>/i, /<div[^>]+class="[^"]*(?:text-with-summary|field--name-body|article-body|content-body)[^"]*"[\s\S]*$/i]) {
+      const m = h.match(re); if (!m) continue; body = blocks(clean(m[0]), base); if (body.filter(b => b.t === 'p').length >= 2) { h = m[0]; break }
+    }
     if (body.filter(b => b.t === 'p').length < 2) return null;
     it.body = body; if (!it.img) it.img = (body.find(b => b.t === 'img') || {}).src || (h.match(/<meta property="og:image" content="([^"]+)"/i) || [])[1] || '';
     return it;
