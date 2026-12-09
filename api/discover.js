@@ -81,7 +81,10 @@ export default async function handler(req, res) {
   }));
   const seen = new Set(), items = got.flat().filter(i => { const k = i.title.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true })
     .sort((a, b) => b.date - a.date);
-  const per = {}; const mixed = items.filter(i => (per[i.source] = (per[i.source] || 0) + 1) <= 4).slice(0, 18);
+  // balance the topics: take the newest story of each topic in turn, at most 3 per source and topic, 24 in all
+  const byT = {}; for (const i of items) { const k = i.topic + '|' + i.source; (byT[i.topic] = byT[i.topic] || []).push(i) }
+  const cnt = {}, mixed = [], order = ['ai', 'science', 'space', 'health', 'tech', 'climate'].filter(t => byT[t]);
+  for (let round = 0; mixed.length < 24 && round < 12; round++) for (const t of order) { const q = byT[t]; while (q.length) { const i = q.shift(), k = t + '|' + i.source; if ((cnt[k] = (cnt[k] || 0) + 1) <= 3) { mixed.push(i); break } } }
   for (const i of mixed) i.site = new URL(i.link).hostname.replace(/^www\./, '');
   res.setHeader('Cache-Control', mixed.length ? 's-maxage=21600, stale-while-revalidate=86400' : 's-maxage=300');
   res.status(200).json({ updated: Date.now(), items: mixed, feeds: STAT });
