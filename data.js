@@ -59,6 +59,7 @@ window.SITE_DEFAULTS={
    "nAwards": "Achievements",
    "nJourney": "Journey",
    "nContact": "Contact",
+   "nHire": "Hire me",
    "badge": "Web designer · Designer · Young maker",
    "n1": "Adnan Bin",
    "n2": "Sayeed",
@@ -322,6 +323,7 @@ window.SITE_DEFAULTS={
    "nAwards": "অর্জন",
    "nJourney": "পথচলা",
    "nContact": "যোগাযোগ",
+   "nHire": "কাজ দিন",
    "badge": "ওয়েব ডিজাইনার · ডিজাইনার · তরুণ নির্মাতা",
    "n1": "আদনান বিন",
    "n2": "সাঈদ",
@@ -585,6 +587,7 @@ window.SITE_DEFAULTS={
    "nAwards": "الإنجازات",
    "nJourney": "مسيرتي",
    "nContact": "تواصل",
+   "nHire": "اعمل معي",
    "badge": "مصمّم مواقع · مصمّم · صانع شاب",
    "n1": "عدنان بن",
    "n2": "سعيد",
@@ -1777,6 +1780,8 @@ window.SITE_DEFAULTS={
   },
   {
    "cover": "portfolio",
+   "tech": ["HTML", "CSS", "JavaScript", "Vercel Functions"],
+   "img": "shots/portfolio.jpg",
    "href": "",
    "tag": "Web · Design",
    "link": "adnanbinsayeed.site",
@@ -1794,6 +1799,8 @@ window.SITE_DEFAULTS={
   },
   {
    "cover": "nexora",
+   "tech": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Claude API"],
+   "img": "shots/nexora.jpg",
    "href": "https://nexora-ai-zeta-kohl.vercel.app/",
    "tag": "Website · AI",
    "link": "nexora-ai-zeta-kohl.vercel.app",
@@ -1811,6 +1818,8 @@ window.SITE_DEFAULTS={
   },
   {
    "cover": "lumina",
+   "tech": ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+   "img": "shots/lumina.jpg",
    "href": "https://lumina-store-rose.vercel.app/",
    "tag": "E-commerce · Web",
    "link": "lumina-store-rose.vercel.app",
@@ -1828,7 +1837,8 @@ window.SITE_DEFAULTS={
   },
   {
    "cover": "eduverse",
-   "img": "",
+   "tech": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+   "img": "shots/eduverse.jpg",
    "href": "https://eduverse-alpha-six.vercel.app/",
    "tag": "EdTech · Web",
    "link": "eduverse-alpha-six.vercel.app",
@@ -1847,7 +1857,8 @@ window.SITE_DEFAULTS={
   },
   {
    "cover": "estately",
-   "img": "",
+   "tech": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+   "img": "shots/estately.jpg",
    "href": "https://estately-three-gamma.vercel.app/",
    "tag": "Real estate · Web",
    "link": "estately-three-gamma.vercel.app",
@@ -1866,6 +1877,7 @@ window.SITE_DEFAULTS={
   },
   {
    "cover": "velmora",
+   "tech": ["JavaScript", "Three.js", "WebGL", "PeerJS"],
    "img": "velmora-cover.jpg?v=3d",
    "href": "https://velmora-racing.vercel.app/",
    "tag": "Web game · 3D",
@@ -1885,6 +1897,7 @@ window.SITE_DEFAULTS={
   },
   {
    "cover": "shiftcore",
+   "tech": ["JavaScript", "Three.js", "WebGL", "PeerJS"],
    "img": "shiftcore-cover.jpg",
    "href": "https://shiftcore-game.vercel.app/",
    "tag": "Web game · 3D action",

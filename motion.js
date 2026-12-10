@@ -160,9 +160,9 @@
   const clk = document.getElementById('clk');
   const tick = () => {
     if (!clk) return;
-    const bn = (root.lang || 'bn') === 'bn';
-    const t = new Date().toLocaleTimeString(bn ? 'bn-BD' : 'en-GB', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Dhaka' });
-    clk.textContent = (bn ? 'সিলেট ' : 'Sylhet ') + t;
+    const L = root.lang || 'bn';
+    const t = new Date().toLocaleTimeString(L === 'bn' ? 'bn-BD' : L === 'ar' ? 'ar' : 'en-GB', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Dhaka' });
+    clk.textContent = (L === 'bn' ? 'সিলেট ' : L === 'ar' ? 'سلهت ' : 'Sylhet ') + t;
   };
   tick(); setInterval(tick, 15000);
   new MutationObserver(tick).observe(root, { attributes: true, attributeFilter: ['lang'] });
