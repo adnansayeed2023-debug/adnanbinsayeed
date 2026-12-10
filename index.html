@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var ac=localStorage.getItem("abs-accent");if(/^(emerald|royal|rose|ocean|gold)$/.test(ac||""))document.documentElement.dataset.accent=ac}catch(e){}</script>
-<script>try{var t=localStorage.getItem("abs-theme2");document.documentElement.dataset.theme=(t==="light"||t==="dark")?t:"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<script>try{var t=localStorage.getItem("abs-theme2");document.documentElement.dataset.theme=(t==="light"||t==="dark")?t:"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <meta name="google-site-verification" content="eVKn1HrNX7YDiExG6EB1EdG7hIK2qVDam9qfsS79BEg" />
 <meta name="google-site-verification" content="h8XiQp1boOX9tJlSWwIzLa7VXgnmbygaI2L60jJY01E">
 <meta name="google-site-verification" content="sv7Xpfj4L_FCkenDig7QFcFTjwz894_u1hSGs-wAeWo">
@@ -39,7 +39,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&family=Cairo:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=12">
+<link rel="stylesheet" href="/site.css?v=13">
+<link rel="stylesheet" href="/v13.css?v=1">
 
 </head>
 <body>
@@ -64,7 +65,7 @@
 <nav aria-label="Main"><div class="wrap">
   <div class="bar">
   <a class="logo" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#lg"/></svg><span>Adnan <em>Bin Sayeed</em></span></a>
-  <div class="links" aria-label="Sections"><a href="#about" data-k="nAbout">About</a><a class="xl" href="#story" data-k="nStory">Biography</a><a class="xl" href="#skills" data-k="nSkills">Skills</a><a href="#services" data-k="nServ">Services</a><a href="#work" data-k="nWork">Work</a><a href="#awards" data-k="nAwards">Achievements</a><a class="xl" href="#gallery" data-k="nGal">Gallery</a><a href="#journey" data-k="nJourney">Journey</a><a class="xl" href="#discover" data-k="nDisc">Discover</a><a href="#play" data-k="nPlay">Games</a><a href="#contact" data-k="nContact">Contact</a></div>
+  <div class="links" aria-label="Sections"><a href="#top" data-k="nHome">Home</a><a href="#about" data-k="nAboutMe">About Me</a><a href="#skills" data-k="nMySkills">My Skills</a><a href="#work" data-k="nMyProj">My Projects</a><a href="#play" data-k="nPlay">Games</a><a href="#awards" data-k="nAwards">Achievements</a><a href="#contact" data-k="nContact">Contact</a></div>
   <div class="tools">
     <div class="seg" role="group" aria-label="Language"><button type="button" id="bBn" aria-pressed="true" lang="bn">বাংলা</button><button type="button" id="bEn" aria-pressed="false" lang="en">EN</button><button type="button" id="bAr" aria-pressed="false" lang="ar">عربي</button></div>
     <button class="ibtn pbtn" id="pause" type="button" aria-label="Pause animations" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><g class="pa"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></g><path class="pl" d="M8 5v14l11-7z"/></svg></button>
@@ -74,7 +75,7 @@
     <button class="menu" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
   </div>
-  <div class="drawer" id="drawer"><a href="#about" data-k="nAbout">About</a><a href="#story" data-k="nStory">Biography</a><a href="#skills" data-k="nSkills">Skills</a><a href="#services" data-k="nServ">Services</a><a href="#work" data-k="nWork">Work</a><a href="#awards" data-k="nAwards">Achievements</a><a href="#gallery" data-k="nGal">Gallery</a><a href="#journey" data-k="nJourney">Journey</a><a href="#discover" data-k="nDisc">Discover</a><a href="#play" data-k="nPlay">Games</a><a href="#contact" data-k="nContact">Contact</a></div>
+  <div class="drawer" id="drawer"><a href="#top" data-k="nHome">Home</a><a href="#about" data-k="nAbout">About</a><a href="#story" data-k="nStory">Biography</a><a href="#skills" data-k="nSkills">Skills</a><a href="#services" data-k="nServ">Services</a><a href="#work" data-k="nWork">Work</a><a href="#awards" data-k="nAwards">Achievements</a><a href="#gallery" data-k="nGal">Gallery</a><a href="#journey" data-k="nJourney">Journey</a><a href="#discover" data-k="nDisc">Discover</a><a href="#play" data-k="nPlay">Games</a><a href="#contact" data-k="nContact">Contact</a></div>
 </div></nav>
 
 <div class="cust" id="cust" role="dialog" aria-label="Customize"><h4 id="cuT"></h4><p id="cuD"></p><div class="lbl" id="cuC"></div><div class="sw" id="sw"></div><div class="lbl" id="cuM"></div><div class="mrow"><button type="button" id="mDark"></button><button type="button" id="mLight"></button></div><button type="button" class="creset" id="cuR"></button></div>
@@ -84,12 +85,14 @@
   <div class="wrap hgrid">
     <div class="htext">
       <div class="hrow"><div class="status" id="status"><i></i><span data-k="avail">Available for work</span><b id="clk" dir="ltr"></b></div></div>
-      <h1><span data-k="n1">Adnan Bin</span><span class="l2" data-k="n2">Sayeed</span></h1>
+      <p class="hname"><span data-k="n1">Adnan Bin</span> <span data-k="n2">Sayeed</span></p>
+      <h1 class="hhead"><span data-k="hT1">Turning Ideas Into</span> <span class="l2" data-k="hT2">Extraordinary</span> <span data-k="hT3">Digital Experiences.</span></h1>
+      <p class="hsub" data-k="hSub">Student | Creative Designer | Web Developer | Technology Enthusiast</p>
       <div class="typer" aria-live="polite"><span class="pre-t" data-k="tyPre"></span><span id="typ"></span><i class="caret" aria-hidden="true"></i></div>
       <p class="intro" data-k="role"></p>
       <div class="btns">
-        <a class="btn main mag" href="#work"><span data-k="b1"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn mag" href="#contact"><span data-k="b2"></span></a>
+        <a class="btn main mag" href="#about"><span data-k="bExplore">Explore My World</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn mag" href="#contact"><span data-k="bContactMe">Contact Me</span></a>
         <a class="btn ghost" href="#play"><span data-k="b3"></span></a>
       </div>
       <ul class="proof"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span data-k="ch1"></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg><span data-k="ch2"></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg><span data-k="ch3"></span></li></ul>
@@ -129,7 +132,7 @@
         <div class="fcard f1"><b data-k="dsT">designer</b><span data-k="dsD"></span></div>
         <div class="fcard f2"><b class="mono" data-k="cdT">&lt;coder&gt;</b><span data-k="cdD"></span></div>
       </div>
-      <div class="gtags"><a class="tag t1" href="https://velmora-racing.vercel.app/"><i aria-hidden="true">🏎</i>Velmora Racing</a><a class="tag t2" href="https://shiftcore-game.vercel.app/"><i aria-hidden="true">🤖</i>SHIFT//CORE</a></div>
+      <div class="gtags"><a class="tag t1" href="/odyssey"><i aria-hidden="true">🌌</i>ODYSSEY</a><a class="tag t2" href="/velocity"><i aria-hidden="true">🌉</i>VELOCITY</a><a class="tag t3" href="https://velmora-racing.vercel.app/"><i aria-hidden="true">🏎</i>Velmora</a><a class="tag t4" href="https://shiftcore-game.vercel.app/"><i aria-hidden="true">🤖</i>SHIFT//CORE</a></div>
     </div>
   </div>
 </header>
@@ -172,6 +175,7 @@
     <h2 data-k="sT"></h2>
     <p class="kicker" data-k="sK"></p>
   </div>
+  <div class="sbwrap"><h3 class="sbt" data-k="sbT">Tools I work with</h3><p class="sbn" data-k="sbN"></p><div class="sbars" id="sbars"></div></div>
   <div class="grid g4" id="skillGrid"></div>
   <div class="langs" id="langs"></div>
 </div></section>
@@ -516,7 +520,7 @@
     const nf=n=>lang=="bn"?bnNum(n):lang=="ar"?String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]):n;
     $('servGrid').innerHTML=t.serv.map(([h,d],i)=>`<div class="card"><span class="num">${nf('0'+(i+1))}</span><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0F4454" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${sic[i]}</svg></div><h3>${h}</h3><p>${d}</p></div>`).join('');
     
-    renderAwards();renderCerts();renderLangs();renderCust();renderProj();renderProp();
+    renderAwards();renderCerts();renderLangs();renderBars();renderCust();renderProj();renderProp();
     $('tl').innerHTML=tl.map(o=>{const [y,h,d]=o[lang];return `<li${o.g?' class="g"':''}><span class="yr">${y}</span><div><h3>${h}</h3><p>${d}</p></div></li>`}).join('');
     ['En','Bn','Ar'].forEach(k=>{const b=$('b'+k);if(b)b.setAttribute('aria-pressed',lang==k.toLowerCase())});
     document.title=(T[lang].pName||'Adnan Bin Sayeed')+(lang=='bn'?' · ওয়েব ডিজাইনার ও ডেভেলপার':lang=='ar'?' · مصمم ومطوّر مواقع':' · Web Designer & Developer');
@@ -526,6 +530,10 @@
     showAyah();typer();if(window.__gal)window.__gal();
   };
 
+  // Skill bars. Adnan: change a number (0-100) to match how confident you feel. The labels are translated in data.js ("sb").
+  const SKILL_LEVELS=[90,85,80,70,75,70,65,60];
+  const renderBars=()=>{const el=$('sbars');if(!el)return;const L=T[lang].sb||T.en.sb;el.innerHTML=L.map((n,i)=>`<div class="sbar"><div class="sbh"><b>${n}</b><span>${dig(SKILL_LEVELS[i])}%</span></div><div class="sbtrack"><i style="--w:${SKILL_LEVELS[i]}%"></i></div></div>`).join('');
+    if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){el.classList.add('in');io.disconnect()}}),{threshold:.25});io.observe(el)}else el.classList.add('in')};
   const ACC=[["sunset","#0A6B4D","#B4872C"],["emerald","#0F766E","#B4872C"],["royal","#2747A8","#B4872C"],["rose","#A3324B","#B4872C"],["ocean","#35505F","#B4872C"],["gold","#8C6418","#0A6B4D"]];
   const CUL={en:{t:"Make it yours",d:"Pick the colours you like. Your choice is saved on this device.",c:"Colour theme",m:"Mode",dk:"Dark",lt:"Light",r:"Reset to default",n:["Emerald & Gold","Teal","Sapphire","Ruby","Slate","Gold"]},
     bn:{t:"নিজের মতো সাজান",d:"পছন্দের রং বেছে নিন। আপনার পছন্দ এই ডিভাইসে মনে থাকবে।",c:"রঙের থিম",m:"মোড",dk:"ডার্ক",lt:"লাইট",r:"আগের মতো করুন",n:["পান্না ও সোনালি","টিল","নীলকান্ত","রুবি","স্লেট","সোনালি"]},
@@ -672,6 +680,14 @@
     try{location.href=`mailto:adnansayeed2023@gmail.com?subject=${encodeURIComponent(sj||('Salam from '+n))}&body=${encodeURIComponent(m+'\n\n— '+n)}`}catch(err){}
   });
 }
+</script>
+<script>
+/* v13: pointer spotlight on cards and a soft cursor glow. Off for touch screens and reduced motion. */
+(function(){if(matchMedia('(pointer:coarse)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var g=document.createElement('div');g.className='cglow';g.setAttribute('aria-hidden','true');document.body.appendChild(g);var raf=0,x=0,y=0;
+addEventListener('pointermove',function(e){x=e.clientX;y=e.clientY;g.classList.add('on');if(!raf)raf=requestAnimationFrame(function(){raf=0;g.style.transform='translate3d('+x+'px,'+y+'px,0)';});
+var c=e.target.closest&&e.target.closest('.card,.bx,.gcard,.case,.award');if(c){if(!c.classList.contains('spot'))c.classList.add('spot');var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');}},{passive:true});
+document.addEventListener('pointerleave',function(){g.classList.remove('on')});})();
 </script>
 </body>
 </html>
