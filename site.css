@@ -475,6 +475,8 @@ html[dir=rtl] .rdx{float:left}
 /* ---------- games ---------- */
 .playz .wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .playz .shead{grid-column:1/-1}
+.gcard.od{grid-column:1/-1}
+@media(min-width:861px){.gcard.od{flex-direction:row}.gcard.od .gpost{width:58%;height:auto;object-fit:cover;aspect-ratio:auto}.gcard.od .gtxt{flex:1;display:flex;flex-direction:column;justify-content:center}}
 .gcard{display:flex;flex-direction:column;border-radius:var(--r3);overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .4s var(--ease),box-shadow .4s;position:relative}
 .gcard:hover{transform:translateY(-4px);box-shadow:var(--sh3)}
 .gpost{width:100%;aspect-ratio:16/9;object-fit:cover}

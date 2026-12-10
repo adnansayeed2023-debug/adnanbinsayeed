@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ODYSSEY: WORLDS BEYOND · a 3D adventure game by Adnan Bin Sayeed</title>
+<meta name="description" content="Enter five mysterious dimensions. Explore impossible worlds, manipulate reality, discover ancient secrets, and uncover the truth behind the Great Fracture. A free 3D browser game by Adnan Bin Sayeed.">
+<link rel="canonical" href="https://www.adnanbinsayeed.site/odyssey">
+<meta name="theme-color" content="#05070c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ODYSSEY: WORLDS BEYOND">
+<meta property="og:description" content="A free 3D adventure game you play in the browser. Created by Adnan Bin Sayeed.">
+<meta property="og:url" content="https://www.adnanbinsayeed.site/odyssey">
+<meta property="og:image" content="https://www.adnanbinsayeed.site/odyssey/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"ODYSSEY: WORLDS BEYOND","url":"https://www.adnanbinsayeed.site/odyssey","image":"https://www.adnanbinsayeed.site/odyssey/media/og.jpg","author":{"@type":"Person","name":"Adnan Bin Sayeed","url":"https://www.adnanbinsayeed.site/"},"genre":["Adventure","Puzzle","Platformer"],"gamePlatform":["Web browser","Android"],"applicationCategory":"Game","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+:root{--ink:#eef3f1;--ink2:#b8c6c0;--ink3:#7d8e88;--em:#2ce6a4;--gold:#e2b85c;--gold2:#f6dfa0;--line:rgba(180,220,205,.14);--fd:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--fm:"Geist Mono",ui-monospace,Menlo,monospace;--ft:"Cinzel","Geist",serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#05070c;color:var(--ink);font:400 16px/1.65 var(--fd);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:auto}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+header{position:fixed;inset:0 0 auto 0;z-index:20;background:linear-gradient(rgba(5,7,12,.85),transparent)}
+header .wrap{display:flex;align-items:center;gap:14px;height:64px}
+header a.back{font:600 14px var(--fd);color:var(--ink2);display:flex;align-items:center;gap:8px}header a.back:hover{color:#fff}
+header .sp{margin-left:auto}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.12) translate(-1.5%,-1%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#05070c 4%,rgba(5,7,12,.55) 40%,rgba(5,7,12,.15) 70%),radial-gradient(ellipse at 20% 80%,rgba(44,230,164,.15),transparent 60%)}
+.hero .wrap{position:relative;z-index:2;padding:120px 0 70px}
+.kick{font:600 12px var(--fm);letter-spacing:.32em;color:var(--gold)}
+h1{margin:12px 0 0;font:700 clamp(44px,9vw,110px)/.92 var(--ft);letter-spacing:.05em;background:linear-gradient(180deg,#fff,#cfd9e4);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 span{display:block;margin-top:12px;font-size:.3em;letter-spacing:.45em;background:linear-gradient(90deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text}
+.tag{margin:18px 0 0;font:500 clamp(15px,2vw,19px) var(--fd);color:var(--ink2);max-width:60ch}
+.row{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.play{display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:0 30px;border-radius:16px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1203;font:800 16px var(--fd);letter-spacing:.2em;box-shadow:0 20px 50px -18px rgba(226,184,92,.9);transition:transform .25s,box-shadow .25s}
+.play:hover{transform:translateY(-3px);box-shadow:0 26px 60px -18px rgba(226,184,92,1)}
+.play svg{width:20px;height:20px}
+.ghost{display:inline-flex;align-items:center;min-height:58px;padding:0 24px;border-radius:16px;border:1px solid var(--line);background:rgba(10,16,20,.5);backdrop-filter:blur(8px);font-weight:600}
+.ghost:hover{border-color:var(--em)}
+.badges{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.badges span{font:500 12px var(--fm);padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(10,16,20,.5);color:var(--ink2)}
+section{padding:80px 0}
+h2{margin:0 0 8px;font:700 clamp(28px,4vw,42px) var(--ft);letter-spacing:.04em}
+.lead{color:var(--ink2);max-width:62ch;margin:0 0 30px}
+.gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.gallery figure{margin:0;position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);grid-column:span 2;aspect-ratio:16/9;background:#0b1214}
+.gallery figure.w{grid-column:span 3}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gallery figure:hover img{transform:scale(1.05)}
+.gallery figcaption{position:absolute;left:12px;bottom:10px;font:600 12px var(--fm);letter-spacing:.08em;text-shadow:0 1px 8px #000}
+@media(max-width:760px){.gallery{grid-template-columns:1fr 1fr}.gallery figure,.gallery figure.w{grid-column:span 1}.gallery figure.w:first-child{grid-column:span 2}}
+.worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.wc{padding:20px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(14,24,30,.8),rgba(6,10,14,.8));position:relative;overflow:hidden}
+.wc::before{content:"";position:absolute;inset:auto -40px -60px auto;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,var(--c),transparent 65%);opacity:.35}
+.wc small{font:600 11px var(--fm);letter-spacing:.2em;color:var(--c)}
+.wc h3{margin:6px 0 4px;font:700 20px var(--ft);letter-spacing:.06em}
+.wc p{margin:0;color:var(--ink2);font-size:14px}
+.wc .st{display:inline-block;margin-top:12px;font:600 11px var(--fm);padding:3px 9px;border-radius:999px;border:1px solid var(--line)}
+.wc .st.ok{color:var(--em);border-color:rgba(44,230,164,.45)}.wc .st.soon{color:var(--gold2);border-color:rgba(226,184,92,.4)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{padding:24px;border-radius:20px;border:1px solid var(--line);background:rgba(12,20,24,.6)}
+.card h3{margin:0 0 12px;font:700 13px var(--fm);letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14.5px;align-items:center}
+kbd{font:600 12px var(--fm);padding:4px 8px;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.05);white-space:nowrap}
+.info{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14.5px}
+.info li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.05);padding-bottom:8px}
+.info b{color:var(--ink3);font-weight:500}
+.final{text-align:center;padding:90px 0 110px;background:radial-gradient(ellipse at center,rgba(44,230,164,.12),transparent 60%)}
+.final p.q{font:italic 500 18px var(--fd);color:var(--gold2)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--ink3);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+footer a:hover{color:var(--gold)}
+.rev{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}.rev.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.hero img.bg{animation:none}.rev{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="back" href="/#play">← Adnan Bin Sayeed</a><span class="sp"></span><a class="ghost" style="min-height:40px;padding:0 16px;font-size:14px" href="/odyssey/play">Play now</a></div></header>
+<main>
+<section class="hero">
+  <img class="bg" src="/odyssey/media/cover.jpg" alt="The floating islands of ECLIPSE under a frozen eclipse" width="1600" height="900" fetchpriority="high">
+  <div class="wrap">
+    <div class="kick">A GAME BY ADNAN BIN SAYEED</div>
+    <h1>ODYSSEY<span>WORLDS BEYOND</span></h1>
+    <p class="tag">Enter five mysterious dimensions. Explore impossible worlds, manipulate reality, discover ancient secrets, and uncover the truth behind the Great Fracture.</p>
+    <div class="row">
+      <a class="play" href="/odyssey/play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>PLAY NOW</a>
+      <a class="ghost" href="#preview">See the worlds</a>
+    </div>
+    <div class="badges"><span>Free · no sign-up</span><span>Desktop &amp; Android</span><span>3D · Three.js / WebGL</span><span>v<b id="v">0.3.0</b> · early access</span></div>
+  </div>
+</section>
+
+<section id="preview"><div class="wrap">
+  <h2 class="rev">Preview</h2>
+  <p class="lead rev">Real screenshots from the game. ECLIPSE, the first dimension, can be played from start to finish right now.</p>
+  <div class="gallery rev">
+    <figure class="w"><img src="/odyssey/media/light.jpg" alt="The Wayfarer beside the Pylon of Light" loading="lazy" width="1280" height="720"><figcaption>Isle of Light</figcaption></figure>
+    <figure class="w"><img src="/odyssey/media/temple.jpg" alt="The Eclipse Gate inside the temple" loading="lazy" width="1280" height="720"><figcaption>Temple of the Eclipse</figcaption></figure>
+    <figure><img src="/odyssey/media/gravity.jpg" alt="Walking on the underside of the sky bridge with flipped gravity" loading="lazy" width="1280" height="720"><figcaption>Gravity Flip</figcaption></figure>
+    <figure><img src="/odyssey/media/chrono.jpg" alt="The Chrono Door on the western bridge" loading="lazy" width="1280" height="720"><figcaption>The Chrono Door</figcaption></figure>
+    <figure><img src="/odyssey/media/guardian.jpg" alt="The arena of the Dimensional Guardian" loading="lazy" width="1280" height="720"><figcaption>Guardian arena</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="rev">Five dimensions</h2>
+  <p class="lead rev">Each world plays differently. Here is honestly where each one stands today.</p>
+  <div class="worlds rev">
+    <div class="wc" style="--c:#2ce6a4"><small>DIMENSION 1</small><h3>ECLIPSE</h3><p>Floating islands, three pylons, Time Shift, Gravity Flip, Energy Scan and a three-phase guardian.</p><span class="st ok">Playable now</span></div>
+    <div class="wc" style="--c:#a78bfa"><small>DIMENSION 2</small><h3>INFINITE</h3><p>Impossible stairs and rooms you rotate to find the true exit.</p><span class="st soon">In development</span></div>
+    <div class="wc" style="--c:#22d3ee"><small>DIMENSION 3</small><h3>NEON RUSH</h3><p>Rain-soaked rooftops, wall-running, dashes and a race against time.</p><span class="st soon">In development</span></div>
+    <div class="wc" style="--c:#2dd4bf"><small>DIMENSION 4</small><h3>ABYSS</h3><p>A drowned civilisation to explore with sonar and underwater boosts.</p><span class="st soon">In development</span></div>
+    <div class="wc" style="--c:#f5b84b"><small>DIMENSION 5</small><h3>CHRONOS</h3><p>Shattered clocks, rewind and future vision to rebuild what was lost.</p><span class="st soon">In development</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap cols">
+  <div class="card rev"><h3>Controls · computer</h3><div class="keys">
+    <kbd>W A S D</kbd><span>Move</span><kbd>Mouse</kbd><span>Look around (click the game first)</span><kbd>Space</kbd><span>Jump · press again in the air to double jump</span>
+    <kbd>Shift</kbd><span>Sprint</span><kbd>C</kbd><span>Slide while sprinting</span><kbd>E</kbd><span>Interact</span><kbd>Q</kbd><span>Use ability</span><kbd>R / 1-3</kbd><span>Switch ability</span><kbd>V · T</kbd><span>Camera mode · photo mode</span><kbd>Esc</kbd><span>Pause</span></div></div>
+  <div class="card rev"><h3>Controls · phone</h3><div class="keys">
+    <kbd>Left thumb</kbd><span>Joystick appears where you touch</span><kbd>Right side</kbd><span>Swipe to look around</span><kbd>⤒</kbd><span>Jump (twice to double jump)</span><kbd>»</kbd><span>Hold to sprint</span><kbd>E</kbd><span>Interact (glows when something is nearby)</span><kbd>◎</kbd><span>Use ability · ⟳ switches it</span></div>
+    <p style="color:var(--ink3);font-size:13.5px;margin:14px 0 0">Best played with the phone sideways. Choose Low graphics in Settings on older phones.</p></div>
+  <div class="card rev"><h3>Game information</h3><ul class="info">
+    <li><b>Developer</b><span>Adnan Bin Sayeed</span></li><li><b>Genre</b><span>3D adventure · puzzle · parkour</span></li><li><b>Technology</b><span>Three.js, WebGL, Web Audio</span></li>
+    <li><b>Version</b><span>0.3.0 (early access)</span></li><li><b>Saves</b><span>On your device, no account</span></li><li><b>Price</b><span>Free</span></li></ul></div>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2 class="rev">The Core is waiting.</h2>
+  <p class="q rev">"Create beyond limits."</p>
+  <div class="row rev" style="justify-content:center"><a class="play" href="/odyssey/play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>PLAY NOW</a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>ODYSSEY: WORLDS BEYOND · CREATED BY ADNAN BIN SAYEED</span><span><a href="/">Portfolio</a> · <a href="/#contact">Contact</a></span></div></footer>
+<script>
+(function(){var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}):null;
+document.querySelectorAll('.rev').forEach(function(el){io?io.observe(el):el.classList.add('in')});})();
+</script>
+</body>
+</html>
