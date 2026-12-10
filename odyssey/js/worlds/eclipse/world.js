@@ -356,7 +356,8 @@ export async function create(game, progress) {
   W.objective = () => { const m = MISSIONS.find(m => m.kind === 'Main' && !save.missions[m.id]); return m ? m.t : 'ECLIPSE restored · return to world select from the pause menu'; };
 
   // ---------- abilities ----------
-  W.abilities = () => { const a = ['scan']; if (F.relic) a.push('time'); if (inZone(game.player.body.p) || game.player.body.gs < 0) a.push('gravity'); return a; };
+  const AD = k => game.admin.p(k);
+  W.abilities = () => { if (AD('allAbilities')) return ['scan', 'time', 'gravity']; const a = ['scan']; if (F.relic) a.push('time'); if (inZone(game.player.body.p) || game.player.body.gs < 0) a.push('gravity'); return a; };
   W.ability = id => {
     const pl = game.player;
     if (id === 'scan') {
@@ -366,7 +367,7 @@ export async function create(game, progress) {
     }
     if (id === 'time') { game.timeShift(6); return true; }
     if (id === 'gravity') {
-      if (!inZone(pl.body.p) && pl.body.gs > 0) return 'Only works inside a gravity zone (violet runes)';
+      if (!inZone(pl.body.p) && pl.body.gs > 0 && !AD('gravityAnywhere')) return 'Only works inside a gravity zone (violet runes)';
       pl.setGravity(-pl.body.gs); game.cam.shake = 0.25;
       return true;
     }
@@ -385,7 +386,8 @@ export async function create(game, progress) {
     // gravity zone rules
     const z = inZone(p);
     if (z && !lastZone && !F.gravityHint) { F.gravityHint = true; game.hud.story('GRAVITY ZONE', 'Gravity Flip', 'Inside the violet runes you can flip gravity. Fall upward to the underside of the sky bridge, walk across, and flip back down over the Isle of Gravity.', 9); }
-    if (!z && pl.body.gs < 0) pl.setGravity(1);
+    if (!z && pl.body.gs < 0 && !AD('gravityAnywhere')) pl.setGravity(1);
+    if (AD('reveal')) W.revealT = Math.max(W.revealT, 1.5);
     lastZone = z;
     if (pl.body.gs < 0 && pl.body.grounded) game.achieve('upside');
     if (W.revealT > 0 && pl.ground && phantoms.some(ph => ph.c === pl.ground)) game.achieve('seer');
@@ -430,6 +432,26 @@ export async function create(game, progress) {
     game.achieve('fragment_1'); game.save.write();
   };
   W.progressPct = () => worldProgress(save);
+  // ---------- admin tools ----------
+  W.admin = {
+    teleports: () => [
+      { name: 'Landing', pos: [0, 0.2, 5], f: Math.PI }, { name: 'Temple', pos: [0, 4.3, -29], f: Math.PI }, { name: 'Isle of Light', pos: [46, 8.2, -38], f: -Math.PI / 2 },
+      { name: 'Isle of Time', pos: [-47, 5.2, -38], f: Math.PI / 2 }, { name: 'Gravity pad', pos: [0, 3.2, -48.5], f: Math.PI }, { name: 'Isle of Gravity', pos: [0, 4.2, -90], f: Math.PI },
+      { name: 'Sky shrine', pos: [18, 22.3, 15], f: Math.PI }, { name: 'Boss arena', pos: checkpoints.arena.pos, f: Math.PI }],
+    teleport: t => teleport(V3(...t.pos), t.f),
+    action: a => {
+      if (a === 'pylons') { ['light', 'time', 'gravity'].forEach(k => { if (!pylons[k].awake) wakePylon(k); }); if (!F.relic) { F.relic = true; done('m_relic'); } done('m_temple'); return 'All pylons awake'; }
+      if (a === 'collect') {
+        motes.slice().forEach(m => { scene.remove(m.m); (save.motesTaken = save.motesTaken || []).push(m.i); }); motes.length = 0; save.motes = save.motesTaken.length; applyMoteBonus(); done('s_motes');
+        echoes.slice().forEach(e => { scene.remove(e.m); save.echoes.push(e.e.id); }); echoes.length = 0; done('s_echoes'); game.achieve('echo_all');
+        game.save.write(); return 'Collected every echo and light mote';
+      }
+      if (a === 'arena') { game.resume(); if (!allAwake()) W.admin.action('pylons'); done('m_gate'); toArena(); return; }
+      if (a === 'phase') { if (!boss.active) return 'Start the boss fight first'; const c = boss.conduits[boss.phase]; if (c) { c.charge = 1; boss.overload(c); } return 'Boss phase skipped'; }
+      if (a === 'heal') { game.player.health = game.player.maxHealth; game.player.energy = game.player.maxEnergy; return 'Fully restored'; }
+      if (a === 'resetWorld') { delete game.save.data.worlds.eclipse; game.save.write(); game.enterWorld('eclipse'); return 'ECLIPSE was reset'; }
+    },
+  };
   W.dispose = () => { boss.dispose?.(); };
 
   // ---------- intro cinematic for the first visit ----------

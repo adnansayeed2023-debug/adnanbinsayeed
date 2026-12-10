@@ -43,7 +43,7 @@ export class Input {
         <button class="tb" data-a="ability" id="tAbility" aria-label="Use ability"><span id="tAbIcon">◎</span></button>
         <button class="tb" data-a="interact" id="tInteract" aria-label="Interact"><span>E</span></button>
         <button class="tb" data-h="sprint" aria-label="Sprint"><span>»</span></button>
-        <button class="tb small" data-a="slide" aria-label="Slide"><span>⌄</span></button>
+        <button class="tb small" data-a="slide" data-h="slide" aria-label="Slide"><span>⌄</span></button>
         <button class="tb big" data-a="jump" data-h="jump" aria-label="Jump"><span>⤒</span></button>
       </div>`;
     document.body.appendChild(el); this.touchEl = el;

@@ -9,6 +9,7 @@ import { Player } from './player/player.js';
 import { FollowCam } from './player/camera.js';
 import { HUD } from './ui/hud.js';
 import { Menu } from './ui/menu.js';
+import { Admin } from './ui/admin.js';
 import { byId } from './worlds/registry.js';
 import { MISSIONS, ECHOES, worldProgress } from './worlds/eclipse/world.js';
 
@@ -52,6 +53,7 @@ class Game {
     this.ACH = ACH; this.eclipseMeta = { MISSIONS, ECHOES };
     this.worldPct = id => id === 'eclipse' ? worldProgress(this.save.data.worlds.eclipse) : 0;
     this.menu = new Menu(this);
+    this.admin = new Admin(this);
     document.getElementById('hPause').addEventListener('click', () => this.pause());
     this.mode = 'boot'; this.slow = 1; this.slowT = 0; this.abilityGlow = 0; this.cd = 0; this.abIdx = 0; this.time = 0;
     this.clock = new THREE.Clock(); this.fpsAcc = [0, 0];
@@ -138,6 +140,7 @@ class Game {
     const list = this.abilityList(); if (!list.length) return;
     const a = list[this.abIdx % list.length];
     if (this.cd > 0) { this.audio.sfx('deny'); return; }
+    if (this.admin.p('energy')) this.player.energy = this.player.maxEnergy;
     if (this.player.energy < a.cost) { this.audio.sfx('deny'); this.hud.toast('<b>Not enough energy</b><small>Collect light motes or wait a moment</small>'); return; }
     const res = this.world.ability(a.id);
     if (res !== true) { this.audio.sfx('deny'); if (res) this.hud.toast(`<b>${a.name}</b><small>${res}</small>`); return; }
@@ -188,12 +191,15 @@ class Game {
     ['ab1', 'ab2', 'ab3'].forEach((k, i) => { if (inp.pressed(k) && list[i]) this.abIdx = i; });
     if (inp.pressed('ability')) this.useAbility();
     if (this.cd > 0) this.cd -= dt;
+    if (this.admin.p('cooldown')) this.cd = 0;
+    if (this.admin.p('energy')) this.player.energy = this.player.maxEnergy;
+    if (this.admin.p('god')) this.player.health = this.player.maxHealth;
     if (this.abilityGlow > 0) this.abilityGlow -= dt;
     if (this.slowT > 0) { this.slowT -= dt; if (this.slowT <= 0) { this.slow = 1; this.menu.tint('time', false); this.audio.sfx('timeshift'); } }
     const look = inp.consumeLook();
     if (!this.player.dead) this.player.update(dt, inp, this.cam.yaw);
     w.runTime = (w.runTime || 0) + dt; this.save.data.stats.playTime += dt;
-    w.update(dt * this.slow, dt);
+    w.update(dt * this.slow * this.admin.p('time'), dt);
     // interactions
     let best = null, bd = 1e9;
     for (const it of w.interact || []) {
@@ -204,7 +210,7 @@ class Game {
     if (best && inp.pressed('interact')) { this.player.interactT = 0.5; best.act(); }
     // falling out of the world
     const p = this.player.body.p;
-    if (!this.player.dead && (p.y < (w.killY ?? -60) || p.y > (w.killTop ?? 400))) this.respawn('You fell into the void');
+    if (!this.player.dead && !this.admin.p('fly') && (p.y < (w.killY ?? -60) || p.y > (w.killTop ?? 400))) this.respawn('You fell into the void');
     this.cam.update(dt, this.player, look, inp, this.save.data.settings.camDist);
     this.fx.update(dt);
     const pl = this.player, a = list[this.abIdx % (list.length || 1)];

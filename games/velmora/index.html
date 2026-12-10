@@ -217,6 +217,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 
 <script src="/vendor/peerjs.min.js" defer></script>
 <script type="module">
+import {adminPanel} from './admin-panel.js';
 import * as THREE from './vendor/three.module.min.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
 import { buildCar } from './showroom.js';
@@ -511,6 +512,16 @@ const RS={armed:false,t:0};let GOPEN=false;
 const isAdmin=()=>{try{return localStorage.getItem('abs-admin')=='1'}catch(e){return false}};
 const owns=t=>isAdmin()||SAVE.owned.includes(t);
 function adminTop(){if(isAdmin()&&SAVE.coins<1e8){SAVE.coins=999999999;persist()}}
+const ADM=adminPanel({key:'velmora-admin',title:'Velmora · Admin',accent:'#ffd76a',isAdmin,canShowButton:()=>state=='drive'||state=='menu',
+  toggles:[{k:'god',label:'Unbreakable car',desc:'No damage and never wrecked',def:true},{k:'nitro',label:'Unlimited nitro',def:true},{k:'ghost',label:'Ghost mode',desc:'Drive straight through traffic'},{k:'freeze',label:'Freeze the clock',desc:'Taxi, traffic and time-trial timers stop'}],
+  sliders:[{k:'speed',label:'Top speed & acceleration',min:1,max:3,step:.25,def:1},{k:'time',label:'Game speed (slow motion)',min:.25,max:1,step:.25,def:1}],
+  actions:[
+    {label:'Clear all traffic',run:()=>{POOL.forEach(t=>{if(t.active){t.active=false;t.m.visible=false}});return 'Traffic cleared'}},
+    {label:'Super jump',run:()=>{if(state!='drive')return 'Start driving first';P.air=true;P.vy=20;return 'Jump!'}},
+    {label:'Full health & nitro',run:()=>{P.hp=100;P.nitro=100;return 'Car restored'}},
+    {label:'+60 seconds on the clock',run:()=>{if(state!='drive'||!(G.timer>0))return 'This mode has no clock';G.timer+=60;return '+60 s'}},
+    {label:'Finish the race now',run:()=>{if(state!='drive')return 'Start driving first';if(G.mode=='career'){G.dist=CR.D;return 'Crossing the line…'}if(G.mode=='timetrial'){G.dist=G.target;return 'Crossing the line…'}return 'Works in career and time trial'}},
+    {label:'Turbo boost (5 s)',run:()=>{if(state!='drive')return 'Start driving first';P.boostT=5;return 'Boost!'}}]});
 async function adminLogin(pw){try{const r=await fetch('https://www.adnanbinsayeed.site/api/game-admin',{method:'POST',headers:{'Content-Type':'application/json','x-admin-password':pw},body:JSON.stringify({action:'check'})});return r.ok}catch(e){return false}}
 const escH=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const styleOf=t=>(SAVE.style||{})[t||car()[0]]||null;
@@ -666,7 +677,7 @@ function updTraffic(dt){for(const t of POOL){if(!t.active)continue;
     if(ds>5)t.passed=false;t.prevDs=ds}
   G.spawnT-=dt;if(G.spawnT<=0){G.spawnT=.35;const act=POOL.filter(t=>t.active).length;if(act<trafficTarget())spawnTraffic(rnd(380,800))}}
 function nearMiss(gapL){G.nm++;SAVE.stats.nm++;G.combo=G.comboT>0?Math.min(10,G.combo+1):1;G.comboT=3;const pts=Math.round((100+(1.1-gapL)*120)*G.combo*(G.mode=='traffic'?2:1));G.score+=pts;P.nitro=Math.min(100,P.nitro+14);A.whoosh();pop(T.nearMiss,`+${num(pts)}  ×${num(G.combo)}`,'#8ff1ff')}
-function crash(rel,t,ds,dl){G.crashCD=.5;const k=clamp(rel/30,.1,1);const dmg=clamp(rel*1.5,5,48)*G.diff.dmg*(soft()?.3:1);P.hp-=dmg;G.combo=1;G.comboT=0;
+function crash(rel,t,ds,dl){if(ADM.on('ghost'))return;G.crashCD=.5;const k=clamp(rel/30,.1,1);const dmg=clamp(rel*1.5,5,48)*G.diff.dmg*(soft()?.3:1);P.hp-=dmg;G.combo=1;G.comboT=0;
   if(ds>0){P.v=Math.min(P.v,t.v*.8);P.x-=Math.cos(P.h)*1.2;P.z+=Math.sin(P.h)*1.2}else{t.v=Math.min(t.v,P.v*.7)}P.lat+=Math.sign(dl||1)*.6;const i=P.ti;P.x+=-TZ[i]*Math.sign(dl||1)*.5;P.z+=TX_[i]*Math.sign(dl||1)*.5;
   if(rel>14){t.crash=2.5;t.spin=0}shake=Math.max(shake,.25+k*.8);A.crash(k);sparks(t.m.position.x*.5+P.x*.5,P.y+.7,t.m.position.z*.5+P.z*.5,10+k*20);$('dmgf').style.boxShadow=`inset 0 0 160px rgba(229,60,60,${.3+k*.4})`;setTimeout(()=>$('dmgf').style.boxShadow='inset 0 0 120px rgba(229,60,60,0)',260);
   say(T.crash+' −'+num(Math.round(dmg))+' HP',1);try{navigator.vibrate&&navigator.vibrate(60+k*120)}catch(e){}
@@ -811,7 +822,7 @@ function parkPlace(){const L=PARK.lvl;clearCones();PARK.bw=Math.max(2.45,3.3-L*.
   for(const z of[-1,1]){addCone(ds(PARK.bl/2+.3),PARK.lat+z*hw);addCone(ds(0),PARK.lat+z*hw);addCone(ds(-PARK.bl/2+.25),PARK.lat+z*hw)}
   for(const z of[-.6,0,.6])addCone(ds(PARK.bl/2+1.4),PARK.lat+z*PARK.bw/2);
   if(L>=3){const n=Math.min(6,1+Math.floor(L/2));for(let k=0;k<n;k++){const d=-(18+k*9),lane=(PARK.lane+(k%2?1:3))%4;addCone(ds(d),LANES[lane]);addCone(ds(d),LANES[lane]+(k%2?.9:-.9))}}}
-function updPark(dt){G.timer-=dt;
+function updPark(dt){G.timer-=ADM.on('freeze')?0:dt;
   for(const c of PARK.cones){if(c.hit)continue;const ds=dsOf(c.s),dl=P.lat-c.lat;if(Math.abs(ds)<2.45&&Math.abs(dl)<1.15&&Math.abs(P.v)>.2){c.hit=true;c.m.rotation.z=1.4;c.m.position.y+=.15;PARK.hits++;A.crash(.15);sparks(c.m.position.x,c.m.position.y+.3,c.m.position.z,6);say(T.parkCone(num(PARK.hits)),1.2);if(PARK.hits>=3){endRun('parkfail');return}}}
   const ds=dsOf(PARK.s),dl=P.lat-PARK.lat,ry=Math.atan2(-TZ[P.ti],TX_[P.ti]);let hd=P.h-ry;hd=Math.atan2(Math.sin(hd),Math.cos(hd));
   const inside=Math.abs(ds)<(PARK.bl-4.5)/2+.35&&Math.abs(dl)<(PARK.bw-1.9)/2+.25&&Math.abs(hd)<.2;bayM.color.set(inside?'#9be36a':'#ffffff');bayFill.material.color.set(inside?'#9be36a':'#ffd76a');
@@ -836,11 +847,11 @@ function updFriend(dt,now){const r=RIVALS[0];if(!r)return;if(NET.rem){const tgt=
   if(G.dist>=CR.D&&!G.over){try{NET.conn&&NET.conn.send({t:'fin'})}catch(e){}CR.myPlace=NET.remFin?2:1;G.won=CR.myPlace==1;endRun('friend')}}
 
 /* ============ physics ============ */
-function physics(dt){const c=car(),U=upOf(c[0]),vmax0=c[4]/3.6*(1+.035*U.e),accB=c[5]*(1+.06*U.a),hand=c[6],nosDur=c[7]*(1+.18*U.n);const lock=G.cd>0;
+function physics(dt){const c=car(),U=upOf(c[0]),vmax0=c[4]/3.6*(1+.035*U.e)*ADM.val('speed'),accB=c[5]*(1+.06*U.a)*ADM.val('speed'),hand=c[6],nosDur=c[7]*(1+.18*U.n);const lock=G.cd>0;
   if(window.__auto)autopilot();
   const gas=K.gas&&!lock?1:0,brk=K.brake&&!lock?1:0,hb=K.hb?1:0,st=K.steerA!=null?K.steerA:(SAVE.set.steer=='tilt'&&touch&&tilt!=null&&!K.left&&!K.right?tilt:(K.right?1:0)-(K.left?1:0));
   const nosOn=K.nitro&&P.nitro>0&&!lock&&P.v>5;if(nosOn&&!P.nosOn){G.nosUses++;SAVE.stats.nitro++;pop(T.nitroGo,'','#8ff1ff')}P.nosOn=nosOn;
-  if(isAdmin())P.nitro=100;else if(nosOn)P.nitro=Math.max(0,P.nitro-100/nosDur*dt);else P.nitro=Math.min(100,P.nitro+dt*1.5);
+  if(ADM.on('nitro'))P.nitro=100;else if(nosOn)P.nitro=Math.max(0,P.nitro-100/nosDur*dt);else P.nitro=Math.min(100,P.nitro+dt*1.5);
   if(P.boostT>0)P.boostT-=dt;const bst=P.boostT>0;const vmax=vmax0*(nosOn?1.22:1)*(bst?1.18:1);
   const manual=SAVE.set.trans=='manual';if(P.shiftT>0)P.shiftT-=dt;
   const rpmIn=g=>900+Math.abs(P.v)/(GT[g-1]*vmax0*(nosOn||bst?1.18:1))*6600;
@@ -876,7 +887,7 @@ function physics(dt){const c=car(),U=upOf(c[0]),vmax0=c[4]/3.6*(1+.035*U.e),accB
   if(P.wheel){P.wheel.rotation.x=P.steer*1.6;const gp=GPOS[P.gear]||GPOS.N;P.lever.rotation.z+=(-gp[1]*.45-P.lever.rotation.z)*.25;P.lever.rotation.x+=(gp[0]*.32-P.lever.rotation.x)*.25}
   flames.forEach(f=>{f.visible=(nosOn||bst)&&camMode!=1&&camMode!=2;f.scale.set(1,rnd(.8,1.4),1)});
   // damage look
-  if(isAdmin())P.hp=100;const dmg=1-P.hp/100;for(const m of P.paintMats){m.color.copy(m.userData.base).lerp(new THREE.Color('#2a2420'),dmg*.55);m.roughness=.28+dmg*.5}
+  if(ADM.on('god'))P.hp=100;const dmg=1-P.hp/100;for(const m of P.paintMats){m.color.copy(m.userData.base).lerp(new THREE.Color('#2a2420'),dmg*.55);m.roughness=.28+dmg*.5}
   if(P.hp<50&&Math.random()<(P.hp<25?.5:.2))puff(P.x+Math.cos(P.h)*1.7,P.y+1,P.z-Math.sin(P.h)*1.7,P.hp<25?'#3a3a3a':'#8a8a8a',.4,.5);
   G.maxV=Math.max(G.maxV,P.v);A.engine(P.rpm,gas,(P.drift>.16&&Math.abs(P.v)>10)||(hb&&Math.abs(P.v)>8)?1:(brk&&P.v>25?.5:0),nosOn,G.weatherRain,true);
   headL.intensity=P.lights?110:0;if(off&&Math.abs(P.v)>5)say(T.offroad,.3);return {gas,brk}}
@@ -1120,20 +1131,21 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModals);
 $('oHelp').onclick=()=>{$('mHelp').hidden=false};
 $('oAch').onclick=()=>{$('achL').innerHTML=ACH.map(a=>`<div class="${SAVE.ach.includes(a[0])?'on':''}"><span>${a[1]}</span><b>${L=='bn'?a[2]:a[3]}</b>${L=='bn'?a[4]:a[5]}</div>`).join('');$('mAch').hidden=false};
 function buildSettings(){const S=SAVE.set,opt=(k,vals,lbl)=>`<span>${lbl}</span><span class="pills">${vals.map(([v,t])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${String(S[k])==String(v)}">${t}</button>`).join('')}</span>`;
-  $('setList').innerHTML=opt('sound',[[true,T.on],[false,T.off]],T.sSound)+opt('music',[[true,T.on],[false,T.off]],T.sMusic)+opt('quality',Object.entries(T.q),T.sQual)+opt('steer',Object.entries(T.st),T.sSteer)+opt('style',Object.entries(T.sty),T.sSty)+opt('sens',Object.entries(T.sens),T.sSens)+opt('trans',[['auto',T.tAuto],['manual',T.tMan]],T.sTrans)+opt('cam',T.cams.map((c,i)=>[i,c]),T.sCam)+opt('lang',[['bn','বাংলা'],['en','English']],T.sLang)+`<span>${T.rsT}</span><span class="pills"><button id="rsBtn">${RS.armed?T.rsSure:T.rsB}</button></span><span></span><span id="rsMsg" style="font-size:13px;color:var(--sand)">${T.rsHelp}</span>`+`<span>${T.adm}</span><span class="pills">${isAdmin()?`<b style="color:var(--ok);align-self:center">✓ ${T.admOn}</b><button id="admOut">${T.admOut}</button>`:`<input id="admPw" type="password" autocomplete="current-password" placeholder="${T.admPh}" style="min-height:40px;border-radius:10px;border:1px solid rgba(228,208,172,.3);background:rgba(255,255,255,.06);color:var(--ink);padding:0 10px;width:150px"><button id="admIn">${T.admIn}</button>`}</span><span></span><span id="admMsg" style="font-size:13px;color:var(--sand)"></span>`}
+  $('setList').innerHTML=opt('sound',[[true,T.on],[false,T.off]],T.sSound)+opt('music',[[true,T.on],[false,T.off]],T.sMusic)+opt('quality',Object.entries(T.q),T.sQual)+opt('steer',Object.entries(T.st),T.sSteer)+opt('style',Object.entries(T.sty),T.sSty)+opt('sens',Object.entries(T.sens),T.sSens)+opt('trans',[['auto',T.tAuto],['manual',T.tMan]],T.sTrans)+opt('cam',T.cams.map((c,i)=>[i,c]),T.sCam)+opt('lang',[['bn','বাংলা'],['en','English']],T.sLang)+`<span>${T.rsT}</span><span class="pills"><button id="rsBtn">${RS.armed?T.rsSure:T.rsB}</button></span><span></span><span id="rsMsg" style="font-size:13px;color:var(--sand)">${T.rsHelp}</span>`+`<span>${T.adm}</span><span class="pills">${isAdmin()?`<b style="color:var(--ok);align-self:center">✓ ${T.admOn}</b><button id="admPanelBtn">🔑 Panel</button><button id="admOut">${T.admOut}</button>`:`<input id="admPw" type="password" autocomplete="current-password" placeholder="${T.admPh}" style="min-height:40px;border-radius:10px;border:1px solid rgba(228,208,172,.3);background:rgba(255,255,255,.06);color:var(--ink);padding:0 10px;width:150px"><button id="admIn">${T.admIn}</button>`}</span><span></span><span id="admMsg" style="font-size:13px;color:var(--sand)"></span>`}
 $('oSet').onclick=()=>{buildSettings();$('mSet').hidden=false};
 $('setList').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id=='rsBtn'){if(!RS.armed){RS.armed=true;buildSettings();clearTimeout(RS.t);RS.t=setTimeout(()=>{RS.armed=false;if(!$('mSet').hidden)buildSettings()},4000);return}
     RS.armed=false;let back=0;for(const t of SAVE.owned)if(!['taxi','sedan'].includes(t))back+=CARS[carIdx(t)][8];for(const t in (SAVE.up||{})){const u=SAVE.up[t];for(const k of ['e','a','n'])for(let q=0;q<(u[k]||0);q++)back+=upCost(t,q)}
     SAVE.owned=['taxi','sedan'];SAVE.up={};SAVE.coins+=back;if(!owns(SAVE.car))SAVE.car='sedan';SAVE.paint=0;persist();buildSettings();buildMenu();setPlayerCar();$('rsMsg').textContent=T.rsDone(num(back));return}
   if(b.id=='admIn'){const pw=$('admPw').value;if(!pw)return;$('admMsg').textContent='…';const ok=await adminLogin(pw);if(ok){try{localStorage.setItem('abs-admin','1')}catch(_){}adminTop();buildSettings();buildMenu();setPlayerCar();say(T.admOn)}else $('admMsg').textContent=T.admBad;return}
+  if(b.id=='admPanelBtn'){closeModals();ADM.open();return}
   if(b.id=='admOut'){try{localStorage.removeItem('abs-admin')}catch(_){}SAVE.coins=Math.min(SAVE.coins,5000);persist();buildSettings();buildMenu();return}const k=b.dataset.k;let v=b.dataset.v;if(v=='true')v=true;else if(v=='false')v=false;else if(k=='cam')v=+v;
   SAVE.set[k]=v;persist();if(k=='sound'||k=='music'){syncSndBtns();A.init();A.applyMute()}if(k=='cam')camMode=v;if(k=='lang'){L=v;try{localStorage.setItem('abs-lang',v)}catch(e){}applyTexts();buildMenu()}if(k=='steer'&&v=='tilt')enableTilt();
   if(k=='quality')say(L=='bn'?'পেজ রিলোড করলে গ্রাফিক্স বদলাবে':'Reload the page to apply graphics');buildSettings()});
 
 /* ============ loop ============ */
 let last=performance.now(),frame=0;
-function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(window.__manual)return;tick(dt,now)}
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(window.__manual)return;tick(dt*ADM.val('time'),now)}
 let fakeNow=0;
 function tick(dt,now){frame++;
   if(state=='drive'){G.weatherRain=SAVE.weather=='rain';
@@ -1142,13 +1154,13 @@ function tick(dt,now){frame++;
     physics(dt);if(state!='drive'){R.render(scene,cam);return}updTraffic(dt);if(G.mode=='career')updRivals(dt);else if(RACER_MODES.includes(G.mode)&&RIVALS.some(r=>r.m.visible)){updRivals(dt);keepRacersNear()}if(G.mode=='friend'&&G.cd<=0)updFriend(dt,now);if(G.mode!='free'&&G.mode!='park'&&G.mode!='friend'&&G.mode!='city')updCoins(dt);if(G.mode=='city')updCity(dt,now);
     if(G.cd<=0&&!G.over){if(G.weatherRain&&SAVE.time=='night')G.rainKm+=Math.max(0,P.v)*dt/1000;
       if(soft()){P.hp=Math.min(100,P.hp+dt*4)}
-      if(G.mode=='taxi'){updTaxi(dt,now);G.timer-=dt;if(G.timer<=0){G.timer=0;endRun('time')}}
+      if(G.mode=='taxi'){updTaxi(dt,now);G.timer-=ADM.on('freeze')?0:dt;if(G.timer<=0){G.timer=0;endRun('time')}}
       if(G.mode=='park')updPark(dt);
       if(G.mode=='career'){G.score+=Math.max(0,P.v)*dt*.5;if(G.dist>=CR.D){CR.myPlace=1+RIVALS.filter(r=>r.m.visible&&r.fin).length;G.won=CR.myPlace<=(CR.boss?1:3);endRun('race')}}
       if(G.mode=='endless')G.score+=Math.max(0,P.v)*dt*(1+Math.max(0,P.v*3.6-120)/200);
-      if(G.mode=='traffic'){G.timer-=dt;G.score+=Math.max(0,P.v)*dt*.4;if(G.timer<=0){G.timer=0;endRun('time')}}
+      if(G.mode=='traffic'){G.timer-=ADM.on('freeze')?0:dt;G.score+=Math.max(0,P.v)*dt*.4;if(G.timer<=0){G.timer=0;endRun('time')}}
       if(G.mode=='survival'){G.level=1+Math.floor(G.time/20);G.score=Math.round(G.time*10+G.nm*80+G.dist*.2)}
-      if(G.mode=='timetrial'){G.timer-=dt;let d=(G.nextCp-P.s+NS)%NS;if(d>NS-30||d<6){G.timer+=Math.round(14*G.diff.tt);G.cpi++;A.tone(880,.12);setTimeout(()=>A.tone(1320,.18),110);pop(T.cp+num(Math.round(14*G.diff.tt))+'s','','#ffd76a');
+      if(G.mode=='timetrial'){G.timer-=ADM.on('freeze')?0:dt;let d=(G.nextCp-P.s+NS)%NS;if(d>NS-30||d<6){G.timer+=Math.round(14*G.diff.tt);G.cpi++;A.tone(880,.12);setTimeout(()=>A.tone(1320,.18),110);pop(T.cp+num(Math.round(14*G.diff.tt))+'s','','#ffd76a');
           const ids=cps.map(c=>c.userData.i);G.nextCp=ids.sort((a,b)=>((a-P.s-10+NS)%NS)-((b-P.s-10+NS)%NS))[0]}
         G.score=Math.round(G.dist+G.nm*100+G.timer*10);if(G.dist>=G.target){G.won=true;G.score+=Math.round(G.timer*100);endRun('win')}else if(G.timer<=0){G.timer=0;endRun('time')}}
       if(G.mode=='survival'&&G.level>(G.lastLvl||1)){G.lastLvl=G.level;pop((L=='bn'?'লেভেল ':'LEVEL ')+num(G.level),L=='bn'?'ট্রাফিক বাড়ছে!':'More traffic!','#E56B6F')}}

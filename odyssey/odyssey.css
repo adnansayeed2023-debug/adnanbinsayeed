@@ -190,3 +190,11 @@ a{color:var(--gold2)}
 .touch.show~.hud .h-br{bottom:auto;top:110px}
 .touch.show~.hud .h-boss{bottom:auto;top:60px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* admin */
+.admlogin{display:flex;gap:8px;margin:16px 0 6px}.admlogin input{flex:1;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:inherit;user-select:text}
+.admlogin .wide{width:auto;padding:12px 18px}
+.row span small{display:block;color:var(--ink3);font-size:12px}
+.tpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tpgrid button{padding:11px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-weight:600;font-size:13.5px}
+.tpgrid button:hover{border-color:var(--gold)}.tpgrid .danger{color:#ff8f8f;border-color:rgba(255,120,120,.35)}
+.panel kbd{font:600 12px var(--fm);padding:2px 6px;border-radius:6px;border:1px solid var(--line)}

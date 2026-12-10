@@ -185,7 +185,7 @@ export class Menu {
   pause() {
     const g = this.g, w = g.world;
     $('pauseBody').innerHTML = `<h2>Paused</h2><p class="muted">${esc(byId(w.id).name)} · ${esc(w.objective ? (w.boss?.active ? w.boss.objective() : w.objective()) : '')}</p>
-      <div class="plist"><button data-p="resume" class="primary">Resume</button><button data-p="restart">Restart from checkpoint</button><button data-p="settings">Settings</button><button data-p="missions">Missions</button><button data-p="select">World select</button><button data-p="main">Main menu</button></div>
+      <div class="plist"><button data-p="resume" class="primary">Resume</button><button data-p="restart">Restart from checkpoint</button><button data-p="settings">Settings</button><button data-p="missions">Missions</button><button data-p="admin">🔑 Admin panel</button><button data-p="select">World select</button><button data-p="main">Main menu</button></div>
       <p class="muted small">Progress is saved automatically at checkpoints.</p>`;
     this.show('sPause'); this.screen = 'pause';
     $('pauseBody').querySelector('.plist').onclick = e => {
@@ -193,6 +193,7 @@ export class Menu {
       if (k === 'resume') g.resume();
       else if (k === 'restart') { g.resume(); g.respawn('Restarted'); }
       else if (k === 'settings' || k === 'missions') { this.backTo = 'pause'; this.panel(k); }
+      else if (k === 'admin') g.admin.open();
       else if (k === 'select') g.exitToMenu('select'); else if (k === 'main') g.exitToMenu('main');
     };
   }

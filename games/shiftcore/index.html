@@ -156,6 +156,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 
 <script src="/vendor/peerjs.min.js" defer></script>
 <script type="module">
+import { adminPanel } from './admin-panel.js';
 import * as THREE from './vendor/three.module.min.js';
 import { EffectComposer, RenderPass, UnrealBloomPass, OutputPass, RoundedBoxGeometry } from './vendor/fx.js';
 import { parseIdea } from './idea.js';
@@ -638,7 +639,7 @@ function spawnEnemy(type) {
   Object.assign(e, { alive: true, hp: ETYPE[type].hp * (1 + (teamSize() - 1) * .15), r: ETYPE[type].r, x, z, st: 'move', t: rnd(.5, 1.5), fuse: 0, flash: 0, bob: Math.random() * 6 });
   e.g.visible = true; e.g.position.set(x, type === 'warden' ? 0 : 2.2, z);
 }
-function damageEnemy(e, d) { e.hp -= d; e.flash = .08; if (e.hp <= 0) killEnemy(e) }
+function damageEnemy(e, d) { if (ADM.on('onehit')) d = 1e6; e.hp -= d; e.flash = .08; if (e.hp <= 0) killEnemy(e) }
 function killEnemy(e, silent) {
   e.alive = false; e.g.visible = false; if (e.ring) e.ring.mesh.visible = false; if (e.g.userData.line) e.g.userData.line.material.opacity = 0; if (silent) return;
   blast(e.g.position.clone(), e.type === 'warden' ? 4 : 2.4, e.type === 'seeker' ? '#ff6a4f' : '#ffb04f'); A.boom(e.type === 'warden' ? 1.3 : .8);
@@ -701,8 +702,19 @@ function transform() {
   $('mR').classList.toggle('on', P.mode === 'robot'); $('mV').classList.toggle('on', P.mode === 'vehicle');
 }
 const isAdmin = () => { try { return localStorage.getItem('abs-admin') === '1' } catch (e) { return false } };
+const ADM = adminPanel({ key: 'shiftcore-admin', title: 'SHIFT//CORE · Admin', accent: '#4fe3ff', isAdmin, canShowButton: () => state === 'play' || state === 'menu',
+  toggles: [{ k: 'god', label: 'Invincible', desc: 'No damage, full health and energy', def: true }, { k: 'over', label: 'Permanent overdrive', desc: 'Triple shots all the time', def: true },
+    { k: 'onehit', label: 'One-hit drones', desc: 'Every shot destroys its target' }, { k: 'freeze', label: 'Freeze the drones', desc: 'Enemies stop moving and stop spawning' }],
+  sliders: [{ k: 'speed', label: 'Move speed', min: 1, max: 3, step: .25, def: 1 }, { k: 'time', label: 'Game speed (slow motion)', min: .25, max: 1, step: .25, def: 1 }],
+  actions: [
+    { label: 'Destroy all drones', run: () => { if (state !== 'play') return 'Start a mission first'; let n = 0; for (const e of ENEMIES) if (e.alive) { killEnemy(e); n++ } return n + ' drones destroyed' } },
+    { label: 'Drop all shield pylons', run: () => { if (state !== 'play') return 'Start a mission first'; PYLONS.filter(p => p.alive).forEach(killPylon); return 'Shield is down' } },
+    { label: 'Spawn a warden', run: () => { if (state !== 'play') return 'Start a mission first'; spawnEnemy('warden'); return 'Warden incoming' } },
+    { label: 'Full repair', run: () => { P.hp = 100; P.en = 100; return 'Repaired' } },
+    { label: 'Turn admin mode off', run: () => { try { localStorage.removeItem('abs-admin') } catch (e) {} admBtn(); ADM.close(); return 'Admin mode off' } },
+    { label: 'Win the mission', run: () => { if (state !== 'play' || G.over) return 'Start a mission first'; PYLONS.filter(p => p.alive).forEach(killPylon); win(); return 'Core destroyed' } }] });
 function hurt(d) {
-  if (!P.alive || P.inv > 0 || G.over || isAdmin()) return; P.hp -= d; P.inv = .35; A.hurt(); shake(.35);
+  if (!P.alive || P.inv > 0 || G.over || ADM.on('god')) return; P.hp -= d; P.inv = .35; A.hurt(); shake(.35);
   $('hitfx').style.boxShadow = 'inset 0 0 140px rgba(255,60,90,.55)'; setTimeout(() => $('hitfx').style.boxShadow = 'inset 0 0 0 rgba(255,60,90,0)', 180);
   if (P.hp <= 0) { P.hp = 0; P.alive = false; blast(new THREE.Vector3(P.x, 1, P.z), 5, '#4fe3ff'); A.boom(1.5); player.visible = false;
     if (NET.role === 'solo') setTimeout(() => endGame(false), 1200); else { toast('UNIT DOWN · REBOOTING IN 6'); setTimeout(() => { if (G.over || state === 'menu') return; Object.assign(P, { x: rnd(-6, 6), z: 34, hp: 100, en: 100, alive: true, inv: 2, v: 0, vx: 0, vz: 0 }); player.visible = true; toast('BACK ONLINE') }, 6000) } }
@@ -710,15 +722,15 @@ function hurt(d) {
 const ray = new THREE.Raycaster(), groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -1.2);
 function updPlayer(dt) {
   if (!P.alive) return;
-  if (isAdmin()) { P.hp = 100; P.en = 100; P.over = Math.max(P.over || 0, 1) }
+  if (ADM.on('god')) { P.hp = 100; P.en = 100 } if (ADM.on('over')) P.over = Math.max(P.over || 0, 1);
   P.inv -= dt; P.fireT -= dt; P.dashT -= dt; P.dashCd -= dt; if (P.over > 0) P.over -= dt; if (P.tfT > 0) P.tfT -= dt;
   $('mO').hidden = !(P.over > 0);
   const ix = (K.right ? 1 : 0) - (K.left ? 1 : 0) + stick.x, iy = (K.up ? 1 : 0) - (K.down ? 1 : 0) - stick.y;
   if (P.mode === 'robot') {
     // camera-relative strafing; the camera always looks toward -z, so screen up = -z
     let mx = ix, mz = -iy; const l = Math.hypot(mx, mz); if (l > 1) { mx /= l; mz /= l }
-    let sp = 9; if (K.dash && P.dashCd <= 0 && P.en >= 20 && l > .1) { P.dashT = .18; P.dashCd = .6; P.en -= 20; A.shift(); ring({ x: P.x, z: P.z }, '#8fe9ff', 2.5) }
-    if (P.dashT > 0) sp = 34;
+    let sp = 9 * ADM.val('speed'); if (K.dash && P.dashCd <= 0 && P.en >= 20 && l > .1) { P.dashT = .18; P.dashCd = .6; P.en -= 20; A.shift(); ring({ x: P.x, z: P.z }, '#8fe9ff', 2.5) }
+    if (P.dashT > 0) sp = 34 * ADM.val('speed');
     P.vx = lerp(P.vx, mx * sp, Math.min(1, dt * 12)); P.vz = lerp(P.vz, mz * sp, Math.min(1, dt * 12));
     P.x += P.vx * dt; P.z += P.vz * dt;
     // aim: mouse on desktop, otherwise nearest enemy or movement direction
@@ -741,10 +753,10 @@ function updPlayer(dt) {
     P.en = Math.min(100, P.en + dt * 16);
     A.engineSet(false, 0);
   } else {
-    const steer = ix, thr = iy; const maxV = (P.dashT > 0 ? 50 : 34);
+    const steer = ix, thr = iy; const maxV = (P.dashT > 0 ? 50 : 34) * ADM.val('speed');
     if (K.dash && P.dashCd <= 0 && P.en >= 30) { P.dashT = .7; P.dashCd = 1.4; P.en -= 30; A.shift(); P.v = Math.max(P.v, 30); toast('BOOST') }
     if (thr > 0) P.v += (P.dashT > 0 ? 40 : 22) * thr * dt; else if (thr < 0) P.v += (P.v > 0 ? 40 : 14) * thr * dt; else P.v -= Math.sign(P.v) * Math.min(Math.abs(P.v), 6 * dt);
-    P.v = clamp(P.v, -12, maxV); if (P.v > 34 && P.dashT <= 0) P.v -= (P.v - 34) * dt * 3;
+    P.v = clamp(P.v, -12, maxV); if (P.v > 34 * ADM.val('speed') && P.dashT <= 0) P.v -= (P.v - 34 * ADM.val('speed')) * dt * 3;
     const brake = K.brake; const turn = steer * (1.9 - Math.min(1, Math.abs(P.v) / 40) * .7) * (brake ? 1.6 : 1) * Math.sign(P.v || 1);
     P.h -= turn * dt * Math.min(1, Math.abs(P.v) / 6);
     // drift: velocity heading lags behind the body when the handbrake is held
@@ -944,10 +956,10 @@ $('iGo').onclick = () => { const d = parseIdea($('iTxt').value, 'robot', 'en'); 
   $('iOut').innerHTML = 'Built! ' + d.got.filter(([k]) => IL[k]).map(([k, v]) => `<b>${IL[k]}</b>: ${escH(k === 'size' ? (v > 1 ? 'giant' : 'small') : v === true ? 'yes' : v === false ? 'no' : v)}`).join(' · ') };
 $('iReset').onclick = () => { SAVE.robot = null; persist(); applyStyle(RIGP, null); $('iOut').textContent = 'Back to the original look.' };
 $('iDone').onclick = () => { $('idea').hidden = true; $('start').hidden = false; idCam = null };
-function admBtn() { $('bAdm').textContent = isAdmin() ? '🔑 ADMIN MODE ON · TAP TO TURN OFF' : '🔑 ADMIN' }
+function admBtn() { $('bAdm').textContent = isAdmin() ? '🔑 ADMIN ON · OPEN PANEL' : '🔑 ADMIN' }
 admBtn();
 $('bAdm').onclick = async () => {
-  if (isAdmin()) { try { localStorage.removeItem('abs-admin') } catch (e) {} admBtn(); return }
+  if (isAdmin()) { ADM.open(); return }
   const pw = prompt('Admin password'); if (!pw) return;
   let ok = false; try { ok = (await fetch('https://www.adnanbinsayeed.site/api/game-admin', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-password': pw }, body: JSON.stringify({ action: 'check' }) })).ok } catch (e) {}
   if (ok) { try { localStorage.setItem('abs-admin', '1') } catch (e) {} admBtn(); toast('ADMIN MODE ON') } else toast('WRONG PASSWORD') };
@@ -983,8 +995,8 @@ function updHud() {
 /* ================= loop ================= */
 let last = performance.now(), frame = 0;
 function loop(now) {
-  requestAnimationFrame(loop); const dt = Math.min(.05, (now - last) / 1000); last = now; frame++; const t = now / 1000;
-  if (state === 'play' && !G.over) { G.time += dt; updPlayer(dt); if (NET.role === 'client') updEnemiesClient(dt, t); else { updEnemies(dt, t); director(dt) } updBolts(dt); updPicks(dt, t); netTick(dt); if (frame % 3 === 0) updHud() }
+  requestAnimationFrame(loop); const dt = Math.min(.05, (now - last) / 1000) * ADM.val('time'); last = now; frame++; const t = now / 1000;
+  if (state === 'play' && !G.over) { G.time += dt; updPlayer(dt); if (NET.role === 'client') updEnemiesClient(dt, t); else if (!ADM.on('freeze')) { updEnemies(dt, t); director(dt) } updBolts(dt); updPicks(dt, t); netTick(dt); if (frame % 3 === 0) updHud() }
   else if (state === 'play') { updBolts(dt) }
   if (state === 'play' || state === 'pause' || state === 'end') updCamera(state === 'play' ? dt : 0);
   else { const a = t * .12; cam.position.set(Math.sin(a) * 46, 26, Math.cos(a) * 46); cam.lookAt(0, 3, -4) }

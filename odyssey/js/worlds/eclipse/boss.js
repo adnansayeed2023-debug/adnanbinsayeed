@@ -152,6 +152,7 @@ export class Guardian {
       else if (!on && c.charge < 1) c.charge = Math.max(0, c.charge - dtr * 0.15);
     }
     if (this.stagger > 0) { this.stagger -= dt; return; }
+    if (game.admin.p('freezeBoss')) return;
     const ph = this.phase, dist = Math.hypot(P.x - A.x, P.z - A.z), feet = P.y - A.y;
     // 1) shockwave rings along the floor: jump over them
     this.atk -= dt;
