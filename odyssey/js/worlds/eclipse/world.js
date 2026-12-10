@@ -327,7 +327,7 @@ export async function create(game, progress) {
   addCp('light', [46, 8.2, -38], -Math.PI / 2);
   addCp('time', [-47, 5.2, -38], Math.PI / 2);
   addCp('gravity', [0, 4.2, -90], Math.PI);
-  addCp('arena', [0, 30.2, 136], Math.PI);
+  addCp('arena', [0, 30.2, 130], Math.PI);
   W.spawn = checkpoints.start;
   tick(t => { for (const k in cpMeshes) { const m = cpMeshes[k]; const on = save.checkpoint === k; m.gem.material.emissiveIntensity = on ? 2.5 : 0.2; m.gem.rotation.y = t; } });
   progress(0.7);

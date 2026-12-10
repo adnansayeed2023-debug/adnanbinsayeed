@@ -198,3 +198,4 @@ a{color:var(--gold2)}
 .tpgrid button{padding:11px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-weight:600;font-size:13.5px}
 .tpgrid button:hover{border-color:var(--gold)}.tpgrid .danger{color:#ff8f8f;border-color:rgba(255,120,120,.35)}
 .panel kbd{font:600 12px var(--fm);padding:2px 6px;border-radius:6px;border:1px solid var(--line)}
+.tint.future.on{opacity:1;background:radial-gradient(ellipse at center,transparent 40%,rgba(139,92,246,.35)),linear-gradient(rgba(139,92,246,.08),rgba(139,92,246,.08));mix-blend-mode:screen}

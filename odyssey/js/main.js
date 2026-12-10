@@ -12,8 +12,11 @@ import { Menu } from './ui/menu.js';
 import { Admin } from './ui/admin.js';
 import { byId } from './worlds/registry.js';
 import { MISSIONS, ECHOES, worldProgress } from './worlds/eclipse/world.js';
+import { METAS } from './worlds/metas.js';
+import { progressOf } from './worlds/kit.js';
+import { WORLDS } from './worlds/registry.js';
 
-export const VERSION = '0.3.0';
+export const VERSION = '1.0.0';
 window.ODYSSEY_VERSION = VERSION;
 
 // abilities shared by all worlds; each world decides which ones it grants and what they do
@@ -21,6 +24,15 @@ export const ABILITIES = {
   scan:     { name: 'Energy Scan', icon: '◎', cost: 20, cd: 4, sfx: 'scan' },
   time:     { name: 'Time Shift',  icon: '⧗', cost: 35, cd: 9, sfx: 'timeshift' },
   gravity:  { name: 'Gravity Flip', icon: '⇅', cost: 15, cd: 1.2, sfx: 'gravity' },
+  rotate:   { name: 'Reality Rotation', icon: '⟲', cost: 10, cd: 0.9, sfx: 'gravity' },
+  walk:     { name: 'Dimension Walk', icon: '⧉', cost: 20, cd: 2.5, sfx: 'portal' },
+  dash:     { name: 'Dash', icon: '➤', cost: 12, cd: 0.8, sfx: 'djump' },
+  freeze:   { name: 'Time Freeze', icon: '❄', cost: 35, cd: 8, sfx: 'timeshift' },
+  sonar:    { name: 'Sonar Scan', icon: '◉', cost: 15, cd: 3, sfx: 'scan' },
+  boost:    { name: 'Underwater Boost', icon: '➤', cost: 12, cd: 1, sfx: 'djump' },
+  rewind:   { name: 'Rewind', icon: '⟲', cost: 25, cd: 3, sfx: 'timeshift' },
+  vision:   { name: 'Future Vision', icon: '◐', cost: 15, cd: 1.2, sfx: 'scan' },
+  resonate: { name: 'Resonance', icon: '✺', cost: 30, cd: 6, sfx: 'pylon' },
 };
 
 const ACH = {
@@ -38,6 +50,13 @@ const ACH = {
   speedrun: ['Swift Wayfarer', 'Finish ECLIPSE in under 12 minutes.'],
   secret_isle: ['Beyond the Clouds', 'Find the hidden sky shrine.'],
   photographer: ['Snapshot', 'Take a picture in photo mode.'],
+  dimension_walk: ['Thin Places', 'Walk through a violet rift in INFINITE.'],
+  boss_infinite: ['Order Restored', 'Calm the Architect.'], fragment_infinite: ['Second Fragment', 'Restore the INFINITE fragment.'], secret_infinite: ['Names We Forgot', 'Find the builders\u2019 hidden room.'],
+  wallrunner: ['Gravity Is Optional', 'Run along a wall.'], race_neon: ['Rooftop Legend', 'Finish the rooftop race.'], race_gold: ['Neon Lightning', 'Beat the gold time in the rooftop race.'],
+  boss_neon: ['Firewall', 'Calm the Sentinel.'], fragment_neon: ['Third Fragment', 'Restore the NEON RUSH fragment.'], secret_neon: ['Off the Grid', 'Find the hidden rooftop garden.'],
+  boss_abyss: ['Song of the Deep', 'Calm the Tide Warden.'], fragment_abyss: ['Fourth Fragment', 'Restore the ABYSS fragment.'], secret_abyss: ['Pearl of the Trench', 'Find the hidden grotto.'], deep_diver: ['Deep Diver', 'Reach the bottom of the Trench.'],
+  boss_chronos: ['Unwound', 'Calm the Clockwork Revenant.'], fragment_chronos: ['Fifth Fragment', 'Restore the CHRONOS fragment.'], secret_chronos: ['The Stopped Hour', 'Find the room where time stopped.'],
+  all_fragments: ['Five Skies', 'Restore all five dimension fragments.'], boss_core: ['Beyond the Fracture', 'Mend the Core of Reality.'], fragment_core: ['The Whole Universe', 'Finish ODYSSEY: WORLDS BEYOND.'],
 };
 export { ACH };
 
@@ -51,7 +70,15 @@ class Game {
     this.audio = new Audio(st); this.input = new Input(this.canvas); this.input.sens = st.sens; this.input.invertY = st.invertY;
     this.hud = new HUD(); this.physics = new Physics(); this.player = new Player(this); this.cam = new FollowCam(this.engine.camera);
     this.ACH = ACH; this.eclipseMeta = { MISSIONS, ECHOES };
-    this.worldPct = id => id === 'eclipse' ? worldProgress(this.save.data.worlds.eclipse) : 0;
+    this.METAS = METAS;
+    this.worldPct = id => id === 'eclipse' ? worldProgress(this.save.data.worlds.eclipse) : (METAS[id] ? progressOf(METAS[id], this.save.data.worlds[id]) : 0);
+    this.isUnlocked = id => {
+      if (id === 'eclipse' || this.admin?.p('unlockAll')) return true;
+      const ws = this.save.data.worlds;
+      if (id === 'core') return WORLDS.every(w => ws[w.id]?.completed);
+      const i = WORLDS.findIndex(w => w.id === id); return !!(ws[id]?.unlocked || (i > 0 && ws[WORLDS[i - 1].id]?.completed));
+    };
+    this.fragments = () => WORLDS.filter(w => this.save.data.worlds[w.id]?.completed).length;
     this.menu = new Menu(this);
     this.admin = new Admin(this);
     document.getElementById('hPause').addEventListener('click', () => this.pause());
@@ -72,7 +99,8 @@ class Game {
   }
   // ---------- worlds ----------
   async enterWorld(id) {
-    const meta = byId(id); if (!meta || !meta.built) return;
+    const meta = byId(id); if (!meta || !meta.built || !this.isUnlocked(id)) return;
+    this.inWater = false;
     this.mode = 'loading'; this.menu.loading(meta);
     try {
       if (this.world) this.disposeWorld();

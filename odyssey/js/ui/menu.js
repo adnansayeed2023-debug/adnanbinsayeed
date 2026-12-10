@@ -103,23 +103,24 @@ export class Menu {
     else this.go(k);
   }
   transitionTo(id) {
-    const i = WORLDS.findIndex(w => w.id === id); if (i > -1) this.sel = i;
+    const i = WORLDS.findIndex(w => w.id === id); this.sel = i > -1 ? i : WORLDS.length;
     this.zooming = 0.001; this.hideAll(); this.screen = 'zoom'; this.g.audio.sfx('portal');
     setTimeout(() => this.g.enterWorld(id), 1100);
   }
   // ---------- world select ----------
   select(i) { this.sel = (i + WORLDS.length + 1) % (WORLDS.length + 1); this.g.audio.sfx('ui'); this.renderSelect(); }
   renderSelect() {
-    const s = this.g.save.data, frag = WORLDS.filter(w => s.worlds[w.id]?.completed).length;
+    const g = this.g, s = g.save.data, frag = g.fragments();
     const isCore = this.sel === WORLDS.length, w = isCore ? CORE : WORLDS[this.sel];
-    const ws = s.worlds[w.id]; const pct = w.built && ws ? this.pct(w.id) : 0;
+    const ws = s.worlds[w.id]; const pct = w.built && ws ? this.pct(w.id) : 0, open = g.isUnlocked(w.id);
+    const prev = isCore ? null : WORLDS[this.sel - 1];
     let status, btn;
-    if (isCore) { status = `<span class="st lock">🔒 Locked · ${frag}/5 fragments restored</span>`; btn = `<button class="go" disabled>Restore all five fragments to open</button>`; }
-    else if (!w.built) { status = `<span class="st soon">In development · not playable yet</span>`; btn = `<button class="go" disabled>Coming in a future update</button>`; }
-    else { status = `<span class="st ok">${ws?.completed ? '✔ Fragment restored' : ws?.unlocked ? 'Unlocked · in progress' : 'Unlocked'}</span>`; btn = `<button class="go" id="selGo">${ws?.unlocked ? 'ENTER ' + esc(w.name) : 'BEGIN ' + esc(w.name)}</button>`; }
+    if (!w.built) { status = `<span class="st soon">In development · not playable yet</span>`; btn = `<button class="go" disabled>Coming in a future update</button>`; }
+    else if (!open) { status = `<span class="st lock">🔒 Locked · ${isCore ? frag + '/5 fragments restored' : 'restore the ' + esc(prev.name) + ' fragment first'}</span>`; btn = `<button class="go" disabled>${isCore ? 'Restore all five fragments to open' : 'Finish ' + esc(prev.name) + ' to unlock'}</button>`; }
+    else { status = `<span class="st ok">${ws?.completed ? '✔ ' + (isCore ? 'Reality mended' : 'Fragment restored') : ws?.unlocked ? 'Unlocked · in progress' : 'Unlocked'}</span>`; btn = `<button class="go" id="selGo">${ws?.unlocked ? 'ENTER ' + esc(w.name) : 'BEGIN ' + esc(w.name)}</button>`; }
     $('selPanel').innerHTML = `<small class="k" style="color:${w.color}">${isCore ? 'FINAL DIMENSION' : 'DIMENSION ' + (this.sel + 1)}</small><h2 style="--c:${w.color}">${esc(w.name)}</h2><p class="sub">${esc(w.sub)}</p><p>${esc(w.desc)}</p>
       ${status}
-      <div class="meta">${isCore ? '' : `<span><b>${w.built ? pct + '%' : '—'}</b>completed</span><span><b>${esc(w.difficulty)}</b>difficulty</span><span><b>${w.built && ws?.bestTime ? fmtTime(ws.bestTime) : '—'}</b>best time</span>`}</div>
+      <div class="meta"><span><b>${w.built ? pct + '%' : '—'}</b>completed</span><span><b>${esc(w.difficulty || 'Expert')}</b>difficulty</span><span><b>${w.built && ws?.bestTime ? fmtTime(ws.bestTime) : '—'}</b>best time</span></div>
       ${w.abilities ? `<div class="abil">${w.abilities.map(a => `<i>${esc(a)}</i>`).join('')}</div>` : ''}
       ${btn}`;
     $('selDots').innerHTML = [...WORLDS, CORE].map((x, i) => `<i class="${i === this.sel ? 'on' : ''}" style="--c:${x.color}"></i>`).join('');
@@ -131,14 +132,16 @@ export class Menu {
     const g = this.g, s = g.save.data, ws = s.worlds.eclipse || { missions: {}, echoes: [], motes: 0 };
     let h = '';
     if (name === 'missions') {
-      const M = g.eclipseMeta?.MISSIONS || [];
-      h = `<h2>Missions</h2><h3 class="wh">ECLIPSE</h3><ul class="mis">${M.map(m => { const d = ws.missions && ws.missions[m.id]; const secret = m.kind === 'Secret' && !d; return `<li class="${d ? 'done' : ''}"><em>${esc(m.kind)}</em>${secret ? '??? · a hidden place waits somewhere high above' : esc(m.t)}<b>${d ? '✔' : ''}</b></li>`; }).join('')}</ul>
-        <p class="muted">INFINITE, NEON RUSH, ABYSS and CHRONOS are still being built, so they have no missions yet.</p>`;
+      const list = [...WORLDS, CORE].filter(w => w.built);
+      h = `<h2>Missions</h2>` + list.map(w => { const M = g.METAS[w.id]?.MISSIONS || [], wsx = s.worlds[w.id] || { missions: {} }, open = g.isUnlocked(w.id);
+        return `<h3 class="wh">${esc(w.name)}${open ? '' : ' · 🔒 locked'}</h3>` + (open ? `<ul class="mis">${M.map(m => { const d = wsx.missions && wsx.missions[m.id]; const secret = m.kind === 'Secret' && !d; return `<li class="${d ? 'done' : ''}"><em>${esc(m.kind)}</em>${secret ? '??? · a hidden place is waiting' : esc(m.t)}<b>${d ? '✔' : ''}</b></li>`; }).join('')}</ul>` : ''); }).join('');
     } else if (name === 'collections') {
-      const E = g.eclipseMeta?.ECHOES || [];
-      const frags = WORLDS.filter(w => s.worlds[w.id]?.completed).length;
-      h = `<h2>Collections</h2><div class="cols"><span><b>${frags}/5</b>Fragments</span><span><b>${(ws.echoes || []).length}/5</b>Echoes</span><span><b>${ws.motes || 0}/30</b>Light motes</span><span><b>${fmtTime(ws.bestTime)}</b>Best time</span></div>
-        <h3 class="wh">Story Echoes · ECLIPSE</h3><div class="echoes">${E.map(e => (ws.echoes || []).includes(e.id) ? `<details><summary>${esc(e.title)}</summary><p>${esc(e.text)}</p></details>` : `<div class="lockd">◇ Not found yet</div>`).join('')}</div>
+      const frags = g.fragments(), list = [...WORLDS, CORE].filter(w => w.built && g.METAS[w.id]?.ECHOES?.length);
+      const allE = list.reduce((n, w) => n + g.METAS[w.id].ECHOES.length, 0), gotE = list.reduce((n, w) => n + (s.worlds[w.id]?.echoes || []).length, 0);
+      const allM = list.reduce((n, w) => n + g.METAS[w.id].MOTES, 0), gotM = list.reduce((n, w) => n + (s.worlds[w.id]?.motes || 0), 0);
+      h = `<h2>Collections</h2><div class="cols"><span><b>${frags}/5</b>Fragments</span><span><b>${gotE}/${allE}</b>Echoes</span><span><b>${gotM}/${allM}</b>Light motes</span></div>
+        <h3 class="wh">Best times</h3><div class="cols small">${list.map(w => `<span><b>${fmtTime(s.worlds[w.id]?.bestTime)}</b>${esc(w.name)}</span>`).join('')}</div>` +
+        list.map(w => { const E = g.METAS[w.id].ECHOES, wsx = s.worlds[w.id] || {}; return `<h3 class="wh">Story Echoes · ${esc(w.name)}</h3><div class="echoes">${E.map(e => (wsx.echoes || []).includes(e.id) ? `<details><summary>${esc(e.title)}</summary><p>${esc(e.text)}</p></details>` : `<div class="lockd">◇ Not found yet</div>`).join('')}</div>`; }).join('') + `
         <h3 class="wh">Statistics</h3><div class="cols small"><span><b>${fmtTime(s.stats.playTime)}</b>Play time</span><span><b>${s.stats.jumps}</b>Jumps</span><span><b>${s.stats.falls}</b>Falls</span><span><b>${s.stats.abilities}</b>Abilities used</span></div>`;
     } else if (name === 'achievements') {
       const A = g.ACH || {}, hidden = ['secret_isle', 'untouched', 'speedrun'];
@@ -209,18 +212,20 @@ export class Menu {
   complete(id) {
     const g = this.g, ws = g.save.world(id), s = g.save.data;
     g.mode = 'paused'; g.input.enabled = false; g.input.showTouch(false); g.hud.show(false); if (document.pointerLockElement) document.exitPointerLock();
-    $('doneBody').innerHTML = `<small class="k">DIMENSION RESTORED</small><h2>${esc(byId(id).name)}</h2><p class="muted">The first fragment of the original universe is yours.</p>
-      <div class="cols"><span><b>${fmtTime(g.world.runTime)}</b>This run</span><span><b>${fmtTime(ws.bestTime)}</b>Best time</span><span><b>${ws.echoes.length}/5</b>Echoes</span><span><b>${ws.motes || 0}/30</b>Motes</span></div>
-      <p>Four more dimensions are still sealed. INFINITE, NEON RUSH, ABYSS and CHRONOS are being built and will open in future updates.</p>
-      <div class="plist"><button class="primary" data-d="explore">Keep exploring ECLIPSE</button><button data-d="select">World select</button><button data-d="main">Main menu</button></div>`;
+    const M = g.METAS[id], n = g.fragments(), i = WORLDS.findIndex(w => w.id === id), next = WORLDS[i + 1];
+    if (n >= 5) g.achieve('all_fragments');
+    const msg = id === 'core' ? 'The five fragments are whole again. The Fracture is mended, and every world can breathe.' : n >= 5 ? 'All five fragments are restored. The Core of Reality has opened in World Select.' : next ? `${n} of 5 fragments restored. ${esc(next.name)} is now unlocked.` : `${n} of 5 fragments restored.`;
+    $('doneBody').innerHTML = `<small class="k">${id === 'core' ? 'THE JOURNEY IS COMPLETE' : 'DIMENSION RESTORED'}</small><h2>${esc(byId(id).name)}</h2><p class="muted">${msg}</p>
+      <div class="cols"><span><b>${fmtTime(g.world.runTime)}</b>This run</span><span><b>${fmtTime(ws.bestTime)}</b>Best time</span><span><b>${ws.echoes.length}/${M.ECHOES.length}</b>Echoes</span><span><b>${ws.motes || 0}/${M.MOTES}</b>Motes</span></div>
+      <div class="plist">${next && id !== 'core' ? `<button class="primary" data-d="next">Continue to ${esc(next.name)}</button>` : ''}<button class="${next ? '' : 'primary'}" data-d="explore">Keep exploring ${esc(byId(id).name)}</button><button data-d="select">World select</button>${id === 'core' ? '<button data-d="credits">Credits</button>' : ''}<button data-d="main">Main menu</button></div>`;
     this.show('sDone'); this.screen = 'done';
-    $('doneBody').querySelector('.plist').onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.d; if (k === 'explore') { this.hideAll(); g.audio.music('eclipse'); g.beginPlay(); } else g.exitToMenu(k); };
+    $('doneBody').querySelector('.plist').onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.d; if (k === 'explore') { this.hideAll(); g.audio.music(g.world.music || id); g.beginPlay(); } else if (k === 'next') { g.exitToMenu('main'); this.transitionTo(next.id); } else if (k === 'credits') { g.exitToMenu('main'); this.go('credits'); } else g.exitToMenu(k); };
   }
   // ---------- cinematic / effects ----------
   cine(on, lines) { $('cine').classList.toggle('on', on); this.cineLines = lines || []; $('cineLine').textContent = ''; this.cineIdx = -1; }
   cineTime(t) {
     let idx = -1; this.cineLines.forEach((l, i) => { if (t >= l[0]) idx = i; });
-    if (idx !== this.cineIdx) { this.cineIdx = idx; const p = $('cineLine'); p.classList.remove('on'); setTimeout(() => { p.textContent = idx > -1 ? this.cineLines[idx][1] : ''; p.classList.add('on'); }, 200); }
+    if (idx !== this.cineIdx) { this.cineIdx = idx; const p = $('cineLine'), txt = idx > -1 && this.cineLines[idx] ? this.cineLines[idx][1] : ''; p.classList.remove('on'); setTimeout(() => { p.textContent = txt; p.classList.add('on'); }, 200); }
   }
   fade(on, color) { const f = $('fade'); if (color !== undefined) f.style.background = '#' + new THREE.Color(color).getHexString(); else f.style.background = '#000'; f.classList.toggle('on', on); }
   tint(kind, on) { $('tint').className = 'tint ' + (on ? kind + ' on' : ''); }
@@ -259,9 +264,9 @@ export class Menu {
     let pos, look;
     if (this.screen === 'select' || this.screen === 'zoom') {
       const isCore = this.sel === WORLDS.length, tgt = isCore ? n.coreG.position.clone() : n.portals[this.sel].g.position.clone();
-      const out = tgt.clone().setY(0).normalize();
+      const out = tgt.clone().sub(V3(0, tgt.y, 10)).normalize();
       if (isCore) { pos = V3(Math.sin(t * 0.2) * 12, 9, 14); look = tgt; }
-      else { pos = tgt.clone().add(out.multiplyScalar(-21)).add(V3(0, 1, 0)); look = tgt.clone().add(V3(0, -4.2, 0)); }
+      else { pos = tgt.clone().add(out.multiplyScalar(13)).add(V3(0, 1.5, 0)); look = tgt.clone().add(V3(0, -3.6, 0)); }
       if (this.screen === 'zoom') { this.zooming = Math.min(1, this.zooming + dt * 0.9); pos.lerp(tgt, this.zooming * 0.95); }
       n.portals.forEach((p, i) => { p.light.intensity = (p.w.built ? 30 : 8) * (i === this.sel ? 1.8 : 1); });
     } else {

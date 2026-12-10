@@ -101,6 +101,7 @@ export class Input {
     this.move.x = x; this.move.y = y;
     this.sprint = k.has('ShiftLeft') || k.has('ShiftRight') || this.held.sprint;
     this.jumpHeld = k.has('Space') || this.held.jump;
+    this.slideHeld = k.has('KeyC') || k.has('ControlLeft') || !!this.held.slide;
   }
   pressed(a) { if (this.edge.has(a)) { this.edge.delete(a); return true; } return false; }
   consumeLook() { const l = { x: this.look.x, y: this.look.y }; this.look.x = this.look.y = 0; return l; }

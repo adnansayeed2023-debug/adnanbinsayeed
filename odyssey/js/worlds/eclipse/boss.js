@@ -8,7 +8,7 @@ const PHASES = ['Phase I · Shockwaves', 'Phase II · Rifts', 'Phase III · The 
 
 export class Guardian {
   constructor(game, W, A) {
-    this.game = game; this.W = W; this.A = A; this.started = false; this.active = false; this.defeated = !!W.scene && !!game.save.world('eclipse').flags.bossDone;
+    this.game = game; this.W = W; this.A = A; this.N = 3; this.started = false; this.active = false; this.defeated = !!W.scene && !!game.save.world('eclipse').flags.bossDone;
     const scene = W.scene; this.scene = scene;
     const g = this.g = new THREE.Group(); g.position.set(A.x, A.y + 9, A.z); scene.add(g);
     const shell = new THREE.MeshStandardMaterial({ color: 0x1a1d24, metalness: 0.9, roughness: 0.25 });

@@ -3,7 +3,7 @@
 const $ = id => document.getElementById(id);
 const FKEY = 'odyssey-admin-flags';
 
-export const ADMIN_DEFAULTS = { god: true, energy: true, cooldown: true, fly: false, speed: 1, jump: 1, airJumps: false, allAbilities: false, gravityAnywhere: false, reveal: false, time: 1, freezeBoss: false };
+export const ADMIN_DEFAULTS = { unlockAll: true, god: true, energy: true, cooldown: true, fly: false, speed: 1, jump: 1, airJumps: false, allAbilities: false, gravityAnywhere: false, reveal: false, time: 1, freezeBoss: false };
 
 export class Admin {
   constructor(game) {
@@ -44,6 +44,7 @@ export class Admin {
     const tog = (k, l, d) => `<label class="row"><span>${l}${d ? `<small>${d}</small>` : ''}</span><input type="checkbox" data-a="${k}" ${f[k] ? 'checked' : ''}></label>`;
     const sl = (k, l, min, max, step) => `<label class="row"><span>${l}</span><input type="range" data-r="${k}" min="${min}" max="${max}" step="${step}" value="${f[k]}"><output>${f[k]}×</output></label>`;
     return `<h2>Admin panel <small>ON</small></h2><p class="muted">Powers work right away and are remembered on this device. Press <kbd>F2</kbd> in game to open this panel.</p>
+      <h3 class="wh">Worlds</h3>${tog('unlockAll', 'Unlock every world', 'Including the Core of Reality')}
       <h3 class="wh">Player powers</h3>
       ${tog('god', 'God mode', 'No damage from anything')}${tog('energy', 'Unlimited energy')}${tog('cooldown', 'No ability cooldowns')}
       ${tog('fly', 'Fly mode', 'Space up · C down · Shift fast · passes through walls')}${tog('airJumps', 'Unlimited air jumps')}

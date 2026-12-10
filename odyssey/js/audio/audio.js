@@ -95,7 +95,7 @@ export class Audio {
     this.track = name; this.step = 0;
     clearInterval(this.timer);
     if (!name) return;
-    const beat = { menu: 0.75, eclipse: 0.6, boss: 0.22, victory: 0.5 }[name] || 0.6;
+    const beat = { menu: 0.75, eclipse: 0.6, boss: 0.22, victory: 0.5, infinite: 0.42, neon: 0.2, abyss: 0.9, chronos: 0.5, core: 0.32 }[name] || 0.6;
     this.next = this.ctx.currentTime + 0.1;
     this.timer = setInterval(() => {
       while (this.next < this.ctx.currentTime + 0.3) { this.playStep(name, this.step++, this.next - this.ctx.currentTime, beat); this.next += beat; }
@@ -122,6 +122,41 @@ export class Audio {
       if (i % 2 === 1) this.hiss(0.04, { vol: 0.03, freq: 8000, q: 2, bus: 'music', when });
       if (i % 16 === 0) [0, 7, 12].forEach(k => T(mtof(root + 24 + k), beat * 14, { type: 'sawtooth', vol: 0.018, attack: 1, filter: 1500 }));
       if (i % 8 === 6) T(mtof(root + 36 + [0, 3, 7, 10][Math.floor(Math.random() * 4)]), 0.5, { type: 'square', vol: 0.02, filter: 2000 });
+    } else if (name === 'infinite') {
+      // glassy arpeggios that keep climbing and never resolve
+      const sc = [62, 65, 69, 72, 76, 79, 81, 84], k = i % 16;
+      T(mtof(sc[(k * 3) % sc.length] + (Math.floor(i / 32) % 2 ? 2 : 0)), 1.6, { type: 'triangle', vol: 0.03, attack: 0.005 });
+      if (i % 16 === 0) [50, 57, 62].forEach(m => T(mtof(m), beat * 16, { type: 'sine', vol: 0.05, attack: 1.5 }));
+      if (i % 4 === 2) this.tone(mtof(86), 0.3, { type: 'sine', vol: 0.012, bus: 'music', when });
+    } else if (name === 'neon') {
+      // driving synthwave: bass pulse, hats and a lead
+      const roots = [40, 40, 36, 43], root = roots[Math.floor(i / 16) % 4];
+      T(mtof(root + (i % 2 ? 12 : 0)), beat * 0.9, { type: 'sawtooth', vol: 0.06, filter: 600 });
+      if (i % 4 === 0) this.tone(55, 0.25, { to: 35, vol: 0.22, bus: 'music', when });
+      if (i % 4 === 2) this.hiss(0.1, { vol: 0.06, freq: 1800, q: 1, bus: 'music', when });
+      this.hiss(0.03, { vol: 0.02, freq: 9000, q: 2, bus: 'music', when });
+      if (i % 16 === 0) [0, 7, 10].forEach(k => T(mtof(root + 24 + k), beat * 15, { type: 'sawtooth', vol: 0.014, attack: 0.6, filter: 1800 }));
+      const lead = [76, 74, 71, 74, 79, 76, 74, 71];
+      if (i % 2 === 0 && Math.floor(i / 32) % 2) T(mtof(lead[(i / 2) % 8]), beat * 1.8, { type: 'square', vol: 0.018, filter: 2600 });
+    } else if (name === 'abyss') {
+      // slow, deep and peaceful: drones, distant calls and droplets
+      if (i % 8 === 0) [33, 40, 45].forEach((m, k) => T(mtof(m), beat * 9, { type: 'sine', vol: 0.06 - k * 0.012, attack: 2 }));
+      if (i % 12 === 5) T(mtof(64 + Math.floor(Math.random() * 5)), 3.5, { type: 'sine', vol: 0.03, attack: 0.8, to: mtof(60) });
+      if (Math.random() < 0.5) this.tone(mtof(84 + Math.floor(Math.random() * 12)), 0.25, { type: 'sine', vol: 0.012, bus: 'music', when: when + Math.random() * beat });
+    } else if (name === 'chronos') {
+      // ticking clock, bronze bells and a waltz pad
+      this.tone(2600, 0.03, { type: 'square', vol: i % 2 ? 0.012 : 0.02, bus: 'music', when, filter: 4000 });
+      const ch = [[57, 60, 64], [53, 57, 60], [55, 59, 62], [52, 56, 59]][Math.floor(i / 12) % 4];
+      if (i % 12 === 0) ch.forEach(m => T(mtof(m), beat * 12, { type: 'triangle', vol: 0.03, attack: 0.8 }));
+      if (i % 3 === 0) T(mtof(ch[(i / 3) % 3] + 12), 2.2, { type: 'sine', vol: 0.035, attack: 0.004 });
+    } else if (name === 'core') {
+      // epic final theme: big chords, pulse and a choir-like pad
+      const prog = [[45, 52, 57, 60, 64], [41, 48, 53, 57, 60], [43, 50, 55, 59, 62], [40, 47, 52, 56, 59]], ch = prog[Math.floor(i / 16) % 4];
+      if (i % 16 === 0) ch.forEach((m, k) => T(mtof(m), beat * 16, { type: 'sawtooth', vol: 0.02, attack: 1.2, filter: 900 + k * 200, detune: k % 2 ? 8 : -8 }));
+      if (i % 2 === 0) T(mtof(ch[0] - 12), beat * 1.5, { type: 'sawtooth', vol: 0.05, filter: 400 });
+      if (i % 4 === 0) this.tone(60, 0.4, { to: 32, vol: 0.2, bus: 'music', when });
+      if (i % 8 === 4) this.hiss(0.3, { vol: 0.05, freq: 3000, q: 0.8, bus: 'music', when });
+      if (i % 4 === 2) T(mtof(ch[2 + (i / 4) % 3 | 0] + 12), beat * 3, { type: 'triangle', vol: 0.03 });
     } else if (name === 'victory') {
       const seq = [67, 71, 74, 79, 74, 71, 72, 76, 79, 84, 79, 76];
       T(mtof(seq[i % seq.length]), 1.2, { type: 'triangle', vol: 0.04 });
