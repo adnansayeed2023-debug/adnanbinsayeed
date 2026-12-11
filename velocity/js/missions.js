@@ -46,7 +46,7 @@ export class Missions {
   stoppedIn(x, z, r, kind) { const v = this.g.driving; return v && (!kind || v.kind === kind) && Math.hypot(v.x - x, v.z - z) < r && Math.abs(v.v) < 2.5; }
   // a hard hit or landing damages the cargo
   impact(power) {
-    const v = this.g.driving; if (!v || !v.cargo) return;
+    const v = this.g.driving; if (!v || !v.cargo || this.g.adm?.on('god')) return;
     const loss = Math.max(0, power - 4) * 4 * v.stats().cargo; if (loss <= 0) return;
     v.cargo.integrity = Math.max(0, v.cargo.integrity - loss); v.refreshCargo();
     if (v.cargo.integrity <= 0) { this.g.ui.story('CARGO LOST', 'The load broke apart', 'Drive more carefully. Go back and load it again.', 6); v.setCargo(null); if (this.cur === 'm2') this.setStep(1); if (this.cur === 'm3' && this.step === 3) this.setStep(2); if (this.cur === 'jobs') this.job = null; }
@@ -94,7 +94,7 @@ export class Missions {
       else if (this.step === 1 && v && v.x > BRIDGE.x1 + 2 && Math.abs(v.z - BRIDGE.z) < 8) { this.setStep(2); g.ui.toast('<b>Your bridge holds!</b><small>Now load the generator on the far bank</small>'); }
       else if (this.step === 2 && this.stoppedIn(80, -46, 7)) { v.setCargo({ kind: 'generator', integrity: 100 }); this.timer = 150; this.setStep(3); g.ui.toast('<b>Generator loaded</b><small>150 seconds to reach Hilltop Village</small>'); }
       else if (this.step === 3) {
-        this.timer -= dt;
+        this.timer -= dt; if (this.g.adm?.on('noFail')) this.timer = Math.max(this.timer, 1);
         if (this.timer <= 0) { g.ui.story('OUT OF TIME', 'The village needed it sooner', 'The generator is back at the far bank. Try again, maybe with an upgrade from the workshop.', 7); this.clearCargo(); this.setStep(2); }
         else if (this.stoppedIn(PLACES.village.x, PLACES.village.z, 12) && v.cargo) this.finish(Math.round(this.timer * 4));
       }

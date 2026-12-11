@@ -11,6 +11,8 @@ import { Bridge } from './bridge.js';
 import { Missions } from './missions.js';
 import { UI } from './ui.js';
 import { Races, Weather, Achievements } from './extras.js';
+import { makeAdmin } from './admin.js';
+import { ADMIN } from './vehicle.js';
 
 export const VERSION = '1.2.0';
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -102,6 +104,8 @@ class Game {
     addEventListener('pointerdown', () => this.audio.start()); addEventListener('keydown', () => this.audio.start());
     this.buildScene();
     this.ui = new UI(this); this.missions = new Missions(this); this.races = new Races(this); this.weather = new Weather(this); this.ach = new Achievements(this);
+    this.adm = makeAdmin(this); ADMIN.on = k => this.adm.on(k); ADMIN.val = k => this.adm.val(k);
+    addEventListener('keydown', e => { if (e.code === 'F2' && this.mode === 'play') this.pause(); }, true);
     this.mode = 'menu'; this.cam = 'tp'; this.yaw = Math.PI; this.pitch = 0.25; this.camPos = V3(30, 30, 40); this.tod = 9.5; this.clock = new THREE.Clock(); this.camBlend = 1; this.lookIdle = 0;
     this.loop = this.loop.bind(this); requestAnimationFrame(this.loop);
     this.ui.mainMenu();
@@ -218,7 +222,7 @@ class Game {
   }
   // ---------- time of day ----------
   daylight(dt) {
-    if (this.save.settings.daynight) this.tod = (this.tod + dt / 20) % 24;
+    if (this.save.settings.daynight && !this.adm.on('freezeSky')) this.tod = (this.tod + dt / 20) % 24;
     const a = (this.tod - 6) / 12 * Math.PI, sy = Math.sin(a), sx = Math.cos(a), day = Math.max(0, Math.min(1, sy * 2.2 + 0.25));
     const dir = V3(sx * 0.8, Math.max(0.06, sy), -0.45).normalize();
     const t = this.driving || this.p; this.sun.position.set(t.x + dir.x * 120, (t.y || 0) + dir.y * 120, t.z + dir.z * 120); this.sun.target.position.set(t.x, t.y || 0, t.z);
@@ -235,7 +239,7 @@ class Game {
   }
   loop() {
     requestAnimationFrame(this.loop);
-    const dt = Math.min(0.05, this.clock.getDelta()); this.engine.adapt(dt);
+    let dt = Math.min(0.05, this.clock.getDelta()); this.engine.adapt(dt); dt *= this.adm.val('time') || 1;
     if (this.mode === 'menu') { this.menuCam(dt); this.daylight(dt * 0.3); this.engine.render(); return; }
     if (this.mode === 'build') { this.bridge.update(dt); this.ui.buildCam(dt); this.engine.render(); return; }
     if (this.mode !== 'play') { this.engine.render(); return; }

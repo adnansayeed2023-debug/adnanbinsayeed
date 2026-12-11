@@ -60,7 +60,7 @@ export class Races {
   // ctl lock during countdown
   get frozen() { return this.on && this.on.cd > 0; }
   impact(power) {
-    const o = this.on; if (!o || !o.r.cargo || !o.v.cargo) return;
+    const o = this.on; if (!o || !o.r.cargo || !o.v.cargo || this.g.adm?.on('god')) return;
     const loss = Math.max(0, power - 4) * 5 * o.v.stats().cargo; if (loss <= 0) return;
     o.v.cargo.integrity = Math.max(0, o.v.cargo.integrity - loss); o.v.refreshCargo();
     if (o.v.cargo.integrity <= 0) { this.g.ui.story('NIGHT RUN FAILED', 'The medicine box broke', 'Drive gently over bumps and avoid walls. Try again from the Races menu.', 7); this.cancel(); }
@@ -74,7 +74,7 @@ export class Races {
       o.v.v = 0; return;
     }
     if (o.r.stunt) {
-      o.t -= dt; const v = o.v;
+      o.t -= dt; if (this.g.adm?.on('noFail')) o.t = Math.max(o.t, 1); const v = o.v;
       if (v.air) o.airT += dt;
       else if (o.airT > 0) {
         if (o.airT > 0.45) { const pts = Math.round(o.airT * 120 * (1 + Math.abs(v.v) / 25) * o.combo); o.score += pts; o.jumps++; g.ui.big(`+${pts}`); g.audio.sfx('checkpoint'); g.ui.toast(`<b>Jump ${o.airT.toFixed(1)} s${o.combo > 1 ? ' · combo ×' + o.combo : ''}</b><small>${o.score.toLocaleString()} points</small>`); o.combo = Math.min(5, o.combo + 1); o.comboT = 7; if (o.airT > 2) g.ach.unlock('air'); }
