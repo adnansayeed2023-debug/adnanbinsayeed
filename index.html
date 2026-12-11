@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var ac=localStorage.getItem("abs-accent");if(/^(emerald|royal|rose|ocean|gold)$/.test(ac||""))document.documentElement.dataset.accent=ac}catch(e){}</script>
-<script>try{var t=localStorage.getItem("abs-theme2");document.documentElement.dataset.theme=(t==="light"||t==="dark")?t:"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<script>try{var t=localStorage.getItem("abs-theme2");document.documentElement.dataset.theme=(t==="light"||t==="dark")?t:"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <meta name="google-site-verification" content="eVKn1HrNX7YDiExG6EB1EdG7hIK2qVDam9qfsS79BEg" />
 <meta name="google-site-verification" content="h8XiQp1boOX9tJlSWwIzLa7VXgnmbygaI2L60jJY01E">
 <meta name="google-site-verification" content="sv7Xpfj4L_FCkenDig7QFcFTjwz894_u1hSGs-wAeWo">
@@ -21,7 +21,7 @@
 <meta property="og:title" content="Adnan Bin Sayeed · Web Designer &amp; Developer">
 <meta property="og:description" content="Web developer, web designer and custom web builder from Sylhet, Bangladesh.">
 <meta property="og:url" content="https://www.adnanbinsayeed.site/">
-<meta name="theme-color" content="#FFFBF2">
+<meta name="theme-color" content="#06051A">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -40,21 +40,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500..800&family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&family=Cairo:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css?v=13">
-<link rel="stylesheet" href="/v15.css?v=1">
+<link rel="stylesheet" href="/v16.css?v=1">
 
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="lg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="bgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#3B1675"/></linearGradient>
-    <linearGradient id="stA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#F2A900"/></linearGradient>
+    <linearGradient id="bgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#1B1060"/></linearGradient>
+    <linearGradient id="stA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#67E8F9"/><stop offset="1" stop-color="#F472B6"/></linearGradient>
   </defs>
   <rect width="64" height="64" rx="16" fill="url(#bgA)"/>
   <g transform="translate(32 32)">
     <rect x="-19" y="-19" width="38" height="38" rx="2" fill="url(#stA)"/>
     <rect x="-19" y="-19" width="38" height="38" rx="2" fill="url(#stA)" transform="rotate(45)"/>
-    <circle r="16.5" fill="#2A1458"/>
+    <circle r="16.5" fill="#120C3A"/>
     <circle r="13.6" fill="none" stroke="#EADCCF" stroke-width=".9" stroke-dasharray="1.2 2.2" opacity=".7"/>
   </g>
   <path d="M24.2 41.5L32 21.5l7.8 20" fill="none" stroke="#EADCCF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -99,6 +99,7 @@
       <span class="badge" data-k="badge"></span>
     </div>
   </div>
+  <div class="hplanet" aria-hidden="true"><i class="orb"></i><i class="ring r1"></i><i class="ring r2"></i><i class="moon m1"></i><i class="moon m2"></i><b>عدنان</b></div>
   <div class="wrap hshow" aria-label="My games">
     <a class="hs s1" href="/odyssey"><img src="/odyssey/media/cover-sm.jpg" alt="" loading="eager" width="960" height="540"><span><b>ODYSSEY</b><i data-k="hsOd">3D adventure</i></span></a>
     <a class="hs s2" href="/velocity"><img src="/velocity/media/bridge-sm.jpg" alt="" width="960" height="540"><span><b>VELOCITY</b><i data-k="hsVc">Build &amp; drive</i></span></a>
@@ -225,10 +226,19 @@
     <h2 data-k="dT"></h2>
     <p class="kicker" data-k="dK"></p>
   </div>
+  <div class="dmode" id="dMode" role="tablist">
+    <button type="button" role="tab" id="tbNews" aria-selected="true" aria-controls="dNews" data-m="news"><span aria-hidden="true">🔭</span><b data-k="dmNews">Science &amp; tech</b></button>
+    <button type="button" role="tab" id="tbQuran" aria-selected="false" aria-controls="dQuran" data-m="quran"><span aria-hidden="true">📖</span><b data-k="dmQuran">Quran</b></button>
+    <button type="button" role="tab" id="tbHadith" aria-selected="false" aria-controls="dHadith" data-m="hadith"><span aria-hidden="true">🕌</span><b data-k="dmHadith">Hadith</b></button>
+  </div>
+  <div class="dpanel" id="dNews" role="tabpanel" aria-labelledby="tbNews">
   <div class="dtools"><span class="dlive"><i></i><span id="dUpd" data-k="dLoad"></span></span><button type="button" class="dmore" id="dMore" hidden data-k="dMoreB"></button></div>
   <div class="dtabs" id="dTabs" role="group"></div>
   <div class="dgrid" id="dGrid" aria-live="polite"></div>
   <div class="dsrcs" id="dSrcs" hidden></div>
+  </div>
+  <div class="dpanel" id="dQuran" role="tabpanel" aria-labelledby="tbQuran" hidden><p class="fintro" data-k="dqIntro"></p><div class="fgrid2" id="qGrid"></div><p class="fnote" data-k="dqNote"></p></div>
+  <div class="dpanel" id="dHadith" role="tabpanel" aria-labelledby="tbHadith" hidden><p class="fintro" data-k="dhIntro"></p><div class="fgrid2" id="hGrid"></div><p class="fnote" data-k="dhNote"></p></div>
 </div></section>
 <div class="rd" id="rd" role="dialog" aria-modal="true" aria-labelledby="rdT" hidden><div class="rdbox" id="rdBox"><button type="button" class="rdx" id="rdx" aria-label="Close">×</button><article id="rdA"></article></div></div>
 
@@ -470,6 +480,20 @@
     ["وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ","“And that a person gets nothing except what they strive for.”","“আর মানুষ তা-ই পায়, যার জন্য সে চেষ্টা করে।”",["Surah An-Najm 53:39","সূরা আন-নাজম ৫৩:৩৯","سورة النجم ٥٣:٣٩"]],
     ["وَلَا تَهِنُوا وَلَا تَحْزَنُوا","“Do not lose heart and do not grieve.”","“তোমরা হীনবল হয়ো না, দুঃখও কোরো না।”",["Surah Al Imran 3:139","সূরা আলে ইমরান ৩:১৩৯","سورة آل عمران ٣:١٣٩"]]
   ];
+  // Hadith: Arabic text, simple meaning (en, bn), reference (en, bn, ar).
+  const hadiths=[
+    ["إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ","“Actions are judged only by their intentions.”","“সব কাজের ফল নিয়তের ওপর নির্ভর করে।”",["Sahih al-Bukhari 1 · Sahih Muslim 1907","সহিহ বুখারি ১ · সহিহ মুসলিম ১৯০৭","صحيح البخاري ١ · صحيح مسلم ١٩٠٧"]],
+    ["خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ","“The best of you are those who learn the Quran and teach it.”","“তোমাদের মধ্যে সে-ই সবচেয়ে ভালো, যে কুরআন শেখে এবং অন্যকে শেখায়।”",["Sahih al-Bukhari 5027","সহিহ বুখারি ৫০২৭","صحيح البخاري ٥٠٢٧"]],
+    ["مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ","“Whoever walks a path seeking knowledge, Allah makes easy for him a path to Paradise.”","“যে জ্ঞানের খোঁজে কোনো পথে চলে, আল্লাহ তার জন্য জান্নাতের পথ সহজ করে দেন।”",["Sahih Muslim 2699","সহিহ মুসলিম ২৬৯৯","صحيح مسلم ٢٦٩٩"]],
+    ["الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ","“A kind word is charity.”","“ভালো কথা বলাও সদকা।”",["Sahih al-Bukhari 2989 · Sahih Muslim 1009","সহিহ বুখারি ২৯৮৯ · সহিহ মুসলিম ১০০৯","صحيح البخاري ٢٩٨٩ · صحيح مسلم ١٠٠٩"]],
+    ["لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ","“None of you truly believes until he loves for his brother what he loves for himself.”","“তোমাদের কেউ পূর্ণ মুমিন হবে না, যতক্ষণ না সে নিজের জন্য যা ভালোবাসে, ভাইয়ের জন্যও তা ভালোবাসে।”",["Sahih al-Bukhari 13 · Sahih Muslim 45","সহিহ বুখারি ১৩ · সহিহ মুসলিম ৪৫","صحيح البخاري ١٣ · صحيح مسلم ٤٥"]],
+    ["تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ","“Your smile for your brother is charity.”","“তোমার ভাইয়ের দিকে তাকিয়ে হাসিও তোমার জন্য সদকা।”",["Jami at-Tirmidhi 1956","জামে তিরমিজি ১৯৫৬","جامع الترمذي ١٩٥٦"]],
+    ["الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ","“A Muslim is one from whose tongue and hand other Muslims are safe.”","“প্রকৃত মুসলিম সে-ই, যার জিহ্বা ও হাত থেকে অন্য মুসলিমরা নিরাপদ থাকে।”",["Sahih al-Bukhari 10","সহিহ বুখারি ১০","صحيح البخاري ١٠"]],
+    ["مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ","“Whoever believes in Allah and the Last Day should say something good or stay silent.”","“যে আল্লাহ ও আখিরাতে বিশ্বাস করে, সে যেন ভালো কথা বলে, নইলে চুপ থাকে।”",["Sahih al-Bukhari 6018 · Sahih Muslim 47","সহিহ বুখারি ৬০১৮ · সহিহ মুসলিম ৪৭","صحيح البخاري ٦٠١٨ · صحيح مسلم ٤٧"]],
+    ["الطُّهُورُ شَطْرُ الْإِيمَانِ","“Cleanliness is half of faith.”","“পবিত্রতা ঈমানের অর্ধেক।”",["Sahih Muslim 223","সহিহ মুসলিম ২২৩","صحيح مسلم ٢٢٣"]]
+  ];
+  const faithCards=(arr,today)=>{const L=lang=="en"?0:lang=="bn"?1:2;return arr.map((a,i)=>`<article class="fcard2${i==today?' today':''}">${i==today?`<span class="ftag">${esc(T[lang].dToday||'Today')}</span>`:''}<p class="far" lang="ar" dir="rtl">${a[0]}</p>${lang=="ar"?'':`<p class="ftr">${a[L==0?1:2]}</p>`}<p class="fref">${a[3][L]}</p></article>`).join('')};
+  const renderFaith=()=>{if(!$('qGrid'))return;const d=Math.floor(Date.now()/864e5);$('qGrid').innerHTML=faithCards(ayahs,d%ayahs.length);$('hGrid').innerHTML=faithCards(hadiths,d%hadiths.length)};
   let ai=Math.floor(Date.now()/864e5)%ayahs.length;
   const showAyah=()=>{if(!$('ayAr'))return;const a=ayahs[ai],L=lang=="en"?0:lang=="bn"?1:2;$('ayAr').textContent=a[0];$('ayTr').textContent=lang=="en"?a[1]:a[2];$('ayTr').hidden=lang=="ar";$('ayRef').textContent=a[3][L]};
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -497,17 +521,17 @@
     $('note').textContent='';
     
     document.querySelectorAll('.sn').forEach(e=>e.textContent=dig(e.dataset.s));
-    showAyah();typer();if(window.__gal)window.__gal();
+    showAyah();renderFaith();typer();if(window.__gal)window.__gal();
   };
 
   // Skill bars. Adnan: change a number (0-100) to match how confident you feel. The labels are translated in data.js ("sb").
   const SKILL_LEVELS=[90,85,80,70,75,70,65,60];
   const renderBars=()=>{const el=$('sbars');if(!el)return;const L=T[lang].sb||T.en.sb;el.innerHTML=L.map((n,i)=>`<div class="sbar"><div class="sbh"><b>${n}</b><span>${dig(SKILL_LEVELS[i])}%</span></div><div class="sbtrack"><i style="--w:${SKILL_LEVELS[i]}%"></i></div></div>`).join('');
     if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){el.classList.add('in');io.disconnect()}}),{threshold:.25});io.observe(el)}else el.classList.add('in')};
-  const ACC=[["sunset","#6D28D9","#F2A900"],["emerald","#0F766E","#B4872C"],["royal","#4338CA","#A78BFA"],["rose","#A3324B","#B4872C"],["ocean","#35505F","#B4872C"],["gold","#8C6418","#0A6B4D"]];
-  const CUL={en:{t:"Make it yours",d:"Pick the colours you like. Your choice is saved on this device.",c:"Colour theme",m:"Mode",dk:"Dark",lt:"Light",r:"Reset to default",n:["Gold & Violet","Teal","Indigo","Ruby","Slate","Gold"]},
-    bn:{t:"নিজের মতো সাজান",d:"পছন্দের রং বেছে নিন। আপনার পছন্দ এই ডিভাইসে মনে থাকবে।",c:"রঙের থিম",m:"মোড",dk:"ডার্ক",lt:"লাইট",r:"আগের মতো করুন",n:["সোনালি ও বেগুনি","টিল","ইন্ডিগো","রুবি","স্লেট","সোনালি"]},
-    ar:{t:"خصّصه كما تحب",d:"اختر الألوان التي تعجبك، وسيُحفظ اختيارك على هذا الجهاز.",c:"لون السمة",m:"الوضع",dk:"داكن",lt:"فاتح",r:"إعادة الافتراضي",n:["ذهبي وبنفسجي","أزرق مخضر","نيلي","الياقوت الأحمر","رمادي","ذهبي"]}};
+  const ACC=[["sunset","#22D3EE","#F472B6"],["emerald","#0F766E","#B4872C"],["royal","#4338CA","#A78BFA"],["rose","#A3324B","#B4872C"],["ocean","#35505F","#B4872C"],["gold","#8C6418","#0A6B4D"]];
+  const CUL={en:{t:"Make it yours",d:"Pick the colours you like. Your choice is saved on this device.",c:"Colour theme",m:"Mode",dk:"Dark",lt:"Light",r:"Reset to default",n:["Galaxy","Teal","Indigo","Ruby","Slate","Gold"]},
+    bn:{t:"নিজের মতো সাজান",d:"পছন্দের রং বেছে নিন। আপনার পছন্দ এই ডিভাইসে মনে থাকবে।",c:"রঙের থিম",m:"মোড",dk:"ডার্ক",lt:"লাইট",r:"আগের মতো করুন",n:["গ্যালাক্সি","টিল","ইন্ডিগো","রুবি","স্লেট","সোনালি"]},
+    ar:{t:"خصّصه كما تحب",d:"اختر الألوان التي تعجبك، وسيُحفظ اختيارك على هذا الجهاز.",c:"لون السمة",m:"الوضع",dk:"داكن",lt:"فاتح",r:"إعادة الافتراضي",n:["المجرّة","أزرق مخضر","نيلي","الياقوت الأحمر","رمادي","ذهبي"]}};
   function renderCust(){const L=CUL[lang],cur=document.documentElement.dataset.accent||'sunset',dk=document.documentElement.dataset.theme!='light';
     $('cuT').textContent=L.t;$('cuD').textContent=L.d;$('cuC').textContent=L.c;$('cuM').textContent=L.m;$('cuR').textContent=L.r;$('mDark').textContent=L.dk;$('mLight').textContent=L.lt;
     $('mDark').setAttribute('aria-pressed',dk);$('mLight').setAttribute('aria-pressed',!dk);$('custBtn').setAttribute('aria-label',L.t);
@@ -575,6 +599,9 @@
   addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('rd').hidden)closeRead()});addEventListener('popstate',()=>closeRead(false));
   $('dMore').addEventListener('click',()=>{dShow+=6;renderDisc()});
   $('dTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;dTopic=b.dataset.t;dShow=6;renderDisc()});
+  $('dMode').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;const m=b.dataset.m;
+    $('dMode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));
+    ({news:'dNews',quran:'dQuran',hadith:'dHadith'})&&['dNews','dQuran','dHadith'].forEach(id=>$(id).hidden=id!==({news:'dNews',quran:'dQuran',hadith:'dHadith'})[m])});
   renderDisc();
   fetch(API+'/api/discover').then(r=>r.ok?r.json():{items:[]}).then(d=>{DISC=d&&d.items?d:{items:[]};renderDisc()}).catch(()=>{DISC={items:[]};renderDisc()});
   /* Live refresh: every 20 s, while the tab is visible, pull the latest saved content and news.
