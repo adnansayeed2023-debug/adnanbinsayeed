@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var ac=localStorage.getItem("abs-accent");if(/^(emerald|royal|rose|ocean|gold)$/.test(ac||""))document.documentElement.dataset.accent=ac}catch(e){}</script>
-<script>try{var t=localStorage.getItem("abs-theme2");document.documentElement.dataset.theme=(t==="light"||t==="dark")?t:"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<script>try{var t=localStorage.getItem("abs-theme2");document.documentElement.dataset.theme=(t==="light"||t==="dark")?t:"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <meta name="google-site-verification" content="eVKn1HrNX7YDiExG6EB1EdG7hIK2qVDam9qfsS79BEg" />
 <meta name="google-site-verification" content="h8XiQp1boOX9tJlSWwIzLa7VXgnmbygaI2L60jJY01E">
 <meta name="google-site-verification" content="sv7Xpfj4L_FCkenDig7QFcFTjwz894_u1hSGs-wAeWo">
@@ -21,7 +21,7 @@
 <meta property="og:title" content="Adnan Bin Sayeed · Web Designer &amp; Developer">
 <meta property="og:description" content="Web developer, web designer and custom web builder from Sylhet, Bangladesh.">
 <meta property="og:url" content="https://www.adnanbinsayeed.site/">
-<meta name="theme-color" content="#030817">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -40,21 +40,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500..800&family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&family=Cairo:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css?v=13">
-<link rel="stylesheet" href="/v17.css?v=1">
+<link rel="stylesheet" href="/v18.css?v=1">
 
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="lg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="bgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#0B1846"/></linearGradient>
-    <linearGradient id="stA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#7DD3FC"/></linearGradient>
+    <linearGradient id="bgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A2A2E"/><stop offset="1" stop-color="#111113"/></linearGradient>
+    <linearGradient id="stA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E7B4"/><stop offset="1" stop-color="#C9A227"/></linearGradient>
   </defs>
   <rect width="64" height="64" rx="16" fill="url(#bgA)"/>
   <g transform="translate(32 32)">
     <rect x="-19" y="-19" width="38" height="38" rx="2" fill="url(#stA)"/>
     <rect x="-19" y="-19" width="38" height="38" rx="2" fill="url(#stA)" transform="rotate(45)"/>
-    <circle r="16.5" fill="#06143A"/>
+    <circle r="16.5" fill="#1C1C1E"/>
     <circle r="13.6" fill="none" stroke="#EADCCF" stroke-width=".9" stroke-dasharray="1.2 2.2" opacity=".7"/>
   </g>
   <path d="M24.2 41.5L32 21.5l7.8 20" fill="none" stroke="#EADCCF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -528,10 +528,10 @@
   const SKILL_LEVELS=[90,85,80,70,75,70,65,60];
   const renderBars=()=>{const el=$('sbars');if(!el)return;const L=T[lang].sb||T.en.sb;el.innerHTML=L.map((n,i)=>`<div class="sbar"><div class="sbh"><b>${n}</b><span>${dig(SKILL_LEVELS[i])}%</span></div><div class="sbtrack"><i style="--w:${SKILL_LEVELS[i]}%"></i></div></div>`).join('');
     if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){el.classList.add('in');io.disconnect()}}),{threshold:.25});io.observe(el)}else el.classList.add('in')};
-  const ACC=[["sunset","#38BDF8","#E0F2FE"],["emerald","#0F766E","#B4872C"],["royal","#4338CA","#A78BFA"],["rose","#A3324B","#B4872C"],["ocean","#35505F","#B4872C"],["gold","#8C6418","#0A6B4D"]];
-  const CUL={en:{t:"Make it yours",d:"Pick the colours you like. Your choice is saved on this device.",c:"Colour theme",m:"Mode",dk:"Dark",lt:"Light",r:"Reset to default",n:["Galaxy","Teal","Indigo","Ruby","Slate","Gold"]},
-    bn:{t:"নিজের মতো সাজান",d:"পছন্দের রং বেছে নিন। আপনার পছন্দ এই ডিভাইসে মনে থাকবে।",c:"রঙের থিম",m:"মোড",dk:"ডার্ক",lt:"লাইট",r:"আগের মতো করুন",n:["গ্যালাক্সি","টিল","ইন্ডিগো","রুবি","স্লেট","সোনালি"]},
-    ar:{t:"خصّصه كما تحب",d:"اختر الألوان التي تعجبك، وسيُحفظ اختيارك على هذا الجهاز.",c:"لون السمة",m:"الوضع",dk:"داكن",lt:"فاتح",r:"إعادة الافتراضي",n:["المجرّة","أزرق مخضر","نيلي","الياقوت الأحمر","رمادي","ذهبي"]}};
+  const ACC=[["sunset","#C9A227","#FFFFFF"],["emerald","#0F766E","#B4872C"],["royal","#4338CA","#A78BFA"],["rose","#A3324B","#B4872C"],["ocean","#35505F","#B4872C"],["gold","#8C6418","#0A6B4D"]];
+  const CUL={en:{t:"Make it yours",d:"Pick the colours you like. Your choice is saved on this device.",c:"Colour theme",m:"Mode",dk:"Dark",lt:"Light",r:"Reset to default",n:["Gold & White","Teal","Indigo","Ruby","Slate","Gold"]},
+    bn:{t:"নিজের মতো সাজান",d:"পছন্দের রং বেছে নিন। আপনার পছন্দ এই ডিভাইসে মনে থাকবে।",c:"রঙের থিম",m:"মোড",dk:"ডার্ক",lt:"লাইট",r:"আগের মতো করুন",n:["সোনালি ও সাদা","টিল","ইন্ডিগো","রুবি","স্লেট","সোনালি"]},
+    ar:{t:"خصّصه كما تحب",d:"اختر الألوان التي تعجبك، وسيُحفظ اختيارك على هذا الجهاز.",c:"لون السمة",m:"الوضع",dk:"داكن",lt:"فاتح",r:"إعادة الافتراضي",n:["ذهبي وأبيض","أزرق مخضر","نيلي","الياقوت الأحمر","رمادي","ذهبي"]}};
   function renderCust(){const L=CUL[lang],cur=document.documentElement.dataset.accent||'sunset',dk=document.documentElement.dataset.theme!='light';
     $('cuT').textContent=L.t;$('cuD').textContent=L.d;$('cuC').textContent=L.c;$('cuM').textContent=L.m;$('cuR').textContent=L.r;$('mDark').textContent=L.dk;$('mLight').textContent=L.lt;
     $('mDark').setAttribute('aria-pressed',dk);$('mLight').setAttribute('aria-pressed',!dk);$('custBtn').setAttribute('aria-label',L.t);
