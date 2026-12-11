@@ -15,7 +15,7 @@ export class Menu {
     const el = this.el = document.createElement('div'); el.className = 'ui'; el.innerHTML = `
       <div class="screen opening" id="sOpen"><div class="op-lines" id="opLines"></div><button class="skip" id="opSkip">Skip ›</button></div>
       <div class="screen main" id="sMain">
-        <div class="m-title"><small>A GAME BY ADNAN BIN SAYEED</small><h1>ODYSSEY<span>WORLDS BEYOND</span></h1><p>Beyond Reality. Beyond Time. Beyond Imagination.</p></div>
+        <div class="m-title"><small><img class="abs-logo" src="/logo.svg" alt="" width="26" height="26">A GAME BY ADNAN BIN SAYEED</small><h1>ODYSSEY<span>WORLDS BEYOND</span></h1><p>Beyond Reality. Beyond Time. Beyond Imagination.</p></div>
         <nav class="m-list" id="mList"></nav>
         <div class="m-foot"><span>CREATED BY ADNAN BIN SAYEED · v<b id="ver"></b></span><a href="/">← Back to portfolio</a></div>
       </div>
@@ -26,7 +26,7 @@ export class Menu {
       </div>
       <div class="screen panel-screen" id="sPanel"><div class="panel"><button class="back" data-go="back">‹ Back</button><div id="panelBody"></div></div></div>
       <div class="screen pause" id="sPause"><div class="panel narrow" id="pauseBody"></div></div>
-      <div class="screen loading" id="sLoad"><div class="ld"><small>ENTERING</small><h2 id="ldName"></h2><p id="ldSub"></p><div class="ldbar"><span id="ldBar"></span></div><p class="tip" id="ldTip"></p></div></div>
+      <div class="screen loading" id="sLoad"><div class="ld"><img class="abs-logo big" src="/logo.svg" alt="" width="64" height="64"><small>ENTERING</small><h2 id="ldName"></h2><p id="ldSub"></p><div class="ldbar"><span id="ldBar"></span></div><p class="tip" id="ldTip"></p></div></div>
       <div class="screen complete" id="sDone"><div class="panel narrow" id="doneBody"></div></div>
       <div class="cine" id="cine"><div class="bar t"></div><div class="bar b"></div><p id="cineLine"></p><button class="skip" id="cineSkip">Skip ›</button></div>
       <div class="fade" id="fade"></div><div class="tint" id="tint"></div>

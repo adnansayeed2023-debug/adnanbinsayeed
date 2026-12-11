@@ -28,13 +28,13 @@ export class UI {
         <div class="story" id="story"><small id="stK"></small><h3 id="stT"></h3><p id="stP"></p></div>
         <div class="flash" id="flash"></div>
       </div>
-      <div class="scr menu" id="sMenu"><div class="mt"><small>A GAME BY ADNAN BIN SAYEED</small><h1>VELOCITY</h1><p>BUILD THE IMPOSSIBLE</p></div><nav id="mNav"></nav><div class="mf">Harbor Valley · v<span id="ver"></span> · <a href="/velocity">Game page</a> · <a href="/">Portfolio</a></div></div>
+      <div class="scr menu" id="sMenu"><div class="mt"><small><img class="abs-logo" src="/logo.svg" alt="" width="26" height="26">A GAME BY ADNAN BIN SAYEED</small><h1>VELOCITY</h1><p>BUILD THE IMPOSSIBLE</p></div><nav id="mNav"></nav><div class="mf">Harbor Valley · v<span id="ver"></span> · <a href="/velocity">Game page</a> · <a href="/">Portfolio</a></div></div>
       <div class="scr panel-wrap" id="sPanel"><div class="panel" id="panel"></div></div>
       <div class="scr mapwrap" id="sMap"><canvas id="bigmap" width="900" height="900"></canvas><div class="maplegend" id="mapLegend"></div><button class="close" id="mapClose">Close map</button></div>
       <div class="scr buildwrap" id="sBuild"><div class="bpanel" id="bpanel"></div></div>
       <div class="fade" id="fade"></div>`;
     document.body.appendChild(el);
-    $('ver').textContent = '1.0.0';
+    $('ver').textContent = '1.2.0';
     $('bPause').onclick = () => g.pause(); $('bMap').onclick = () => this.openMap(); $('mapClose').onclick = () => this.closeMap();
     el.addEventListener('pointerover', e => { if (e.target.closest('button')) g.audio.sfx('uiHover'); });
     this.renderMapBase();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="version" content="2.1.0"><!-- build 2026-12-11 -->
+<meta name="version" content="2.1.0"><!-- build 2026-12-11b -->
 <title>SHIFT//CORE · Adnan Bin Sayeed</title>
 <meta name="description" content="SHIFT//CORE: a 3D transforming robot action game by Adnan Bin Sayeed. Switch between robot and vehicle, beat the drones, take down the reactor core.">
 
@@ -88,7 +88,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 <canvas id="c" aria-label="SHIFT//CORE game view"></canvas>
 <div class="hit" id="hitfx"></div>
 <div class="reticle" id="ret" hidden></div>
-<div class="loading" id="loading">BOOTING SHIFT//CORE…</div>
+<div class="loading" id="loading"><div style="text-align:center"><img src="logo.svg" alt="" width="72" height="72" style="display:block;margin:0 auto 16px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.4)">BOOTING SHIFT//CORE…<small style="display:block;margin-top:8px;font-size:11px;letter-spacing:.2em;opacity:.7">A GAME BY ADNAN BIN SAYEED</small></div></div>
 
 <div class="bigT" id="bigT"></div>
 <div class="screen" id="shop" hidden><div class="card panel"><p class="tag" id="shopN" style="margin:0 0 4px;color:var(--cy);letter-spacing:.14em"></p><h2 style="margin:0 0 14px;font:700 28px var(--hd);letter-spacing:.06em">UPGRADE YOUR ROBOT</h2><div class="perks" id="shopL"></div></div></div>
@@ -110,6 +110,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 </div>
 
 <div class="screen" id="start" hidden><div class="card panel">
+  <a href="https://www.adnanbinsayeed.site/" style="display:inline-flex;align-items:center;gap:8px;margin-bottom:8px;font:600 11px var(--hd);letter-spacing:.2em;color:inherit;opacity:.85;text-decoration:none"><img src="logo.svg" alt="" width="26" height="26" style="border-radius:7px">A GAME BY ADNAN BIN SAYEED</a>
   <h1 class="logo">SHIFT<em>//</em><span>CORE</span></h1>
   <p class="tag">You are a transforming combat robot in a sealed city block. Knock out the three shield pylons, then destroy the reactor core. Drones will try to stop you.</p>
   <div class="keys">

@@ -150,3 +150,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;margin:0 2px;border:1px 
 .ach i{display:block;font-style:normal;font-size:28px}.ach b{display:block;margin:6px 0 2px;font-size:14px}.ach small{color:var(--ink3);font-size:12px}
 .mis .plist{margin-top:10px}
 @media (pointer:coarse){.race{top:max(60px,9vh)}}
+
+/* creator logo */
+.abs-logo{display:inline-block;width:26px;height:26px;border-radius:7px;vertical-align:-8px;margin-right:10px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.abs-logo.big{display:block;width:64px;height:64px;border-radius:16px;margin:0 auto 14px}

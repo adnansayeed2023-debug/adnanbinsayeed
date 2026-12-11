@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="version" content="2.1.0"><!-- build 2026-12-11 -->
+<meta name="version" content="2.1.0"><!-- build 2026-12-11b -->
 <title>Velmora Racing · Adnan Bin Sayeed</title>
 <meta name="description" content="Velmora 3D: a highway racing game by Adnan Bin Sayeed. Five modes, traffic, nitro, rain and night, coins and cars to unlock.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -161,7 +161,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 </head>
 <body>
 <canvas id="c"></canvas><canvas id="fx"></canvas><div class="dmgflash" id="dmgf"></div>
-<div class="loading" id="loading">Velmora 3D …</div>
+<div class="loading" id="loading"><div style="text-align:center"><img src="logo.svg" alt="" width="72" height="72" style="display:block;margin:0 auto 16px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.4)">Velmora 3D …<small style="display:block;margin-top:8px;font-size:11px;letter-spacing:.2em;opacity:.7">A GAME BY ADNAN BIN SAYEED</small></div></div>
 
 <div class="hud" id="hud" hidden>
   <div class="tl"><button class="strip glass" id="strip" aria-label="Race info"></button>
@@ -184,7 +184,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 
 <div class="screen menu" id="menu" hidden>
   <div class="mp glass">
-    <div class="top"><h1 class="logo">Velmora<sup>3D</sup></h1><span class="coins glass" id="mCoins">0</span></div>
+    <div class="top"><h1 class="logo"><img src="logo.svg" alt="" width="34" height="34" style="width:34px;height:34px;border-radius:9px;vertical-align:-6px;margin-right:8px">Velmora<sup>3D</sup></h1><span class="coins glass" id="mCoins">0</span></div>
     <div class="row" style="margin-top:6px"><button class="ghost" id="oSet">⚙️ <span data-t="settings"></span></button><button class="ghost" id="oHelp">❔ <span data-t="howto"></span></button><button class="ghost" id="oAch">🏆 <span data-t="achs"></span></button></div>
     <div class="lbl" data-t="mode"></div><div class="modes" id="modes"></div>
     <div class="lbl" data-t="diff"></div><div class="pills" id="diffs"></div>

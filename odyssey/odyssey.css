@@ -212,3 +212,7 @@ a{color:var(--gold2)}
 .m-list button{padding:8px 12px;font-size:14px;letter-spacing:.12em;white-space:nowrap}
 .m-list button small{margin-left:6px}
 @media (max-width:560px){.m-list{grid-template-columns:1fr 1fr;column-gap:4px}.m-list button{font-size:12px;letter-spacing:.08em;padding:7px 8px;gap:8px}.m-list button small{display:none}}
+
+/* creator logo */
+.abs-logo{display:inline-block;width:26px;height:26px;border-radius:7px;vertical-align:-8px;margin-right:10px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.abs-logo.big{display:block;width:64px;height:64px;border-radius:16px;margin:0 auto 14px}
