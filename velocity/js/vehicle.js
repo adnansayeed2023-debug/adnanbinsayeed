@@ -7,6 +7,7 @@ import { RoundedBoxGeometry } from '/vendor/fx.js';
 export const SPECS = {
   rover: { name: 'Rover R2', role: 'Fast off-road scout', vmax: 34, accel: 10, brake: 20, steer: 0.55, grip: 7.5, wb: 2.9, track: 1.7, r: 1.7, wheelR: 0.48, color: 0xe2702a, price: 0 },
   hauler: { name: 'Hauler H6', role: 'Heavy truck for cargo', vmax: 25, accel: 6.5, brake: 15, steer: 0.44, grip: 6.5, wb: 4.4, track: 2.1, r: 2.4, wheelR: 0.62, color: 0xf5b400, price: 0 },
+  dart: { name: 'Dart S1', role: 'Road racer with nitro', vmax: 46, accel: 14, brake: 26, steer: 0.5, grip: 9, wb: 2.7, track: 1.75, r: 1.8, wheelR: 0.42, color: 0x2563eb, price: 2500, nitro: true },
 };
 export const UPGRADES = {
   engine: [{ name: 'Stock engine', cost: 0, k: 1 }, { name: 'Sport engine', cost: 800, k: 1.15 }, { name: 'Turbo engine', cost: 1600, k: 1.32, needs: 'm2' }],
@@ -20,7 +21,7 @@ export class Vehicle {
   constructor(kind, scene, cfg) {
     this.kind = kind; this.spec = SPECS[kind]; this.cfg = cfg;   // cfg: {engine, tires, chassis, module, color}
     this.x = 0; this.z = 0; this.y = 0; this.h = 0; this.v = 0; this.vl = 0; this.vy = 0; this.air = false;
-    this.pitch = 0; this.roll = 0; this.steerA = 0; this.condition = 100; this.rpm = 900; this.cargo = null;
+    this.pitch = 0; this.roll = 0; this.steerA = 0; this.condition = 100; this.rpm = 900; this.cargo = null; this.nitro = 100; this.boost = false;
     this.obj = new THREE.Group(); scene.add(this.obj); this.build();
   }
   build() {
@@ -45,6 +46,21 @@ export class Vehicle {
       add(new THREE.BoxGeometry(1.6, 0.14, 0.35), dark, 0, 1.38, 1.05);                         // dashboard
       { const w = add(new THREE.TorusGeometry(0.17, 0.03, 6, 20), dark, -0.4, 1.52, 0.9); w.rotation.x = -0.5; }
       this.seat = new THREE.Vector3(-0.4, 1.8, 0.3);
+    } else if (this.kind === 'dart') {
+      add(rb(1.95, 0.5, 4.5, 0.22), this.paint, 0, 0.72, 0);                                      // low body
+      add(rb(1.7, 0.42, 2.0, 0.25), glass, 0, 1.12, -0.15);                                       // canopy
+      add(rb(1.9, 0.14, 1.1, 0.06), this.paint, 0, 0.98, 1.65);                                   // bonnet
+      add(new THREE.BoxGeometry(2.0, 0.06, 0.5), dark, 0, 1.25, -2.1);                            // rear wing
+      for (const sx of [-0.8, 0.8]) { add(new THREE.BoxGeometry(0.06, 0.35, 0.3), dark, sx, 1.05, -2.1); add(new THREE.BoxGeometry(0.45, 0.1, 0.05), lightM, sx * 0.85, 0.8, 2.26); add(new THREE.BoxGeometry(0.5, 0.1, 0.05), tailM, sx * 0.8, 0.85, -2.26); }
+      add(new THREE.BoxGeometry(1.96, 0.1, 4.4), dark, 0, 0.42, 0);                               // skirt
+      const stripe = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 });
+      for (const sx of [-0.18, 0.18]) add(new THREE.BoxGeometry(0.16, 0.02, 4.52), stripe, sx, 0.98, 0);
+      this.flames = [];
+      const fm = new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false });
+      for (const sx of [-0.4, 0.4]) { const f = new THREE.Mesh(new THREE.ConeGeometry(0.16, 1.1, 10), fm); f.rotation.x = -Math.PI / 2; f.position.set(sx, 0.55, -2.8); f.visible = false; g.add(f); this.flames.push(f); add(new THREE.CylinderGeometry(0.1, 0.1, 0.25, 10), chrome, sx, 0.55, -2.28).rotation.x = Math.PI / 2; }
+      add(new THREE.BoxGeometry(1.5, 0.12, 0.3), dark, 0, 0.98, 0.75);                          // dashboard
+      { const w = add(new THREE.TorusGeometry(0.16, 0.03, 6, 20), dark, -0.4, 1.06, 0.55); w.rotation.x = -0.4; }
+      this.seat = new THREE.Vector3(-0.4, 1.28, -0.15);
     } else {
       add(rb(2.4, 1.6, 2.2, 0.2), this.paint, 0, 1.75, 2.3);                                    // cab
       add(rb(2.3, 0.8, 1.8, 0.1), glass, 0, 2.2, 2.5);
@@ -71,7 +87,7 @@ export class Vehicle {
       this.wheels.push({ pivot, spin, x: sx * s2.track / 2, z: az, front: ai === 0, comp: 0 });
     }));
     // headlights for the night
-    this.head = new THREE.SpotLight(0xfff2cc, 0, 45, 0.55, 0.5, 1.4); this.head.position.set(0, 1.2, this.kind === 'hauler' ? 3.5 : 2.2); this.head.target.position.set(0, 0, 20);
+    this.head = new THREE.SpotLight(0xfff2cc, 0, 45, 0.55, 0.5, 1.4); this.head.position.set(0, 1.2, this.kind === 'hauler' ? 3.5 : 2.3); this.head.target.position.set(0, 0, 20);
     this.obj.add(this.head); this.obj.add(this.head.target);
   }
   buildBed() {
@@ -106,9 +122,12 @@ export class Vehicle {
   // ctl: {throttle, brake, steer, hand}; env: {ground(x,z), onRoad(x,z), colliders, water, onHit(power)}
   update(dt, ctl, env) {
     const s = this.spec, st = this.stats(), road = env.onRoad(this.x, this.z);
-    const vmax = st.vmax * (road ? 1 : st.off) * (this.condition < 25 ? 0.7 : 1);
+    this.boost = !!(s.nitro && ctl.nitro && this.nitro > 0 && ctl.throttle > 0);
+    if (this.boost) this.nitro = Math.max(0, this.nitro - dt * 22); else if (s.nitro) this.nitro = Math.min(100, this.nitro + dt * 6);
+    const nk = this.boost ? 1.4 : 1, wet = env.wet ? 0.82 : 1;
+    const vmax = st.vmax * nk * (road ? 1 : st.off) * (this.condition < 25 ? 0.7 : 1);
     // engine & brakes
-    if (ctl.throttle > 0) this.v += st.accel * ctl.throttle * (1 - Math.max(0, this.v) / vmax) * dt;
+    if (ctl.throttle > 0) this.v += st.accel * nk * ctl.throttle * (1 - Math.max(0, this.v) / vmax) * dt;
     if (ctl.brake > 0) { if (this.v > 0.6) this.v -= s.brake * ctl.brake * dt; else this.v = Math.max(-8, this.v - st.accel * 0.6 * ctl.brake * dt); }
     if (!ctl.throttle && !ctl.brake) this.v -= Math.sign(this.v) * Math.min(Math.abs(this.v), (road ? 1.2 : 2.6) * dt + this.v * this.v * 0.0009);
     if (ctl.hand) this.v -= Math.sign(this.v) * Math.min(Math.abs(this.v), 9 * dt);
@@ -120,7 +139,7 @@ export class Vehicle {
     const yaw = this.v / s.wb * Math.tan(this.steerA);
     this.h += yaw * dt;
     this.vl += -yaw * this.v * 0.08 * dt * (ctl.hand ? 3 : 1);
-    this.vl -= this.vl * Math.min(1, dt * st.grip * (road ? 1 : 0.7) * (ctl.hand ? 0.25 : 1));
+    this.vl -= this.vl * Math.min(1, dt * st.grip * wet * (road ? 1 : 0.7) * (ctl.hand ? 0.25 : 1));
     const fx = Math.sin(this.h), fz = Math.cos(this.h);
     const px = this.x, pz = this.z;
     this.x += (fx * this.v + fz * this.vl) * dt; this.z += (fz * this.v - fx * this.vl) * dt;
@@ -158,6 +177,7 @@ export class Vehicle {
       const wx = this.x + fz * w.x + fx * w.z, wz = this.z - fx * w.x + fz * w.z, gy = this.air ? this.y : ground(wx, wz);
       w.pivot.position.y = s.wheelR + Math.max(-0.35, Math.min(0.35, gy - this.y));
     }
+    if (this.flames) for (const f of this.flames) { f.visible = this.boost; if (this.boost) { f.scale.set(1, 0.7 + Math.random() * 0.6, 1); } }
     if (this.beacon) this.beacon.material.emissiveIntensity = 1 + Math.abs(Math.sin(performance.now() * 0.008)) * 3;
   }
   get speedKmh() { return Math.abs(this.v) * 3.6; }

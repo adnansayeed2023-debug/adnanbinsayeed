@@ -35,10 +35,10 @@ export class Missions {
     m.done = true; m.best = Math.min(m.best || 1e9, Math.round(this.t)); m.step = 0;
     this.g.money(M.reward + bonus, `${M.name} complete${bonus ? ' · bonus +' + bonus : ''}`);
     this.g.audio.sfx('victory');
-    const next = { m1: 'The Hauler H6 is now in your garage. Upgrades are open in the workshop.', m2: 'The bridge kit is at the river. Open the bridge planner on the west bank. Turbo engines are now for sale.', m3: 'Harbor Valley is connected again. Courier jobs are now open at the workshop: keep exploring and earning.' }[this.cur];
+    const next = { m1: 'The Hauler H6 is now in your garage. Upgrades are open in the workshop.', m2: 'The bridge kit is at the river. Open the bridge planner on the west bank. Turbo engines are now for sale.', m3: 'Harbor Valley is connected again. Your reward: the Dart S1 racer with nitro. Races, the Night Run and courier jobs are open in the pause menu and at the workshop.' }[this.cur];
     this.g.ui.story('MISSION COMPLETE', `${M.name}`, next, 9);
     if (this.cur === 'm1') { this.s.unlocked.hauler = true; this.g.vehicles.hauler.obj.visible = true; }
-    if (this.cur === 'm3') this.s.missions.finale = true;
+    if (this.cur === 'm3') { this.s.missions.finale = true; this.g.unlockDart(true); }
     this.clearCargo(); this.state(); this.t = 0; this.g.write();
   }
   clearCargo() { for (const k in this.g.vehicles) this.g.vehicles[k].setCargo(null); }

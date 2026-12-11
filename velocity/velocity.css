@@ -133,3 +133,20 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;margin:0 2px;border:1px 
 @media (pointer:coarse){.veh{bottom:auto;top:230px;right:16px}.spd b{font-size:40px}.bars{display:none}.prompt{bottom:auto;top:46%}}
 @media (max-width:640px){.mini{width:110px;height:110px;top:62px}.stats{grid-template-columns:repeat(3,1fr)}.obj{font-size:13px}.story{bottom:auto;top:30%}.veh{top:190px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* 1.1: race timer, countdown, achievements */
+.race{position:absolute;left:50%;top:max(54px,7vh);transform:translateX(-50%);text-align:center}
+.race:empty{display:none}
+.race .rt{padding:8px 18px;border-radius:14px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid rgba(56,189,248,.45)}
+.race small{display:block;font:700 10px var(--fm);letter-spacing:.24em;color:#7dd3fc}
+.race b{display:block;font:900 30px/1.1 var(--fd);font-variant-numeric:tabular-nums}
+.race span{font:600 12px var(--fm);color:var(--ink2)}
+.bigc{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font:900 clamp(80px,16vw,170px)/1 var(--fd);font-style:italic;color:#fff;text-shadow:0 0 40px rgba(56,189,248,.9),0 6px 0 rgba(0,0,0,.35);opacity:0;pointer-events:none}
+.bigc.go{animation:bigc .9s ease-out}
+@keyframes bigc{0%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(.9)}}
+.achg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:12px}
+.ach{padding:14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);opacity:.45;filter:grayscale(1)}
+.ach.on{opacity:1;filter:none;border-color:rgba(245,180,0,.6);background:rgba(245,180,0,.08)}
+.ach i{display:block;font-style:normal;font-size:28px}.ach b{display:block;margin:6px 0 2px;font-size:14px}.ach small{color:var(--ink3);font-size:12px}
+.mis .plist{margin-top:10px}
+@media (pointer:coarse){.race{top:max(60px,9vh)}}

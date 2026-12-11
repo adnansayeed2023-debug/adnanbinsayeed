@@ -3,9 +3,11 @@ import { THREE, QUALITY } from '/odyssey/js/core/engine.js';
 import { height, WATER, ROADS, PLACES, BRIDGE } from './world.js';
 import { SPECS, UPGRADES, PAINTS } from './vehicle.js';
 import { MISSIONS } from './missions.js';
+import { RACES, ACH } from './extras.js';
 import { NDECK, PIERS, SEG } from './bridge.js';
 
 const $ = id => document.getElementById(id);
+const fmtR = t => t == null ? '-' : `${Math.floor(t / 60)}:${(t % 60).toFixed(2).padStart(5, '0')}`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const MAPX = [-230, 280], MAPZ = [-270, 250];
@@ -19,6 +21,7 @@ export class UI {
         <div class="tr"><div class="cash" id="cash"></div><button class="hb" id="bMap" aria-label="Map">🗺</button><button class="hb" id="bPause" aria-label="Pause">❚❚</button></div>
         <canvas class="mini" id="mini" width="180" height="180"></canvas>
         <div class="veh" id="veh"></div>
+        <div class="race" id="race"></div><div class="bigc" id="bigc"></div>
         <div class="chip" id="chip">3RD PERSON</div>
         <div class="prompt" id="prompt"></div>
         <div class="toasts" id="toasts"></div>
@@ -56,7 +59,13 @@ export class UI {
     const g = this.g, s = g.save; let h = '';
     if (kind === 'missions') {
       h = `<h2>Missions</h2>` + MISSIONS.map((m, i) => { const st = s.missions[m.id] || {}; const locked = i > 0 && !s.missions[MISSIONS[i - 1].id]?.done; return `<div class="mis ${st.done ? 'done' : ''} ${locked ? 'locked' : ''}"><b>${i + 1}. ${esc(m.name)}</b><span>${st.done ? '✔ Complete · best ' + fmt(st.best || 0) : locked ? '🔒 Finish the mission before' : g.missions.cur === m.id ? 'In progress' : 'Ready'}</span><p>${esc(m.desc)}</p><small>Reward: ${m.reward.toLocaleString()} credits</small></div>`; }).join('') +
+        `<div class="mis ${s.raceDone?.night_run ? 'done' : ''} ${s.missions.m3?.done ? '' : 'locked'}"><b>4. Night Run</b><span>${s.raceDone?.night_run ? '✔ Complete · best ' + fmtR(s.races.night_run) : s.missions.m3?.done ? 'Ready · start it from Races' : '🔒 After mission 3'}</span><p>${esc(RACES[2].desc)}</p><small>Reward: 900 credits, double the first time</small></div>` +
         `<div class="mis"><b>Courier jobs</b><span>${s.missions.m3?.done ? s.jobs + ' delivered' : '🔒 After mission 3'}</span><p>Repeatable deliveries between the towns of Harbor Valley. Take them at the workshop.</p></div>`;
+    } else if (kind === 'races') {
+      h = `<h2>Races</h2><p class="muted">Checkpoint races with world leaderboards. Your fastest time counts. Nitro: hold <kbd>Shift</kbd> in the Dart S1.</p>` + RACES.map(r => { const ok = g.races.available(r), b = g.races.best(r.id);
+        return `<div class="mis ${b ? 'done' : ''} ${ok ? '' : 'locked'}"><b>${r.night ? '🌙' : '🏁'} ${esc(r.name)}</b><span>${b ? 'Best ' + fmtR(b) : ok ? 'Not raced yet' : '🔒 After mission 3'}</span><p>${esc(r.desc)}</p><div class="plist row2"><button class="primary" data-race="${r.id}" ${ok ? '' : 'disabled'}>Start race</button><button data-lb="${r.id}">🏆 Leaderboard</button></div></div>`; }).join('');
+    } else if (kind === 'ach') {
+      h = `<h2>Achievements</h2><p class="muted">${Object.keys(s.ach || {}).length} of ${ACH.length} unlocked</p><div class="achg">` + ACH.map(([id, ic, n, d]) => `<div class="ach ${s.ach?.[id] ? 'on' : ''}"><i>${ic}</i><b>${esc(n)}</b><small>${esc(d)}</small></div>`).join('') + `</div>`;
     } else if (kind === 'settings') h = this.settingsHtml();
     else if (kind === 'controls') h = `<h2>Controls</h2><div class="keys">
       <h3>On foot</h3><p><kbd>W A S D</kbd> move · <kbd>Mouse</kbd> look (click the game first) · <kbd>Shift</kbd> run · <kbd>Space</kbd> jump · <kbd>E</kbd> get in / interact</p>
@@ -67,11 +76,13 @@ export class UI {
     $('panel').innerHTML = `<button class="back" id="pBack">‹ Back</button>` + h; this.show('sPanel');
     $('pBack').onclick = () => { g.audio.sfx('ui'); back === 'menu' ? this.mainMenu() : back === 'pause' ? this.pauseMenu() : g.resume(); };
     if (kind === 'settings') this.bindSettings(kind, back);
+    if (kind === 'races') $('panel').querySelectorAll('[data-race],[data-lb]').forEach(b => b.onclick = () => { if (b.dataset.race) { g.audio.sfx('ui'); this.closeAll(); g.races.start(b.dataset.race); } else { const r = RACES.find(x => x.id === b.dataset.lb); g.races.leaderboard(r, null); } });
   }
   settingsHtml() {
     const st = this.g.save.settings, sl = (k, l, min, max, step) => `<label class="row"><span>${l}</span><input type="range" data-s="${k}" min="${min}" max="${max}" step="${step}" value="${st[k]}"></label>`;
     return `<h2>Settings</h2><h3>Graphics</h3><div class="seg" id="qSeg">${Object.entries(QUALITY).map(([k, q]) => `<button data-q="${k}" class="${st.quality === k ? 'on' : ''}">${q.label}</button>`).join('')}</div>
       <label class="row"><span>Day and night cycle</span><input type="checkbox" data-c="daynight" ${st.daynight ? 'checked' : ''}></label>
+      <div class="row"><span>Weather</span><div class="seg" id="wSeg">${[['auto', 'Changing'], ['clear', 'Always clear'], ['rain', 'Rain']].map(([k, l]) => `<button data-w="${k}" class="${(st.weather || 'auto') === k ? 'on' : ''}">${l}</button>`).join('')}</div></div>
       <h3>Audio</h3>${sl('master', 'Master volume', 0, 1, 0.05)}${sl('music', 'Music', 0, 1, 0.05)}${sl('sfx', 'Sound effects', 0, 1, 0.05)}
       <h3>Controls</h3>${sl('sens', 'Look sensitivity', 0.3, 2.5, 0.1)}<label class="row"><span>Invert look up/down</span><input type="checkbox" data-c="invertY" ${st.invertY ? 'checked' : ''}></label>
       <label class="row"><span>Speed in mph</span><input type="checkbox" data-c="mph" ${st.units === 'mph' ? 'checked' : ''}></label>
@@ -82,12 +93,13 @@ export class UI {
     P.querySelectorAll('input[type=range]').forEach(r => r.oninput = () => { st[r.dataset.s] = parseFloat(r.value); g.audio.apply(); g.input.sens = st.sens; if (r.dataset.s === 'music') g.audio.music(st.music > 0 && g.mode !== 'menu' ? 'velocity' : null); g.write(); });
     P.querySelectorAll('input[type=checkbox]').forEach(c => c.onchange = () => { const k = c.dataset.c; if (k === 'mph') st.units = c.checked ? 'mph' : 'kmh'; else st[k] = c.checked; g.input.invertY = st.invertY; g.write(); });
     $('qSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; st.quality = b.dataset.q; g.engine.setQuality(st.quality); g.write(); this.panel(kind, back); };
+    $('wSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; st.weather = b.dataset.w; g.write(); this.panel(kind, back); };
     $('fsBtn').onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (e) {} };
   }
   pauseMenu() {
     const g = this.g;
     $('panel').innerHTML = `<h2>Paused</h2><p class="muted">${esc(g.missions.objective())}</p><div class="plist">
-      <button data-p="resume" class="primary">Resume</button><button data-p="map">Map</button><button data-p="missions">Missions</button><button data-p="settings">Settings</button><button data-p="controls">Controls</button><button data-p="menu">Main menu</button></div>
+      <button data-p="resume" class="primary">Resume</button><button data-p="map">Map</button><button data-p="races">🏁 Races &amp; leaderboards</button><button data-p="missions">Missions</button><button data-p="ach">🏅 Achievements (${Object.keys(g.save.ach || {}).length}/${ACH.length})</button><button data-p="settings">Settings</button><button data-p="controls">Controls</button><button data-p="menu">Main menu</button></div>
       <p class="muted small">Your progress saves automatically. Distance driven: ${g.save.stats.km.toFixed(1)} km · Play time: ${fmt(g.save.stats.time)}</p>`;
     this.show('sPanel');
     $('panel').querySelector('.plist').onclick = e => { const b = e.target.closest('button'); if (!b) return; g.audio.sfx('ui'); const k = b.dataset.p;
@@ -105,7 +117,8 @@ export class UI {
       return `<button class="part ${on ? 'on' : ''}" data-slot="${slot}" data-i="${i}" ${lock ? 'disabled' : ''}><b>${esc(u.name)}</b><small>${on ? 'Installed' : own ? 'Owned · tap to fit' : lock ? '🔒 After mission 2' : u.cost.toLocaleString() + ' cr'}</small></button>`; }).join('')}</div>`;
     const kmh = g.save.settings.units === 'mph' ? ' mph' : ' km/h', sp = x => Math.round(x * (g.save.settings.units === 'mph' ? 2.237 : 3.6));
     $('panel').innerHTML = `<button class="back" id="pBack">‹ Back to driving</button><h2>Velocity Workshop</h2><p class="muted">Build your machine from compatible parts. Credits: <b class="gold">${s.credits.toLocaleString()}</b></p>
-      <div class="seg">${['rover', 'hauler'].map(x => `<button data-car="${x}" class="${x === k ? 'on' : ''}" ${s.unlocked[x] ? '' : 'disabled'}>${SPECS[x].name}${s.unlocked[x] ? '' : ' 🔒'}</button>`).join('')}</div>
+      <div class="seg">${['rover', 'hauler', 'dart'].map(x => `<button data-car="${x}" class="${x === k ? 'on' : ''}" ${s.unlocked[x] || x === 'dart' ? '' : 'disabled'}>${SPECS[x].name}${s.unlocked[x] ? '' : ' 🔒'}</button>`).join('')}</div>
+      ${k === 'dart' && !s.unlocked.dart ? `<div class="mis"><b>🏎️ Dart S1 · road racer with nitro</b><p>The fastest machine in the valley, with a blue nitro boost (hold Shift). Free when you finish Mission 3, or buy it now.</p><div class="plist row2"><button class="primary" data-act="buydart">Buy for 2,500 cr</button></div></div>` : ''}
       <div class="stats"><span><b>${sp(st.vmax)}${kmh}</b>top speed</span><span><b>${st.accel.toFixed(1)}</b>acceleration</span><span><b>${Math.round(st.off * 100)}%</b>off-road</span><span><b>${Math.round(100 / st.dmg)}%</b>toughness</span><span><b>${cond}%</b>condition</span></div>
       ${row('engine', 'Engine')}${row('tires', 'Tyres')}${row('chassis', 'Chassis')}${k === 'hauler' ? row('module', 'Bed module') : ''}
       <h3>Paint</h3><div class="paints">${PAINTS.map(c => `<button class="paint ${cfg.color === c ? 'on' : ''}" data-paint="${c}" style="background:#${c.toString(16).padStart(6, '0')}" aria-label="Paint"></button>`).join('')}</div>
@@ -123,7 +136,8 @@ export class UI {
       }
       const a = b.dataset.act;
       if (a === 'repair') { if (s.credits < repair) { g.audio.sfx('deny'); return; } g.money(-repair, 'Repairs'); v.condition = 100; g.write(); this.renderWorkshop(); }
-      if (a === 'bring') { if (g.driving === v) return; v.place(k === 'rover' ? 8 : -2, k === 'rover' ? -8 : 10, k === 'rover' ? -Math.PI / 4 : Math.PI / 2, (x, z) => g.ground(x, z)); this.toast(`<b>${SPECS[k].name} is at the workshop</b>`); }
+      if (a === 'buydart') { if (s.credits < 2500) { g.audio.sfx('deny'); this.toast('<b>Not enough credits</b><small>Win races, missions and courier jobs</small>'); return; } g.money(-2500, 'Bought the Dart S1'); g.unlockDart(); return this.renderWorkshop(); }
+      if (a === 'bring') { if (g.driving === v || !s.unlocked[k]) return; const P0 = { rover: [8, -8, -Math.PI / 4], hauler: [-2, 10, Math.PI / 2], dart: [16, -2, -Math.PI / 4] }[k]; v.place(P0[0], P0[1], P0[2], (x, z) => g.ground(x, z)); this.toast(`<b>${SPECS[k].name} is at the workshop</b>`); }
       if (a === 'out') { g.driving.v = 0; g.resume(); g.exit(); return; }
       if (a === 'job') { g.missions.newJob(); g.resume(); }
     };
@@ -178,7 +192,7 @@ export class UI {
     const S = zoomAt ? N * 2.6 : N;
     if (!g.bridge.built) { const [u, v] = this.toMap(60, -40, S); ctx.fillStyle = '#ef4444'; ctx.fillRect(u - 5, v - 2, 10, 4); }
     for (const k in PLACES) { const p = PLACES[k], [u, v] = this.toMap(p.x, p.z, S); ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(u, v, zoomAt ? 5 : 7, 0, 7); ctx.fill(); if (!zoomAt) { ctx.fillStyle = '#fff'; ctx.font = '600 15px Geist, sans-serif'; ctx.fillText(p.name, u + 10, v + 5); } }
-    const tg = g.missions.target(); if (tg) { const [u, v] = this.toMap(tg.x, tg.z, S); ctx.strokeStyle = '#ffd34d'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(u, v, 10 + Math.sin(performance.now() / 200) * 2, 0, 7); ctx.stroke(); }
+    const tg = g.races.target() || g.missions.target(); if (tg) { const [u, v] = this.toMap(tg.x, tg.z, S); ctx.strokeStyle = '#ffd34d'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(u, v, 10 + Math.sin(performance.now() / 200) * 2, 0, 7); ctx.stroke(); }
     const P = g.driving || g.p, [u, v] = this.toMap(P.x, P.z, S), h = g.driving ? g.driving.h : g.p.facing;
     ctx.translate(u, v); ctx.rotate(-h + Math.PI); ctx.fillStyle = '#fff'; ctx.strokeStyle = '#111'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, -9); ctx.lineTo(6, 7); ctx.lineTo(0, 3); ctx.lineTo(-6, 7); ctx.closePath(); ctx.stroke(); ctx.fill();
     ctx.restore();
@@ -192,8 +206,9 @@ export class UI {
     this.set('obj', `<span>${g.missions.cur === 'jobs' ? 'FREE ROAM' : 'MISSION ' + g.missions.cur.slice(1) + ' · ' + esc(MISSIONS.find(m => m.id === g.missions.cur).name.toUpperCase())}</span>${esc(g.missions.objective())}`);
     this.set('cash', `<b>${s.credits.toLocaleString()}</b> cr`);
     const v = g.driving;
-    if (v) { const mph = s.settings.units === 'mph', sp = Math.round(Math.abs(v.v) * (mph ? 2.237 : 3.6)); this.set('veh', `<div class="spd"><b>${sp}</b><small>${mph ? 'MPH' : 'KM/H'} · ${v.v < -0.5 ? 'R' : Math.abs(v.v) < 0.5 ? 'N' : 'D'}</small></div><div class="bars"><label>${esc(v.spec.name)}</label><div class="bar"><span style="width:${v.condition}%;background:${v.condition > 50 ? '#4ade80' : v.condition > 25 ? '#facc15' : '#ef4444'}"></span></div><small>condition</small>${v.cargo ? `<div class="bar"><span style="width:${v.cargo.integrity}%;background:#60a5fa"></span></div><small>cargo</small>` : ''}</div>`); }
+    if (v) { const mph = s.settings.units === 'mph', sp = Math.round(Math.abs(v.v) * (mph ? 2.237 : 3.6)); this.set('veh', `<div class="spd"><b>${sp}</b><small>${mph ? 'MPH' : 'KM/H'} · ${v.v < -0.5 ? 'R' : Math.abs(v.v) < 0.5 ? 'N' : 'D'}</small></div><div class="bars"><label>${esc(v.spec.name)}</label><div class="bar"><span style="width:${v.condition}%;background:${v.condition > 50 ? '#4ade80' : v.condition > 25 ? '#facc15' : '#ef4444'}"></span></div><small>condition</small>${v.spec.nitro ? `<div class="bar"><span style="width:${v.nitro}%;background:linear-gradient(90deg,#38bdf8,#e0f2fe)"></span></div><small>nitro · Shift</small>` : ''}${v.cargo ? `<div class="bar"><span style="width:${v.cargo.integrity}%;background:#60a5fa"></span></div><small>cargo</small>` : ''}</div>`); }
     else this.set('veh', '');
+    this.set('race', g.races.hud());
     const ca = g.contextAction(!!v); const pr = ca ? ca.label : (!v && g.nearestVehicle() ? 'Get in the ' + g.nearestVehicle().spec.name : v && Math.abs(v.v) < 3 ? 'Get out' : null);
     this.set('prompt', pr ? `<kbd>E</kbd>${esc(pr)}` : ''); $('prompt').classList.toggle('on', !!pr);
     if (this.mt > 0.1) { this.mt = 0; this.drawMap($('mini').getContext('2d'), 180, g.driving || g.p); }
@@ -202,5 +217,16 @@ export class UI {
   camChip(mode) { const c = $('chip'); c.textContent = mode === 'fp' ? '1ST PERSON' : '3RD PERSON'; c.classList.remove('pulse'); void c.offsetWidth; c.classList.add('pulse'); }
   toast(h) { const b = $('toasts'); while (b.children.length > 2) b.firstChild.remove(); const d = document.createElement('div'); d.className = 't'; d.innerHTML = h; b.appendChild(d); requestAnimationFrame(() => d.classList.add('on')); setTimeout(() => { d.classList.remove('on'); setTimeout(() => d.remove(), 400); }, 3600); }
   story(k, t, p, sec = 7) { $('stK').textContent = k; $('stT').textContent = t; $('stP').textContent = p; const s = $('story'); s.classList.add('on'); clearTimeout(this.st); this.st = setTimeout(() => s.classList.remove('on'), sec * 1000); }
+  big(t) { const b = $('bigc'); b.textContent = t; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); }
+  raceResult(r, t, pb, prev, integ) {
+    const g = this.g; g.mode = 'paused'; g.input.enabled = false; if (document.pointerLockElement) document.exitPointerLock(); g.input.showTouch(false);
+    $('panel').innerHTML = `<h2>${r.night ? '🌙' : '🏁'} ${esc(r.name)} complete</h2><div class="stats"><span><b>${fmtR(t)}</b>your time</span><span><b>${prev ? fmtR(Math.min(prev, t)) : fmtR(t)}</b>personal best</span>${integ != null ? `<span><b>${integ}%</b>box condition</span>` : ''}</div>
+      <p class="muted">${pb ? (prev ? 'New personal best! ' : 'First finish! ') : ''}Post your time to the world leaderboard and see how you rank.</p>
+      <div class="plist row2"><button class="primary" id="rLb">🏆 Post to leaderboard</button><button id="rAgain">Race again</button><button id="rClose">Keep driving</button></div>`;
+    this.show('sPanel');
+    $('rLb').onclick = () => g.races.leaderboard(r, t);
+    $('rAgain').onclick = () => { this.closeAll(); g.races.start(r.id); };
+    $('rClose').onclick = () => g.resume();
+  }
   flash() { const f = $('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
 }

@@ -10,19 +10,20 @@ import { Vehicle, SPECS } from './vehicle.js';
 import { Bridge } from './bridge.js';
 import { Missions } from './missions.js';
 import { UI } from './ui.js';
+import { Races, Weather, Achievements } from './extras.js';
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0';
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const KEY = 'velocity-save';
 
 // ---------- save ----------
 function freshSave() {
-  return { v: 1, started: false, credits: 300, unlocked: { rover: true, hauler: false }, cfg: { rover: { engine: 0, tires: 0, chassis: 0, module: 0, color: 0xe2702a }, hauler: { engine: 0, tires: 0, chassis: 0, module: 0, color: 0xf5b400 } },
-    owned: { engine: [0], tires: [0], chassis: [0], module: [0] }, condition: { rover: 100, hauler: 100 }, missions: {}, jobs: 0, bridge: null, stats: { km: 0, time: 0, crashes: 0 },
-    settings: { quality: null, master: 0.8, music: 0.4, sfx: 0.8, sens: 1, invertY: false, daynight: true, units: 'kmh' }, pos: null };
+  return { v: 1, started: false, credits: 300, unlocked: { rover: true, hauler: false, dart: false }, cfg: { rover: { engine: 0, tires: 0, chassis: 0, module: 0, color: 0xe2702a }, hauler: { engine: 0, tires: 0, chassis: 0, module: 0, color: 0xf5b400 }, dart: { engine: 0, tires: 0, chassis: 0, module: 0, color: 0x2563eb } }, races: {}, raceDone: {}, ach: {}, ach_n: {},
+    owned: { engine: [0], tires: [0], chassis: [0], module: [0] }, condition: { rover: 100, hauler: 100, dart: 100 }, missions: {}, jobs: 0, bridge: null, stats: { km: 0, time: 0, crashes: 0 },
+    settings: { quality: null, master: 0.8, music: 0.4, sfx: 0.8, sens: 1, invertY: false, daynight: true, units: 'kmh', weather: 'auto' }, pos: null };
 }
 function loadSave() {
-  try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!d || d.v !== 1) return freshSave(); const f = freshSave(); for (const k in f) if (d[k] === undefined) d[k] = f[k]; d.settings = Object.assign(f.settings, d.settings); return d; }
+  try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!d || d.v !== 1) return freshSave(); const f = freshSave(); for (const k in f) if (d[k] === undefined) d[k] = f[k]; d.settings = Object.assign(f.settings, d.settings); for (const k of ['cfg', 'condition', 'unlocked']) d[k] = Object.assign({}, f[k], d[k]); return d; }
   catch (e) { return freshSave(); }
 }
 
@@ -80,7 +81,7 @@ class Input {
     addEventListener('touchend', end); addEventListener('touchcancel', end);
     el.querySelectorAll('button').forEach(b => { const a = b.dataset.a, h = b.dataset.h; b.addEventListener('pointerdown', e => { e.preventDefault(); if (a) this.edge.add(a); if (h) this.btn[h] = true; b.classList.add('on'); }); const up = () => { if (h) this.btn[h] = false; b.classList.remove('on'); }; b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', up); });
   }
-  showTouch(on, driving) { if (!this.touchEl) return; this.touchEl.classList.toggle('show', on); this.touchEl.querySelector('#vJump').textContent = driving ? '⛔' : '⤒'; this.touchEl.querySelector('#vRun').textContent = driving ? '📯' : '»'; }
+  showTouch(on, driving, nitro) { if (!this.touchEl) return; this.touchEl.classList.toggle('show', on); this.touchEl.querySelector('#vJump').textContent = driving ? '⛔' : '⤒'; this.touchEl.querySelector('#vRun').textContent = driving ? (nitro ? '🔥' : '📯') : '»'; }
   read() {
     const k = this.keys; let x = (k.has('KeyD') || k.has('ArrowRight') ? 1 : 0) - (k.has('KeyA') || k.has('ArrowLeft') ? 1 : 0), y = (k.has('KeyS') || k.has('ArrowDown') ? 1 : 0) - (k.has('KeyW') || k.has('ArrowUp') ? 1 : 0);
     if (this.stick.id !== null) { x = this.stick.x; y = this.stick.y; }
@@ -100,7 +101,7 @@ class Game {
     this.audio = new VAudio(st); this.input = new Input(this.canvas); this.input.sens = st.sens; this.input.invertY = st.invertY;
     addEventListener('pointerdown', () => this.audio.start()); addEventListener('keydown', () => this.audio.start());
     this.buildScene();
-    this.ui = new UI(this); this.missions = new Missions(this);
+    this.ui = new UI(this); this.missions = new Missions(this); this.races = new Races(this); this.weather = new Weather(this); this.ach = new Achievements(this);
     this.mode = 'menu'; this.cam = 'tp'; this.yaw = Math.PI; this.pitch = 0.25; this.camPos = V3(30, 30, 40); this.tod = 9.5; this.clock = new THREE.Clock(); this.camBlend = 1; this.lookIdle = 0;
     this.loop = this.loop.bind(this); requestAnimationFrame(this.loop);
     this.ui.mainMenu();
@@ -125,14 +126,17 @@ class Game {
     this.vehicles = {
       rover: new Vehicle('rover', s, this.save.cfg.rover),
       hauler: new Vehicle('hauler', s, this.save.cfg.hauler),
+      dart: new Vehicle('dart', s, this.save.cfg.dart),
     };
+    this.vehicles.dart.place(16, -2, -Math.PI / 4, this.ground.bind(this));
     this.vehicles.rover.place(8, -8, -Math.PI / 4, this.ground.bind(this)); this.vehicles.hauler.place(-2, 10, Math.PI / 2, this.ground.bind(this));
     for (const k in this.vehicles) { this.vehicles[k].condition = this.save.condition[k]; const q = this.save.veh && this.save.veh[k]; if (q && isFinite(q.x)) this.vehicles[k].place(q.x, q.z, q.h, this.ground.bind(this)); }
-    this.vehicles.hauler.obj.visible = !!this.save.unlocked.hauler;
+    this.vehicles.hauler.obj.visible = !!this.save.unlocked.hauler; this.vehicles.dart.obj.visible = !!this.save.unlocked.dart;
     this.driving = null;
   }
   ground(x, z) { const b = this.bridge && this.bridge.groundAt(x, z); return b !== null && b !== undefined ? b : Math.max(height(x, z), WATER - 3); }
-  write() { this.save.condition = { rover: this.vehicles.rover.condition, hauler: this.vehicles.hauler.condition }; this.save.pos = { x: this.p.x, z: this.p.z }; this.save.veh = {}; for (const k in this.vehicles) { const v = this.vehicles[k]; this.save.veh[k] = { x: v.x, z: v.z, h: v.h }; } this.save.inVeh = this.driving ? this.driving.kind : null; try { localStorage.setItem(KEY, JSON.stringify(this.save)); } catch (e) {} }
+  unlockDart(gift) { if (this.save.unlocked.dart) return; this.save.unlocked.dart = true; const d = this.vehicles.dart; d.obj.visible = true; d.place(16, -2, -Math.PI / 4, (x, z) => this.ground(x, z)); if (!gift) this.ui.toast('<b>🏎️ Dart S1 is yours</b><small>It is waiting next to the workshop</small>'); this.ach && this.ach.unlock('dart'); this.write(); }
+  write() { this.save.condition = {}; for (const k in this.vehicles) this.save.condition[k] = this.vehicles[k].condition; this.save.pos = { x: this.p.x, z: this.p.z }; this.save.veh = {}; for (const k in this.vehicles) { const v = this.vehicles[k]; this.save.veh[k] = { x: v.x, z: v.z, h: v.h }; } this.save.inVeh = this.driving ? this.driving.kind : null; try { localStorage.setItem(KEY, JSON.stringify(this.save)); } catch (e) {} }
   newGame() { const st = this.save.settings; this.save = freshSave(); this.save.settings = st; this.save.started = true; try { localStorage.setItem(KEY, JSON.stringify(this.save)); sessionStorage.setItem('velocity-autostart', '1'); } catch (e) {} location.reload(); }
   start() {
     this.save.started = true; this.mode = 'play'; this.input.enabled = true; this.input.flush(); this.ui.hud(true); this.input.showTouch(true, false);
@@ -143,15 +147,15 @@ class Game {
     if (!this.save.missions.intro) { this.save.missions.intro = 1; this.ui.story('MISSION 1 · TOOLKIT RUN', 'Welcome to Harbor Valley', 'The valley’s only bridge washed out in the spring floods. The Velocity Workshop is the only crew left with the tools to bring it back. Start with a simple run: take the Rover and pick up a toolkit at the harbour.', 10); }
   }
   pause() { if (this.mode !== 'play') return; this.mode = 'paused'; this.input.enabled = false; if (document.pointerLockElement) document.exitPointerLock(); this.input.showTouch(false); this.ui.pauseMenu(); }
-  resume() { this.ui.closeAll(); this.mode = 'play'; this.input.enabled = true; this.input.flush(); this.input.showTouch(true, !!this.driving); this.clock.getDelta(); }
+  resume() { this.ui.closeAll(); this.mode = 'play'; this.input.enabled = true; this.input.flush(); this.input.showTouch(true, !!this.driving, !!(this.driving && this.driving.spec.nitro)); this.clock.getDelta(); }
   money(n, why) { this.save.credits += n; this.ui.toast(`<b>${n > 0 ? '+' : ''}${n.toLocaleString()} credits</b><small>${why || ''}</small>`); this.audio.sfx(n > 0 ? 'collect' : 'ui'); this.write(); }
   // ---------- vehicles ----------
   enter(v) {
-    if (!v.obj.visible) return; this.driving = v; this.char.root.visible = false; this.audio.sfx('ui'); this.input.showTouch(true, true);
-    this.ui.toast(`<b>${v.spec.name}</b><small>${this.input.touch ? 'Stick: steer, up to drive, down to brake · E to get out' : 'W/S drive and brake · A/D steer · Space handbrake · E get out · V camera'}</small>`);
+    if (!v.obj.visible) return; this.driving = v; this.save.lastVeh = v.kind; this.char.root.visible = false; this.audio.sfx('ui'); this.input.showTouch(true, true, !!v.spec.nitro);
+    this.ui.toast(`<b>${v.spec.name}</b><small>${this.input.touch ? 'Stick: steer, up to drive, down to brake · E to get out' : (v.spec.nitro ? 'Hold Shift for nitro · ' : '') + 'W/S drive and brake · A/D steer · Space handbrake · E get out · V camera'}</small>`);
   }
   exit() {
-    const v = this.driving; if (!v) return; if (Math.abs(v.v) > 3) { this.ui.toast('<b>Slow down first</b><small>Stop the vehicle to get out</small>'); return; }
+    const v = this.driving; if (!v) return; if (Math.abs(v.v) > 3) { this.ui.toast('<b>Slow down first</b><small>Stop the vehicle to get out</small>'); return; } if (this.races.on) this.races.cancel('Race cancelled');
     const side = V3(Math.cos(v.h), 0, -Math.sin(v.h)).multiplyScalar(v.spec.track / 2 + 1.4);
     this.p.x = v.x + side.x; this.p.z = v.z + side.z; this.p.y = this.ground(this.p.x, this.p.z) + 0.2; this.p.vx = this.p.vz = 0; this.p.facing = v.h;
     this.driving = null; this.char.root.visible = this.cam !== 'fp'; this.audio.engineSet(false); this.input.showTouch(true, false); this.yaw = v.h + Math.PI; this.write();
@@ -191,7 +195,7 @@ class Game {
         pos = v.seatWorld(); const a = v.h + this.orbit * 0.9;
         look = pos.clone().add(V3(Math.sin(a), -0.12 - this.pitch * 0.3 + 0.08, Math.cos(a)).multiplyScalar(10));
       } else {
-        const dist = (v.kind === 'hauler' ? 11 : 7.5) + (this.zoomK || 0), a = v.h + Math.PI + this.orbit, up = (v.kind === 'hauler' ? 3.6 : 2.6) + this.pitch * 3;
+        const dist = (v.kind === 'hauler' ? 11 : v.kind === 'dart' ? 6.8 : 7.5) + (this.zoomK || 0) + (v.boost ? 1.2 : 0), a = v.h + Math.PI + this.orbit, up = (v.kind === 'hauler' ? 3.6 : 2.6) + this.pitch * 3;
         pos = V3(v.x + Math.sin(a) * dist, v.y + up, v.z + Math.cos(a) * dist); look = V3(v.x + fx * 3, v.y + 1.4, v.z + fz * 3);
         const gy = this.ground(pos.x, pos.z) + 0.8; if (pos.y < gy) pos.y = gy;
       }
@@ -240,15 +244,16 @@ class Game {
     if (inp.pressed('map')) { this.ui.openMap(); return; }
     if (inp.pressed('horn')) this.audio.tone(330, 0.4, { type: 'square', vol: 0.08, filter: 1200 });
     if (this.driving) {
-      const v = this.driving, ctl = { throttle: Math.max(0, -inp.my), brake: Math.max(0, inp.my), steer: -inp.mx, hand: inp.jumpHeld };
-      if (inp.touch && inp.btn.run) { if (!this.hornT || this.hornT < 0) { this.audio.tone(330, 0.4, { type: 'square', vol: 0.08, filter: 1200 }); this.hornT = 0.5; } } this.hornT = (this.hornT || 0) - dt;
+      const v = this.driving, ctl = this.races.frozen ? { throttle: 0, brake: 1, steer: 0, hand: true } : { throttle: Math.max(0, -inp.my), brake: Math.max(0, inp.my), steer: -inp.mx, hand: inp.jumpHeld, nitro: inp.run };
+      if (v.boost) this.ach.add('nitro', dt);
+      if (inp.touch && inp.btn.run && !v.spec.nitro) { if (!this.hornT || this.hornT < 0) { this.audio.tone(330, 0.4, { type: 'square', vol: 0.08, filter: 1200 }); this.hornT = 0.5; } } this.hornT = (this.hornT || 0) - dt;
       v.update(dt, ctl, { ground: (x, z) => this.ground(x, z), onRoad: (x, z) => isRoad(x, z) || !!this.bridge.groundAt(x, z), colliders: this.world.colliders, water: WATER,
-        onHit: power => { this.audio.sfx('hurt'); this.save.stats.crashes++; this.missions.impact(power); this.ui.flash(); },
-        onLand: hit => { this.audio.sfx('land'); this.missions.impact(hit * 0.8); }, onDeep: () => { if (!this.deepT || this.deepT < 0) { this.ui.toast('<b>Too deep to drive</b><small>Find the bridge or a road</small>'); this.deepT = 3; } } });
+        wet: this.weather.wet, onHit: power => { this.audio.sfx('hurt'); this.save.stats.crashes++; this.missions.impact(power); this.races.impact(power); this.ui.flash(); },
+        onLand: hit => { this.audio.sfx('land'); this.missions.impact(hit * 0.8); this.races.impact(hit * 0.8); if (hit > 10) this.ach.unlock('air'); }, onDeep: () => { if (!this.deepT || this.deepT < 0) { this.ui.toast('<b>Too deep to drive</b><small>Find the bridge or a road</small>'); this.deepT = 3; } } });
       this.deepT = (this.deepT || 0) - dt;
       this.save.stats.km += Math.abs(v.v) * dt / 1000;
       this.p.x = v.x; this.p.z = v.z; this.p.y = v.y;
-      this.audio.engineSet(true, v.rpm, ctl.throttle, v.kind === 'hauler');
+      this.audio.engineSet(true, v.rpm * (v.boost ? 1.15 : 1), ctl.throttle, v.kind === 'hauler');
       if (inp.pressed('reset')) { v.place(v.x, v.z, v.h, (x, z) => this.ground(x, z)); v.y += 0.5; this.ui.toast('<b>Vehicle reset</b>'); }
       if (inp.pressed('interact')) { if (!this.interact(true)) this.exit(); }
     } else {
@@ -257,8 +262,10 @@ class Game {
     }
     for (const k in this.vehicles) if (this.vehicles[k] !== this.driving) this.vehicles[k].sync((x, z) => this.ground(x, z), dt);
     this.bridge.update(dt);
-    this.missions.update(dt);
-    this.camera(dt); this.daylight(dt);
+    this.missions.update(dt); this.races.update(dt); if (this.races.on) this.missions.beacon.visible = false;
+    this.camera(dt); this.daylight(dt); this.weather.update(dt);
+    this.achT = (this.achT || 0) + dt; if (this.achT > 1) { this.achT = 0; this.ach.check(); }
+    { const c = this.engine.camera, f = 62 + (this.driving && this.driving.boost ? 12 : 0) + (this.driving ? Math.min(6, Math.abs(this.driving.v) / 8) : 0); if (Math.abs(c.fov - f) > 0.05) { c.fov += (f - c.fov) * Math.min(1, dt * 4); c.updateProjectionMatrix(); } }
     this.audio.ambience(Math.max(0, Math.min(1, (-this.p.x - 120) / 60)), Math.max(0, Math.min(1, (this.p.y - 8) / 12)));
     this.save.stats.time += dt; this.saveT = (this.saveT || 0) + dt; if (this.saveT > 10) { this.saveT = 0; this.write(); }
     this.ui.tick(dt);
@@ -283,7 +290,7 @@ class Game {
   menuCam(dt) {
     this.menuT = (this.menuT || 0) + dt; const a = this.menuT * 0.04, c = this.engine.camera;
     c.position.set(Math.cos(a) * 110 - 20, 46 + Math.sin(this.menuT * 0.1) * 6, Math.sin(a) * 110 - 20); c.up.set(0, 1, 0); c.lookAt(10, 4, -10);
-    this.vehicles.rover.sync((x, z) => this.ground(x, z), dt); this.vehicles.hauler.sync((x, z) => this.ground(x, z), dt);
+    for (const k in this.vehicles) this.vehicles[k].sync((x, z) => this.ground(x, z), dt);
   }
 }
 
