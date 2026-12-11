@@ -83,7 +83,7 @@ class Game {
     this.fragments = () => WORLDS.filter(w => this.save.data.worlds[w.id]?.completed).length;
     this.menu = new Menu(this);
     this.admin = new Admin(this);
-    installMenus(this); buildWings(this); applySuit(this); this.glideOk = () => glideUnlocked(this);
+    installMenus(this); buildWings(this); applySuit(this); this.glideOk = () => glideUnlocked(this); try { this.admin.apply(); } catch (e) {}
     document.getElementById('hPause').addEventListener('click', () => this.pause());
     this.mode = 'boot'; this.slow = 1; this.slowT = 0; this.abilityGlow = 0; this.cd = 0; this.abIdx = 0; this.time = 0;
     this.clock = new THREE.Clock(); this.fpsAcc = [0, 0];

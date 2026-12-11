@@ -24,7 +24,7 @@ export class Player {
     this.slideT = 0; this.dead = false; this.airT = 0; this.ground = null; this.dashT = 0; this.wallT = 0;
   }
   // a short, fast burst in the facing (or input) direction
-  dash(power = 22, up = 0) {
+  dash(power = 22, up = 0) { power *= this.game.admin?.p("dashPow") || 1;
     const b = this.body, d = new THREE.Vector3(Math.sin(this.facing), 0, Math.cos(this.facing));
     b.v.x = d.x * power; b.v.z = d.z * power; if (up) b.v.y = up * b.gs; else if (!this.game.inWater) b.v.y = Math.max(b.v.y * b.gs, 1.5) * b.gs;
     this.dashT = 0.24; this.slideT = 0; this.game.fx.burst(b.p, this.game.world?.dashColor || 0x7fffd4, 20, 5);
