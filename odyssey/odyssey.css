@@ -199,3 +199,16 @@ a{color:var(--gold2)}
 .tpgrid button:hover{border-color:var(--gold)}.tpgrid .danger{color:#ff8f8f;border-color:rgba(255,120,120,.35)}
 .panel kbd{font:600 12px var(--fm);padding:2px 6px;border-radius:6px;border:1px solid var(--line)}
 .tint.future.on{opacity:1;background:radial-gradient(ellipse at center,transparent 40%,rgba(139,92,246,.35)),linear-gradient(rgba(139,92,246,.08),rgba(139,92,246,.08));mix-blend-mode:screen}
+
+/* 1.1: suits */
+.suits{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:16px 0}
+.suit{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:inherit;text-align:start;cursor:pointer;font:inherit}
+.suit:disabled{opacity:.45;cursor:not-allowed}
+.suit.on{border-color:#7dd3fc;background:rgba(125,211,252,.12)}
+.suit .sw{display:flex;gap:4px;margin-bottom:4px}.suit .sw i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(255,255,255,.3)}
+.suit b{font-size:14px}.suit small{font-size:12px;opacity:.75}
+/* 1.1: more menu items → two columns */
+.m-list{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;width:min(600px,90vw);bottom:clamp(60px,10vh,110px)}
+.m-list button{padding:8px 12px;font-size:14px;letter-spacing:.12em;white-space:nowrap}
+.m-list button small{margin-left:6px}
+@media (max-width:560px){.m-list{grid-template-columns:1fr 1fr;column-gap:4px}.m-list button{font-size:12px;letter-spacing:.08em;padding:7px 8px;gap:8px}.m-list button small{display:none}}

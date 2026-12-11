@@ -39,7 +39,7 @@ export class HUD {
       <div class="abi"><b>${esc(a.name)}</b><small>${a.cost} energy · ${list.length > 1 ? (matchMedia('(pointer:coarse)').matches ? '⟳ to switch' : 'Q use · R switch') : (matchMedia('(pointer:coarse)').matches ? 'tap to use' : 'Q to use')}</small></div>`;
     this.set('hAb', html);
   }
-  counters(items) { this.set('hCount', items.map(i => `<span title="${esc(i.label)}"><i style="color:${i.color}">${i.icon}</i>${i.n}<em>/${i.total}</em></span>`).join('')); }
+  counters(items) { this.set('hCount', items.map(i => `<span title="${esc(i.label)}"><i style="color:${i.color}">${i.icon}</i>${i.n}${i.total != null ? `<em>/${i.total}</em>` : ''}</span>`).join('')); }
   prompt(t) { this.set('hPrompt', t ? `<kbd>${matchMedia('(pointer:coarse)').matches ? 'E' : 'E'}</kbd>${esc(t)}` : ''); $('hPrompt').classList.toggle('on', !!t); }
   toast(t, kind = '') {
     const box = $('hToasts'); while (box.children.length > 2) box.firstChild.remove();

@@ -15,8 +15,9 @@ import { MISSIONS, ECHOES, worldProgress } from './worlds/eclipse/world.js';
 import { METAS } from './worlds/metas.js';
 import { progressOf } from './worlds/kit.js';
 import { WORLDS } from './worlds/registry.js';
+import { installMenus, applySuit, buildWings, glideUnlocked } from './ui/extras11.js';
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0';
 window.ODYSSEY_VERSION = VERSION;
 
 // abilities shared by all worlds; each world decides which ones it grants and what they do
@@ -56,7 +57,7 @@ const ACH = {
   boss_neon: ['Firewall', 'Calm the Sentinel.'], fragment_neon: ['Third Fragment', 'Restore the NEON RUSH fragment.'], secret_neon: ['Off the Grid', 'Find the hidden rooftop garden.'],
   boss_abyss: ['Song of the Deep', 'Calm the Tide Warden.'], fragment_abyss: ['Fourth Fragment', 'Restore the ABYSS fragment.'], secret_abyss: ['Pearl of the Trench', 'Find the hidden grotto.'], deep_diver: ['Deep Diver', 'Reach the bottom of the Trench.'],
   boss_chronos: ['Unwound', 'Calm the Clockwork Revenant.'], fragment_chronos: ['Fifth Fragment', 'Restore the CHRONOS fragment.'], secret_chronos: ['The Stopped Hour', 'Find the room where time stopped.'],
-  all_fragments: ['Five Skies', 'Restore all five dimension fragments.'], boss_core: ['Beyond the Fracture', 'Mend the Core of Reality.'], fragment_core: ['The Whole Universe', 'Finish ODYSSEY: WORLDS BEYOND.'],
+  all_fragments: ['Five Skies', 'Restore all five dimension fragments.'], starfall_1: ['Starcatcher', 'Finish a run in the Starfall Arena.'], starfall_star: ['Shooting Star', 'Score 1,500 in the Starfall Arena.'], glider: ['Sky Glider', 'Glide for 10 seconds in total.'], dresser: ['New Look', 'Wear a new suit.'], boss_core: ['Beyond the Fracture', 'Mend the Core of Reality.'], fragment_core: ['The Whole Universe', 'Finish ODYSSEY: WORLDS BEYOND.'],
 };
 export { ACH };
 
@@ -76,11 +77,13 @@ class Game {
       if (id === 'eclipse' || this.admin?.p('unlockAll')) return true;
       const ws = this.save.data.worlds;
       if (id === 'core') return WORLDS.every(w => ws[w.id]?.completed);
+      if (id === 'starfall') return !!ws.eclipse?.completed;
       const i = WORLDS.findIndex(w => w.id === id); return !!(ws[id]?.unlocked || (i > 0 && ws[WORLDS[i - 1].id]?.completed));
     };
     this.fragments = () => WORLDS.filter(w => this.save.data.worlds[w.id]?.completed).length;
     this.menu = new Menu(this);
     this.admin = new Admin(this);
+    installMenus(this); buildWings(this); applySuit(this); this.glideOk = () => glideUnlocked(this);
     document.getElementById('hPause').addEventListener('click', () => this.pause());
     this.mode = 'boot'; this.slow = 1; this.slowT = 0; this.abilityGlow = 0; this.cd = 0; this.abIdx = 0; this.time = 0;
     this.clock = new THREE.Clock(); this.fpsAcc = [0, 0];

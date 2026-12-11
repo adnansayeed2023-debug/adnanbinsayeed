@@ -14,4 +14,6 @@ export const WORLDS = [
 ];
 export const CORE = { id: 'core', name: 'THE CORE OF REALITY', sub: 'Final Dimension', color: '#ffffff', glow: 0xffffff, difficulty: 'Expert', built: true, abilities: ['Dash', 'Time Shift'],
   desc: 'Return the five fragments to their pedestals, step into the heart of reality and face the moment that started it all.' };
-export const byId = id => WORLDS.find(w => w.id === id) || (id === 'core' ? CORE : null);
+export const ARCADE = { id: 'starfall', name: 'STARFALL ARENA', sub: 'Arcade', color: '#7dd3fc', glow: 0x7dd3fc, difficulty: 'Arcade', built: true, abilities: ['Dash', 'Sky Glide'],
+  desc: 'A 90-second arcade run on floating islands. Catch falling stars, build combos and dodge meteors for the world leaderboard.' };
+export const byId = id => WORLDS.find(w => w.id === id) || (id === 'core' ? CORE : id === 'starfall' ? ARCADE : null);

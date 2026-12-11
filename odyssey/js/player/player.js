@@ -102,6 +102,10 @@ export class Player {
     else if (this.wallT > 0) { this.wallT -= dt; b.v.y = Math.max(b.v.y, 0.4 + this.wallT * 0.8); b.v.x -= this.wallN.x * 2; b.v.z -= this.wallN.z * 2; }
     else if (this.dashT > 0) { b.v.y -= G * 0.25 * dt * gs; }
     else { b.v.y -= G * dt * gs; if (b.v.y * gs < -30) b.v.y = -30 * gs; }
+    // Sky Glide (1.1): after a double jump, hold Jump while falling
+    const glide = !water && !b.grounded && this.jumps >= 2 && input.jumpHeld && b.v.y * gs < 0 && this.dashT <= 0 && this.wallT <= 0 && this.game.glideOk?.();
+    if (glide) { b.v.y = Math.max(b.v.y * gs, -2.6) * gs; const hs = Math.hypot(b.v.x, b.v.z), want2 = Math.max(hs, 9); if (hs > 0.1) { b.v.x *= want2 / hs; b.v.z *= want2 / hs; } else { b.v.x = Math.sin(this.facing) * 9; b.v.z = Math.cos(this.facing) * 9; } this.glideSum = (this.glideSum || 0) + dt; if (this.glideSum > 10) this.game.achieve('glider'); }
+    this.gliding = glide; if (this.game.wings) this.game.wings.visible = !!glide;
     // carried by moving platforms
     if (this.ground && this.ground.delta) b.p.add(this.ground.delta);
     // integrate in sub-steps so fast motion can't tunnel through thin platforms
