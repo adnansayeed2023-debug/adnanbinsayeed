@@ -3,7 +3,7 @@
 // LB.open({ game:'velocity', board:'tt_valley', title:'Valley Sprint', fmt:'time', score: 83.4 });
 // fmt: 'time' (seconds, lower is better) or 'int' (points). If score is given, the player can post it.
 const host = location.hostname;
-const SAME = /(^|\.)adnanbinsayeed\.site$/.test(host) || /^adnanbinsayeed[a-z0-9-]*\.vercel\.app$/.test(host) || /^(localhost|127\.0\.0\.1)$/.test(host);
+const SAME = /^(www\.)?adnanbinsayeed\.site$/.test(host) || /^adnanbinsayeed[a-z0-9-]*\.vercel\.app$/.test(host) || /^(localhost|127\.0\.0\.1)$/.test(host);
 const API = (SAME ? '' : 'https://www.adnanbinsayeed.site') + '/api/leaderboard';
 const lang = () => { try { const l = localStorage.getItem('abs-lang'); return l === 'bn' ? 'bn' : 'en' } catch (e) { return 'en' } };
 const TX = {

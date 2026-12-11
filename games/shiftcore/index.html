@@ -66,6 +66,14 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .keys{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:14px;margin:0 0 18px}
 .keys kbd{font:600 12px var(--hd);padding:3px 8px;border-radius:5px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);white-space:nowrap}
 .keys span{color:var(--soft)}
+.go.alt{background:linear-gradient(110deg,#b07cff,#ff4f8b);color:#fff}.go small{font:700 11px var(--hd);letter-spacing:.1em;padding:2px 6px;border-radius:5px;background:rgba(255,255,255,.25);margin-left:6px;vertical-align:middle}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row2 .ghost{margin-top:8px}
+.achs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px;max-height:52vh;overflow:auto}
+.ach{padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);opacity:.45;filter:grayscale(1);text-align:left}.ach.on{opacity:1;filter:none;border-color:rgba(79,227,255,.5)}
+.ach i{font-style:normal;font-size:22px}.ach b{display:block;font:700 14px var(--hd);letter-spacing:.06em;margin-top:4px}.ach small{font-size:12px;opacity:.75}
+.bigT{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);z-index:30;text-align:center;pointer-events:none;opacity:0}
+.bigT b{display:block;font:700 clamp(40px,8vw,84px)/1 var(--hd);letter-spacing:.1em;color:#fff;text-shadow:0 0 30px rgba(79,227,255,.8)}.bigT small{display:block;margin-top:8px;font:600 15px var(--hd);letter-spacing:.2em;color:#4fe3ff}
+.bigT.go{animation:bigT 2.4s ease-out}@keyframes bigT{0%{opacity:0;transform:translate(-50%,-50%) scale(1.3)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0}}
 .go{width:100%;min-height:54px;border:0;border-radius:10px;background:linear-gradient(110deg,var(--cy),#7c8cff);color:#06090f;font:700 18px var(--hd);letter-spacing:.14em;margin-top:6px}
 .ghost{width:100%;min-height:46px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:transparent;font:600 15px var(--hd);letter-spacing:.08em;margin-top:8px;text-decoration:none;display:grid;place-items:center;color:var(--ink)}
 .res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.res div{padding:10px;border-radius:8px;background:rgba(255,255,255,.04);font-size:13px;color:var(--soft)}.res b{display:block;font:700 22px var(--hd);color:var(--ink)}
@@ -80,6 +88,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 <div class="reticle" id="ret" hidden></div>
 <div class="loading" id="loading">BOOTING SHIFT//CORE…</div>
 
+<div class="bigT" id="bigT"></div>
 <div class="hud" id="hud" hidden>
   <div class="tl">
     <div class="meter panel" id="hpBox"><label>HULL <b id="hpT">100</b></label><div class="bar" id="hp"><i></i></div></div>
@@ -109,14 +118,18 @@ button{font-family:inherit;cursor:pointer;color:inherit}
     <kbd>Esc · M</kbd><span>Pause · mute</span>
     <kbd>Team</kbd><span>Play together with up to 10 friends</span>
   </div>
-  <p class="tag" style="margin:-6px 0 14px;font-size:13px">Tip: ram drones at full speed in vehicle mode. Cyan cells refill energy, green kits repair, gold chips overclock your blaster.</p>
+  <p class="tag" style="margin:-6px 0 14px;font-size:13px">Tip: ram drones at full speed in vehicle mode. Cyan cells refill energy, green kits repair, gold chips overclock your blaster, white shields protect you and purple EMPs wipe out nearby drones.</p>
   <button class="go" id="bPlay">START MISSION</button>
+  <button class="go alt" id="bWaves">⚡ SURVIVAL WAVES <small>NEW</small></button>
+  <div class="row2"><button class="ghost" id="bLbM">🏆 LEADERBOARDS</button><button class="ghost" id="bAch">🏅 ACHIEVEMENTS</button></div>
+  <div class="row2" id="lbPick" hidden><button class="ghost" data-b="mission">Mission</button><button class="ghost" data-b="waves">Survival Waves</button></div>
   <button class="ghost" id="bTeam">👥 TEAM PLAY · UP TO 10</button>
   <button class="ghost" id="bAdm">🔑 ADMIN</button>
   <button class="ghost" id="bIdea">✨ DESIGN YOUR ROBOT FROM AN IDEA</button>
   <a class="ghost" href="https://www.adnanbinsayeed.site/">← Back to portfolio</a>
 </div></div>
 
+<div class="screen" id="achS" hidden><div class="card panel"><h2 style="margin:0 0 4px;font:700 26px var(--hd);letter-spacing:.06em">ACHIEVEMENTS</h2><p class="tag" id="achN" style="margin:0 0 12px"></p><div class="achs" id="achList"></div><button class="ghost" id="achBack">← BACK</button></div></div>
 <div class="screen" id="idea" hidden><div class="card panel" style="background:rgba(10,14,22,.82)">
   <h2 style="margin:0 0 6px;font:700 24px var(--hd);letter-spacing:.06em">YOUR ROBOT, YOUR IDEA</h2>
   <p class="tag" style="margin:0 0 10px">Describe it in Bangla or English: body colour, armour colour, eye or visor colour, accent colour, matte or chrome, big or small, horns, wings and a name. Your robot changes as soon as you press Build, and teammates see your design too.</p>
@@ -151,6 +164,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
   <p class="tag" id="endS"></p>
   <div class="res" id="endR"></div>
   <button class="go" id="bAgain">PLAY AGAIN</button>
+  <button class="ghost" id="bLbE">🏆 POST TO THE WORLD LEADERBOARD</button>
   <a class="ghost" href="https://www.adnanbinsayeed.site/">← Back to portfolio</a>
 </div></div>
 
@@ -160,6 +174,7 @@ import { adminPanel } from './admin-panel.js';
 import * as THREE from './vendor/three.module.min.js';
 import { EffectComposer, RenderPass, UnrealBloomPass, OutputPass, RoundedBoxGeometry } from './vendor/fx.js';
 import { parseIdea } from './idea.js';
+import { LB } from './vendor/lb.js';
 const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t, rnd = (a, b) => a + Math.random() * (b - a);
 const touch = matchMedia('(hover:none),(pointer:coarse)').matches;
@@ -621,6 +636,8 @@ function buildEnemy(type) {
   if (type === 'seeker') { const b = new THREE.Mesh(new THREE.OctahedronGeometry(.6), shell); b.castShadow = true; g.add(b); const e = new THREE.Mesh(new THREE.SphereGeometry(.22, 12, 8), eyeM('#ff3b5c')); e.position.z = .45; g.add(e); g.userData.eye = e }
   else if (type === 'gunner') { const b = new THREE.Mesh(new THREE.CylinderGeometry(.8, .5, .5, 8), shell); b.castShadow = true; g.add(b); for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.BoxGeometry(.9, .08, .4), shell); w.position.x = s * 1; g.add(w) } const e = new THREE.Mesh(new THREE.SphereGeometry(.2, 12, 8), eyeM('#ffc14d')); e.position.set(0, -.1, .6); g.add(e); g.userData.eye = e;
     const ln = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, 1, 6), new THREE.MeshBasicMaterial({ color: '#ff3b5c', transparent: true, opacity: .0 })); ln.rotation.x = Math.PI / 2; g.add(ln); g.userData.line = ln }
+  else if (type === 'lancer') { shell.color.set('#3b4a6b'); const b = new THREE.Mesh(new THREE.ConeGeometry(.55, 2.2, 6), shell); b.rotation.x = Math.PI / 2; b.castShadow = true; g.add(b); for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.BoxGeometry(1.1, .06, .5), shell); w.position.set(s * .6, 0, -.4); w.rotation.z = s * .3; g.add(w) } const e = new THREE.Mesh(new THREE.SphereGeometry(.2, 12, 8), eyeM('#4fe3ff')); e.position.z = .9; g.add(e); g.userData.eye = e;
+    const ln = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, 1, 6), new THREE.MeshBasicMaterial({ color: '#4fe3ff', transparent: true, opacity: 0 })); ln.rotation.x = Math.PI / 2; g.add(ln); g.userData.line = ln; const th = new THREE.Sprite(THR_M); th.scale.setScalar(.8); th.position.z = -1.2; g.add(th); g.userData.thr = [th]; scene.add(g); return g }
   else { const b = new THREE.Mesh(new THREE.BoxGeometry(2, 1.4, 2), shell); b.position.y = 1.2; b.castShadow = true; g.add(b); for (const s of [-1, 1]) for (const t of [-1, 1]) { const l = new THREE.Mesh(new THREE.BoxGeometry(.3, 1, .3), shell); l.position.set(s * .9, .5, t * .9); g.add(l) } const e = new THREE.Mesh(new THREE.BoxGeometry(1.2, .2, .1), eyeM('#ff4f8b')); e.position.set(0, 1.4, 1.02); g.add(e); g.userData.eye = e }
   enemyDetail(g, type, shell); scene.add(g); return g;
 }
@@ -632,18 +649,19 @@ function enemyDetail(g, type, shell) {
   else if (type === 'gunner') { g.userData.rotors = []; g.userData.thr = []; for (const s of [-1, 1]) { add(new THREE.Mesh(new THREE.CylinderGeometry(.22, .26, .32, 14), shell), s * 1.45, 0, 0); const r = add(new THREE.Mesh(new THREE.CylinderGeometry(.85, .85, .02, 24), ROTOR_M), s * 1.45, .22, 0); r.castShadow = false; g.userData.rotors.push(r); const th = new THREE.Sprite(THR_M); th.scale.setScalar(.55); add(th, s * 1.45, -.25, 0); g.userData.thr.push(th) } add(new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .9, 8), chrome), 0, -.1, .7).rotation.x = H }
   else { for (const s of [-1, 1]) { add(new THREE.Mesh(rbox(.18, 1.2, 1.9), shell), s * 1.08, 1.25, 0); for (const t of [-1, 1]) add(new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .9, 8), chrome), s * .72, .5, t * .72) } add(new THREE.Mesh(rbox(1.2, .3, 1.2), shell), 0, 2.05, 0) }
 }
-const ETYPE = { seeker: { hp: 20, r: .7, sp: 9, score: 50 }, gunner: { hp: 35, r: 1, sp: 5, score: 100 }, warden: { hp: 90, r: 1.4, sp: 2.2, score: 250 } };
+const ETYPE = { seeker: { hp: 20, r: .7, sp: 9, score: 50 }, gunner: { hp: 35, r: 1, sp: 5, score: 100 }, warden: { hp: 90, r: 1.4, sp: 2.2, score: 250 }, lancer: { hp: 30, r: .9, sp: 7, score: 150 } };
 function spawnEnemy(type) {
   let e = ENEMIES.find(o => !o.alive && o.type === type); if (!e) { e = { type, g: buildEnemy(type) }; ENEMIES.push(e) }
   let x, z, tries = 0; do { const side = Math.floor(Math.random() * 4), t = rnd(-ARENA + 6, ARENA - 6); x = side < 2 ? t : (side === 2 ? -ARENA + 4 : ARENA - 4); z = side >= 2 ? t : (side === 0 ? -ARENA + 4 : ARENA - 4) } while ((inWall(x, z) || Math.hypot(x - P.x, z - P.z) < 22) && ++tries < 20);
   Object.assign(e, { alive: true, hp: ETYPE[type].hp * (1 + (teamSize() - 1) * .15), r: ETYPE[type].r, x, z, st: 'move', t: rnd(.5, 1.5), fuse: 0, flash: 0, bob: Math.random() * 6 });
   e.g.visible = true; e.g.position.set(x, type === 'warden' ? 0 : 2.2, z);
+  if (W.on && W.n > 1) e.hp *= 1 + (W.n - 1) * .08;
 }
 function damageEnemy(e, d) { if (ADM.on('onehit')) d = 1e6; e.hp -= d; e.flash = .08; if (e.hp <= 0) killEnemy(e) }
 function killEnemy(e, silent) {
   e.alive = false; e.g.visible = false; if (e.ring) e.ring.mesh.visible = false; if (e.g.userData.line) e.g.userData.line.material.opacity = 0; if (silent) return;
   blast(e.g.position.clone(), e.type === 'warden' ? 4 : 2.4, e.type === 'seeker' ? '#ff6a4f' : '#ffb04f'); A.boom(e.type === 'warden' ? 1.3 : .8);
-  G.kills++; G.score += ETYPE[e.type].score * (P.mode === 'vehicle' ? 2 : 1);
+  G.kills++; G.score += ETYPE[e.type].score * (P.mode === 'vehicle' ? 2 : 1) * (W.on ? 1 + Math.floor(W.n / 3) * .5 : 1); ACH.kill(e);
   if (Math.random() < (e.type === 'warden' ? 1 : .3)) dropPickup(e.g.position.x, e.g.position.z);
 }
 function updEnemies(dt, now) {
@@ -663,6 +681,12 @@ function updEnemies(dt, now) {
       if (e.st === 'move' && e.t <= 0 && d < 30) { e.st = 'aim'; e.t = .85; A.warn() }
       if (e.st === 'aim') { const k = 1 - e.t / .85; ln.material.opacity = .25 + k * .6; ln.scale.set(1 + k * 2, d, 1 + k * 2); ln.position.set(0, -.1, d / 2); if (e.t <= 0) { e.st = 'move'; e.t = rnd(1.6, 2.6) / G.diff; ln.material.opacity = 0; fireBolt(new THREE.Vector3(e.x, 2.2, e.z), new THREE.Vector3(tg.x - e.x, -.25, tg.z - e.z), false, 24, 12, '#ff3b5c'); if (NET.role === 'host') broadcast({ t: 'ebolt', x: e.x, z: e.z, dx: tg.x - e.x, dz: tg.z - e.z }); A.tone(300, .15, 'square', .04, 120) } }
       g.position.set(e.x, 2.6 + Math.sin(now * 3 + e.bob) * .25, e.z); g.rotation.y = Math.atan2(ux, uz);
+    } else if (e.type === 'lancer') {
+      e.t -= dt; const ln = g.userData.line;
+      if (e.st === 'move') { const sp = ETYPE.lancer.sp * G.diff; if (d > 12) { e.x += ux * sp * dt; e.z += uz * sp * dt } else { e.x += -uz * sp * .8 * dt; e.z += ux * sp * .8 * dt } if (e.t <= 0 && d < 22) { e.st = 'aim'; e.t = .7; e.dx = ux; e.dz = uz; A.warn() } g.rotation.y = Math.atan2(ux, uz) }
+      else if (e.st === 'aim') { const k = 1 - e.t / .7; ln.material.opacity = .3 + k * .6; ln.scale.set(1 + k * 2, 26, 1 + k * 2); ln.position.set(0, 0, 13); g.userData.eye.material.emissiveIntensity = 4 + k * 6; if (e.t <= 0) { e.st = 'dash'; e.t = .55; ln.material.opacity = 0; A.tone(520, .2, 'sawtooth', .05, 200) } g.rotation.y = Math.atan2(e.dx, e.dz) }
+      else { e.x += e.dx * 34 * dt; e.z += e.dz * 34 * dt; if (Math.hypot(P.x - e.x, P.z - e.z) < 1.6 && !e.hit) { e.hit = 1; hurt(18) } if (e.t <= 0) { e.st = 'move'; e.hit = 0; e.t = rnd(1.8, 2.8) / G.diff } }
+      g.position.set(e.x, 1.6 + Math.sin(now * 4 + e.bob) * .15, e.z);
     } else { // warden
       e.t -= dt;
       if (e.st === 'move') { e.x += ux * ETYPE.warden.sp * dt; e.z += uz * ETYPE.warden.sp * dt; if (e.t <= 0 && d < 20) { e.st = 'slam'; e.t = 1.1; e.sx = tg.x; e.sz = tg.z; if (!e.ring) { e.ring = { mesh: new THREE.Mesh(new THREE.RingGeometry(.85, 1, 40), new THREE.MeshBasicMaterial({ color: '#ff4f8b', transparent: true, side: THREE.DoubleSide, depthWrite: false })) }; e.ring.mesh.rotation.x = -Math.PI / 2; scene.add(e.ring.mesh) } e.ring.mesh.visible = true; e.ring.mesh.position.set(e.sx, .12, e.sz); A.warn() } }
@@ -679,9 +703,9 @@ function updEnemies(dt, now) {
 
 /* ================= pickups ================= */
 const PICKS = [];
-const PTYPE = { cell: { col: '#4fe3ff', geo: new THREE.OctahedronGeometry(.45) }, kit: { col: '#7dffb0', geo: new THREE.BoxGeometry(.7, .7, .7) }, chip: { col: '#ffc14d', geo: new THREE.TorusGeometry(.4, .14, 8, 20) } };
+const PTYPE = { cell: { col: '#4fe3ff', geo: new THREE.OctahedronGeometry(.45) }, kit: { col: '#7dffb0', geo: new THREE.BoxGeometry(.7, .7, .7) }, chip: { col: '#ffc14d', geo: new THREE.TorusGeometry(.4, .14, 8, 20) }, shield: { col: '#ffffff', geo: new THREE.IcosahedronGeometry(.48, 0) }, emp: { col: '#b07cff', geo: new THREE.TorusKnotGeometry(.3, .1, 40, 6) } };
 function dropPickup(x, z, type) {
-  type = type || (Math.random() < .5 ? 'cell' : Math.random() < .6 ? 'kit' : 'chip');
+  type = type || (() => { const r = Math.random(); return r < .38 ? 'cell' : r < .62 ? 'kit' : r < .78 ? 'chip' : r < .9 ? 'shield' : 'emp' })();
   let p = PICKS.find(o => !o.alive && o.type === type); if (!p) { const m = new THREE.Mesh(PTYPE[type].geo, new THREE.MeshStandardMaterial({ color: PTYPE[type].col, emissive: PTYPE[type].col, emissiveIntensity: 1.4 })); scene.add(m); p = { type, m }; PICKS.push(p) }
   p.alive = true; p.m.visible = true; p.x = x; p.z = z; p.life = 18;
 }
@@ -689,7 +713,7 @@ function updPicks(dt, now) {
   for (const p of PICKS) {
     if (!p || !p.alive) continue; p.life -= dt; p.m.position.set(p.x, 1 + Math.sin(now * 3 + p.x) * .25, p.z); p.m.rotation.y += dt * 2; p.m.visible = p.life > 3 || Math.sin(now * 20) > 0;
     if (Math.hypot(P.x - p.x, P.z - p.z) < 1.8) { p.alive = false; p.m.visible = false; A.pick(); if (NET.role === 'client') toHost({ t: 'pick', i: PICKS.indexOf(p) }); ring(p.m.position, PTYPE[p.type].col, 2.5);
-      if (p.type === 'cell') { P.en = Math.min(100, P.en + 45); P.hp = Math.min(100, P.hp + 5); toast('+ ENERGY') } else if (p.type === 'kit') { P.hp = Math.min(100, P.hp + 35); toast('+ REPAIR') } else { P.over = 10; toast('OVERCLOCK!') } }
+      if (p.type === 'cell') { P.en = Math.min(100, P.en + 45); P.hp = Math.min(100, P.hp + 5); toast('+ ENERGY') } else if (p.type === 'kit') { P.hp = Math.min(100, P.hp + 35); toast('+ REPAIR') } else if (p.type === 'chip') { P.over = 10; toast('OVERCLOCK!') } else if (p.type === 'shield') { P.inv = 8; P.shieldT = 8; toast('SHIELD · 8 SECONDS'); ring({ x: P.x, z: P.z }, '#ffffff', 5) } else { let n = 0; for (const e of ENEMIES) if (e && e.alive && Math.hypot(e.x - P.x, e.z - P.z) < 14) { killEnemy(e); n++ } for (let k = 0; k < 3; k++) setTimeout(() => ring({ x: P.x, z: P.z }, '#b07cff', 6 + k * 5), k * 90); A.boom(1.1); shake(.4); toast('EMP · ' + n + ' DRONES DOWN'); ACH.ev('emp') } ACH.ev('pick') }
     else if (p.life <= 0) { p.alive = false; p.m.visible = false }
   }
 }
@@ -918,6 +942,7 @@ function netTick(dt) {
 
 /* ================= game flow ================= */
 let state = 'loading';
+const SHB = new THREE.Mesh(new THREE.SphereGeometry(2, 24, 16), new THREE.MeshBasicMaterial({ color: '#cfe9ff', transparent: true, opacity: .2, blending: THREE.AdditiveBlending, depthWrite: false })); SHB.visible = false; scene.add(SHB);
 const G = { score: 0, kills: 0, time: 0, spawnT: 0, coreOpen: false, coreHp: 300, coreFlash: 0, diff: 1, over: false, phase: 0 };
 function toast(t) { const el = $('toast'); el.textContent = t; el.style.opacity = 1; clearTimeout(toast.h); toast.h = setTimeout(() => el.style.opacity = 0, 1100) }
 function resetWorld() {
@@ -925,7 +950,8 @@ function resetWorld() {
   for (const py of PYLONS) scene.remove(py.g); PYLONS.length = 0;
   for (const [x, z] of [[-30, -16], [30, -18], [0, 16]]) makePylon(x, z);
   RIGP.dir = -1; Object.assign(P, { recoil: 0, x: 0, z: 34, h: Math.PI, v: 0, vx: 0, vz: 0, vh: Math.PI, hp: 100, en: 100, mode: 'robot', tf: 0, fireT: 0, dashT: 0, dashCd: 0, inv: 1.5, over: 0, alive: true, tfT: 0 });
-  Object.assign(G, { score: 0, kills: 0, time: 0, spawnT: 2, coreOpen: false, coreHp: 300, diff: 1, over: false });
+  Object.assign(G, { score: 0, kills: 0, time: 0, spawnT: 2, coreOpen: false, coreHp: 300, diff: 1, over: false }); P.shieldT = 0;
+  if (W.on) { for (const py of PYLONS) { py.alive = false; py.m.visible = false; py.beam.visible = false } core.userData.shield.visible = true; W.breakT = 2.5; W.n = 0; W.spawnQ = [] }
   player.visible = true; $('mR').classList.add('on'); $('mV').classList.remove('on');
   for (const [x, z, t] of [[-20, 24, 'cell'], [20, 26, 'kit'], [0, -30, 'chip'], [-46, -20, 'cell'], [46, 20, 'cell']]) dropPickup(x, z, t);
   for (const p of PICKS) p.life = 9999;
@@ -934,16 +960,24 @@ function startGame(fromNet) { if (NET.role === 'client' && fromNet !== true) ret
 function pause(v) { if (v && state === 'play' && NET.role !== 'solo') { $('pause').hidden = false; return } if (!v && NET.role !== 'solo' && state === 'play') { $('pause').hidden = true; return } if (v && state === 'play') { state = 'pause'; $('pause').hidden = false; A.engineSet(false, 0) } else if (!v && state === 'pause') { state = 'play'; $('pause').hidden = true; last = performance.now() } }
 function killPylon(py) { if (NET.role === 'host') setTimeout(() => broadcast({ t: 'toast', s: $('toast').textContent }), 50); py.alive = false; blast(py.m.getWorldPosition(new THREE.Vector3()), 4, '#4fe3ff'); A.boom(1.2); py.m.visible = false; py.beam.visible = false; G.score += 500; G.diff += .25;
   const left = PYLONS.filter(p => p.alive).length; if (left === 0) { G.coreOpen = true; core.userData.shield.visible = false; toast('SHIELD DOWN · HIT THE CORE'); A.tone(220, .6, 'sawtooth', .06, 660); spawnEnemy('warden'); spawnEnemy('gunner') } else toast(left + ' PYLON' + (left > 1 ? 'S' : '') + ' LEFT') }
-function win() { if (G.over) return; if (NET.role === 'host') setTimeout(() => broadcast({ t: 'end', won: true }), 1400); G.coreOpen = false; blast(new THREE.Vector3(core.position.x, 5, core.position.z), 12, '#ff4f8b'); A.boom(2); core.userData.body.visible = false; G.score += 2000 + Math.max(0, Math.round(300 - G.time) * 10); setTimeout(() => endGame(true), 1400); G.over = true }
+function win() { if (G.over) return; if (NET.role === 'host') setTimeout(() => broadcast({ t: 'end', won: true }), 1400); G.coreOpen = false; blast(new THREE.Vector3(core.position.x, 5, core.position.z), 12, '#ff4f8b'); A.boom(2); core.userData.body.visible = false; G.score += 2000 + Math.max(0, Math.round(300 - G.time) * 10); ACH.got('core'); if (G.time < 240) ACH.got('fast'); setTimeout(() => endGame(true), 1400); G.over = true }
 function endGame(won, why) {
-  G.over = true; state = 'end'; A.engineSet(false, 0); const best = Math.max(SAVE.best || 0, G.score), nb = G.score > (SAVE.best || 0); SAVE.best = best; persist();
-  $('endT').innerHTML = won ? 'CORE <span style="color:var(--cy)">DOWN</span>' : 'UNIT <em style="font-style:normal;color:var(--mg)">LOST</em>';
+  G.over = true; state = 'end'; A.engineSet(false, 0); const bk = W.on ? 'bestW' : 'best', best = Math.max(SAVE[bk] || 0, G.score), nb = G.score > (SAVE[bk] || 0); SAVE[bk] = best; persist(); if (G.score >= 20000) ACH.got('s20k'); LASTRUN = { board: W.on ? 'waves' : 'mission', score: G.score };
+  if (W.on) won = false;
+  $('endT').innerHTML = W.on ? 'WAVE <span style="color:var(--cy)">' + W.n + '</span>' : won ? 'CORE <span style="color:var(--cy)">DOWN</span>' : 'UNIT <em style="font-style:normal;color:var(--mg)">LOST</em>';
+  if (W.on) why = why || `You held out until wave ${W.n}. Pick up shields and EMPs between waves.`;
   $('endS').textContent = why || (won ? (NET.role === 'solo' ? 'The reactor is offline. The city block is yours.' : 'Team victory! The reactor is offline.') : NET.role === 'solo' ? 'Your hull gave out. Shift more often: vehicle mode outruns everything.' : 'The whole team went down at once. Regroup and try again.');
   const m = Math.floor(G.time / 60), s = Math.floor(G.time % 60);
-  $('endR').innerHTML = [['Score', G.score + (nb ? ' ★' : '')], ['Best', best], ['Drones destroyed', G.kills], ['Time', m + ':' + String(s).padStart(2, '0')]].map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('');
+  $('endR').innerHTML = [['Score', G.score + (nb ? ' ★' : '')], ['Best', best], W.on ? ['Wave reached', W.n] : ['Drones destroyed', G.kills], ['Time', m + ':' + String(s).padStart(2, '0')]].map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('');
   $('end').hidden = false; $('hud').hidden = true; $('touch').hidden = true; $('ret').hidden = true; setTimeout(() => $('bAgain').focus(), 50);
 }
-$('bPlay').onclick = () => { netReset(); startGame() }; $('bAgain').onclick = () => { if (NET.role === 'host') { broadcast({ t: 'start' }); startGame() } else if (NET.role === 'client') { $('end').hidden = true; $('team').hidden = false; nStat('Waiting for the host to start again…') } else startGame() }; $('bResume').onclick = () => pause(false);
+let LASTRUN = null;
+$('bPlay').onclick = () => { netReset(); W.on = false; startGame() };
+$('bWaves').onclick = () => { netReset(); W.on = true; startGame() };
+$('bLbE').onclick = () => { if (LASTRUN) LB.open({ game: 'shiftcore', board: LASTRUN.board, title: 'SHIFT//CORE · ' + (LASTRUN.board === 'waves' ? 'Survival Waves' : 'Mission'), fmt: 'int', score: LASTRUN.score }) };
+$('bLbM').onclick = () => { $('lbPick').hidden = !$('lbPick').hidden };
+$('lbPick').onclick = e => { const b = e.target.closest('button'); if (b) LB.open({ game: 'shiftcore', board: b.dataset.b, title: 'SHIFT//CORE · ' + b.textContent, fmt: 'int' }) };
+$('bAch').onclick = showAch; $('achBack').onclick = () => { $('achS').hidden = true; $('start').hidden = false }; $('bAgain').onclick = () => { if (NET.role === 'host') { broadcast({ t: 'start' }); startGame() } else if (NET.role === 'client') { $('end').hidden = true; $('team').hidden = false; nStat('Waiting for the host to start again…') } else startGame() }; $('bResume').onclick = () => pause(false);
 const HEX = /^#[0-9a-fA-F]{6}$/;
 function cleanSt(st) { if (!st || typeof st !== 'object') return null; const o = {}; for (const k of ['main', 'second', 'accent', 'glow']) if (HEX.test(st[k])) o[k] = st[k]; if (['matte', 'chrome', 'pearl'].includes(st.finish)) o.finish = st.finish; if (st.size) o.size = clamp(+st.size || 1, .85, 1.22); o.horns = !!st.horns; o.wing = !!st.wing; return o }
 const IEX = ['giant red robot, black armour, gold accent, blue eyes', 'small white robot, green visor, horns', 'matte black robot, orange eyes, wings, name Shadow', 'চকচকে নীল রোবট, সোনালি হাত, লাল চোখ, শিং'];
@@ -968,9 +1002,37 @@ $('tHost').onclick = netHost; $('tJoin').onclick = netJoin; $('tStart').onclick 
 $('bQuit').onclick = () => { netReset(); state = 'menu'; $('pause').hidden = true; $('hud').hidden = true; $('touch').hidden = true; $('ret').hidden = true; $('start').hidden = false; core.userData.body.visible = true; core.userData.shield.visible = true };
 document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play') pause(true) });
 
+// ---------- 2.0: survival waves ----------
+const W = { on: false, n: 0, left: 0, breakT: 0, spawnQ: [] };
+function waveSetup(n) {
+  W.n = n; const q = [], seek = 3 + n * 2, gun = Math.floor(n * 1.2), lan = n >= 2 ? Math.floor((n - 1) * 1.1) : 0, war = n >= 4 ? Math.floor(n / 4) : 0;
+  for (let i = 0; i < seek; i++) q.push('seeker'); for (let i = 0; i < gun; i++) q.push('gunner'); for (let i = 0; i < lan; i++) q.push('lancer'); for (let i = 0; i < war; i++) q.push('warden');
+  W.spawnQ = q.sort(() => Math.random() - .5); W.left = q.length; W.spawnT = 1.5; G.diff = 1 + n * .08;
+  bigText('WAVE ' + n, n % 5 === 0 ? 'BOSS WAVE · WARDENS INCOMING' : W.left + ' DRONES'); A.tone(180, .5, 'sawtooth', .06, 540);
+  if (n % 5 === 0) { spawnEnemy('warden'); W.left++ }
+}
+function waves(dt) {
+  if (W.breakT > 0) { W.breakT -= dt; if (W.breakT <= 0) waveSetup(W.n + 1); return }
+  W.spawnT -= dt; const alive = ENEMIES.filter(e => e.alive).length;
+  if (W.spawnQ.length && W.spawnT <= 0 && alive < 6 + W.n) { spawnEnemy(W.spawnQ.pop()); W.spawnT = rnd(.4, 1.1) }
+  if (!W.spawnQ.length && alive === 0) { G.score += 300 * W.n; ACH.wave(W.n); bigText('WAVE ' + W.n + ' CLEARED', '+' + (300 * W.n) + ' · next wave in 6 s'); W.breakT = 6; for (let i = 0; i < 2 + (W.n % 3 === 0 ? 2 : 0); i++) { let x, z; do { x = rnd(-30, 30); z = rnd(-20, 40) } while (inWall(x, z)); dropPickup(x, z, i === 0 ? 'kit' : i === 1 ? 'cell' : i === 2 ? 'shield' : 'emp') } P.hp = Math.min(100, P.hp + 20) }
+}
+function bigText(a, b) { const el = $('bigT'); el.innerHTML = `<b>${a}</b><small>${b || ''}</small>`; el.classList.remove('go'); void el.offsetWidth; el.classList.add('go') }
+// ---------- 2.0: achievements ----------
+const ACHS = [['first', '🎯', 'First Contact', 'Destroy your first drone'], ['core', '💥', 'Core Breaker', 'Win the mission'], ['fast', '⏱', 'Speed Shift', 'Win the mission in under 4 minutes'], ['ram', '🚗', 'Road Rage', 'Destroy 10 drones by ramming them'], ['lancer', '🗡', 'Lance Breaker', 'Destroy 10 lancers'], ['w5', '⚡', 'Wave Rider', 'Reach wave 5 in Survival'], ['w10', '🌩', 'Storm Proof', 'Reach wave 10 in Survival'], ['emp', '🟣', 'Pulse', 'Use an EMP'], ['k100', '🔩', 'Scrap Collector', 'Destroy 100 drones in total'], ['s20k', '🏆', 'High Voltage', 'Score 20,000 in one game']];
+SAVE.ach = SAVE.ach || {}; SAVE.n = SAVE.n || {};
+const ACH = {
+  got(id) { if (SAVE.ach[id]) return; SAVE.ach[id] = Date.now(); persist(); const a = ACHS.find(x => x[0] === id); setTimeout(() => toast('🏅 ' + a[2].toUpperCase()), 400); A.pick && A.pick() },
+  add(k, n = 1) { SAVE.n[k] = (SAVE.n[k] || 0) + n; return SAVE.n[k] },
+  kill(e) { this.got('first'); if (this.add('kills') >= 100) this.got('k100'); if (P.mode === 'vehicle' && Math.abs(P.v) > 14 && this.add('rams') >= 10) this.got('ram'); if (e.type === 'lancer' && this.add('lancers') >= 10) this.got('lancer'); if (G.score >= 20000) this.got('s20k') },
+  wave(n) { if (n >= 5) this.got('w5'); if (n >= 10) this.got('w10') },
+  ev(k) { if (k === 'emp') this.got('emp') },
+};
+function showAch() { $('achList').innerHTML = ACHS.map(([id, ic, n, d]) => `<div class="ach ${SAVE.ach[id] ? 'on' : ''}"><i>${ic}</i><b>${n}</b><small>${d}</small></div>`).join(''); $('achN').textContent = Object.keys(SAVE.ach).length + ' / ' + ACHS.length; $('start').hidden = true; $('achS').hidden = false }
 function director(dt) { // keeps a readable number of enemies alive, ramping with progress
+  if (W.on) return waves(dt);
   G.spawnT -= dt; const alive = ENEMIES.filter(e => e.alive).length, cap = Math.round(4 + G.diff * 3 + G.time / 40 + (teamSize() - 1) * 1.5);
-  if (G.spawnT <= 0 && alive < cap) { G.spawnT = rnd(1.4, 2.6) / G.diff; const r = Math.random(); spawnEnemy(r < .55 ? 'seeker' : r < .88 || G.time < 40 ? 'gunner' : 'warden') }
+  if (G.spawnT <= 0 && alive < cap) { G.spawnT = rnd(1.4, 2.6) / G.diff; const r = Math.random(); spawnEnemy(r < .45 ? 'seeker' : r < .62 && G.time > 25 ? 'lancer' : r < .9 || G.time < 40 ? 'gunner' : 'warden') }
   if (Math.random() < dt * .05) { let x, z; do { x = rnd(-50, 50); z = rnd(-50, 50) } while (inWall(x, z)); dropPickup(x, z) }
 }
 
@@ -989,14 +1051,16 @@ function updHud() {
   if (!G.coreOpen && left) { $('objT').textContent = `DESTROY SHIELD PYLONS · ${3 - left}/3`; $('objS').textContent = 'Glowing blue crystals around the reactor'; $('coreBar').hidden = true }
   else if (G.coreOpen) { $('objT').textContent = 'DESTROY THE REACTOR CORE'; $('objS').textContent = 'The shield is down. Pour fire into the core.'; $('coreBar').hidden = false; $('coreBar').style.setProperty('--v', (G.coreHp / 300 * 100) + '%') }
   const m = Math.floor(G.time / 60), s = Math.floor(G.time % 60);
-  $('stats').innerHTML = `SCORE <b>${G.score}</b><br>DRONES <b>${G.kills}</b><br>TIME <b>${m}:${String(s).padStart(2, '0')}</b>`;
+  if (W.on) { const a = ENEMIES.filter(e => e.alive).length + W.spawnQ.length; $('objT').textContent = W.breakT > 0 ? 'GET READY · WAVE ' + (W.n + 1) : 'SURVIVE · WAVE ' + W.n; $('objS').textContent = W.breakT > 0 ? 'Grab the supplies that just dropped' : a + ' drones left in this wave'; $('coreBar').hidden = true }
+  $('stats').innerHTML = `SCORE <b>${Math.round(G.score)}</b><br>${W.on ? 'WAVE' : 'DRONES'} <b>${W.on ? W.n : G.kills}</b><br>TIME <b>${m}:${String(s).padStart(2, '0')}</b>`;
+  SHB.visible = (P.shieldT || 0) > 0 && P.alive; if (SHB.visible) SHB.position.set(P.x, 1.3, P.z);
 }
 
 /* ================= loop ================= */
 let last = performance.now(), frame = 0;
 function loop(now) {
   requestAnimationFrame(loop); const dt = Math.min(.05, (now - last) / 1000) * ADM.val('time'); last = now; frame++; const t = now / 1000;
-  if (state === 'play' && !G.over) { G.time += dt; updPlayer(dt); if (NET.role === 'client') updEnemiesClient(dt, t); else if (!ADM.on('freeze')) { updEnemies(dt, t); director(dt) } updBolts(dt); updPicks(dt, t); netTick(dt); if (frame % 3 === 0) updHud() }
+  if (state === 'play' && !G.over) { G.time += dt; if (P.shieldT > 0) { P.shieldT -= dt; SHB.material.opacity = .18 + Math.sin(t * 10) * .06 * (P.shieldT < 2 ? 2 : 1) } updPlayer(dt); if (NET.role === 'client') updEnemiesClient(dt, t); else if (!ADM.on('freeze')) { updEnemies(dt, t); director(dt) } updBolts(dt); updPicks(dt, t); netTick(dt); if (frame % 3 === 0) updHud() }
   else if (state === 'play') { updBolts(dt) }
   if (state === 'play' || state === 'pause' || state === 'end') updCamera(state === 'play' ? dt : 0);
   else { const a = t * .12; cam.position.set(Math.sin(a) * 46, 26, Math.cos(a) * 46); cam.lookAt(0, 3, -4) }
@@ -1018,7 +1082,7 @@ function loop(now) {
   if (state === 'play') { QUAL.n++; QUAL.slow = QUAL.slow * .97 + (dt > 1 / 35 ? .03 : 0); if (QUAL.n > 180 && QUAL.slow > .6) { QUAL.n = 0; QUAL.slow = 0; if (QUAL.post) QUAL.post = false; else if (QUAL.rain) QUAL.rain = 0 } }
 }
 resetWorld(); $('loading').hidden = true; state = 'menu'; $('start').hidden = false; $('bPlay').focus(); requestAnimationFrame(loop);
-window.__sc = { camP, QUAL, cam, scene, blast, RIGP, poseRig, NET, applySnap, sendSnap, hostData, clientData, P, G, K, ENEMIES, PYLONS, killPylon, startGame, transform, get state() { return state }, spawnEnemy, endGame, win, hurt, mouse };
+window.__sc = { W, ACH, SAVE, dropPickup, camP, QUAL, cam, scene, blast, RIGP, poseRig, NET, applySnap, sendSnap, hostData, clientData, P, G, K, ENEMIES, PYLONS, killPylon, startGame, transform, get state() { return state }, spawnEnemy, endGame, win, hurt, mouse };
 </script>
 </body>
 </html>
