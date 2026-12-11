@@ -64,7 +64,15 @@ export async function create(game, progress) {
   K.tick(t => { orb.rotation.set(t, t * 0.7, 0); orb.position.y = 1.9 + Math.sin(t * 2) * 0.12; });
 
   // ---------- run state ----------
-  const S = { on: false, t: 0, score: 0, combo: 1, comboT: 0, cd: 0, caught: 0, maxCombo: 1 };
+  const S = { on: false, t: 0, score: 0, combo: 1, comboT: 0, cd: 0, caught: 0, maxCombo: 1, mag: 0, dbl: 0 };
+  // 1.2: power-up orbs: magnet (pull stars), double points, +10 seconds
+  const POW = { mag: [0xa78bfa, '🧲 Magnet', 'Stars fly to you for 8 seconds'], dbl: [0xffd54a, '×2 Double points', 'Every star is worth double for 10 seconds'], time: [0x4ade80, '⏱ +10 seconds', 'More time on the clock'] };
+  const pows = [];
+  function spawnPow() {
+    const k = Object.keys(POW)[Math.floor(Math.random() * 3)], s = randIsle();
+    const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.55, 0), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: POW[k][0], emissiveIntensity: 2.6, flatShading: true }));
+    m.position.set(s.x, s.y + 1.4, s.z); m.add(glowSprite(POW[k][0], 4, 0.6)); scene.add(m); pows.push({ m, k, life: 12 });
+  }
   const stars = [], meteors = [];
   const starMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xbae6fd, emissiveIntensity: 3 });
   const cometMat = new THREE.MeshStandardMaterial({ color: 0xfff1b8, emissive: 0xffc83d, emissiveIntensity: 3.2 });
@@ -85,9 +93,9 @@ export async function create(game, progress) {
     warn.rotation.x = -Math.PI / 2; warn.position.set(x, s.y + 0.08, z); scene.add(warn);
     meteors.push({ m, warn, x, y: s.y, z, t: 0, dur: 2.4 });
   }
-  function clear() { stars.forEach(s => scene.remove(s.m)); meteors.forEach(m => { scene.remove(m.m); scene.remove(m.warn); }); stars.length = 0; meteors.length = 0; }
+  function clear() { pows.forEach(p => scene.remove(p.m)); pows.length = 0; stars.forEach(s => scene.remove(s.m)); meteors.forEach(m => { scene.remove(m.m); scene.remove(m.warn); }); stars.length = 0; meteors.length = 0; }
   function begin() {
-    clear(); Object.assign(S, { on: true, t: RUN, score: 0, combo: 1, comboT: 0, cd: 3.2, caught: 0, maxCombo: 1, lastBeep: 4 });
+    clear(); Object.assign(S, { on: true, t: RUN, score: 0, combo: 1, comboT: 0, cd: 3.2, caught: 0, maxCombo: 1, lastBeep: 4, mag: 0, dbl: 0, pows: 0 });
     game.player.place(V3(0, 0.6, 5), Math.PI); game.cam.snapBehind(Math.PI);
     game.hud.toast('<b>STARFALL</b><small>Catch stars, chain them for combos, dodge the red meteors</small>');
   }
@@ -95,7 +103,7 @@ export async function create(game, progress) {
     S.on = false; clear(); game.audio.sfx('victory');
     const sc = Math.round(S.score), best = save.flags.best || 0, pb = sc > best; if (pb) save.flags.best = sc;
     K.done('m_first'); if (sc >= 500) K.done('m_500'); if (sc >= 1500) K.done('m_1500');
-    game.achieve('starfall_1'); if (sc >= 1500) game.achieve('starfall_star');
+    game.achieve('starfall_1'); if (sc >= 1500) game.achieve('starfall_star'); if (S.pows >= 5) game.achieve('starfall_power');
     game.save.write();
     game.mode = 'paused'; game.input.enabled = false; game.input.showTouch(false); if (document.pointerLockElement) document.exitPointerLock();
     game.menu.arcadeResult({ score: sc, best: Math.max(sc, best), pb, caught: S.caught, maxCombo: S.maxCombo, again: () => { game.resume(); begin(); }, lb: () => LB.open({ game: 'odyssey', board: 'gauntlet', title: 'ODYSSEY · Starfall Arena', fmt: 'int', score: sc }) });
@@ -117,14 +125,19 @@ export async function create(game, progress) {
     // spawning gets busier as time runs out
     if (Math.random() < dtr * (2.2 + prog * 2.5) && stars.length < 30) spawnStar(Math.random() < 0.08);
     if (Math.random() < dtr * (0.35 + prog * 1.1)) spawnMeteor();
+    if (Math.random() < dtr * 0.09 && pows.length < 2) spawnPow();
+    S.mag = Math.max(0, S.mag - dtr); S.dbl = Math.max(0, S.dbl - dtr);
+    for (let i = pows.length - 1; i >= 0; i--) { const o = pows[i]; o.life -= dtr; o.m.rotation.set(S.t * 2, S.t * 3, 0); o.m.position.y += Math.sin(S.t * 4 + i) * 0.01;
+      if (o.m.position.distanceTo(V3(p.x, p.y + 0.9, p.z)) < 1.8) { const P2 = POW[o.k]; if (o.k === 'mag') S.mag = 8; else if (o.k === 'dbl') S.dbl = 10; else S.t += 10; S.pows++; game.audio.sfx('collect'); game.fx.burst(o.m.position, P2[0], 30, 5); game.hud.toast(`<b>${P2[1]}</b><small>${P2[2]}</small>`); scene.remove(o.m); pows.splice(i, 1); continue; }
+      if (o.life <= 0) { scene.remove(o.m); pows.splice(i, 1); } }
     // stars fall slowly and wait on the ground for a while
     const pc = V3(p.x, p.y + 0.9, p.z);
     for (let i = stars.length - 1; i >= 0; i--) {
       const s = stars[i]; s.m.rotation.y += dtr * 3; s.life -= dtr;
-      if (s.m.position.y > s.floor) s.m.position.y -= dtr * 4.5; else s.m.position.y = s.floor + Math.sin(S.t * 4 + i) * 0.15;
+      if (S.mag > 0 && s.m.position.distanceTo(pc) < 14) s.m.position.lerp(pc, Math.min(1, dtr * 3)); else if (s.m.position.y > s.floor) s.m.position.y -= dtr * 4.5; else s.m.position.y = s.floor + Math.sin(S.t * 4 + i) * 0.15;
       if (s.m.position.distanceTo(pc) < 1.6) {
         S.comboT = 3.2; S.combo = Math.min(10, S.combo + (S.caught ? 1 : 0)); S.maxCombo = Math.max(S.maxCombo, S.combo); S.caught++;
-        const pts = (s.gold ? 50 : 10) * S.combo; S.score += pts;
+        const pts = (s.gold ? 50 : 10) * S.combo * (S.dbl > 0 ? 2 : 1); S.score += pts;
         game.audio.sfx(s.gold ? 'collect' : 'mote'); game.fx.burst(s.m.position, s.gold ? 0xffc83d : 0x7dd3fc, s.gold ? 30 : 14, 4);
         if (s.gold) { pl.energy = pl.maxEnergy; game.hud.toast(`<b>☄ Golden comet +${pts}</b>`); }
         if (S.combo >= 8) K.done('m_combo');
@@ -149,14 +162,14 @@ export async function create(game, progress) {
   W.objective = () => S.on ? (S.cd > 0 ? 'Get ready…' : `Catch the falling stars · ${Math.ceil(S.t)} s left`) : `Walk to the glowing orb and press E to start · best ${save.flags.best || 0}`;
   W.hudCounters = () => [
     { icon: '★', n: Math.round(S.score), total: null, color: '#e0f2fe', label: 'Score' },
-    { icon: '×', n: S.combo, total: null, color: '#7dd3fc', label: 'Combo' },
+    { icon: '×', n: S.combo + (S.dbl > 0 ? ' ×2' : '') + (S.mag > 0 ? ' 🧲' : ''), total: null, color: '#7dd3fc', label: 'Combo' },
     { icon: '⏱', n: S.on ? Math.max(0, Math.ceil(S.t)) : RUN, total: null, color: '#ffc83d', label: 'Seconds' },
   ];
   W.showHealth = () => S.on || game.player.health < game.player.maxHealth;
   W.abilities = () => ['dash'];
   W.ability = id => { if (id === 'dash') { game.player.dash(22); return true; } return false; };
   W.dispose = () => clear();
-  W.debug = { S, stars, meteors };
+  W.debug = { S, stars, meteors, pows, spawnPow };
   W.intro = { dur: 7, lines: [[0.3, 'STARFALL ARENA'], [2.6, 'Catch the falling stars. Chain them for a bigger combo.'], [5, 'Watch the red rings: a meteor is coming.']],
     shot: k => { const e = k * k * (3 - 2 * k); return { pos: V3(Math.sin(e * 2.5) * (60 - e * 40), 40 - e * 30, Math.cos(e * 2.5) * (60 - e * 40)), look: V3(0, 4, 0) }; } };
   progress(1);

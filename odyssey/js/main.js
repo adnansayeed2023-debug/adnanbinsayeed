@@ -17,7 +17,7 @@ import { progressOf } from './worlds/kit.js';
 import { WORLDS } from './worlds/registry.js';
 import { installMenus, applySuit, buildWings, glideUnlocked } from './ui/extras11.js';
 
-export const VERSION = '1.1.0';
+export const VERSION = '1.2.0';
 window.ODYSSEY_VERSION = VERSION;
 
 // abilities shared by all worlds; each world decides which ones it grants and what they do
@@ -57,7 +57,7 @@ const ACH = {
   boss_neon: ['Firewall', 'Calm the Sentinel.'], fragment_neon: ['Third Fragment', 'Restore the NEON RUSH fragment.'], secret_neon: ['Off the Grid', 'Find the hidden rooftop garden.'],
   boss_abyss: ['Song of the Deep', 'Calm the Tide Warden.'], fragment_abyss: ['Fourth Fragment', 'Restore the ABYSS fragment.'], secret_abyss: ['Pearl of the Trench', 'Find the hidden grotto.'], deep_diver: ['Deep Diver', 'Reach the bottom of the Trench.'],
   boss_chronos: ['Unwound', 'Calm the Clockwork Revenant.'], fragment_chronos: ['Fifth Fragment', 'Restore the CHRONOS fragment.'], secret_chronos: ['The Stopped Hour', 'Find the room where time stopped.'],
-  all_fragments: ['Five Skies', 'Restore all five dimension fragments.'], starfall_1: ['Starcatcher', 'Finish a run in the Starfall Arena.'], starfall_star: ['Shooting Star', 'Score 1,500 in the Starfall Arena.'], glider: ['Sky Glider', 'Glide for 10 seconds in total.'], dresser: ['New Look', 'Wear a new suit.'], boss_core: ['Beyond the Fracture', 'Mend the Core of Reality.'], fragment_core: ['The Whole Universe', 'Finish ODYSSEY: WORLDS BEYOND.'],
+  all_fragments: ['Five Skies', 'Restore all five dimension fragments.'], starfall_1: ['Starcatcher', 'Finish a run in the Starfall Arena.'], starfall_star: ['Shooting Star', 'Score 1,500 in the Starfall Arena.'], starfall_power: ['Power Collector', 'Grab 5 power-ups in one Starfall run.'], glider: ['Sky Glider', 'Glide for 10 seconds in total.'], dresser: ['New Look', 'Wear a new suit.'], boss_core: ['Beyond the Fracture', 'Mend the Core of Reality.'], fragment_core: ['The Whole Universe', 'Finish ODYSSEY: WORLDS BEYOND.'],
 };
 export { ACH };
 
