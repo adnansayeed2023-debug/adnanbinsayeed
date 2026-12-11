@@ -12,6 +12,7 @@ export const PLACES = {
   industry: { x: 90, z: 120, name: 'Steelworks', color: '#a3a3a3' },
   bridge: { x: 60, z: -40, name: 'River Crossing', color: '#ef4444' },
   village: { x: 210, z: -150, name: 'Hilltop Village', color: '#4ade80' },
+  stunt: { x: 0, z: 150, name: 'Stunt Park', color: '#e879f9' },
 };
 // road network (polylines). y comes from the smoothed terrain under them.
 export const ROADS = [
@@ -41,6 +42,21 @@ function base(x, z) {
   h -= (1 - smooth(10, 26, rv)) * 6;
   for (const k in PLACES) { const p = PLACES[k]; const d = Math.hypot(x - p.x, z - p.z); const tgt = k === 'village' ? 16 : k === 'harbor' ? 1.4 : 2.4; h += (tgt - h) * (1 - smooth(18, 46, d)); }
   return h;
+}
+// 1.2 Stunt Park ramps: {x,z start, h heading, len, w, top}. Rise along the heading, then a sharp drop.
+export const RAMPS = [
+  { x: -24, z: 150, h: Math.PI / 2, len: 13, w: 6, top: 3.2 },
+  { x: 24, z: 156, h: -Math.PI / 2, len: 13, w: 6, top: 3.2 },
+  { x: 0, z: 122, h: 0, len: 18, w: 7, top: 5.2 },
+  { x: -4, z: 180, h: Math.PI, len: 10, w: 6, top: 2.2 },
+  { x: 14, z: 132, h: Math.PI * 0.25, len: 9, w: 5, top: 1.8 },
+];
+export function rampHeight(x, z) {
+  for (const r of RAMPS) {
+    const dx = x - r.x, dz = z - r.z, u = dx * Math.sin(r.h) + dz * Math.cos(r.h), v = dx * Math.cos(r.h) - dz * Math.sin(r.h);
+    if (u >= 0 && u <= r.len && Math.abs(v) <= r.w / 2) return (r.base ?? 0) + r.top * u / r.len;
+  }
+  return null;
 }
 export function height(x, z) {
   let h = base(x, z);
@@ -163,6 +179,27 @@ export function buildWorld(scene, q) {
   // rocks
   const rockM = new THREE.MeshStandardMaterial({ color: 0x8a8478, roughness: 0.95, flatShading: true });
   for (let i = 0; i < 90; i++) { const x = -240 + R() * 500, z = -260 + R() * 500; if (roadDist(x, z) < 10) continue; const r = new THREE.Mesh(new THREE.DodecahedronGeometry(0.6 + R() * 2, 0), rockM); r.position.set(x, height(x, z), z); r.rotation.set(R(), R(), R()); r.castShadow = true; scene.add(r); }
+  // Stunt Park: ramps with striped tops and a sand-coloured pad
+  {
+    const c = document.createElement('canvas'); c.width = 64; c.height = 256; const g = c.getContext('2d'); for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#f5f5f4' : '#f97316'; g.fillRect(0, i * 32, 64, 32); }
+    const stripe = new THREE.CanvasTexture(c); stripe.colorSpace = THREE.SRGBColorSpace;
+    const top = new THREE.MeshStandardMaterial({ map: stripe, roughness: 0.6 }), side = new THREE.MeshStandardMaterial({ color: 0x4b5563, roughness: 0.8 });
+    for (const r of RAMPS) {
+      r.base = height(r.x, r.z) + 0.05;
+      const L = r.len, W2 = r.w / 2, T = r.top, pos = [], uv = [];
+      // corners in local (v, y, u): bottom start, top end, bottom end
+      const P = [[-W2, 0, 0], [W2, 0, 0], [-W2, T, L], [W2, T, L], [-W2, 0, L], [W2, 0, L]];
+      const tri = (a, b, c2, uvs) => { for (const k of [a, b, c2]) pos.push(...P[k]); uv.push(...uvs); };
+      tri(0, 1, 3, [0, 0, 1, 0, 1, 1]); tri(0, 3, 2, [0, 0, 1, 1, 0, 1]);             // slope
+      tri(2, 3, 5, [0, 0, 0, 0, 0, 0]); tri(2, 5, 4, [0, 0, 0, 0, 0, 0]);             // back wall
+      tri(0, 2, 4, [0, 0, 0, 0, 0, 0]); tri(1, 5, 3, [0, 0, 0, 0, 0, 0]);             // sides
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.computeVertexNormals();
+      geo.addGroup(0, 6, 0); geo.addGroup(6, 12, 1);
+      const m = new THREE.Mesh(geo, [top, side]); m.position.set(r.x, r.base, r.z); m.rotation.y = r.h; m.castShadow = m.receiveShadow = true; m.material.forEach(mm => mm.side = THREE.DoubleSide); scene.add(m);
+    }
+    const flagM = new THREE.MeshStandardMaterial({ color: 0xe879f9, emissive: 0xe879f9, emissiveIntensity: 0.6 });
+    for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2, f = new THREE.Mesh(new THREE.ConeGeometry(0.6, 2.6, 6), flagM); f.position.set(Math.cos(a) * 44, height(Math.cos(a) * 44, 150 + Math.sin(a) * 44) + 1.3, 150 + Math.sin(a) * 44); scene.add(f); }
+  }
   // street lamps along the main road
   const lampM = new THREE.MeshStandardMaterial({ color: 0x333 }), bulbM = new THREE.MeshStandardMaterial({ color: 0xfff3c4, emissive: 0xffd27a, emissiveIntensity: 0 });
   const lamps = [];

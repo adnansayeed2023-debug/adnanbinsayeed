@@ -59,11 +59,11 @@ export class UI {
     const g = this.g, s = g.save; let h = '';
     if (kind === 'missions') {
       h = `<h2>Missions</h2>` + MISSIONS.map((m, i) => { const st = s.missions[m.id] || {}; const locked = i > 0 && !s.missions[MISSIONS[i - 1].id]?.done; return `<div class="mis ${st.done ? 'done' : ''} ${locked ? 'locked' : ''}"><b>${i + 1}. ${esc(m.name)}</b><span>${st.done ? '✔ Complete · best ' + fmt(st.best || 0) : locked ? '🔒 Finish the mission before' : g.missions.cur === m.id ? 'In progress' : 'Ready'}</span><p>${esc(m.desc)}</p><small>Reward: ${m.reward.toLocaleString()} credits</small></div>`; }).join('') +
-        `<div class="mis ${s.raceDone?.night_run ? 'done' : ''} ${s.missions.m3?.done ? '' : 'locked'}"><b>4. Night Run</b><span>${s.raceDone?.night_run ? '✔ Complete · best ' + fmtR(s.races.night_run) : s.missions.m3?.done ? 'Ready · start it from Races' : '🔒 After mission 3'}</span><p>${esc(RACES[2].desc)}</p><small>Reward: 900 credits, double the first time</small></div>` +
+        `<div class="mis ${s.raceDone?.night_run ? 'done' : ''} ${s.missions.m3?.done ? '' : 'locked'}"><b>4. Night Run</b><span>${s.raceDone?.night_run ? '✔ Complete · best ' + fmtR(s.races.night_run) : s.missions.m3?.done ? 'Ready · start it from Races' : '🔒 After mission 3'}</span><p>${esc(RACES.find(x => x.id === 'night_run').desc)}</p><small>Reward: 900 credits, double the first time</small></div>` +
         `<div class="mis"><b>Courier jobs</b><span>${s.missions.m3?.done ? s.jobs + ' delivered' : '🔒 After mission 3'}</span><p>Repeatable deliveries between the towns of Harbor Valley. Take them at the workshop.</p></div>`;
     } else if (kind === 'races') {
       h = `<h2>Races</h2><p class="muted">Checkpoint races with world leaderboards. Your fastest time counts. Nitro: hold <kbd>Shift</kbd> in the Dart S1.</p>` + RACES.map(r => { const ok = g.races.available(r), b = g.races.best(r.id);
-        return `<div class="mis ${b ? 'done' : ''} ${ok ? '' : 'locked'}"><b>${r.night ? '🌙' : '🏁'} ${esc(r.name)}</b><span>${b ? 'Best ' + fmtR(b) : ok ? 'Not raced yet' : '🔒 After mission 3'}</span><p>${esc(r.desc)}</p><div class="plist row2"><button class="primary" data-race="${r.id}" ${ok ? '' : 'disabled'}>Start race</button><button data-lb="${r.id}">🏆 Leaderboard</button></div></div>`; }).join('');
+        return `<div class="mis ${b ? 'done' : ''} ${ok ? '' : 'locked'}"><b>${r.night ? '🌙' : r.stunt ? '🤸' : '🏁'} ${esc(r.name)}</b><span>${b ? 'Best ' + (r.stunt ? b.toLocaleString() + ' pts' : fmtR(b)) : ok ? 'Not raced yet' : '🔒 After mission 3'}</span><p>${esc(r.desc)}</p><div class="plist row2"><button class="primary" data-race="${r.id}" ${ok ? '' : 'disabled'}>Start race</button><button data-lb="${r.id}">🏆 Leaderboard</button></div></div>`; }).join('');
     } else if (kind === 'ach') {
       h = `<h2>Achievements</h2><p class="muted">${Object.keys(s.ach || {}).length} of ${ACH.length} unlocked</p><div class="achg">` + ACH.map(([id, ic, n, d]) => `<div class="ach ${s.ach?.[id] ? 'on' : ''}"><i>${ic}</i><b>${esc(n)}</b><small>${esc(d)}</small></div>`).join('') + `</div>`;
     } else if (kind === 'settings') h = this.settingsHtml();
@@ -220,8 +220,8 @@ export class UI {
   big(t) { const b = $('bigc'); b.textContent = t; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); }
   raceResult(r, t, pb, prev, integ) {
     const g = this.g; g.mode = 'paused'; g.input.enabled = false; if (document.pointerLockElement) document.exitPointerLock(); g.input.showTouch(false);
-    $('panel').innerHTML = `<h2>${r.night ? '🌙' : '🏁'} ${esc(r.name)} complete</h2><div class="stats"><span><b>${fmtR(t)}</b>your time</span><span><b>${prev ? fmtR(Math.min(prev, t)) : fmtR(t)}</b>personal best</span>${integ != null ? `<span><b>${integ}%</b>box condition</span>` : ''}</div>
-      <p class="muted">${pb ? (prev ? 'New personal best! ' : 'First finish! ') : ''}Post your time to the world leaderboard and see how you rank.</p>
+    $('panel').innerHTML = `<h2>${r.night ? '🌙' : '🏁'} ${esc(r.name)} complete</h2><div class="stats">${r.stunt ? `<span><b>${t.toLocaleString()}</b>points</span><span><b>${Math.max(prev || 0, t).toLocaleString()}</b>personal best</span>` : `<span><b>${fmtR(t)}</b>your time</span><span><b>${prev ? fmtR(Math.min(prev, t)) : fmtR(t)}</b>personal best</span>`}${integ != null ? `<span><b>${integ}%</b>box condition</span>` : ''}</div>
+      <p class="muted">${pb ? (prev ? 'New personal best! ' : 'First finish! ') : ''}Post your result to the world leaderboard and see how you rank.</p>
       <div class="plist row2"><button class="primary" id="rLb">🏆 Post to leaderboard</button><button id="rAgain">Race again</button><button id="rClose">Keep driving</button></div>`;
     this.show('sPanel');
     $('rLb').onclick = () => g.races.leaderboard(r, t);

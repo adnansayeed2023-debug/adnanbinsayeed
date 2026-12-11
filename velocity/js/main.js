@@ -5,14 +5,14 @@ import { Engine, THREE, defaultQuality } from '/odyssey/js/core/engine.js';
 import { Character } from '/odyssey/js/player/character.js';
 import { Audio } from '/odyssey/js/audio/audio.js';
 import { skyDome, cloudSea } from '/odyssey/js/worlds/common.js';
-import { buildWorld, height, isRoad, WATER, PLACES, BRIDGE } from './world.js';
+import { buildWorld, height, isRoad, WATER, PLACES, BRIDGE, rampHeight } from './world.js';
 import { Vehicle, SPECS } from './vehicle.js';
 import { Bridge } from './bridge.js';
 import { Missions } from './missions.js';
 import { UI } from './ui.js';
 import { Races, Weather, Achievements } from './extras.js';
 
-export const VERSION = '1.1.0';
+export const VERSION = '1.2.0';
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const KEY = 'velocity-save';
 
@@ -134,7 +134,7 @@ class Game {
     this.vehicles.hauler.obj.visible = !!this.save.unlocked.hauler; this.vehicles.dart.obj.visible = !!this.save.unlocked.dart;
     this.driving = null;
   }
-  ground(x, z) { const b = this.bridge && this.bridge.groundAt(x, z); return b !== null && b !== undefined ? b : Math.max(height(x, z), WATER - 3); }
+  ground(x, z) { const b = this.bridge && this.bridge.groundAt(x, z); if (b !== null && b !== undefined) return b; const r = rampHeight(x, z); const g = Math.max(height(x, z), WATER - 3); return r !== null ? Math.max(g, r) : g; }
   unlockDart(gift) { if (this.save.unlocked.dart) return; this.save.unlocked.dart = true; const d = this.vehicles.dart; d.obj.visible = true; d.place(16, -2, -Math.PI / 4, (x, z) => this.ground(x, z)); if (!gift) this.ui.toast('<b>🏎️ Dart S1 is yours</b><small>It is waiting next to the workshop</small>'); this.ach && this.ach.unlock('dart'); this.write(); }
   write() { this.save.condition = {}; for (const k in this.vehicles) this.save.condition[k] = this.vehicles[k].condition; this.save.pos = { x: this.p.x, z: this.p.z }; this.save.veh = {}; for (const k in this.vehicles) { const v = this.vehicles[k]; this.save.veh[k] = { x: v.x, z: v.z, h: v.h }; } this.save.inVeh = this.driving ? this.driving.kind : null; try { localStorage.setItem(KEY, JSON.stringify(this.save)); } catch (e) {} }
   newGame() { const st = this.save.settings; this.save = freshSave(); this.save.settings = st; this.save.started = true; try { localStorage.setItem(KEY, JSON.stringify(this.save)); sessionStorage.setItem('velocity-autostart', '1'); } catch (e) {} location.reload(); }
@@ -247,7 +247,7 @@ class Game {
       const v = this.driving, ctl = this.races.frozen ? { throttle: 0, brake: 1, steer: 0, hand: true } : { throttle: Math.max(0, -inp.my), brake: Math.max(0, inp.my), steer: -inp.mx, hand: inp.jumpHeld, nitro: inp.run };
       if (v.boost) this.ach.add('nitro', dt);
       if (inp.touch && inp.btn.run && !v.spec.nitro) { if (!this.hornT || this.hornT < 0) { this.audio.tone(330, 0.4, { type: 'square', vol: 0.08, filter: 1200 }); this.hornT = 0.5; } } this.hornT = (this.hornT || 0) - dt;
-      v.update(dt, ctl, { ground: (x, z) => this.ground(x, z), onRoad: (x, z) => isRoad(x, z) || !!this.bridge.groundAt(x, z), colliders: this.world.colliders, water: WATER,
+      v.update(dt, ctl, { ground: (x, z) => this.ground(x, z), onRoad: (x, z) => isRoad(x, z) || !!this.bridge.groundAt(x, z) || rampHeight(x, z) !== null || Math.hypot(x, z - 150) < 46, colliders: this.world.colliders, water: WATER,
         wet: this.weather.wet, onHit: power => { this.audio.sfx('hurt'); this.save.stats.crashes++; this.missions.impact(power); this.races.impact(power); this.ui.flash(); },
         onLand: hit => { this.audio.sfx('land'); this.missions.impact(hit * 0.8); this.races.impact(hit * 0.8); if (hit > 10) this.ach.unlock('air'); }, onDeep: () => { if (!this.deepT || this.deepT < 0) { this.ui.toast('<b>Too deep to drive</b><small>Find the bridge or a road</small>'); this.deepT = 3; } } });
       this.deepT = (this.deepT || 0) - dt;
