@@ -10,9 +10,9 @@ import path from 'node:path';
 const LOCAL = process.env.LOCAL_STORE;
 // order: 'asc' = lower is better (times), 'desc' = higher is better (scores). min/max reject impossible values.
 export const BOARDS = {
-  velocity: { tt_valley: ['asc', 25, 1800], tt_coast: ['asc', 25, 1800], night_run: ['asc', 30, 1800], credits: ['desc', 0, 1e7] },
+  velocity: { tt_valley: ['asc', 25, 1800], tt_coast: ['asc', 25, 1800], night_run: ['asc', 30, 1800], stunt: ['desc', 0, 1e6] },
   odyssey: { run_eclipse: ['asc', 20, 36000], run_infinite: ['asc', 20, 36000], run_neon: ['asc', 20, 36000], run_abyss: ['asc', 20, 36000], run_chronos: ['asc', 20, 36000], run_core: ['asc', 20, 36000], run_total: ['asc', 120, 360000], gauntlet: ['desc', 0, 1e6] },
-  velmora: { career: ['desc', 0, 1e8], endless: ['desc', 0, 1e8], timetrial: ['desc', 0, 1e8], traffic: ['desc', 0, 1e8], taxi: ['desc', 0, 1e8], park: ['desc', 0, 1e8], friend: ['desc', 0, 1e8], survival: ['desc', 0, 1e8], city: ['desc', 0, 1e8], storm: ['desc', 0, 1e8] },
+  velmora: { career: ['desc', 0, 1e8], endless: ['desc', 0, 1e8], timetrial: ['desc', 0, 1e8], traffic: ['desc', 0, 1e8], taxi: ['desc', 0, 1e8], park: ['desc', 0, 1e8], friend: ['desc', 0, 1e8], survival: ['desc', 0, 1e8], city: ['desc', 0, 1e8], storm: ['desc', 0, 1e8], drift: ['desc', 0, 1e8] },
   shiftcore: { mission: ['desc', 0, 1e8], waves: ['desc', 0, 1e8] }
 };
 const KEEP = 50;
