@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="version" content="2.0.0">
+<meta name="version" content="2.1.0">
 <title>SHIFT//CORE · Adnan Bin Sayeed</title>
 <meta name="description" content="SHIFT//CORE: a 3D transforming robot action game by Adnan Bin Sayeed. Switch between robot and vehicle, beat the drones, take down the reactor core.">
 
@@ -68,6 +68,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .keys kbd{font:600 12px var(--hd);padding:3px 8px;border-radius:5px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);white-space:nowrap}
 .keys span{color:var(--soft)}
 .go.alt{background:linear-gradient(110deg,#b07cff,#ff4f8b);color:#fff}.go small{font:700 11px var(--hd);letter-spacing:.1em;padding:2px 6px;border-radius:5px;background:rgba(255,255,255,.25);margin-left:6px;vertical-align:middle}
+.perks{display:grid;gap:10px}.perk{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:10px;text-align:left;padding:14px;border-radius:12px;border:1px solid rgba(79,227,255,.3);background:rgba(79,227,255,.06);color:inherit;cursor:pointer;font:inherit}.perk:hover{background:rgba(79,227,255,.16);border-color:#4fe3ff}.perk i{grid-row:1/3;font-style:normal;font-size:30px;display:grid;place-items:center}.perk b{font:700 16px var(--hd);letter-spacing:.06em}.perk small{opacity:.8}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row2 .ghost{margin-top:8px}
 .achs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px;max-height:52vh;overflow:auto}
 .ach{padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);opacity:.45;filter:grayscale(1);text-align:left}.ach.on{opacity:1;filter:none;border-color:rgba(79,227,255,.5)}
@@ -90,6 +91,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 <div class="loading" id="loading">BOOTING SHIFT//CORE…</div>
 
 <div class="bigT" id="bigT"></div>
+<div class="screen" id="shop" hidden><div class="card panel"><p class="tag" id="shopN" style="margin:0 0 4px;color:var(--cy);letter-spacing:.14em"></p><h2 style="margin:0 0 14px;font:700 28px var(--hd);letter-spacing:.06em">UPGRADE YOUR ROBOT</h2><div class="perks" id="shopL"></div></div></div>
 <div class="hud" id="hud" hidden>
   <div class="tl">
     <div class="meter panel" id="hpBox"><label>HULL <b id="hpT">100</b></label><div class="bar" id="hp"><i></i></div></div>
@@ -713,7 +715,7 @@ function dropPickup(x, z, type) {
 function updPicks(dt, now) {
   for (const p of PICKS) {
     if (!p || !p.alive) continue; p.life -= dt; p.m.position.set(p.x, 1 + Math.sin(now * 3 + p.x) * .25, p.z); p.m.rotation.y += dt * 2; p.m.visible = p.life > 3 || Math.sin(now * 20) > 0;
-    if (Math.hypot(P.x - p.x, P.z - p.z) < 1.8) { p.alive = false; p.m.visible = false; A.pick(); if (NET.role === 'client') toHost({ t: 'pick', i: PICKS.indexOf(p) }); ring(p.m.position, PTYPE[p.type].col, 2.5);
+    if (Math.hypot(P.x - p.x, P.z - p.z) < (pk('magnet') ? 7 : 1.8)) { p.alive = false; p.m.visible = false; A.pick(); if (NET.role === 'client') toHost({ t: 'pick', i: PICKS.indexOf(p) }); ring(p.m.position, PTYPE[p.type].col, 2.5);
       if (p.type === 'cell') { P.en = Math.min(100, P.en + 45); P.hp = Math.min(100, P.hp + 5); toast('+ ENERGY') } else if (p.type === 'kit') { P.hp = Math.min(100, P.hp + 35); toast('+ REPAIR') } else if (p.type === 'chip') { P.over = 10; toast('OVERCLOCK!') } else if (p.type === 'shield') { P.inv = 8; P.shieldT = 8; toast('SHIELD · 8 SECONDS'); ring({ x: P.x, z: P.z }, '#ffffff', 5) } else { let n = 0; for (const e of ENEMIES) if (e && e.alive && Math.hypot(e.x - P.x, e.z - P.z) < 14) { killEnemy(e); n++ } for (let k = 0; k < 3; k++) setTimeout(() => ring({ x: P.x, z: P.z }, '#b07cff', 6 + k * 5), k * 90); A.boom(1.1); shake(.4); toast('EMP · ' + n + ' DRONES DOWN'); ACH.ev('emp') } ACH.ev('pick') }
     else if (p.life <= 0) { p.alive = false; p.m.visible = false }
   }
@@ -739,7 +741,7 @@ const ADM = adminPanel({ key: 'shiftcore-admin', title: 'SHIFT//CORE · Admin', 
     { label: 'Turn admin mode off', run: () => { try { localStorage.removeItem('abs-admin') } catch (e) {} admBtn(); ADM.close(); return 'Admin mode off' } },
     { label: 'Win the mission', run: () => { if (state !== 'play' || G.over) return 'Start a mission first'; PYLONS.filter(p => p.alive).forEach(killPylon); win(); return 'Core destroyed' } }] });
 function hurt(d) {
-  if (!P.alive || P.inv > 0 || G.over || ADM.on('god')) return; P.hp -= d; P.inv = .35; A.hurt(); shake(.35);
+  if (!P.alive || P.inv > 0 || G.over || ADM.on('god')) return; d *= Math.pow(.8, pk('plate')); P.hp -= d; P.inv = .35; A.hurt(); shake(.35);
   $('hitfx').style.boxShadow = 'inset 0 0 140px rgba(255,60,90,.55)'; setTimeout(() => $('hitfx').style.boxShadow = 'inset 0 0 0 rgba(255,60,90,0)', 180);
   if (P.hp <= 0) { P.hp = 0; P.alive = false; blast(new THREE.Vector3(P.x, 1, P.z), 5, '#4fe3ff'); A.boom(1.5); player.visible = false;
     if (NET.role === 'solo') setTimeout(() => endGame(false), 1200); else { toast('UNIT DOWN · REBOOTING IN 6'); setTimeout(() => { if (G.over || state === 'menu') return; Object.assign(P, { x: rnd(-6, 6), z: 34, hp: 100, en: 100, alive: true, inv: 2, v: 0, vx: 0, vz: 0 }); player.visible = true; toast('BACK ONLINE') }, 6000) } }
@@ -754,7 +756,7 @@ function updPlayer(dt) {
   if (P.mode === 'robot') {
     // camera-relative strafing; the camera always looks toward -z, so screen up = -z
     let mx = ix, mz = -iy; const l = Math.hypot(mx, mz); if (l > 1) { mx /= l; mz /= l }
-    let sp = 9 * ADM.val('speed'); if (K.dash && P.dashCd <= 0 && P.en >= 20 && l > .1) { P.dashT = .18; P.dashCd = .6; P.en -= 20; A.shift(); ring({ x: P.x, z: P.z }, '#8fe9ff', 2.5) }
+    let sp = 9 * ADM.val('speed'); if (K.dash && P.dashCd <= 0 && P.en >= 20 && l > .1) { P.dashT = .18; P.dashCd = .6 / (1 + pk('dash') * .3); P.en -= 20; A.shift(); ring({ x: P.x, z: P.z }, '#8fe9ff', 2.5) }
     if (P.dashT > 0) sp = 34 * ADM.val('speed');
     P.vx = lerp(P.vx, mx * sp, Math.min(1, dt * 12)); P.vz = lerp(P.vz, mz * sp, Math.min(1, dt * 12));
     P.x += P.vx * dt; P.z += P.vz * dt;
@@ -767,19 +769,19 @@ function updPlayer(dt) {
     const th = Math.atan2(ax, az); let dh = th - P.h; dh = Math.atan2(Math.sin(dh), Math.cos(dh)); P.h += dh * Math.min(1, dt * 18);
     const firing = mouse.down || K.fire || K.tfire;
     if (firing && P.fireT <= 0 && P.en >= 6) {
-      P.fireT = P.over > 0 ? .1 : .16; P.en -= P.over > 0 ? 3 : 6;
+      P.fireT = (P.over > 0 ? .1 : .16) / (1 + pk('rapid') * .2); P.en -= P.over > 0 ? 3 : 6;
       const from = new THREE.Vector3(P.x + Math.sin(P.h) * 1.4 + Math.cos(P.h) * .83, 2.08, P.z + Math.cos(P.h) * 1.4 - Math.sin(P.h) * .83);
       const dir = new THREE.Vector3(Math.sin(P.h), 0, Math.cos(P.h));
-      fireBolt(from, dir, true, 55, 10, '#8fe9ff'); if (P.over > 0) for (const s of [-.14, .14]) fireBolt(from, dir.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), s), true, 55, 8, '#ffd38a');
+      const dm = 1 + pk('heavy') * .3; fireBolt(from, dir, true, 55, 10 * dm, '#8fe9ff'); if (pk('spread')) for (const s of [-.22, .22]) fireBolt(from, dir.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), s), true, 55, 6 * dm, '#c9a2ff'); if (P.over > 0) for (const s of [-.14, .14]) fireBolt(from, dir.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), s), true, 55, 8, '#ffd38a');
       A.zap(); P.recoil = .12; muzzle(from); if (FLASH.length > 1) flash(from, .12, '#8fe9ff');
       if (NET.role === 'client') toHost({ t: 'fire', x: +P.x.toFixed(2), z: +P.z.toFixed(2), h: +P.h.toFixed(2), o: P.over > 0 ? 1 : 0 }); else if (NET.role === 'host') broadcast({ t: 'fire', x: P.x, z: P.z, h: P.h, o: P.over > 0 ? 1 : 0, id: NET.me });
     }
     P.walk += Math.hypot(P.vx, P.vz) * dt * 1.4; { const ph = Math.floor(P.walk / Math.PI); if (ph !== P.stepPh) { P.stepPh = ph; if (Math.hypot(P.vx, P.vz) > 3) { const sd = ph % 2 ? .3 : -.3; puff(P.x + Math.cos(P.h) * sd, .15, P.z - Math.sin(P.h) * sd, .6, .28, '#6a6e74'); A.step && A.step() } } }
-    P.en = Math.min(100, P.en + dt * 16);
+    P.en = Math.min(100, P.en + dt * 16 * (1 + pk('volt') * .4)); if (pk('regen')) P.hp = Math.min(100, P.hp + dt * 1.5 * pk('regen'));
     A.engineSet(false, 0);
   } else {
     const steer = ix, thr = iy; const maxV = (P.dashT > 0 ? 50 : 34) * ADM.val('speed');
-    if (K.dash && P.dashCd <= 0 && P.en >= 30) { P.dashT = .7; P.dashCd = 1.4; P.en -= 30; A.shift(); P.v = Math.max(P.v, 30); toast('BOOST') }
+    if (K.dash && P.dashCd <= 0 && P.en >= 30) { P.dashT = .7; P.dashCd = 1.4 / (1 + pk('dash') * .3); P.en -= 30; A.shift(); P.v = Math.max(P.v, 30); toast('BOOST') }
     if (thr > 0) P.v += (P.dashT > 0 ? 40 : 22) * thr * dt; else if (thr < 0) P.v += (P.v > 0 ? 40 : 14) * thr * dt; else P.v -= Math.sign(P.v) * Math.min(Math.abs(P.v), 6 * dt);
     P.v = clamp(P.v, -12, maxV); if (P.v > 34 * ADM.val('speed') && P.dashT <= 0) P.v -= (P.v - 34 * ADM.val('speed')) * dt * 3;
     const brake = K.brake; const turn = steer * (1.9 - Math.min(1, Math.abs(P.v) / 40) * .7) * (brake ? 1.6 : 1) * Math.sign(P.v || 1);
@@ -790,7 +792,7 @@ function updPlayer(dt) {
     P.x += Math.sin(P.vh) * P.v * dt; P.z += Math.cos(P.vh) * P.v * dt;
     if (P.drift > .22 && Math.abs(P.v) > 10 && Math.random() < .6) for (const sd of [-.9, .9]) puff(P.x - Math.sin(P.h) * 1.3 + Math.cos(P.h) * sd, .3, P.z - Math.cos(P.h) * 1.3 - Math.sin(P.h) * sd, 1.3, .3, '#8d9198');
     else if (Math.abs(P.v) > 14 && Math.random() < .25) puff(P.x - Math.sin(P.h) * 1.6, .25, P.z - Math.cos(P.h) * 1.6, .8, .12, '#8d9198');
-    P.en = Math.min(100, P.en + dt * 9);
+    P.en = Math.min(100, P.en + dt * 9 * (1 + pk('volt') * .4)); if (pk('regen')) P.hp = Math.min(100, P.hp + dt * 1.5 * pk('regen'));
     A.engineSet(true, Math.abs(P.v));
     for (const w of vehicle.userData.wheels) w.rotation.x += P.v * dt / .38;
   }
@@ -951,7 +953,7 @@ function resetWorld() {
   for (const py of PYLONS) scene.remove(py.g); PYLONS.length = 0;
   for (const [x, z] of [[-30, -16], [30, -18], [0, 16]]) makePylon(x, z);
   RIGP.dir = -1; Object.assign(P, { recoil: 0, x: 0, z: 34, h: Math.PI, v: 0, vx: 0, vz: 0, vh: Math.PI, hp: 100, en: 100, mode: 'robot', tf: 0, fireT: 0, dashT: 0, dashCd: 0, inv: 1.5, over: 0, alive: true, tfT: 0 });
-  Object.assign(G, { score: 0, kills: 0, time: 0, spawnT: 2, coreOpen: false, coreHp: 300, diff: 1, over: false }); P.shieldT = 0;
+  Object.assign(G, { score: 0, kills: 0, time: 0, spawnT: 2, coreOpen: false, coreHp: 300, diff: 1, over: false }); P.shieldT = 0; for (const k in PK) delete PK[k];
   if (W.on) { for (const py of PYLONS) { py.alive = false; py.m.visible = false; py.beam.visible = false } core.userData.shield.visible = true; W.breakT = 2.5; W.n = 0; W.spawnQ = [] }
   player.visible = true; $('mR').classList.add('on'); $('mV').classList.remove('on');
   for (const [x, z, t] of [[-20, 24, 'cell'], [20, 26, 'kit'], [0, -30, 'chip'], [-46, -20, 'cell'], [46, 20, 'cell']]) dropPickup(x, z, t);
@@ -1005,6 +1007,16 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && sta
 
 // ---------- 2.0: survival waves ----------
 const W = { on: false, n: 0, left: 0, breakT: 0, spawnQ: [] };
+// 2.1: upgrade shop between waves (roguelite perks, reset each run)
+const PERKS = [['rapid', '⚡', 'Rapid Fire', 'Shoot 20% faster'], ['heavy', '💥', 'Heavy Bolts', 'Bolts do 30% more damage'], ['plate', '🛡', 'Armour Plating', 'Take 20% less damage'], ['dash', '💨', 'Quick Dash', 'Dash and boost recharge 30% faster'],
+  ['regen', '🔧', 'Self-Repair', 'Slowly repair 1.5 hull per second'], ['volt', '🔋', 'Battery', 'Energy refills 40% faster'], ['magnet', '🧲', 'Magnet', 'Pick up items from much further away'], ['spread', '🔱', 'Spread Shot', 'Every shot fires two extra side bolts']];
+const PK = {}; const pk = k => PK[k] || 0;
+function shop() {
+  const pool = PERKS.filter(p => !(p[0] === 'spread' && pk('spread')) && !(p[0] === 'magnet' && pk('magnet'))).sort(() => Math.random() - .5).slice(0, 3);
+  $('shopL').innerHTML = pool.map(p => `<button class="perk" data-k="${p[0]}"><i>${p[1]}</i><b>${p[2]}${pk(p[0]) ? ' · ' + (pk(p[0]) + 1) : ''}</b><small>${p[3]}</small></button>`).join('');
+  $('shopN').textContent = 'WAVE ' + W.n + ' CLEARED · CHOOSE ONE UPGRADE'; $('shop').hidden = false; state = 'shop'; A.engineSet(false, 0);
+}
+$('shopL').onclick = e => { const b = e.target.closest('.perk'); if (!b) return; PK[b.dataset.k] = pk(b.dataset.k) + 1; $('shop').hidden = true; state = 'play'; last = performance.now(); toast(b.querySelector('b').textContent.toUpperCase()); A.pick && A.pick(); if (Object.values(PK).reduce((a, b) => a + b, 0) >= 8) ACH.got('built') };
 function waveSetup(n) {
   W.n = n; const q = [], seek = 3 + n * 2, gun = Math.floor(n * 1.2), lan = n >= 2 ? Math.floor((n - 1) * 1.1) : 0, war = n >= 4 ? Math.floor(n / 4) : 0;
   for (let i = 0; i < seek; i++) q.push('seeker'); for (let i = 0; i < gun; i++) q.push('gunner'); for (let i = 0; i < lan; i++) q.push('lancer'); for (let i = 0; i < war; i++) q.push('warden');
@@ -1016,11 +1028,11 @@ function waves(dt) {
   if (W.breakT > 0) { W.breakT -= dt; if (W.breakT <= 0) waveSetup(W.n + 1); return }
   W.spawnT -= dt; const alive = ENEMIES.filter(e => e.alive).length;
   if (W.spawnQ.length && W.spawnT <= 0 && alive < 6 + W.n) { spawnEnemy(W.spawnQ.pop()); W.spawnT = rnd(.4, 1.1) }
-  if (!W.spawnQ.length && alive === 0) { G.score += 300 * W.n; ACH.wave(W.n); bigText('WAVE ' + W.n + ' CLEARED', '+' + (300 * W.n) + ' · next wave in 6 s'); W.breakT = 6; for (let i = 0; i < 2 + (W.n % 3 === 0 ? 2 : 0); i++) { let x, z; do { x = rnd(-30, 30); z = rnd(-20, 40) } while (inWall(x, z)); dropPickup(x, z, i === 0 ? 'kit' : i === 1 ? 'cell' : i === 2 ? 'shield' : 'emp') } P.hp = Math.min(100, P.hp + 20) }
+  if (!W.spawnQ.length && alive === 0) { G.score += 300 * W.n; ACH.wave(W.n); bigText('WAVE ' + W.n + ' CLEARED', '+' + (300 * W.n) + ' · next wave in 6 s'); W.breakT = 6; setTimeout(() => { if (state === 'play' && W.on && !G.over) shop() }, 1600); for (let i = 0; i < 2 + (W.n % 3 === 0 ? 2 : 0); i++) { let x, z; do { x = rnd(-30, 30); z = rnd(-20, 40) } while (inWall(x, z)); dropPickup(x, z, i === 0 ? 'kit' : i === 1 ? 'cell' : i === 2 ? 'shield' : 'emp') } P.hp = Math.min(100, P.hp + 20) }
 }
 function bigText(a, b) { const el = $('bigT'); el.innerHTML = `<b>${a}</b><small>${b || ''}</small>`; el.classList.remove('go'); void el.offsetWidth; el.classList.add('go') }
 // ---------- 2.0: achievements ----------
-const ACHS = [['first', '🎯', 'First Contact', 'Destroy your first drone'], ['core', '💥', 'Core Breaker', 'Win the mission'], ['fast', '⏱', 'Speed Shift', 'Win the mission in under 4 minutes'], ['ram', '🚗', 'Road Rage', 'Destroy 10 drones by ramming them'], ['lancer', '🗡', 'Lance Breaker', 'Destroy 10 lancers'], ['w5', '⚡', 'Wave Rider', 'Reach wave 5 in Survival'], ['w10', '🌩', 'Storm Proof', 'Reach wave 10 in Survival'], ['emp', '🟣', 'Pulse', 'Use an EMP'], ['k100', '🔩', 'Scrap Collector', 'Destroy 100 drones in total'], ['s20k', '🏆', 'High Voltage', 'Score 20,000 in one game']];
+const ACHS = [['built', '🧩', 'Fully Loaded', 'Pick 8 upgrades in one Survival run'], ['first', '🎯', 'First Contact', 'Destroy your first drone'], ['core', '💥', 'Core Breaker', 'Win the mission'], ['fast', '⏱', 'Speed Shift', 'Win the mission in under 4 minutes'], ['ram', '🚗', 'Road Rage', 'Destroy 10 drones by ramming them'], ['lancer', '🗡', 'Lance Breaker', 'Destroy 10 lancers'], ['w5', '⚡', 'Wave Rider', 'Reach wave 5 in Survival'], ['w10', '🌩', 'Storm Proof', 'Reach wave 10 in Survival'], ['emp', '🟣', 'Pulse', 'Use an EMP'], ['k100', '🔩', 'Scrap Collector', 'Destroy 100 drones in total'], ['s20k', '🏆', 'High Voltage', 'Score 20,000 in one game']];
 SAVE.ach = SAVE.ach || {}; SAVE.n = SAVE.n || {};
 const ACH = {
   got(id) { if (SAVE.ach[id]) return; SAVE.ach[id] = Date.now(); persist(); const a = ACHS.find(x => x[0] === id); setTimeout(() => toast('🏅 ' + a[2].toUpperCase()), 400); A.pick && A.pick() },
@@ -1063,10 +1075,10 @@ function loop(now) {
   requestAnimationFrame(loop); const dt = Math.min(.05, (now - last) / 1000) * ADM.val('time'); last = now; frame++; const t = now / 1000;
   if (state === 'play' && !G.over) { G.time += dt; if (P.shieldT > 0) { P.shieldT -= dt; SHB.material.opacity = .18 + Math.sin(t * 10) * .06 * (P.shieldT < 2 ? 2 : 1) } updPlayer(dt); if (NET.role === 'client') updEnemiesClient(dt, t); else if (!ADM.on('freeze')) { updEnemies(dt, t); director(dt) } updBolts(dt); updPicks(dt, t); netTick(dt); if (frame % 3 === 0) updHud() }
   else if (state === 'play') { updBolts(dt) }
-  if (state === 'play' || state === 'pause' || state === 'end') updCamera(state === 'play' ? dt : 0);
+  if (state === 'play' || state === 'pause' || state === 'end' || state === 'shop') updCamera(state === 'play' ? dt : 0);
   else { const a = t * .12; cam.position.set(Math.sin(a) * 46, 26, Math.cos(a) * 46); cam.lookAt(0, 3, -4) }
   updFx(dt);
-  { const cx = state === 'play' || state === 'pause' || state === 'end' ? P.x : 0, cz = state === 'play' || state === 'pause' || state === 'end' ? P.z : 0; RAIN.upd(state === 'pause' ? 0 : dt, cx, cz - 8);
+  { const cx = state === 'play' || state === 'pause' || state === 'end' || state === 'shop' ? P.x : 0, cz = state === 'play' || state === 'pause' || state === 'end' || state === 'shop' ? P.z : 0; RAIN.upd(state === 'pause' ? 0 : dt, cx, cz - 8);
     moon.position.set(cx - 40, 70, cz + 30); moon.target.position.set(cx, 0, cz);
     for (const l of FLASH) if (l.intensity > 0) l.intensity = l.intensity < 1 ? 0 : l.intensity * Math.exp(-dt * 11);
     if (state === 'play' || state === 'end') for (const o of OCC) { let hide = false; for (let k = 1; k < 8; k++) { const u = k / 8, px = lerp(cam.position.x, P.x, u), pz = lerp(cam.position.z, P.z, u), py = lerp(cam.position.y, 1.5, u); if (px > o.x0 && px < o.x1 && pz > o.z0 && pz < o.z1 && py < o.h + .5) { hide = true; break } }
@@ -1083,7 +1095,7 @@ function loop(now) {
   if (state === 'play') { QUAL.n++; QUAL.slow = QUAL.slow * .97 + (dt > 1 / 35 ? .03 : 0); if (QUAL.n > 180 && QUAL.slow > .6) { QUAL.n = 0; QUAL.slow = 0; if (QUAL.post) QUAL.post = false; else if (QUAL.rain) QUAL.rain = 0 } }
 }
 resetWorld(); $('loading').hidden = true; state = 'menu'; $('start').hidden = false; $('bPlay').focus(); requestAnimationFrame(loop);
-window.__sc = { W, ACH, SAVE, dropPickup, camP, QUAL, cam, scene, blast, RIGP, poseRig, NET, applySnap, sendSnap, hostData, clientData, P, G, K, ENEMIES, PYLONS, killPylon, startGame, transform, get state() { return state }, spawnEnemy, endGame, win, hurt, mouse };
+window.__sc = { W, ACH, PK, shop, SAVE, dropPickup, camP, QUAL, cam, scene, blast, RIGP, poseRig, NET, applySnap, sendSnap, hostData, clientData, P, G, K, ENEMIES, PYLONS, killPylon, startGame, transform, get state() { return state }, spawnEnemy, endGame, win, hurt, mouse };
 </script>
 </body>
 </html>
