@@ -120,7 +120,8 @@ export async function create(game, progress) {
       if (n !== S.lastBeep) { S.lastBeep = n; game.audio.sfx(n > 0 ? 'ui' : 'checkpoint'); game.hud.toast(`<b>${n > 0 ? n : 'GO!'}</b>`); }
       return;
     }
-    S.t -= dtr; if (S.t <= 0) return end();
+    S.t -= dtr; if (game.admin?.p('sfTime')) S.t = Math.max(S.t, 5); if (S.t <= 0) return end();
+    if (game.admin?.p('sfMagnet')) S.mag = Math.max(S.mag, 1);
     const prog = 1 - S.t / RUN;
     // spawning gets busier as time runs out
     if (Math.random() < dtr * (2.2 + prog * 2.5) && stars.length < 30) spawnStar(Math.random() < 0.08);

@@ -740,7 +740,19 @@ const ADM = adminPanel({ key: 'shiftcore-admin', title: 'SHIFT//CORE · Admin', 
     { label: 'Spawn a warden', run: () => { if (state !== 'play') return 'Start a mission first'; spawnEnemy('warden'); return 'Warden incoming' } },
     { label: 'Full repair', run: () => { P.hp = 100; P.en = 100; return 'Repaired' } },
     { label: 'Turn admin mode off', run: () => { try { localStorage.removeItem('abs-admin') } catch (e) {} admBtn(); ADM.close(); return 'Admin mode off' } },
-    { label: 'Win the mission', run: () => { if (state !== 'play' || G.over) return 'Start a mission first'; PYLONS.filter(p => p.alive).forEach(killPylon); win(); return 'Core destroyed' } }] });
+    { label: 'Win the mission', run: () => { if (state !== 'play' || G.over) return 'Start a mission first'; PYLONS.filter(p => p.alive).forEach(killPylon); win(); return 'Core destroyed' } },
+    { group: 'Survival Waves', label: 'Skip to the next wave', run: () => { if (state !== 'play' || !W.on) return 'Start Survival Waves first'; W.spawnQ = []; for (const e of ENEMIES) if (e.alive) killEnemy(e); return 'Wave cleared' } },
+    { group: 'Survival Waves', label: 'Jump to wave 10', run: () => { if (state !== 'play' || !W.on) return 'Start Survival Waves first'; for (const e of ENEMIES) if (e.alive) killEnemy(e); W.breakT = 0; waveSetup(10); return 'Wave 10' } },
+    { group: 'Survival Waves', label: 'Grant every upgrade', run: () => { for (const p of PERKS) PK[p[0]] = Math.max(pk(p[0]), p[0] === 'spread' || p[0] === 'magnet' ? 1 : 3); return 'All upgrades active' } },
+    { group: 'Survival Waves', label: 'Open the upgrade shop', run: () => { if (state !== 'play') return 'Start a run first'; ADM.close(); shop(); return 'Shop open' } },
+    { group: 'Spawn', label: 'Spawn a lancer', run: () => { if (state !== 'play') return 'Start a mission first'; spawnEnemy('lancer'); return 'Lancer incoming' } },
+    { group: 'Spawn', label: 'Spawn 5 seekers', run: () => { if (state !== 'play') return 'Start a mission first'; for (let i = 0; i < 5; i++) spawnEnemy('seeker'); return '5 seekers' } },
+    { group: 'Spawn', label: 'Drop a shield pickup', run: () => { if (state !== 'play') return 'Start a mission first'; dropPickup(P.x + 2, P.z, 'shield'); return 'Shield dropped' } },
+    { group: 'Spawn', label: 'Drop an EMP pickup', run: () => { if (state !== 'play') return 'Start a mission first'; dropPickup(P.x - 2, P.z, 'emp'); return 'EMP dropped' } },
+    { group: 'Spawn', label: '+5,000 score', run: () => { G.score = (G.score || 0) + 5000; return '+5,000' } },
+    { group: 'Progress', label: 'Unlock every achievement', run: () => { for (const a of ACHS) if (!SAVE.ach[a[0]]) SAVE.ach[a[0]] = Date.now(); persist(); return ACHS.length + ' achievements unlocked' } }],
+  login: async pw => { try { const r = await fetch('https://www.adnanbinsayeed.site/api/game-admin', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-password': pw }, body: JSON.stringify({ action: 'check' }) }); return r.ok } catch (e) { return null } },
+  boards: [{ game: 'shiftcore', board: 'mission', label: 'Mission' }, { game: 'shiftcore', board: 'waves', label: 'Survival Waves' }] });
 function hurt(d) {
   if (!P.alive || P.inv > 0 || G.over || ADM.on('god')) return; d *= Math.pow(.8, pk('plate')); P.hp -= d; P.inv = .35; A.hurt(); shake(.35);
   $('hitfx').style.boxShadow = 'inset 0 0 140px rgba(255,60,90,.55)'; setTimeout(() => $('hitfx').style.boxShadow = 'inset 0 0 0 rgba(255,60,90,0)', 180);

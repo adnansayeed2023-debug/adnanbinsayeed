@@ -86,7 +86,7 @@ export class UI {
       <h3>Audio</h3>${sl('master', 'Master volume', 0, 1, 0.05)}${sl('music', 'Music', 0, 1, 0.05)}${sl('sfx', 'Sound effects', 0, 1, 0.05)}
       <h3>Controls</h3>${sl('sens', 'Look sensitivity', 0.3, 2.5, 0.1)}<label class="row"><span>Invert look up/down</span><input type="checkbox" data-c="invertY" ${st.invertY ? 'checked' : ''}></label>
       <label class="row"><span>Speed in mph</span><input type="checkbox" data-c="mph" ${st.units === 'mph' ? 'checked' : ''}></label>
-      <button class="wide" id="fsBtn">Toggle full screen</button>`;
+      <button class="wide" id="fsBtn">Toggle full screen</button><button class="wide" id="admBtn2">🔑 Admin</button>`;
   }
   bindSettings(kind, back) {
     const g = this.g, st = g.save.settings, P = $('panel');
@@ -94,6 +94,7 @@ export class UI {
     P.querySelectorAll('input[type=checkbox]').forEach(c => c.onchange = () => { const k = c.dataset.c; if (k === 'mph') st.units = c.checked ? 'mph' : 'kmh'; else st[k] = c.checked; g.input.invertY = st.invertY; g.write(); });
     $('qSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; st.quality = b.dataset.q; g.engine.setQuality(st.quality); g.write(); this.panel(kind, back); };
     $('wSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; st.weather = b.dataset.w; g.write(); this.panel(kind, back); };
+    $('admBtn2').onclick = () => g.adm.open();
     $('fsBtn').onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (e) {} };
   }
   pauseMenu() {

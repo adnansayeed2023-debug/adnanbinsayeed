@@ -1,9 +1,11 @@
 // Admin panel (site owner only). Unlocked with the site's admin password, checked on the server
 // by /api/game-admin. The password is never stored; only an "admin is on" flag on this device.
+import { WORLDS } from '../worlds/registry.js';
 const $ = id => document.getElementById(id);
+const LBS = [['gauntlet', 'Starfall Arena'], ...WORLDS.map(w => ['run_' + w.id, w.name + ' speedrun']), ['run_core', 'Core speedrun'], ['run_total', 'Whole journey']];
 const FKEY = 'odyssey-admin-flags';
 
-export const ADMIN_DEFAULTS = { unlockAll: true, god: true, energy: true, cooldown: true, fly: false, speed: 1, jump: 1, airJumps: false, allAbilities: false, gravityAnywhere: false, reveal: false, time: 1, freezeBoss: false };
+export const ADMIN_DEFAULTS = { unlockAll: true, god: true, energy: true, cooldown: true, fly: false, speed: 1, jump: 1, airJumps: false, allAbilities: false, gravityAnywhere: false, reveal: false, time: 1, freezeBoss: false, sfTime: false, sfMagnet: false, giant: false, dashPow: 1 };
 
 export class Admin {
   constructor(game) {
@@ -52,12 +54,19 @@ export class Admin {
       <h3 class="wh">Abilities &amp; world</h3>
       ${tog('allAbilities', 'All abilities unlocked', 'Even before you find them')}${tog('gravityAnywhere', 'Gravity Flip anywhere', 'Not only inside gravity zones')}
       ${tog('reveal', 'Always show hidden paths')}${tog('freezeBoss', 'Freeze boss attacks')}
-      ${sl('time', 'World speed', 0.25, 2, 0.25)}
+      ${sl('time', 'World speed', 0.25, 2, 0.25)}${sl('dashPow', 'Dash power', 1, 3, 0.25)}${tog('giant', 'Giant Wayfarer', 'Twice as big')}
+      <h3 class="wh">Starfall Arena</h3>${tog('sfTime', 'Endless Starfall clock', 'The 90 seconds never run out')}${tog('sfMagnet', 'Permanent star magnet')}
+      ${w && w.debug ? `<div class="tpgrid"><button data-sf="score">+1,000 points</button><button data-sf="pow">Spawn a power-up</button><button data-sf="end">End the run now</button></div>` : ''}
+      <h3 class="wh">Jump to a world</h3><div class="tpgrid">${[...WORLDS, { id: 'core', name: 'CORE' }, { id: 'starfall', name: 'STARFALL' }].map(x => `<button data-go="${x.id}">${x.name}</button>`).join('')}</div>
+      <div class="tpgrid" style="margin-top:8px"><button data-act2="completeAll">Mark every world complete</button><button data-act2="suits">Unlock every suit</button></div>
       ${w ? `<h3 class="wh">Teleport</h3><div class="tpgrid">${tp.map((t, i) => `<button data-tp="${i}">${t.name}</button>`).join('')}</div>
       <h3 class="wh">Story &amp; progress</h3><div class="tpgrid">
         <button data-act="pylons">Wake all pylons</button><button data-act="collect">Collect all echoes &amp; motes</button>
         <button data-act="arena">Go to the boss</button><button data-act="phase">Skip boss phase</button>
         <button data-act="heal">Full health &amp; energy</button><button data-act="resetWorld" class="danger">Reset this world</button></div>` : '<p class="muted">Enter a world to see teleports and story tools.</p>'}
+      <h3 class="wh">World leaderboards</h3><p class="muted">Type the admin password here to clear a board (it is only sent to the server).</p>
+      <input id="admLbPw" type="password" placeholder="Admin password" aria-label="Admin password for leaderboards" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:#05060a;color:#fff;font:inherit">
+      <div class="tpgrid" style="margin-top:8px">${LBS.map(([b, n]) => `<button data-lbc="${b}">Clear ${n}</button>`).join('')}</div>
       <h3 class="wh">Session</h3><button class="wide" id="admOff">Turn admin mode off on this device</button>`;
   }
   bind() {
@@ -80,7 +89,16 @@ export class Admin {
       if (['arena', 'resetWorld'].includes(a)) return;
       g.audio.sfx('ui'); this.open();
     });
+    body.querySelectorAll('[data-sf]').forEach(b => b.onclick = () => { const d = g.world?.debug; if (!d) return; const k = b.dataset.sf;
+      if (k === 'score') d.S.score += 1000; else if (k === 'pow') d.spawnPow(); else if (k === 'end') d.S.t = 0.01; g.audio.sfx('ui'); g.hud.toast('<b>Admin</b><small>Done</small>'); });
+    body.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { g.audio.sfx('ui'); g.menu.closeAll?.(); g.enterWorld(b.dataset.go); });
+    body.querySelectorAll('[data-act2]').forEach(b => b.onclick = () => { const s = g.save.data;
+      if (b.dataset.act2 === 'completeAll') { for (const id of [...WORLDS.map(w => w.id), 'core']) { const ws = g.save.world(id); ws.unlocked = true; ws.completed = true; ws.bestTime = ws.bestTime || ws.runTime || 600; } }
+      else { s.worlds.starfall = s.worlds.starfall || { flags: {} }; s.worlds.starfall.flags = Object.assign(s.worlds.starfall.flags || {}, { best: Math.max(1500, s.worlds.starfall.flags?.best || 0) }); for (const id of [...WORLDS.map(w => w.id), 'core']) g.save.world(id).completed = true; }
+      g.save.write(); g.audio.sfx('collect'); g.hud.toast('<b>Admin</b><small>Progress updated</small>'); this.open(); });
+    body.querySelectorAll('[data-lbc]').forEach(b => b.onclick = async () => { const pw = $('admLbPw').value; if (!pw) { g.hud.toast('<b>Type the admin password first</b>'); return; } if (!confirm('Clear this leaderboard for everyone?')) return;
+      try { const r = await fetch(`/api/leaderboard?game=odyssey&board=${b.dataset.lbc}`, { method: 'DELETE', headers: { 'x-admin-password': pw } }); g.hud.toast(`<b>${r.ok ? 'Leaderboard cleared' : r.status === 401 ? 'Wrong password' : 'Could not clear it'}</b>`); } catch (e) { g.hud.toast('<b>Could not reach the server</b>'); } });
     const off = $('admOff'); if (off) off.onclick = () => { try { localStorage.removeItem('abs-admin'); } catch (e) {} this.on = false; this.apply(); this.open(); };
   }
-  apply() { const p = this.g.player; if (!this.p('god') && p.health > p.maxHealth) p.health = p.maxHealth; }
+  apply() { const p = this.g.player; p.char.root.scale.setScalar(this.p('giant') ? 2 : 1); if (!this.p('god') && p.health > p.maxHealth) p.health = p.maxHealth; }
 }

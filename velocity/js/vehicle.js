@@ -17,6 +17,7 @@ export const UPGRADES = {
 };
 export const PAINTS = [0xe2702a, 0xf5b400, 0x2563eb, 0x16a34a, 0xdc2626, 0xf1f5f9, 0x111827];
 
+export const ADMIN = { on: () => false, val: () => 1 };   // set by admin.js
 export class Vehicle {
   constructor(kind, scene, cfg) {
     this.kind = kind; this.spec = SPECS[kind]; this.cfg = cfg;   // cfg: {engine, tires, chassis, module, color}
@@ -117,14 +118,16 @@ export class Vehicle {
   place(x, z, h, ground) { this.x = x; this.z = z; this.h = h; this.v = 0; this.vl = 0; this.vy = 0; this.y = ground(x, z); this.air = false; this.sync(ground, 0); }
   stats() {
     const c = this.cfg, s = this.spec, e = UPGRADES.engine[c.engine || 0].k;
-    return { vmax: s.vmax * e, accel: s.accel * e, grip: s.grip * (c.tires ? 1.12 : 1), off: UPGRADES.tires[c.tires || 0].off, dmg: UPGRADES.chassis[c.chassis || 0].dmg, cargo: UPGRADES.module[c.module || 0].cargo };
+    const sp = ADMIN.val('speed') || 1;
+    return { vmax: s.vmax * e * sp, accel: s.accel * e * sp, grip: s.grip * (c.tires ? 1.12 : 1), off: UPGRADES.tires[c.tires || 0].off, dmg: UPGRADES.chassis[c.chassis || 0].dmg, cargo: UPGRADES.module[c.module || 0].cargo };
   }
   // ctl: {throttle, brake, steer, hand}; env: {ground(x,z), onRoad(x,z), colliders, water, onHit(power)}
   update(dt, ctl, env) {
     const s = this.spec, st = this.stats(), road = env.onRoad(this.x, this.z);
-    this.boost = !!(s.nitro && ctl.nitro && this.nitro > 0 && ctl.throttle > 0);
-    if (this.boost) this.nitro = Math.max(0, this.nitro - dt * 22); else if (s.nitro) this.nitro = Math.min(100, this.nitro + dt * 6);
-    const nk = this.boost ? 1.4 : 1, wet = env.wet ? 0.82 : 1;
+    const hasN = s.nitro || ADMIN.on('nitro'), god = ADMIN.on('god');
+    this.boost = !!(hasN && ctl.nitro && this.nitro > 0 && ctl.throttle > 0);
+    if (this.boost) this.nitro = ADMIN.on('nitro') ? 100 : Math.max(0, this.nitro - dt * 22); else if (hasN) this.nitro = Math.min(100, this.nitro + dt * 6);
+    const nk = this.boost ? 1.4 : 1, wet = ADMIN.on('grip') ? 3 : env.wet ? 0.82 : 1;
     const vmax = st.vmax * nk * (road ? 1 : st.off) * (this.condition < 25 ? 0.7 : 1);
     // engine & brakes
     if (ctl.throttle > 0) this.v += st.accel * nk * ctl.throttle * (1 - Math.max(0, this.v) / vmax) * dt;
@@ -144,11 +147,11 @@ export class Vehicle {
     const px = this.x, pz = this.z;
     this.x += (fx * this.v + fz * this.vl) * dt; this.z += (fz * this.v - fx * this.vl) * dt;
     // collisions with buildings, cranes, containers and trees
-    for (const c of env.colliders) {
+    if (!ADMIN.on('ghost')) for (const c of env.colliders) {
       const dx = this.x - c.x, dz = this.z - c.z, ox = c.hw + s.r - Math.abs(dx), oz = c.hd + s.r - Math.abs(dz);
       if (ox > 0 && oz > 0 && this.y < c.top) {
         if (ox < oz) this.x += Math.sign(dx) * ox; else this.z += Math.sign(dz) * oz;
-        const impact = Math.abs(this.v); if (impact > 5) { this.condition = Math.max(0, this.condition - (impact - 5) * 1.6 * st.dmg); env.onHit(impact); }
+        const impact = Math.abs(this.v); if (impact > 5) { if (!god) this.condition = Math.max(0, this.condition - (impact - 5) * 1.6 * st.dmg); env.onHit(impact); }
         this.v *= -0.25; this.vl *= 0.5;
       }
     }
@@ -157,7 +160,7 @@ export class Vehicle {
     if (gy < env.water - 0.9 && !this.air) { this.x = px; this.z = pz; this.v = -this.v * 0.3; env.onDeep?.(); }
     // vertical: follow the ground, leave it over crests and land with a bump
     if (!this.air) { if (gy < this.y - 0.6 && this.v > 12) { this.air = true; this.vy = Math.max(0, this.vy); } else { const ny = gy; this.vy = (ny - this.y) / Math.max(dt, 1e-3); this.y = ny; } }
-    if (this.air) { this.vy -= 22 * dt; this.y += this.vy * dt; if (this.y <= gy) { const hit = -this.vy; this.y = gy; this.air = false; if (hit > 7) { env.onLand?.(hit); this.condition = Math.max(0, this.condition - (hit - 7) * 1.2 * st.dmg); } } }
+    if (this.air) { this.vy -= (ADMIN.on('moon') ? 6 : 22) * dt; this.y += this.vy * dt; if (this.y <= gy) { const hit = -this.vy; this.y = gy; this.air = false; if (hit > 7) { env.onLand?.(hit); if (!god) this.condition = Math.max(0, this.condition - (hit - 7) * 1.2 * st.dmg); } } }
     // engine rpm for sound
     this.rpm = 900 + Math.min(1, Math.abs(this.v) / vmax) * 4800 + (ctl.throttle ? 900 : 0);
     this.sync(env.ground, dt);
