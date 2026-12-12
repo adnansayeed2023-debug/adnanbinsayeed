@@ -2052,9 +2052,84 @@ window.SITE_DEFAULTS={
     "bn": "নিজে বানানো 3D রোবট অ্যাকশন গেম: অংশে অংশে খুলে দ্রুত গাড়িতে বদলে যাওয়া রোবট, তিন ধরনের ড্রোন, ধ্বংস করার রিঅ্যাক্টর কোর, ১০ জন পর্যন্ত বন্ধুর সাথে টিম খেলা আর আইডিয়া লিখে নিজের রোবট বানানোর সুবিধা।",
     "ar": "لعبة أكشن ثلاثية الأبعاد بنيتُها: روبوت يتحوّل جزءًا جزءًا إلى مركبة سريعة، وثلاثة أنواع من الطائرات المسيّرة، ونواة مفاعل يجب إسقاطها، ولعب جماعي حتى ١٠ أصدقاء، ومصمّم روبوت يبني فكرتك."
    }
+  },
+  {
+   "cover": "odyssey",
+   "tech": [
+    "JavaScript",
+    "Three.js",
+    "WebGL",
+    "Vercel Functions"
+   ],
+   "img": "odyssey/media/cover.jpg",
+   "href": "https://www.adnanbinsayeed.site/odyssey",
+   "tag": "Web game · 3D adventure",
+   "link": "adnanbinsayeed.site/odyssey",
+   "live": true,
+   "since": "2026-12-12T10:05:00Z",
+   "t": {
+    "en": "ODYSSEY",
+    "bn": "ODYSSEY",
+    "ar": "ODYSSEY"
+   },
+   "d": {
+    "en": "A 3D adventure game I built: travel through five worlds to the Core of Reality, unlock suits and wings to glide, and chase high scores in the Starfall Arena with an online leaderboard.",
+    "bn": "নিজে বানানো 3D অ্যাডভেঞ্চার গেম: পাঁচটা জগৎ পেরিয়ে Core of Reality পর্যন্ত যাত্রা, নতুন স্যুট আর ডানা খুলে আকাশে ভেসে চলা, আর অনলাইন লিডারবোর্ডসহ Starfall Arena-তে হাই স্কোরের লড়াই।",
+    "ar": "لعبة مغامرات ثلاثية الأبعاد بنيتُها: رحلة عبر خمسة عوالم حتى نواة الواقع، وبدلات وأجنحة للطيران الشراعي، ومنافسة على أعلى نتيجة في ساحة Starfall مع لوحة صدارة على الإنترنت."
+   }
+  },
+  {
+   "cover": "velocity",
+   "tech": [
+    "JavaScript",
+    "Three.js",
+    "WebGL",
+    "Vercel Functions"
+   ],
+   "img": "velocity/media/bridge.jpg",
+   "href": "https://www.adnanbinsayeed.site/velocity",
+   "tag": "Web game · 3D driving",
+   "link": "adnanbinsayeed.site/velocity",
+   "live": true,
+   "since": "2026-12-12T10:05:00Z",
+   "t": {
+    "en": "VELOCITY",
+    "bn": "VELOCITY",
+    "ar": "VELOCITY"
+   },
+   "d": {
+    "en": "A 3D build-and-drive game I built: drive a rover, a hauler and the Dart S1, finish missions to build a bridge, race four tracks including a stunt park and a night run, earn 15 achievements and post times to an online leaderboard.",
+    "bn": "নিজে বানানো 3D বিল্ড-অ্যান্ড-ড্রাইভ গেম: রোভার, হলার আর Dart S1 চালানো, মিশন শেষ করে সেতু বানানো, স্টান্ট পার্ক আর নাইট রানসহ চারটা রেস, ১৫টা অ্যাচিভমেন্ট আর অনলাইন লিডারবোর্ড।",
+    "ar": "لعبة بناء وقيادة ثلاثية الأبعاد بنيتُها: قيادة مركبة استكشاف وشاحنة وسيارة Dart S1، وإنجاز مهام لبناء جسر، وأربعة سباقات منها حديقة الحركات وسباق ليلي، و١٥ إنجازًا ولوحة صدارة على الإنترنت."
+   }
+  },
+  {
+   "cover": "mindivo",
+   "tech": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Vercel"
+   ],
+   "href": "https://mindivo-seven.vercel.app/",
+   "tag": "Website · YouTube channel",
+   "link": "mindivo-seven.vercel.app",
+   "live": true,
+   "since": "2026-12-12T10:05:00Z",
+   "t": {
+    "en": "MINDIVO",
+    "bn": "MINDIVO",
+    "ar": "MINDIVO"
+   },
+   "d": {
+    "en": "The website for MINDIVO, a Bangla YouTube channel of animated book summaries: a 10-part Atomic Habits series of short vertical videos in a pop-up player, with new episodes showing up automatically.",
+    "bn": "MINDIVO-র ওয়েবসাইট, অ্যানিমেশনে বইয়ের সারসংক্ষেপের একটা বাংলা ইউটিউব চ্যানেল: পপ-আপ প্লেয়ারে অ্যাটমিক হ্যাবিটসের ১০ পর্বের ছোট ভিডিও সিরিজ, নতুন পর্ব এলে নিজে থেকেই দেখা যায়।",
+    "ar": "موقع MINDIVO، قناة يوتيوب بنغالية لملخصات الكتب المتحركة: سلسلة من ١٠ حلقات قصيرة عن كتاب العادات الذرية في مشغّل منبثق، وتظهر الحلقات الجديدة تلقائيًا."
+   }
   }
  ],
  "covers": {
+  "mindivo": "<svg viewBox=\"0 0 480 260\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><defs><radialGradient id=\"cvMg\" cx=\".75\" cy=\".4\" r=\".6\"><stop offset=\"0\" stop-color=\"#B8975A\" stop-opacity=\".35\"/><stop offset=\"1\" stop-color=\"#B8975A\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"480\" height=\"260\" fill=\"#0E1A2B\"/><rect width=\"480\" height=\"260\" fill=\"url(#cvMg)\"/><g transform=\"translate(40 26)\"><rect width=\"400\" height=\"212\" rx=\"12\" fill=\"#0B1522\" stroke=\"#24344d\"/><rect width=\"400\" height=\"26\" rx=\"12\" fill=\"#13223a\"/><rect y=\"14\" width=\"400\" height=\"12\" fill=\"#13223a\"/><circle cx=\"16\" cy=\"13\" r=\"4\" fill=\"#E56B6F\"/><circle cx=\"30\" cy=\"13\" r=\"4\" fill=\"#B8975A\"/><circle cx=\"44\" cy=\"13\" r=\"4\" fill=\"#8B9099\"/><rect x=\"90\" y=\"6\" width=\"220\" height=\"14\" rx=\"7\" fill=\"#0B1522\"/><text x=\"200\" y=\"17\" text-anchor=\"middle\" font-family=\"Outfit,sans-serif\" font-size=\"9.5\" fill=\"#a9adb5\">mindivo-seven.vercel.app</text><circle cx=\"28\" cy=\"46\" r=\"9\" fill=\"none\" stroke=\"#B8975A\" stroke-width=\"1.5\"/><text x=\"28\" y=\"50\" text-anchor=\"middle\" font-family=\"Georgia,serif\" font-size=\"11\" fill=\"#B8975A\">M</text><text x=\"44\" y=\"50\" font-family=\"Georgia,serif\" font-size=\"12\" letter-spacing=\"1.5\" fill=\"#F2EBDC\">MINDIVO</text><text x=\"22\" y=\"92\" font-family=\"Hind Siliguri,sans-serif\" font-size=\"11\" fill=\"#B8975A\">বাংলায় সিনেমাটিক বুক রিভিউ</text><text x=\"22\" y=\"122\" font-family=\"Hind Siliguri,serif\" font-size=\"25\" font-weight=\"600\" fill=\"#F2EBDC\">পড়ুন। ভাবুন।</text><text x=\"22\" y=\"152\" font-family=\"Hind Siliguri,serif\" font-size=\"25\" font-weight=\"600\" fill=\"#B8975A\">বিকশিত হোন।</text><rect x=\"22\" y=\"170\" width=\"92\" height=\"22\" rx=\"11\" fill=\"#B8975A\"/><text x=\"68\" y=\"185\" text-anchor=\"middle\" font-family=\"Hind Siliguri,sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#0E1A2B\">▶ ভিডিও দেখুন</text><rect x=\"122\" y=\"170\" width=\"70\" height=\"22\" rx=\"11\" fill=\"none\" stroke=\"#B8975A\"/><text x=\"157\" y=\"185\" text-anchor=\"middle\" font-family=\"Hind Siliguri,sans-serif\" font-size=\"10\" fill=\"#F2EBDC\">সব ভিডিও</text><g transform=\"translate(270 40)\"><rect width=\"92\" height=\"160\" rx=\"14\" fill=\"#000\" stroke=\"#1f2f47\" stroke-width=\"4\"/><rect x=\"2\" y=\"2\" width=\"88\" height=\"156\" rx=\"12\" fill=\"none\" stroke=\"#B8975A\" stroke-width=\"1\"/><rect x=\"8\" y=\"10\" width=\"40\" height=\"14\" rx=\"7\" fill=\"#0E1A2B\" stroke=\"#B8975A\" stroke-width=\".8\"/><text x=\"28\" y=\"20\" text-anchor=\"middle\" font-family=\"Hind Siliguri,sans-serif\" font-size=\"7.5\" fill=\"#B8975A\">পর্ব ১</text><text x=\"46\" y=\"78\" text-anchor=\"middle\" font-family=\"Georgia,serif\" font-size=\"11\" fill=\"#F2EBDC\">ATOMIC</text><text x=\"46\" y=\"92\" text-anchor=\"middle\" font-family=\"Georgia,serif\" font-size=\"11\" fill=\"#F2EBDC\">HABITS</text><rect x=\"26\" y=\"100\" width=\"40\" height=\"1.5\" fill=\"#B8975A\"/><circle cx=\"70\" cy=\"138\" r=\"11\" fill=\"#B8975A\"/><path d=\"M67 133l8 5-8 5z\" fill=\"#0E1A2B\"/></g></g></svg>",
   "sayeed": "<svg viewBox=\"0 0 480 260\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><defs><linearGradient id=\"cvA\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#04363b\"/><stop offset=\"1\" stop-color=\"#021417\"/></linearGradient><radialGradient id=\"cvAg\" cx=\".7\" cy=\".3\" r=\".6\"><stop offset=\"0\" stop-color=\"#3F9A99\" stop-opacity=\".35\"/><stop offset=\"1\" stop-color=\"#3F9A99\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"480\" height=\"260\" fill=\"url(#cvA)\"/><rect width=\"480\" height=\"260\" fill=\"url(#cvAg)\"/><g transform=\"translate(60 34)\"><rect width=\"360\" height=\"200\" rx=\"12\" fill=\"#0b2a2f\" stroke=\"#1f4b50\"/><rect width=\"360\" height=\"26\" rx=\"12\" fill=\"#123a3f\"/><rect y=\"14\" width=\"360\" height=\"12\" fill=\"#123a3f\"/><circle cx=\"16\" cy=\"13\" r=\"4\" fill=\"#E56B6F\"/><circle cx=\"30\" cy=\"13\" r=\"4\" fill=\"#EAAC8B\"/><circle cx=\"44\" cy=\"13\" r=\"4\" fill=\"#74B3A8\"/><rect x=\"70\" y=\"6\" width=\"220\" height=\"14\" rx=\"7\" fill=\"#0b2a2f\"/><text x=\"180\" y=\"17\" text-anchor=\"middle\" font-family=\"Outfit,sans-serif\" font-size=\"9.5\" fill=\"#a9c9cd\">sayeedbinnuruzzaman.com</text><rect x=\"14\" y=\"38\" width=\"332\" height=\"92\" rx=\"8\" fill=\"#0f3a3f\"/><g fill=\"#EADCCF\"><path d=\"M200 118v-30a26 26 0 0 1 52 0v30z\"/><rect x=\"186\" y=\"74\" width=\"8\" height=\"44\" rx=\"2\"/><rect x=\"258\" y=\"74\" width=\"8\" height=\"44\" rx=\"2\"/><path d=\"M190 74l0-10 0 0M262 74l0-10\" stroke=\"#EADCCF\" stroke-width=\"3\"/><circle cx=\"190\" cy=\"63\" r=\"3\"/><circle cx=\"262\" cy=\"63\" r=\"3\"/><path d=\"M226 52l3 6-3 0-3 0z\"/></g><rect x=\"174\" y=\"118\" width=\"104\" height=\"6\" rx=\"2\" fill=\"#EAAC8B\"/><rect x=\"28\" y=\"56\" width=\"110\" height=\"12\" rx=\"6\" fill=\"#e8f3f4\"/><rect x=\"28\" y=\"76\" width=\"84\" height=\"8\" rx=\"4\" fill=\"#74B3A8\"/><rect x=\"28\" y=\"92\" width=\"96\" height=\"8\" rx=\"4\" fill=\"#3d6f73\"/><g transform=\"translate(300 64)\"><rect x=\"-10\" y=\"-14\" width=\"20\" height=\"30\" rx=\"10\" fill=\"#E56B6F\"/><path d=\"M-16 6a16 16 0 0 0 32 0M0 22v8M-8 30h16\" stroke=\"#E56B6F\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/></g><g transform=\"translate(14 140)\"><rect width=\"104\" height=\"48\" rx=\"8\" fill=\"#123a3f\"/><rect x=\"10\" y=\"10\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#EAAC8B\"/><rect x=\"10\" y=\"24\" width=\"80\" height=\"5\" rx=\"2.5\" fill=\"#3d6f73\"/><rect x=\"10\" y=\"34\" width=\"62\" height=\"5\" rx=\"2.5\" fill=\"#3d6f73\"/></g><g transform=\"translate(128 140)\"><rect width=\"104\" height=\"48\" rx=\"8\" fill=\"#123a3f\"/><rect x=\"10\" y=\"10\" width=\"52\" height=\"6\" rx=\"3\" fill=\"#74B3A8\"/><rect x=\"10\" y=\"24\" width=\"80\" height=\"5\" rx=\"2.5\" fill=\"#3d6f73\"/><rect x=\"10\" y=\"34\" width=\"50\" height=\"5\" rx=\"2.5\" fill=\"#3d6f73\"/></g><g transform=\"translate(242 140)\"><rect width=\"104\" height=\"48\" rx=\"8\" fill=\"#123a3f\"/><rect x=\"10\" y=\"10\" width=\"34\" height=\"6\" rx=\"3\" fill=\"#E56B6F\"/><rect x=\"10\" y=\"24\" width=\"80\" height=\"5\" rx=\"2.5\" fill=\"#3d6f73\"/><rect x=\"10\" y=\"34\" width=\"70\" height=\"5\" rx=\"2.5\" fill=\"#3d6f73\"/></g></g><g transform=\"translate(404 196)\"><circle r=\"26\" fill=\"#EAAC8B\"/><path d=\"M-10 0h20M0-10v20\" stroke=\"#13262c\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle r=\"31\" fill=\"none\" stroke=\"#EAAC8B\" stroke-opacity=\".4\" stroke-width=\"2\"/></g></svg>",
   "portfolio": "<svg viewBox=\"0 0 480 260\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><defs><linearGradient id=\"cvB\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#062126\"/><stop offset=\"1\" stop-color=\"#031114\"/></linearGradient><linearGradient id=\"cvBs\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#0B3440\"/><stop offset=\"1\" stop-color=\"#0a5b62\"/></linearGradient></defs><rect width=\"480\" height=\"260\" fill=\"url(#cvB)\"/><g fill=\"#EADCCF\" opacity=\".7\"><circle cx=\"40\" cy=\"30\" r=\"1.3\"/><circle cx=\"120\" cy=\"60\" r=\"1\"/><circle cx=\"430\" cy=\"40\" r=\"1.4\"/><circle cx=\"380\" cy=\"90\" r=\"1\"/><circle cx=\"70\" cy=\"110\" r=\"1\"/><circle cx=\"450\" cy=\"150\" r=\"1.2\"/></g><g transform=\"translate(90 34)\"><rect width=\"300\" height=\"178\" rx=\"12\" fill=\"#1c3238\" stroke=\"#2d4a50\"/><rect x=\"10\" y=\"10\" width=\"280\" height=\"158\" rx=\"6\" fill=\"url(#cvBs)\"/><circle cx=\"250\" cy=\"34\" r=\"12\" fill=\"#EADCCF\"/><path d=\"M10 140l40-24 26 14 40-30 36 24 30-16 40 24 30-14 28 12v38H10z\" fill=\"#E56B6F\"/><path d=\"M10 152l50-16 46 12 50-14 54 14 46-12 34 10v22H10z\" fill=\"#B56576\"/><rect x=\"10\" y=\"160\" width=\"280\" height=\"8\" fill=\"#4A8C8C\"/><rect x=\"24\" y=\"44\" width=\"70\" height=\"10\" rx=\"5\" fill=\"#fff\"/><rect x=\"24\" y=\"60\" width=\"50\" height=\"10\" rx=\"5\" fill=\"#EAAC8B\"/><rect x=\"24\" y=\"78\" width=\"90\" height=\"5\" rx=\"2.5\" fill=\"#a9d3d8\"/><rect x=\"24\" y=\"88\" width=\"76\" height=\"5\" rx=\"2.5\" fill=\"#a9d3d8\"/><rect x=\"24\" y=\"102\" width=\"34\" height=\"12\" rx=\"6\" fill=\"#EAAC8B\"/><path d=\"M160 136v-44a26 26 0 0 1 52 0v44z\" fill=\"#EADCCF\"/><g transform=\"translate(186 104)\"><rect x=\"-13\" y=\"-13\" width=\"26\" height=\"26\" fill=\"#E56B6F\"/><rect x=\"-13\" y=\"-13\" width=\"26\" height=\"26\" fill=\"#E56B6F\" transform=\"rotate(45)\"/><circle r=\"10\" fill=\"#fff\"/></g></g><path d=\"M60 212h360l18 16H42z\" fill=\"#2d4a50\"/><rect x=\"200\" y=\"214\" width=\"80\" height=\"4\" rx=\"2\" fill=\"#1c3238\"/><g transform=\"translate(48 50)\"><use href=\"#lg\" x=\"-22\" y=\"-22\" width=\"44\" height=\"44\"/></g></svg>",
   "nexora": "<svg viewBox=\"0 0 480 260\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><defs><linearGradient id=\"nxA\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#0a1628\"/><stop offset=\"1\" stop-color=\"#050b16\"/></linearGradient><radialGradient id=\"nxG\" cx=\".72\" cy=\".3\" r=\".6\"><stop offset=\"0\" stop-color=\"#4f7cff\" stop-opacity=\".45\"/><stop offset=\"1\" stop-color=\"#4f7cff\" stop-opacity=\"0\"/></radialGradient><linearGradient id=\"nxT\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#7aa2ff\"/><stop offset=\"1\" stop-color=\"#22d3ee\"/></linearGradient></defs><rect width=\"480\" height=\"260\" fill=\"url(#nxA)\"/><rect width=\"480\" height=\"260\" fill=\"url(#nxG)\"/><g stroke=\"#7aa2ff\" stroke-opacity=\".08\"><path d=\"M0 52H480M0 104H480M0 156H480M0 208H480M96 0V260M192 0V260M288 0V260M384 0V260\"/></g><g transform=\"translate(40 34)\"><rect width=\"400\" height=\"200\" rx=\"12\" fill=\"#0d1d36\" stroke=\"#1f3560\"/><rect width=\"400\" height=\"26\" rx=\"12\" fill=\"#13284a\"/><rect y=\"14\" width=\"400\" height=\"12\" fill=\"#13284a\"/><circle cx=\"16\" cy=\"13\" r=\"4\" fill=\"#ff5f57\"/><circle cx=\"30\" cy=\"13\" r=\"4\" fill=\"#febc2e\"/><circle cx=\"44\" cy=\"13\" r=\"4\" fill=\"#28c840\"/><text x=\"20\" y=\"52\" font-family=\"Outfit,sans-serif\" font-weight=\"800\" font-size=\"13\" fill=\"#fff\" letter-spacing=\"1.5\">NEXORA <tspan fill=\"url(#nxT)\">AI</tspan></text><rect x=\"250\" y=\"42\" width=\"34\" height=\"6\" rx=\"3\" fill=\"#3b5486\"/><rect x=\"292\" y=\"42\" width=\"34\" height=\"6\" rx=\"3\" fill=\"#3b5486\"/><rect x=\"334\" y=\"38\" width=\"50\" height=\"14\" rx=\"7\" fill=\"url(#nxT)\"/><rect x=\"20\" y=\"76\" width=\"190\" height=\"14\" rx=\"7\" fill=\"#e8efff\"/><rect x=\"20\" y=\"96\" width=\"150\" height=\"14\" rx=\"7\" fill=\"url(#nxT)\"/><rect x=\"20\" y=\"122\" width=\"170\" height=\"6\" rx=\"3\" fill=\"#3b5486\"/><rect x=\"20\" y=\"134\" width=\"140\" height=\"6\" rx=\"3\" fill=\"#3b5486\"/><rect x=\"20\" y=\"152\" width=\"76\" height=\"20\" rx=\"10\" fill=\"url(#nxT)\"/><rect x=\"104\" y=\"152\" width=\"70\" height=\"20\" rx=\"10\" fill=\"none\" stroke=\"#3b5486\"/><g transform=\"translate(236 70)\"><rect width=\"146\" height=\"112\" rx=\"12\" fill=\"#10234a\" stroke=\"#2a4a86\"/><circle cx=\"18\" cy=\"18\" r=\"8\" fill=\"url(#nxT)\"/><rect x=\"32\" y=\"14\" width=\"40\" height=\"7\" rx=\"3.5\" fill=\"#cfe0ff\"/><rect x=\"12\" y=\"36\" width=\"96\" height=\"16\" rx=\"8\" fill=\"#1d3768\"/><rect x=\"40\" y=\"58\" width=\"94\" height=\"16\" rx=\"8\" fill=\"#4f7cff\"/><rect x=\"12\" y=\"80\" width=\"80\" height=\"16\" rx=\"8\" fill=\"#1d3768\"/></g></g><g transform=\"translate(410 200)\"><circle r=\"22\" fill=\"url(#nxT)\"/><path d=\"M-9-5h18v10h-10l-6 5v-5h-2z\" fill=\"#0a1628\"/></g></svg>",
