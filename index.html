@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var ac=localStorage.getItem("abs-accent");if(/^(emerald|royal|rose|ocean|gold)$/.test(ac||""))document.documentElement.dataset.accent=ac}catch(e){}</script>
-<script>try{var t=localStorage.getItem("abs-theme2");document.documentElement.dataset.theme=(t==="light"||t==="dark")?t:"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<script>try{var t=localStorage.getItem("abs-theme2");document.documentElement.dataset.theme="dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <meta name="google-site-verification" content="eVKn1HrNX7YDiExG6EB1EdG7hIK2qVDam9qfsS79BEg" />
 <meta name="google-site-verification" content="h8XiQp1boOX9tJlSWwIzLa7VXgnmbygaI2L60jJY01E">
 <meta name="google-site-verification" content="sv7Xpfj4L_FCkenDig7QFcFTjwz894_u1hSGs-wAeWo">
@@ -40,7 +40,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500..800&family=Outfit:wght@700..900&family=Fraunces:ital,wght@1,400..600&family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&family=Cairo:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css?v=13">
-<link rel="stylesheet" href="/v19.css?v=3">
+<link rel="stylesheet" href="/v20.css?v=3">
 
 </head>
 <body>
@@ -70,12 +70,13 @@
     <button class="ibtn pbtn" id="pause" type="button" aria-label="Pause animations" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><g class="pa"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></g><path class="pl" d="M8 5v14l11-7z"/></svg></button>
     <button class="ibtn" id="custBtn" type="button" aria-label="Customize colors" aria-expanded="false" aria-controls="cust"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7" r="1.2" fill="currentColor"/><circle cx="15.5" cy="7.5" r="1.2" fill="currentColor"/></svg></button>
     <button class="ibtn" id="theme" type="button" aria-label="Light or dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
-    <a class="hire" href="#proposal" data-k="nHire">Hire me</a>
+    <button class="ibtn" id="cpBtn" type="button" aria-label="Search the site (Ctrl+K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <a class="hire" href="#contact" data-k="nHire">Hire me</a>
     <button class="menu" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
   </div>
-  <div class="links allnav" aria-label="Sections"><a href="#top" data-k="nHome">Home</a><a href="#about" data-k="nAbout">About</a><a href="#story" data-k="nStory">Biography</a><a href="#skills" data-k="nSkills">Skills</a><a href="#services" data-k="nServ">Services</a><a href="#work" data-k="nWork">Work</a><a href="#awards" data-k="nAwards">Achievements</a><a href="#gallery" data-k="nGal">Gallery</a><a href="#journey" data-k="nJourney">Journey</a><a href="#discover" data-k="nDisc">Discover</a><a href="#play" data-k="nPlay">Games</a><a href="#contact" data-k="nContact">Contact</a></div>
-  <div class="drawer" id="drawer"><a href="#top" data-k="nHome">Home</a><a href="#about" data-k="nAbout">About</a><a href="#story" data-k="nStory">Biography</a><a href="#skills" data-k="nSkills">Skills</a><a href="#services" data-k="nServ">Services</a><a href="#work" data-k="nWork">Work</a><a href="#awards" data-k="nAwards">Achievements</a><a href="#gallery" data-k="nGal">Gallery</a><a href="#journey" data-k="nJourney">Journey</a><a href="#discover" data-k="nDisc">Discover</a><a href="#play" data-k="nPlay">Games</a><a href="#contact" data-k="nContact">Contact</a></div>
+  <div class="links allnav" aria-label="Sections"><a href="#top"><i class="nn" aria-hidden="true">01</i><span data-k="nHome">Home</span></a><a href="#about"><i class="nn" aria-hidden="true">02</i><span data-k="nAbout">About</span></a><a href="#work"><i class="nn" aria-hidden="true">03</i><span data-k="nProj">Projects</span></a><a href="#skills"><i class="nn" aria-hidden="true">04</i><span data-k="nSkills">Skills</span></a><a href="#lab"><i class="nn" aria-hidden="true">05</i><span data-k="nLab">Creative Lab</span></a><a href="#journey"><i class="nn" aria-hidden="true">06</i><span data-k="nJourney">Journey</span></a><a href="#gallery"><i class="nn" aria-hidden="true">07</i><span data-k="nGal">Gallery</span></a><a href="#contact"><i class="nn" aria-hidden="true">08</i><span data-k="nContact">Contact</span></a></div>
+  <div class="drawer" id="drawer"><a href="#top"><i class="nn" aria-hidden="true">01</i><span data-k="nHome">Home</span></a><a href="#about"><i class="nn" aria-hidden="true">02</i><span data-k="nAbout">About</span></a><a href="#work"><i class="nn" aria-hidden="true">03</i><span data-k="nProj">Projects</span></a><a href="#skills"><i class="nn" aria-hidden="true">04</i><span data-k="nSkills">Skills</span></a><a href="#lab"><i class="nn" aria-hidden="true">05</i><span data-k="nLab">Creative Lab</span></a><a href="#journey"><i class="nn" aria-hidden="true">06</i><span data-k="nJourney">Journey</span></a><a href="#gallery"><i class="nn" aria-hidden="true">07</i><span data-k="nGal">Gallery</span></a><a href="#contact"><i class="nn" aria-hidden="true">08</i><span data-k="nContact">Contact</span></a></div>
 </div></nav>
 
 <div class="cust" id="cust" role="dialog" aria-label="Customize"><h4 id="cuT"></h4><p id="cuD"></p><div class="lbl" id="cuC"></div><div class="sw" id="sw"></div><div class="lbl" id="cuM"></div><div class="mrow"><button type="button" id="mDark"></button><button type="button" id="mLight"></button></div><button type="button" class="creset" id="cuR"></button></div>
@@ -86,21 +87,21 @@
     <div class="htext">
       <div class="hrow"><div class="status" id="status"><i></i><span data-k="avail">Available for work</span><b id="clk" dir="ltr"></b></div></div>
       <h1 class="bigname"><span data-k="bn1">Adnan</span> <em data-k="bn2">bin</em> <span data-k="bn3">Sayeed</span></h1>
-      <p class="hname"><span data-k="n1">Adnan Bin</span> <span data-k="n2">Sayeed</span></p>
-      <p class="hhead" role="doc-subtitle"><span data-k="hT1">Turning Ideas Into</span> <span class="l2" data-k="hT2">Extraordinary</span> <span data-k="hT3">Digital Experiences.</span></p>
-      <p class="hsub" data-k="hSub">Student | Creative Designer | Web Developer | Technology Enthusiast</p>
-      <div class="typer" aria-live="polite"><span class="pre-t" data-k="tyPre"></span><span id="typ"></span><i class="caret" aria-hidden="true"></i></div>
-      <p class="intro" data-k="role"></p>
+      
+      <p class="hhead" role="doc-subtitle"><span data-k="hT1">Curiosity into Code.</span> <span class="l2" data-k="hT2">Ideas into Reality.</span></p>
+      <p class="hsub" data-k="hSub">Student · Creative Developer · Game Creator · Technology Explorer</p>
+      <p class="intro" data-k="hIntro"></p>
       <div class="btns">
-        <a class="btn main mag" href="#about"><span data-k="bExplore">Explore My World</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn mag" href="#contact"><span data-k="bContactMe">Contact Me</span></a>
-        <a class="btn ghost" href="#play"><span data-k="b3"></span></a>
+        <a class="btn main mag" href="#work"><span data-k="bProj">Explore Projects</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn mag" href="#lab"><span data-k="bWorld">Discover My World</span></a>
+        <a class="btn ghost" href="#contact"><span data-k="bTalk">Contact</span></a>
       </div>
       <ul class="proof"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span data-k="ch1"></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg><span data-k="ch2"></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg><span data-k="ch3"></span></li></ul>
-      <span class="badge" data-k="badge"></span>
+      <div class="typer" hidden><span class="pre-t" data-k="tyPre"></span><span id="typ"></span></div>
     </div>
   </div>
-  <div class="hplanet" aria-hidden="true"><i class="ring r2"></i><img class="logo-big" src="/logo.svg" alt="" width="400" height="400"></div>
+  <div class="hplanet" aria-hidden="true"><canvas id="heroFx"></canvas><img class="logo-big" src="/logo.svg" alt="" width="400" height="400"></div>
+  <a class="scrollcue" href="#about"><span data-k="scr">Scroll</span><i aria-hidden="true"></i></a>
   <div class="wrap hshow" aria-label="My games">
     <a class="hs s1" href="/odyssey"><img src="/odyssey/media/cover-sm.jpg" alt="" loading="eager" width="960" height="540"><span><b>ODYSSEY</b><i data-k="hsOd">3D adventure</i></span></a>
     <a class="hs s2" href="/velocity"><img src="/velocity/media/bridge-sm.jpg" alt="" width="960" height="540"><span><b>VELOCITY</b><i data-k="hsVc">Build &amp; drive</i></span></a>
@@ -114,8 +115,8 @@
 <div class="stats"><div class="wrap" id="stats"></div></div>
 
 <section class="about" id="about"><div class="wrap">
-  <div class="shead" data-num="01">
-    <div class="eb"><b class="sn" data-s="01">01</b><span data-k="nAbout"></span></div>
+  <div class="shead" data-num="02">
+    <div class="eb"><b class="sn" data-s="02">02</b><span data-k="nAbout"></span></div>
     <h2 data-k="aT"></h2>
   </div>
   <div class="bento">
@@ -129,8 +130,7 @@
     <div class="bx b4"><dl class="facts" id="facts"></dl></div>
   </div>
 </div></section>
-
-<section class="story" id="story"><div class="wrap">
+<section class="story sub" id="story"><div class="wrap">
   <div class="shead" data-num="02">
     <div class="eb"><b class="sn" data-s="02">02</b><span data-k="nStory"></span></div>
     <h2 data-k="stT"></h2>
@@ -140,110 +140,24 @@
     <div class="story-text"><p data-k="st1"></p><p data-k="st2"></p><p data-k="st3"></p><p data-k="st4"></p></div>
   </div>
 </div></section>
-
-<section class="skills" id="skills"><div class="wrap">
-  <div class="shead" data-num="03">
-    <div class="eb"><b class="sn" data-s="03">03</b><span data-k="nSkills"></span></div>
-    <h2 data-k="sT"></h2>
-    <p class="kicker" data-k="sK"></p>
-  </div>
-  <div class="sbwrap"><h3 class="sbt" data-k="sbT">Tools I work with</h3><p class="sbn" data-k="sbN"></p><div class="sbars" id="sbars"></div></div>
-  <div class="grid g4" id="skillGrid"></div>
-  <div class="langs" id="langs"></div>
-</div></section>
-
-<section class="band" id="services"><div class="wrap">
-  <div class="shead" data-num="04">
-    <div class="eb"><b class="sn" data-s="04">04</b><span data-k="nServ"></span></div>
-    <h2 data-k="svT"></h2>
-    <p class="kicker" data-k="svK"></p>
-  </div>
-  <div class="serv" id="servGrid"></div>
-  <div class="prop" id="proposal">
-    <div class="pl">
-      <span class="pk" data-k="prK"></span>
-      <h3 data-k="prT"></h3>
-      <p data-k="prD"></p>
-      <ol class="psteps" id="prSteps"></ol>
-    </div>
-    <form class="pf" id="pf" novalidate>
-      <label><span data-k="fName"></span><input name="name" autocomplete="name" required maxlength="80"></label>
-      <label><span data-k="fEmail"></span><input name="email" type="email" autocomplete="email" required maxlength="120" dir="ltr"></label>
-      <label><span data-k="fPhone"></span><input name="phone" type="tel" autocomplete="tel" maxlength="30" dir="ltr"></label>
-      <label><span data-k="fType"></span><select name="type" id="pfType"></select></label>
-      <label><span data-k="fBudget"></span><select name="budget" id="pfBud"></select></label>
-      <label><span data-k="fTime"></span><select name="time" id="pfTime"></select></label>
-      <label class="w"><span data-k="fMsg"></span><textarea name="msg" id="pfMsgIn" rows="4" required maxlength="3000"></textarea></label>
-      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="w pfb"><button class="btn main" type="submit" id="pfBtn"><span data-k="fSend"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4Z"/></svg></button><p class="pfm" id="pfMsg" role="status" aria-live="polite"></p></div>
-    </form>
-  </div>
-</div></section>
-
 <section id="work"><div class="wrap">
-  <div class="shead" data-num="05">
-    <div class="eb"><b class="sn" data-s="05">05</b><span data-k="nWork"></span></div>
+  <div class="shead" data-num="03">
+    <div class="eb"><b class="sn" data-s="03">03</b><span data-k="nWork"></span></div>
     <h2 data-k="wT"></h2>
     <p class="kicker" data-k="wK"></p>
   </div>
-<div class="cases" id="projGrid">
+<div class="pfbar" id="pfBar" role="group" aria-label="Filter projects"></div>
+  <div class="cases" id="projGrid">
 
+  </div>
+
+  <div class="ghub" id="ghub" aria-live="polite">
+    <div class="ghhead"><div><h3 data-k="ghT">Live from GitHub</h3><p data-k="ghD"></p></div><a class="btn sm" href="https://github.com/adnansayeed2023-debug" target="_blank" rel="noopener"><span data-k="ghAll">Open my GitHub profile</span></a></div>
+    <div class="ghlast" id="ghLast"></div>
+    <div class="ghgrid" id="ghGrid"><p class="ghmsg" data-k="ghLoad">Loading repositories…</p></div>
   </div>
 </div></section>
-
-<section class="awards" id="awards"><div class="wrap">
-  <div class="shead" data-num="06">
-    <div class="eb"><b class="sn" data-s="06">06</b><span data-k="nAwards"></span></div>
-    <h2 data-k="awT"></h2>
-    <p class="kicker" data-k="awK"></p>
-  </div>
-  <div class="awtools" id="awF" role="group"></div>
-  <div class="aw wall" id="awGrid"></div>
-  <div class="certs" id="certList"></div>
-</div></section>
-
-<section id="gallery"><div class="wrap">
-  <div class="shead" data-num="07">
-    <div class="eb"><b class="sn" data-s="07">07</b><span data-k="nGal"></span></div>
-    <h2 data-k="gaT"></h2>
-    <p class="kicker" data-k="gaK"></p>
-  </div>
-  <div class="gal" id="gal"></div>
-</div></section>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><button type="button" class="lx" id="lbx" aria-label="Close">×</button><button type="button" class="lp" id="lbp" aria-label="Previous">‹</button><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure><button type="button" class="ln" id="lbn" aria-label="Next">›</button></div>
-
-<section class="band" id="journey"><div class="wrap">
-  <div class="shead" data-num="08">
-    <div class="eb"><b class="sn" data-s="08">08</b><span data-k="nJourney"></span></div>
-    <h2 data-k="jT"></h2>
-    <p class="kicker" data-k="jK"></p>
-  </div>
-  <ol class="timeline" id="tl"></ol>
-</div></section>
-
-<section id="discover"><div class="wrap">
-  <div class="shead" data-num="09">
-    <div class="eb"><b class="sn" data-s="09">09</b><span data-k="nDisc"></span></div>
-    <h2 data-k="dT"></h2>
-    <p class="kicker" data-k="dK"></p>
-  </div>
-  <div class="dmode" id="dMode" role="tablist">
-    <button type="button" role="tab" id="tbNews" aria-selected="true" aria-controls="dNews" data-m="news"><span aria-hidden="true">🔭</span><b data-k="dmNews">Science &amp; tech</b></button>
-    <button type="button" role="tab" id="tbQuran" aria-selected="false" aria-controls="dQuran" data-m="quran"><span aria-hidden="true">📖</span><b data-k="dmQuran">Quran</b></button>
-    <button type="button" role="tab" id="tbHadith" aria-selected="false" aria-controls="dHadith" data-m="hadith"><span aria-hidden="true">🕌</span><b data-k="dmHadith">Hadith</b></button>
-  </div>
-  <div class="dpanel" id="dNews" role="tabpanel" aria-labelledby="tbNews">
-  <div class="dtools"><span class="dlive"><i></i><span id="dUpd" data-k="dLoad"></span></span><button type="button" class="dmore" id="dMore" hidden data-k="dMoreB"></button></div>
-  <div class="dtabs" id="dTabs" role="group"></div>
-  <div class="dgrid" id="dGrid" aria-live="polite"></div>
-  <div class="dsrcs" id="dSrcs" hidden></div>
-  </div>
-  <div class="dpanel" id="dQuran" role="tabpanel" aria-labelledby="tbQuran" hidden><p class="fintro" data-k="dqIntro"></p><div class="fgrid2" id="qGrid"></div><p class="fnote" data-k="dqNote"></p></div>
-  <div class="dpanel" id="dHadith" role="tabpanel" aria-labelledby="tbHadith" hidden><p class="fintro" data-k="dhIntro"></p><div class="fgrid2" id="hGrid"></div><p class="fnote" data-k="dhNote"></p></div>
-</div></section>
-<div class="rd" id="rd" role="dialog" aria-modal="true" aria-labelledby="rdT" hidden><div class="rdbox" id="rdBox"><button type="button" class="rdx" id="rdx" aria-label="Close">×</button><article id="rdA"></article></div></div>
-
-<section class="playz" id="play"><div class="wrap">
+<section class="playz sub" id="play"><div class="wrap">
   <div class="shead" data-num="10">
     <div class="eb"><b class="sn" data-s="10">10</b><span data-k="nPlay"></span></div>
     <h2 data-k="gmT2"></h2>
@@ -318,11 +232,139 @@
     <span class="gsign">Made by Adnan Bin Sayeed</span>
   </a>
 </div></section>
-
+<section class="skills" id="skills"><div class="wrap">
+  <div class="shead" data-num="04">
+    <div class="eb"><b class="sn" data-s="04">04</b><span data-k="nSkills"></span></div>
+    <h2 data-k="sT"></h2>
+    <p class="kicker" data-k="sK"></p>
+  </div>
+    <div class="grid g4" id="skillGrid"></div>
+  <div class="langs" id="langs"></div>
+</div></section>
+<section class="toolsec sub" id="stack"><div class="wrap">
+  <div class="sthead"><h2 data-k="tlT">Tools I build with</h2><p data-k="tlD"></p></div>
+  <div class="kmap" id="kmap"></div>
+</div></section>
+<section class="lab" id="lab"><div class="wrap">
+  <div class="shead" data-num="05">
+    <div class="eb"><b class="sn" data-s="05">05</b><span data-k="nLab">Creative Lab</span></div>
+    <h2 data-k="labT">The Creative Lab</h2>
+    <p class="kicker" data-k="labK"></p>
+  </div>
+  <div class="labtabs" role="tablist" aria-label="Experiments">
+    <button type="button" role="tab" id="lt1" aria-selected="true" aria-controls="lp1" data-x="1"><i>01</i><span data-k="lx1">Particle field</span></button>
+    <button type="button" role="tab" id="lt2" aria-selected="false" aria-controls="lp2" data-x="2" tabindex="-1"><i>02</i><span data-k="lx2">3D geometry</span></button>
+    <button type="button" role="tab" id="lt3" aria-selected="false" aria-controls="lp3" data-x="3" tabindex="-1"><i>03</i><span data-k="lx3">Type playground</span></button>
+  </div>
+  <div class="labpanel" id="lp1" role="tabpanel" aria-labelledby="lt1">
+    <p class="labhow" data-k="lx1d"></p>
+    <div class="labstage"><canvas id="lxParticles" aria-label="Interactive particle field"></canvas></div>
+    <div class="labctl">
+      <label><span data-k="lcCount">Particles</span><input type="range" id="lcCount" min="200" max="2400" step="100" value="1200"></label>
+      <div class="seg2" role="group" aria-label="Mode"><button type="button" id="lcAttract" aria-pressed="true" data-k="lcAttract">Attract</button><button type="button" id="lcRepel" aria-pressed="false" data-k="lcRepel">Repel</button></div>
+      <button type="button" class="lbtn" id="lcReset" data-k="lcReset">Reset</button>
+    </div>
+  </div>
+  <div class="labpanel" id="lp2" role="tabpanel" aria-labelledby="lt2" hidden>
+    <p class="labhow" data-k="lx2d"></p>
+    <div class="labstage"><canvas id="lxGeo" aria-label="Interactive 3D shape"></canvas></div>
+    <div class="labctl">
+      <label><span data-k="lcShape">Shape</span><select id="lcShape"></select></label>
+      <div class="seg2" role="group" aria-label="Style"><button type="button" id="lcLines" aria-pressed="true" data-k="lcLines">Lines</button><button type="button" id="lcDots" aria-pressed="false" data-k="lcDots">Points</button></div>
+      <label><span data-k="lcSpeed">Spin</span><input type="range" id="lcSpeed" min="0" max="3" step=".1" value="1"></label>
+    </div>
+  </div>
+  <div class="labpanel" id="lp3" role="tabpanel" aria-labelledby="lt3" hidden>
+    <p class="labhow" data-k="lx3d"></p>
+    <div class="labstage typestage"><div class="typeout" id="lxType" aria-live="polite"></div></div>
+    <div class="labctl">
+      <label class="wide"><span data-k="lcText">Your text</span><input id="lcTxt" maxlength="40" autocomplete="off"></label>
+      <label><span data-k="lcSize">Size</span><input type="range" id="lcSize" min="28" max="140" value="84"></label>
+      <label><span data-k="lcWeight">Weight</span><input type="range" id="lcWeight" min="200" max="900" step="100" value="800"></label>
+      <label><span data-k="lcSpace">Spacing</span><input type="range" id="lcSpace" min="-6" max="30" value="0"></label>
+      <div class="seg2" role="group" aria-label="Effect"><button type="button" data-fx="wave" aria-pressed="true" data-k="lcWave">Wave</button><button type="button" data-fx="magnet" aria-pressed="false" data-k="lcMagnet">Magnet</button><button type="button" data-fx="rain" aria-pressed="false" data-k="lcRain">Rainbow</button></div>
+    </div>
+  </div>
+</div></section>
+<section class="sub" id="discover"><div class="wrap">
+  <div class="shead" data-num="09">
+    <div class="eb"><b class="sn" data-s="09">09</b><span data-k="nDisc"></span></div>
+    <h2 data-k="dT"></h2>
+    <p class="kicker" data-k="dK"></p>
+  </div>
+  <div class="dmode" id="dMode" role="tablist">
+    <button type="button" role="tab" id="tbNews" aria-selected="true" aria-controls="dNews" data-m="news"><span aria-hidden="true">🔭</span><b data-k="dmNews">Science &amp; tech</b></button>
+    <button type="button" role="tab" id="tbQuran" aria-selected="false" aria-controls="dQuran" data-m="quran"><span aria-hidden="true">📖</span><b data-k="dmQuran">Quran</b></button>
+    <button type="button" role="tab" id="tbHadith" aria-selected="false" aria-controls="dHadith" data-m="hadith"><span aria-hidden="true">🕌</span><b data-k="dmHadith">Hadith</b></button>
+  </div>
+  <div class="dpanel" id="dNews" role="tabpanel" aria-labelledby="tbNews">
+  <div class="dtools"><span class="dlive"><i></i><span id="dUpd" data-k="dLoad"></span></span><button type="button" class="dmore" id="dMore" hidden data-k="dMoreB"></button></div>
+  <div class="dtabs" id="dTabs" role="group"></div>
+  <div class="dgrid" id="dGrid" aria-live="polite"></div>
+  <div class="dsrcs" id="dSrcs" hidden></div>
+  </div>
+  <div class="dpanel" id="dQuran" role="tabpanel" aria-labelledby="tbQuran" hidden><p class="fintro" data-k="dqIntro"></p><div class="fgrid2" id="qGrid"></div><p class="fnote" data-k="dqNote"></p></div>
+  <div class="dpanel" id="dHadith" role="tabpanel" aria-labelledby="tbHadith" hidden><p class="fintro" data-k="dhIntro"></p><div class="fgrid2" id="hGrid"></div><p class="fnote" data-k="dhNote"></p></div>
+</div></section>
+<section class="band" id="journey"><div class="wrap">
+  <div class="shead" data-num="06">
+    <div class="eb"><b class="sn" data-s="06">06</b><span data-k="nJourney"></span></div>
+    <h2 data-k="jT"></h2>
+    <p class="kicker" data-k="jK"></p>
+  </div>
+  <ol class="timeline" id="tl"></ol>
+</div></section>
+<section class="awards sub" id="awards"><div class="wrap">
+  <div class="shead" data-num="06">
+    <div class="eb"><b class="sn" data-s="06">06</b><span data-k="nAwards"></span></div>
+    <h2 data-k="awT"></h2>
+    <p class="kicker" data-k="awK"></p>
+  </div>
+  <div class="awtools" id="awF" role="group"></div>
+  <div class="aw wall" id="awGrid"></div>
+  <div class="certs" id="certList"></div>
+</div></section>
+<section id="gallery"><div class="wrap">
+  <div class="shead" data-num="07">
+    <div class="eb"><b class="sn" data-s="07">07</b><span data-k="nGal"></span></div>
+    <h2 data-k="gaT"></h2>
+    <p class="kicker" data-k="gaK"></p>
+  </div>
+  <div class="gal" id="gal"></div>
+</div></section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><button type="button" class="lx" id="lbx" aria-label="Close">×</button><button type="button" class="lp" id="lbp" aria-label="Previous">‹</button><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure><button type="button" class="ln" id="lbn" aria-label="Next">›</button></div>
+<section class="band sub" id="services"><div class="wrap">
+  <div class="shead" data-num="04">
+    <div class="eb"><b class="sn" data-s="04">04</b><span data-k="nServ"></span></div>
+    <h2 data-k="svT"></h2>
+    <p class="kicker" data-k="svK"></p>
+  </div>
+  <div class="serv" id="servGrid"></div>
+  <div class="prop" id="proposal">
+    <div class="pl">
+      <span class="pk" data-k="prK"></span>
+      <h3 data-k="prT"></h3>
+      <p data-k="prD"></p>
+      <ol class="psteps" id="prSteps"></ol>
+    </div>
+    <form class="pf" id="pf" novalidate>
+      <label><span data-k="fName"></span><input name="name" autocomplete="name" required maxlength="80"></label>
+      <label><span data-k="fEmail"></span><input name="email" type="email" autocomplete="email" required maxlength="120" dir="ltr"></label>
+      <label><span data-k="fPhone"></span><input name="phone" type="tel" autocomplete="tel" maxlength="30" dir="ltr"></label>
+      <label><span data-k="fType"></span><select name="type" id="pfType"></select></label>
+      <label><span data-k="fBudget"></span><select name="budget" id="pfBud"></select></label>
+      <label><span data-k="fTime"></span><select name="time" id="pfTime"></select></label>
+      <label class="w"><span data-k="fMsg"></span><textarea name="msg" id="pfMsgIn" rows="4" required maxlength="3000"></textarea></label>
+      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="w pfb"><button class="btn main" type="submit" id="pfBtn"><span data-k="fSend"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4Z"/></svg></button><p class="pfm" id="pfMsg" role="status" aria-live="polite"></p></div>
+    </form>
+  </div>
+</div></section>
 <section class="contact" id="contact">
   <div class="wrap">
-    <div class="eb"><b class="sn" data-s="11">11</b><span data-k="nContact"></span></div>
+    <div class="eb"><b class="sn" data-s="08">08</b><span data-k="nContact"></span></div>
     <h2 data-k="cT"></h2>
+    <p class="cclose" data-k="cClose"></p>
     <div class="two">
     <div>
       <p data-k="c1"></p>
@@ -353,11 +395,14 @@
         </div>
       </div>
     </div>
-    <form id="cf" aria-label="Email form">
-      <label for="n"><span data-k="lN">Your name</span><input id="n" required autocomplete="name"></label>
-      <label for="sj"><span data-k="lS">Subject</span><input id="sj" autocomplete="off"></label>
-      <label for="m"><span data-k="lM">Message</span><textarea id="m" rows="4" required></textarea></label>
-      <button type="submit" class="send" data-k="send">Write me an email</button>
+    <form id="cf" novalidate aria-labelledby="cfT">
+      <h3 id="cfT" data-k="cfT">Send a message</h3>
+      <label><span data-k="fName">Your name</span><input name="name" required autocomplete="name" maxlength="80"></label>
+      <label><span data-k="fEmail">Your email</span><input name="email" type="email" required autocomplete="email" maxlength="120" dir="ltr"></label>
+      <label><span data-k="lS">Subject</span><input name="subject" autocomplete="off" maxlength="120"></label>
+      <label><span data-k="lM">Message</span><textarea name="msg" rows="5" required maxlength="3000"></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button type="submit" class="send" id="cfBtn"><span data-k="cSend">Send message</span></button>
       <p class="note" id="note" role="status"></p>
     </form>
   </div>
@@ -367,13 +412,15 @@
   </div>
   </div>
 </section>
+<div class="rd" id="rd" role="dialog" aria-modal="true" aria-labelledby="rdT" hidden><div class="rdbox" id="rdBox"><button type="button" class="rdx" id="rdx" aria-label="Close">×</button><article id="rdA"></article></div></div>
+
+
+
+
 
 <div class="livebar" id="live" role="status" aria-live="polite"><i aria-hidden="true"></i><span></span></div>
 <button type="button" class="totop" id="totop" aria-label="Back to top"><svg class="tring" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="25" pathLength="1"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-<section class="toolsec" id="stack"><div class="wrap">
-  <div class="sthead"><h2 data-k="tlT">Tools I build with</h2><p data-k="tlD"></p></div>
-  <div class="galaxy"><div class="gstage"><div class="gsun" aria-hidden="true"><b><span>&lt;/&gt;</span></b></div><ul class="gring" style="--rr:150px;--d:46s;--dir:normal"><li style="--a:-90deg"><span class="gcw"><span class="gchip" style="--c:#E3683A"><i aria-hidden="true">Hh</i>HTML</span></span></li><li style="--a:30deg"><span class="gcw"><span class="gchip" style="--c:#3E8EDE"><i aria-hidden="true">Cs</i>CSS</span></span></li><li style="--a:150deg"><span class="gcw"><span class="gchip" style="--c:#E8C547"><i aria-hidden="true">Js</i>JavaScript</span></span></li></ul><ul class="gring" style="--rr:268px;--d:70s;--dir:reverse"><li style="--a:-45deg"><span class="gcw"><span class="gchip" style="--c:#4B8BBE"><i aria-hidden="true">Py</i>Python</span></span></li><li style="--a:45deg"><span class="gcw"><span class="gchip" style="--c:#2BA977"><i aria-hidden="true">Dj</i>Django</span></span></li><li style="--a:135deg"><span class="gcw"><span class="gchip" style="--c:#7CB342"><i aria-hidden="true">Nd</i>Node.js</span></span></li><li style="--a:225deg"><span class="gcw"><span class="gchip" style="--c:#E9EEF5"><i aria-hidden="true">3D</i>Three.js</span></span></li></ul><ul class="gring" style="--rr:392px;--d:96s;--dir:normal"><li style="--a:-72deg"><span class="gcw"><span class="gchip" style="--c:#F05133"><i aria-hidden="true">Gt</i>Git &amp; GitHub</span></span></li><li style="--a:0deg"><span class="gcw"><span class="gchip" style="--c:#F3EBDD"><i aria-hidden="true">▲</i>Vercel</span></span></li><li style="--a:72deg"><span class="gcw"><span class="gchip" style="--c:#EA4B71"><i aria-hidden="true">n8</i>N8N</span></span></li><li style="--a:144deg"><span class="gcw"><span class="gchip" style="--c:#F2A93B"><i aria-hidden="true">AI</i>AI tools</span></span></li><li style="--a:216deg"><span class="gcw"><span class="gchip" style="--c:#3FA2F7"><i aria-hidden="true">VS</i>VS Code</span></span></li></ul></div></div>
-</div></section>
+
 </main>
 <footer><div class="wrap">
   <div class="fgrid">
@@ -383,7 +430,7 @@
     </div>
     <div>
       <h4 data-k="fNav"></h4>
-      <ul class="fcols"><li><a href="#about" data-k="nAbout">About</a></li><li><a href="#story" data-k="nStory">Biography</a></li><li><a href="#skills" data-k="nSkills">Skills</a></li><li><a href="#services" data-k="nServ">Services</a></li><li><a href="#work" data-k="nWork">Work</a></li><li><a href="#awards" data-k="nAwards">Achievements</a></li><li><a href="#gallery" data-k="nGal">Gallery</a></li><li><a href="#journey" data-k="nJourney">Journey</a></li><li><a href="#discover" data-k="nDisc">Discover</a></li><li><a href="#play" data-k="nPlay">Games</a></li><li><a href="#contact" data-k="nContact">Contact</a></li><li><a href="/cv">CV</a></li></ul>
+      <ul class="fcols"><li><a href="#about" data-k="nAbout">About</a></li><li><a href="#work" data-k="nProj">Projects</a></li><li><a href="#skills" data-k="nSkills">Skills</a></li><li><a href="#lab" data-k="nLab">Creative Lab</a></li><li><a href="#journey" data-k="nJourney">Journey</a></li><li><a href="#gallery" data-k="nGal">Gallery</a></li><li><a href="#contact" data-k="nContact">Contact</a></li><li><a href="/cv">CV</a></li></ul>
     </div>
     <div>
       <h4 data-k="fCon"></h4>
@@ -400,6 +447,7 @@
 
 <script src="data.js?v=12"></script>
 <script src="motion.js?v=12" defer></script>
+<script src="universe.js?v=3" defer></script>
 <script>
 {
   const SD=window.SITE_DEFAULTS;const T=SD.T;const PROJ=SD.projects;const COVERS=SD.covers;const PDEF=JSON.parse(JSON.stringify(PROJ));const RANK=p=>(p.img?2:0)-(p.cover=='portfolio'?1:0);PROJ.sort((a,b)=>RANK(b)-RANK(a));
@@ -452,7 +500,7 @@
       const shot=x.href?`<a class="cshot" href="${esc(x.href)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${frame}</a>`:`<div class="cshot">${frame}</div>`;
       const tech=(x.tech||[]).length?`<ul class="ctech" aria-label="${L.built}">${x.tech.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'';
       const act=x.href?`<a class="btn main sm" href="${esc(x.href)}" target="_blank" rel="noopener">${isGame?L.play:L.live}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr"> (${title})</span></a><span class="clink">${esc(url)}</span>`:`<span class="clink">${L.here}</span>`;
-      return `<article class="case${k==0&&x.img?' feat':''}">${shot}<div class="cbody"><div class="ctop"><span class="ctag">${esc(x.tag)}</span>${x.live?`<span class="clive">${L.on}</span>`:''}</div><h3>${title}</h3><p>${esc(tx(x.d))}</p>${tech}<div class="cact">${act}</div></div></article>`}).join('')};
+      return `<article class="case" data-kind="${isGame?'game':'web'}">${shot}<div class="cbody"><div class="ctop"><span class="ctag">${esc(x.tag)}</span>${x.live?`<span class="clive">${L.on}</span>`:''}</div><h3>${title}</h3><p>${esc(tx(x.d))}</p>${tech}<div class="cact">${act}</div></div></article>`}).join('')};
   const API=/(\.vercel\.app|adnanbinsayeed\.site)$/.test(location.hostname)||location.hostname=='localhost'?'':'https://www.adnanbinsayeed.site';
   const applyContent=c=>{if(!c||typeof c!='object')return;try{c=JSON.parse(JSON.stringify(c).split('adnanbinsayeed.vercel.app').join('adnanbinsayeed.site'))}catch(e){}
     if(c.texts)for(const l of ['en','bn','ar'])if(c.texts[l])Object.assign(T[l],c.texts[l]);
@@ -522,7 +570,7 @@
     $('note').textContent='';
     
     document.querySelectorAll('.sn').forEach(e=>e.textContent=dig(e.dataset.s));
-    showAyah();renderFaith();typer();if(window.__gal)window.__gal();
+    showAyah();renderFaith();typer();if(window.__gal)window.__gal();document.dispatchEvent(new CustomEvent('abs:render',{detail:{lang}}));
   };
 
   // Skill bars. Adnan: change a number (0-100) to match how confident you feel. The labels are translated in data.js ("sb").
@@ -557,12 +605,12 @@
   dr.addEventListener('click',e=>{if(e.target.closest('a')){dr.classList.remove('on');mb.setAttribute('aria-expanded',false)}});
   const pg=$('prog');
   const navEl=document.querySelector('nav'),tt=$('totop');
-  const secs=['about','story','skills','services','work','awards','gallery','journey','discover','play','contact'].map(id=>document.getElementById(id)).filter(Boolean);
+  const NAVMAP={story:'about',play:'work',stack:'skills',discover:'lab',awards:'journey',services:'contact'};const secs=['about','story','work','play','skills','stack','lab','discover','journey','awards','gallery','services','contact'].map(id=>document.getElementById(id)).filter(Boolean);
   const navLinks=[...document.querySelectorAll('.links a,.drawer a')];
   let curSec='';
   const onScroll=()=>{const h=document.documentElement;const m=h.scrollHeight-h.clientHeight;pg.style.width=(m>0?h.scrollTop/m*100:0)+'%';
     navEl.classList.toggle('scrolled',h.scrollTop>10);tt.classList.toggle('show',h.scrollTop>700);
-    let cur='';for(const s of secs){if(s.getBoundingClientRect().top<=140)cur=s.id}
+    let cur='';for(const s of secs){if(s.getBoundingClientRect().top<=140)cur=NAVMAP[s.id]||s.id}if(scrollY<200)cur='top';
     if(cur!==curSec){curSec=cur;navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+cur));const lk=document.querySelector('.links'),on=lk&&lk.querySelector('a.on');if(on&&lk.scrollWidth>lk.clientWidth)lk.scrollTo({left:on.offsetLeft-lk.clientWidth/2+on.offsetWidth/2,behavior:'smooth'})}};
   tt.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
   addEventListener('scroll',onScroll,{passive:true});onScroll();
@@ -671,12 +719,7 @@
     try{await navigator.clipboard.writeText(URL);lb.textContent=T[lang].shared}catch(e){lb.textContent=URL}
     setTimeout(()=>{lb.textContent=T[lang].share},2200);
   });
-  $('cf').addEventListener('submit',e=>{
-    e.preventDefault();
-    const n=$('n').value.trim(),m=$('m').value.trim(),sj=$('sj').value.trim();
-    $('note').textContent=T[lang].note;
-    try{location.href=`mailto:adnansayeed2023@gmail.com?subject=${encodeURIComponent(sj||('Salam from '+n))}&body=${encodeURIComponent(m+'\n\n— '+n)}`}catch(err){}
-  });
+  
 }
 </script>
 <script>
