@@ -307,7 +307,7 @@
     if (!GHD) { g.innerHTML = `<p class="ghmsg">${esc(t('ghLoad'))}</p>`; return; }
     if (!GHD.repos.length) { g.innerHTML = `<p class="ghmsg">${esc(t('ghEmpty'))}</p>`; return; }
     last.innerHTML = GHD.last ? `<i class="pulse" aria-hidden="true"></i><b>${esc(t('ghLast'))}:</b> <span dir="ltr">${esc(GHD.last.repo)}</span> · ${esc(ago(GHD.last.at))}${GHD.last.msg ? ` · <q dir="ltr">${esc(GHD.last.msg)}</q>` : ''}` : '';
-    g.innerHTML = GHD.repos.slice(0, 6).map(r => `<a class="ghcard" href="${esc(r.url)}" target="_blank" rel="noopener"><h4 dir="ltr">${esc(r.name)}</h4><p>${esc(r.desc)}</p><div class="ghm">${r.lang ? `<span><i style="background:${LC[r.lang] || '#8B93A7'}"></i>${esc(r.lang)}</span>` : ''}<span>${esc(t('ghUpd'))} ${esc(ago(r.pushed))}</span></div></a>`).join('');
+    g.innerHTML = GHD.repos.slice(0, 6).map(r => `<a class="ghcard" href="${esc(r.url)}" target="_blank" rel="noopener"><h4 dir="ltr">${esc(r.name)}</h4><p>${esc(r.desc || (r.home ? r.home.replace(/^https?:\/\//, '') : ''))}</p><div class="ghm">${r.lang ? `<span><i style="background:${LC[r.lang] || '#8B93A7'}"></i>${esc(r.lang)}</span>` : ''}<span>${esc(t('ghUpd'))} ${esc(ago(r.pushed))}</span></div></a>`).join('');
   }
   async function github() {
     if (!$('ghGrid')) return;
