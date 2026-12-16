@@ -457,7 +457,13 @@ window.SITE_DEFAULTS={
    "lcGrav": "Gravity",
    "lcAdd": "Drop 20 balls",
    "lcShake": "Shake",
-   "lcClear": "Clear"
+   "lcClear": "Clear",
+   "mfK": "A note before you scroll",
+   "mf1": "I'm Adnan, and I make things for the web: websites people use, games people play, and small experiments that make people curious. Every project on this page is one I designed, tested and put online.",
+   "mfSig": "Adnan Bin Sayeed, Sylhet",
+   "pvGal": "Gallery",
+   "pvIdx": "Index",
+   "pvOpen": "Open"
   },
   "bn": {
    "ch1": "আরবি কোর্সে ১ম",
@@ -915,7 +921,13 @@ window.SITE_DEFAULTS={
    "lcGrav": "মাধ্যাকর্ষণ",
    "lcAdd": "২০টা বল ফেলুন",
    "lcShake": "ঝাঁকান",
-   "lcClear": "মুছুন"
+   "lcClear": "মুছুন",
+   "mfK": "স্ক্রল করার আগে একটা কথা",
+   "mf1": "আমি আদনান। ওয়েবের জন্য জিনিস বানাই: মানুষ ব্যবহার করে এমন ওয়েবসাইট, মানুষ খেলে এমন গেম, আর কৌতূহল জাগায় এমন ছোট এক্সপেরিমেন্ট। এই পেজের প্রতিটা প্রজেক্ট আমি ডিজাইন করেছি, টেস্ট করেছি আর অনলাইনে এনেছি।",
+   "mfSig": "আদনান বিন সাঈদ, সিলেট",
+   "pvGal": "গ্যালারি",
+   "pvIdx": "তালিকা",
+   "pvOpen": "খুলুন"
   },
   "ar": {
    "ch1": "الأول · دورة العربية",
@@ -1373,7 +1385,13 @@ window.SITE_DEFAULTS={
    "lcGrav": "الجاذبية",
    "lcAdd": "أسقط ٢٠ كرة",
    "lcShake": "هزّ",
-   "lcClear": "مسح"
+   "lcClear": "مسح",
+   "mfK": "كلمة قبل أن تتابع",
+   "mf1": "أنا عدنان، وأصنع أشياء للويب: مواقع يستخدمها الناس، وألعابًا يلعبونها، وتجارب صغيرة تثير فضولهم. كل مشروع في هذه الصفحة صمّمتُه واختبرتُه ونشرتُه على الإنترنت.",
+   "mfSig": "عدنان بن سعيد، سلهت",
+   "pvGal": "معرض",
+   "pvIdx": "فهرس",
+   "pvOpen": "افتح"
   }
  },
  "awards": [

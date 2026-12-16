@@ -55,7 +55,24 @@
   }
 
   /* ---------- 2. Projects: filter chips (websites / games / all) ---------- */
-  let pf = 'web';
+  let pf = 'web', pv = 'gal';
+  function index() {
+    const grid = $('projGrid'); if (!grid) return;
+    let ix = $('pIndex');
+    if (!ix) { ix = document.createElement('ol'); ix.id = 'pIndex'; ix.className = 'pindex'; grid.after(ix);
+      const pre = document.createElement('div'); pre.className = 'pprev'; pre.setAttribute('aria-hidden', 'true'); document.body.appendChild(pre);
+      let tx = 0, ty = 0, cx = 0, cy = 0, on = false;
+      ix.addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; const li = e.target.closest('li'); if (li && li.dataset.i !== pre.dataset.i) { pre.dataset.i = li.dataset.i; const src = [...grid.querySelectorAll('.case')][+li.dataset.i]; const art = src && src.querySelector('.cimg img, .cov svg, .cov img'); pre.innerHTML = art ? art.outerHTML : ''; } pre.classList.toggle('on', !!li); on = !!li; });
+      ix.addEventListener('pointerleave', () => { pre.classList.remove('on'); on = false; });
+      const tick = () => { cx += (tx - cx) * 0.14; cy += (ty - cy) * 0.14; pre.style.transform = `translate(${cx}px,${cy}px) rotate(${(tx - cx) * 0.03}deg)`; requestAnimationFrame(tick); };
+      if (matchMedia('(hover:hover) and (pointer:fine)').matches) tick();
+    }
+    const cards = [...grid.querySelectorAll('.case')];
+    ix.innerHTML = cards.map((c, i) => c.hidden ? '' : (() => { const a = c.querySelector('.cact a.btn'), h = c.querySelector('h3').textContent, tg = c.querySelector('.ctag').textContent, n = c.querySelector('.cnum').textContent;
+      const inner = `<span class="pin">${esc(n)}</span><span class="pit">${esc(h)}</span><span class="pig">${esc(tg)}</span><span class="pia" aria-hidden="true">↗</span>`;
+      return `<li data-i="${i}">${a ? `<a href="${esc(a.getAttribute('href'))}" ${a.target ? 'target="_blank" rel="noopener"' : ''}>${inner}</a>` : `<div>${inner}</div>`}</li>`; })()).join('');
+    grid.hidden = pv === 'idx'; ix.hidden = pv !== 'idx';
+  }
   function filters() {
     const bar = $('pfBar'), grid = $('projGrid'); if (!bar || !grid) return;
     const cards = [...grid.querySelectorAll('.case')];
@@ -64,8 +81,9 @@
     const ALL = ['w7', 'w5', 'w12', 'w6', 'w4'];
     const rows = n => { const ROWS = [['w7', 'w5'], ['w12'], ['w5', 'w7'], ['w4', 'w4', 'w4']], out = []; let r = 0; while (n > 0) { let row = ROWS[r++ % ROWS.length]; if (row.length > n) row = n === 1 ? ['w12'] : n === 2 ? ['w6', 'w6'] : row.slice(0, n); out.push(...row); n -= row.length; } return out; };
     const apply = () => { grid.classList.add('lay'); const vis = cards.filter(c => pf === 'all' || c.dataset.kind === pf), cls = rows(vis.length); cards.forEach(c => { c.hidden = !vis.includes(c); c.classList.remove(...ALL); }); vis.forEach((c, i) => c.classList.add(cls[i])); bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === pf)); requestAnimationFrame(cardReveal); };
-    bar.onclick = e => { const b = e.target.closest('button'); if (!b) return; pf = b.dataset.f; apply(); };
-    apply();
+    bar.insertAdjacentHTML('beforeend', `<span class="pview" role="group" aria-label="View"><button type="button" data-v="gal" aria-pressed="${pv === 'gal'}">${esc(t('pvGal'))}</button><button type="button" data-v="idx" aria-pressed="${pv === 'idx'}">${esc(t('pvIdx'))}</button></span>`);
+    bar.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.v) { pv = b.dataset.v; bar.querySelectorAll('[data-v]').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === pv)); index(); return; } pf = b.dataset.f; apply(); index(); };
+    apply(); index();
   }
 
   /* ---------- 3. Game studio: a case study under every game ---------- */
@@ -517,10 +535,39 @@
     }, { passive: true });
   }
 
+
+  /* manifesto words light up as they pass the middle of the screen */
+  function manifesto() {
+    const p = document.querySelector('.manifesto .mf'); if (!p) return;
+    const build = () => { const txt = p.textContent; if (p.dataset.done === txt) return; p.innerHTML = txt.split(/(\s+)/).map(w => /^\s+$/.test(w) ? w : `<span class="mw">${esc(w)}</span>`).join(''); p.dataset.done = p.textContent; };
+    build(); document.addEventListener('abs:render', () => requestAnimationFrame(build));
+    if (RM.matches) { p.classList.add('mfall'); return; }
+    let tk = false;
+    const up = () => { tk = false; const ws = p.querySelectorAll('.mw'), mid = innerHeight * 0.62; ws.forEach(w => { const r = w.getBoundingClientRect(); w.classList.toggle('lit', r.top < mid); }); };
+    addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(up); } }, { passive: true }); up();
+  }
+  /* the name: each letter gets heavier as the pointer comes near (Fraunces variable weight) */
+  function nameLetters() {
+    if (!matchMedia('(hover:hover) and (pointer:fine)').matches || RM.matches) return;
+    const hero = document.querySelector('.hero.ed'); if (!hero) return;
+    let letters = [];
+    const split = () => {
+      if (lang() !== 'en') { letters = []; return; }
+      hero.querySelectorAll('.bigname .xrv>span').forEach(sp => { if (sp.dataset.lt) return; const tx = sp.textContent; sp.innerHTML = [...tx].map(ch => `<span class="lt">${esc(ch)}</span>`).join(''); sp.dataset.lt = '1'; });
+      letters = [...hero.querySelectorAll('.bigname .lt')];
+    };
+    document.addEventListener('abs:render', () => setTimeout(split, 60)); setTimeout(split, 120);
+    hero.addEventListener('pointermove', e => {
+      for (const l of letters) { const r = l.getBoundingClientRect(); const d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)); const k = Math.max(0, 1 - d / 260);
+        l.style.fontVariationSettings = `"wght" ${Math.round((l.closest('em') ? 300 : 400) + k * 420)}, "opsz" 144`; }
+    }, { passive: true });
+    hero.addEventListener('pointerleave', () => letters.forEach(l => l.style.fontVariationSettings = ''));
+  }
+
   /* ---------- boot ---------- */
   const onRender = () => { filters(); studio(); techmap(); ghRender(); const tl = $('tl'); if (tl && !tl.querySelector('.next')) journeyNext(); requestAnimationFrame(reveals); requestAnimationFrame(cardReveal); };
   function boot() {
-    loader(); hero(); cursor(); scrollMotion(); progress(); magnetic(); labTabs(); particles(); geometry(); flowField(); ripples(); gravity(); contact(); swipe(); palette();
+    loader(); hero(); cursor(); scrollMotion(); progress(); magnetic(); manifesto(); nameLetters(); labTabs(); particles(); geometry(); flowField(); ripples(); gravity(); contact(); swipe(); palette();
     onRender(); document.addEventListener('abs:render', onRender);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
