@@ -157,11 +157,7 @@
 
   </div>
 
-  <div class="ghub" id="ghub" aria-live="polite">
-    <div class="ghhead"><div><h3 data-k="ghT">Live from GitHub</h3><p data-k="ghD"></p></div><a class="btn sm" href="https://github.com/adnansayeed2023-debug" target="_blank" rel="noopener"><span data-k="ghAll">Open my GitHub profile</span></a></div>
-    <div class="ghlast" id="ghLast"></div>
-    <div class="ghgrid" id="ghGrid"><p class="ghmsg" data-k="ghLoad">Loading repositories…</p></div>
-  </div>
+
 </div></section>
 <section class="playz sub" id="play"><div class="wrap">
   <div class="shead" data-num="10">
@@ -473,7 +469,7 @@
 
 <script src="data.js?v=12"></script>
 <script src="motion.js?v=12" defer></script>
-<script src="universe.js?v=8" defer></script>
+<script src="universe.js?v=9" defer></script>
 <script>
 {
   const SD=window.SITE_DEFAULTS;const T=SD.T;const PROJ=SD.projects;const COVERS=SD.covers;const PDEF=JSON.parse(JSON.stringify(PROJ));const RANK=p=>(p.img?2:0)-(p.cover=='portfolio'?1:0);PROJ.sort((a,b)=>RANK(b)-RANK(a));
@@ -527,7 +523,7 @@
       const shot=x.href?`<a class="cshot" href="${esc(x.href)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${frame}</a>`:`<div class="cshot">${frame}</div>`;
       const tech=(x.tech||[]).length?`<ul class="ctech" aria-label="${L.built}">${x.tech.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'';
       const act=x.href?`<a class="btn main sm" href="${esc(x.href)}" target="_blank" rel="noopener">${isGame?L.play:L.live}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr"> (${title})</span></a><span class="clink">${esc(url)}</span>`:`<span class="clink">${L.here}</span>`;
-      const src=SRCOF(x);const srcb=src?`<a class="btn sm srcb" href="${esc(src)}" target="_blank" rel="noopener">${esc((T[lang]||T.en).srcBtn||'Source')}<span class="sr"> (${title})</span></a>`:'';
+      const srcb='';
       return `<article class="case" data-kind="${isGame?'game':'web'}" data-p="${esc(x.cover||'')}" style="--n:'${String(k+1).padStart(2,'0')}'">${shot}<div class="cbody"><div class="ctop"><span class="cnum" aria-hidden="true">${String(k+1).padStart(2,'0')}</span><span class="ctag">${esc(x.tag)}</span>${x.live?`<span class="clive">${L.on}</span>`:''}</div><h3>${title}</h3><p>${esc(tx(x.d))}</p>${tech}<div class="cact">${act}${srcb}</div></div></article>`}).join('')};
   const API=/(\.vercel\.app|adnanbinsayeed\.site)$/.test(location.hostname)||location.hostname=='localhost'?'':'https://www.adnanbinsayeed.site';
   const applyContent=c=>{if(!c||typeof c!='object')return;try{c=JSON.parse(JSON.stringify(c).split('adnanbinsayeed.vercel.app').join('adnanbinsayeed.site'))}catch(e){}

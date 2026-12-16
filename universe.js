@@ -134,7 +134,7 @@
           <div class="csb"><h4>${esc(t('csFeat'))}</h4><ul>${L.feat.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>
           <div class="csb"><h4>${esc(t('csProc'))}</h4><p>${esc(L.proc)}</p><h4>${esc(t('csChal'))}</h4><ul>${L.chal.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>
           <div class="csb"><h4>${esc(t('csTech'))}</h4><ul class="ctech">${C.tech.map(x => `<li>${esc(x)}</li>`).join('')}</ul><h4>${esc(t('csRole'))}</h4><p>${esc(t('csRoleTxt'))}</p>
-            <div class="csact"><a class="btn main sm" href="${esc(C.href)}">${esc(t('csPlay'))}</a><a class="btn sm" href="${REPO + C.src}" target="_blank" rel="noopener">${esc(t('csSrc'))}</a></div></div>
+            <div class="csact"><a class="btn main sm" href="${esc(C.href)}">${esc(t('csPlay'))}</a></div></div>
         </div>`;
       d.open = open;
     });
@@ -147,7 +147,7 @@
     { n: 'Node.js', c: [2], u: [['kcApi', '#contact']] }, { n: 'Django', c: [2], u: [['kcDj', '#awards']] },
     { n: 'Python', c: [3], u: [['kcDj', '#awards']] },
     { n: 'Three.js', c: [4], u: [['kcGames', '#play']] }, { n: 'WebGL', c: [4], u: [['kcGames', '#play']] },
-    { n: 'Git', c: [5], u: [['kcGit', 'https://github.com/adnansayeed2023-debug']] }, { n: 'GitHub', c: [5], u: [['kcGit', 'https://github.com/adnansayeed2023-debug']] },
+    { n: 'Git', c: [5], u: [['kcGit', '']] }, { n: 'GitHub', c: [5], u: [['kcGit', '']] },
     { n: 'Vercel', c: [5], u: [['kcHost', '#work']] }, { n: 'VS Code', c: [5], u: [['kcEd', '']] },
     { n: 'n8n', c: [6], u: [['kcN8', '#awards']] }, { n: 'AI dev tools', c: [6], u: [['kcAi', '#play']] }
   ];
@@ -520,7 +520,7 @@
   /* ---------- boot ---------- */
   const onRender = () => { filters(); studio(); techmap(); ghRender(); const tl = $('tl'); if (tl && !tl.querySelector('.next')) journeyNext(); requestAnimationFrame(reveals); requestAnimationFrame(cardReveal); };
   function boot() {
-    loader(); hero(); cursor(); scrollMotion(); progress(); magnetic(); labTabs(); particles(); geometry(); flowField(); ripples(); gravity(); contact(); swipe(); palette(); github();
+    loader(); hero(); cursor(); scrollMotion(); progress(); magnetic(); labTabs(); particles(); geometry(); flowField(); ripples(); gravity(); contact(); swipe(); palette();
     onRender(); document.addEventListener('abs:render', onRender);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
