@@ -40,7 +40,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Outfit:wght@300..900&family=Geist+Mono:wght@400..600&family=Cairo:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css?v=13">
-<link rel="stylesheet" href="/v21.css?v=7">
+<link rel="stylesheet" href="/v21.css?v=9">
 
 </head>
 <body>
@@ -260,7 +260,9 @@
   <div class="labtabs" role="tablist" aria-label="Experiments">
     <button type="button" role="tab" id="lt1" aria-selected="true" aria-controls="lp1" data-x="1"><i>01</i><span data-k="lx1">Particle field</span></button>
     <button type="button" role="tab" id="lt2" aria-selected="false" aria-controls="lp2" data-x="2" tabindex="-1"><i>02</i><span data-k="lx2">3D geometry</span></button>
-    <button type="button" role="tab" id="lt3" aria-selected="false" aria-controls="lp3" data-x="3" tabindex="-1"><i>03</i><span data-k="lx3">Type playground</span></button>
+    <button type="button" role="tab" id="lt3" aria-selected="false" aria-controls="lp3" data-x="3" tabindex="-1"><i>03</i><span data-k="lx3">Flow field</span></button>
+    <button type="button" role="tab" id="lt4" aria-selected="false" aria-controls="lp4" data-x="4" tabindex="-1"><i>04</i><span data-k="lx4">Ripple pond</span></button>
+    <button type="button" role="tab" id="lt5" aria-selected="false" aria-controls="lp5" data-x="5" tabindex="-1"><i>05</i><span data-k="lx5">Gravity</span></button>
   </div>
   <div class="labpanel" id="lp1" role="tabpanel" aria-labelledby="lt1">
     <p class="labhow" data-k="lx1d"></p>
@@ -282,15 +284,33 @@
   </div>
   <div class="labpanel" id="lp3" role="tabpanel" aria-labelledby="lt3" hidden>
     <p class="labhow" data-k="lx3d"></p>
-    <div class="labstage typestage"><div class="typeout" id="lxType" aria-live="polite"></div></div>
+    <div class="labstage"><canvas id="lxFlow" aria-label="Generative flow field drawing"></canvas></div>
     <div class="labctl">
-      <label class="wide"><span data-k="lcText">Your text</span><input id="lcTxt" maxlength="40" autocomplete="off"></label>
-      <label><span data-k="lcSize">Size</span><input type="range" id="lcSize" min="28" max="140" value="84"></label>
-      <label><span data-k="lcWeight">Weight</span><input type="range" id="lcWeight" min="200" max="900" step="100" value="800"></label>
-      <label><span data-k="lcSpace">Spacing</span><input type="range" id="lcSpace" min="-6" max="30" value="0"></label>
-      <div class="seg2" role="group" aria-label="Effect"><button type="button" data-fx="wave" aria-pressed="true" data-k="lcWave">Wave</button><button type="button" data-fx="magnet" aria-pressed="false" data-k="lcMagnet">Magnet</button><button type="button" data-fx="rain" aria-pressed="false" data-k="lcRain">Rainbow</button></div>
+      <div class="seg2" role="group" aria-label="Palette"><button type="button" data-pal="0" aria-pressed="true" data-k="lcEmber">Ember</button><button type="button" data-pal="1" aria-pressed="false" data-k="lcPaper">Paper</button><button type="button" data-pal="2" aria-pressed="false" data-k="lcOcean">Ocean</button></div>
+      <label><span data-k="lcCurl">Curl</span><input type="range" id="lcCurl" min="1" max="8" step=".5" value="3"></label>
+      <button type="button" class="lbtn" id="lcNew" data-k="lcNew">New pattern</button>
     </div>
   </div>
+  <div class="labpanel" id="lp4" role="tabpanel" aria-labelledby="lt4" hidden>
+    <p class="labhow" data-k="lx4d"></p>
+    <div class="labstage"><canvas id="lxRipple" aria-label="Interactive water ripples"></canvas></div>
+    <div class="labctl">
+      <div class="seg2" role="group" aria-label="Rain"><button type="button" id="lcRain" aria-pressed="false" data-k="lcRainB">Rain</button></div>
+      <label><span data-k="lcDamp">Calmness</span><input type="range" id="lcDamp" min="0.9" max="0.995" step="0.005" value="0.975"></label>
+      <button type="button" class="lbtn" id="lcCalm" data-k="lcCalm">Calm the water</button>
+    </div>
+  </div>
+  <div class="labpanel" id="lp5" role="tabpanel" aria-labelledby="lt5" hidden>
+    <p class="labhow" data-k="lx5d"></p>
+    <div class="labstage"><canvas id="lxGrav" aria-label="Gravity sandbox with bouncing balls"></canvas></div>
+    <div class="labctl">
+      <label><span data-k="lcGrav">Gravity</span><input type="range" id="lcGravR" min="0" max="2" step=".1" value="1"></label>
+      <button type="button" class="lbtn" id="lcAdd" data-k="lcAdd">Drop 20 balls</button>
+      <button type="button" class="lbtn" id="lcShake" data-k="lcShake">Shake</button>
+      <button type="button" class="lbtn" id="lcClear" data-k="lcClear">Clear</button>
+    </div>
+  </div>
+</div>
 </div></section>
 <section class="sub" id="discover"><div class="wrap">
   <div class="shead" data-num="09">
@@ -453,7 +473,7 @@
 
 <script src="data.js?v=12"></script>
 <script src="motion.js?v=12" defer></script>
-<script src="universe.js?v=7" defer></script>
+<script src="universe.js?v=8" defer></script>
 <script>
 {
   const SD=window.SITE_DEFAULTS;const T=SD.T;const PROJ=SD.projects;const COVERS=SD.covers;const PDEF=JSON.parse(JSON.stringify(PROJ));const RANK=p=>(p.img?2:0)-(p.cover=='portfolio'?1:0);PROJ.sort((a,b)=>RANK(b)-RANK(a));
@@ -503,7 +523,7 @@
     g.innerHTML=list.map((x,k)=>{
       const title=esc(tx(x.t)),url=x.link||'',isGame=/game/i.test(x.tag||'');
       const art=x.img?`<img src="${esc(x.img)}" alt="${title}: ${esc(x.tag||'')}" loading="lazy" decoding="async" width="1200" height="750">`:(COVERS[x.cover]||'');
-      const frame=`<div class="bframe"><div class="bbar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(url)}</span></div><div class="cimg">${art}</div></div>`;
+      const frame=x.img?`<div class="bframe"><div class="bbar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(url)}</span></div><div class="cimg">${art}</div></div>`:`<div class="cov">${art}</div>`;
       const shot=x.href?`<a class="cshot" href="${esc(x.href)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${frame}</a>`:`<div class="cshot">${frame}</div>`;
       const tech=(x.tech||[]).length?`<ul class="ctech" aria-label="${L.built}">${x.tech.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'';
       const act=x.href?`<a class="btn main sm" href="${esc(x.href)}" target="_blank" rel="noopener">${isGame?L.play:L.live}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr"> (${title})</span></a><span class="clink">${esc(url)}</span>`:`<span class="clink">${L.here}</span>`;

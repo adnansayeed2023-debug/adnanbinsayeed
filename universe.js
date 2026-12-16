@@ -17,7 +17,7 @@
   /* Runs a canvas animation only while it is on screen and motion is allowed. */
   function loop(canvas, draw) {
     let raf = 0, vis = false, last = 0;
-    const tick = ts => { raf = 0; const dt = Math.min(50, ts - (last || ts)) / 1000; last = ts; draw(dt, ts / 1000); if (vis && !still()) raf = requestAnimationFrame(tick); };
+    const tick = ts => { raf = 0; const dt = Math.min(50, ts - (last || ts)) / 1000; last = ts; draw(dt, ts / 1000); if (vis && !still() && canvas.isConnected) raf = requestAnimationFrame(tick); };
     const kick = () => { if (!raf && vis) { last = 0; raf = requestAnimationFrame(tick); } };
     if ('IntersectionObserver' in window) new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) kick(); }, { rootMargin: '80px' }).observe(canvas);
     else vis = true;
@@ -61,8 +61,9 @@
     const cards = [...grid.querySelectorAll('.case')];
     const n = k => cards.filter(c => k === 'all' || c.dataset.kind === k).length;
     bar.innerHTML = [['web', 'pfWeb'], ['game', 'pfGame'], ['all', 'pfAll']].map(([k, key]) => `<button type="button" data-f="${k}" aria-pressed="${pf === k}">${esc(t(key))}<i>${dig(n(k))}</i></button>`).join('');
-    const RH = ['w7', 'w5', 'w12', 'w5', 'w7', 'w4', 'w4', 'w4'];
-    const apply = () => { grid.classList.add('lay'); let v = 0; cards.forEach(c => { const on = pf === 'all' || c.dataset.kind === pf; c.hidden = !on; c.classList.remove(...RH); if (on) c.classList.add(RH[v++ % RH.length]); }); bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === pf)); };
+    const ALL = ['w7', 'w5', 'w12', 'w6', 'w4'];
+    const rows = n => { const ROWS = [['w7', 'w5'], ['w12'], ['w5', 'w7'], ['w4', 'w4', 'w4']], out = []; let r = 0; while (n > 0) { let row = ROWS[r++ % ROWS.length]; if (row.length > n) row = n === 1 ? ['w12'] : n === 2 ? ['w6', 'w6'] : row.slice(0, n); out.push(...row); n -= row.length; } return out; };
+    const apply = () => { grid.classList.add('lay'); const vis = cards.filter(c => pf === 'all' || c.dataset.kind === pf), cls = rows(vis.length); cards.forEach(c => { c.hidden = !vis.includes(c); c.classList.remove(...ALL); }); vis.forEach((c, i) => c.classList.add(cls[i])); bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === pf)); requestAnimationFrame(cardReveal); };
     bar.onclick = e => { const b = e.target.closest('button'); if (!b) return; pf = b.dataset.f; apply(); };
     apply();
   }
@@ -173,9 +174,23 @@
       box.querySelectorAll('[data-i]').forEach(el => { const on = +el.dataset.i === i; el.classList.toggle('on', on); if (el.hasAttribute('aria-pressed')) el.setAttribute('aria-pressed', on); });
       $('kInfo').innerHTML = `<span class="kk">${x.c.map(c => esc(t('kc' + c))).join(' · ')}</span><h3>${esc(x.n)}</h3><h4>${esc(t('kcUsed'))}</h4><ul>${x.u.map(([k, h]) => `<li>${h ? `<a href="${esc(h)}"${/^http/.test(h) ? ' target="_blank" rel="noopener"' : ''}>${esc(t(k))}</a>` : esc(t(k))}</li>`).join('')}</ul>`;
     };
+    techMove(box, pos);
     box.onclick = e => { const el = e.target.closest('[data-i]'); if (el && !el.classList.contains('kl')) show(+el.dataset.i); };
     box.onkeydown = e => { const el = e.target.closest('g.kn'); if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); show(+el.dataset.i); } };
     show(sel);
+  }
+
+  let tmStop = null;
+  function techMove(box, pos) {
+    const svg = box.querySelector('svg'); if (!svg || RM.matches) return;
+    const nodes = [...svg.querySelectorAll('g.kn')], lines = [...svg.querySelectorAll('line.kl')];
+    const ph = pos.map((_, i) => [Math.random() * 6.28, 0.5 + Math.random() * 0.6]);
+    const L = loop(svg, (dt, time) => {
+      const cur = pos.map(([px, py], i) => [px + Math.sin(time * ph[i][1] + ph[i][0]) * 7, py + Math.cos(time * ph[i][1] * 0.8 + ph[i][0]) * 6]);
+      nodes.forEach((g, i) => { const c = g.querySelector('circle'), t = g.querySelector('text'); c.setAttribute('cx', cur[i][0].toFixed(1)); c.setAttribute('cy', cur[i][1].toFixed(1)); t.setAttribute('x', cur[i][0].toFixed(1)); t.setAttribute('y', (cur[i][1] + 4).toFixed(1)); });
+      lines.forEach(l => { const i = +l.dataset.i; l.setAttribute('x2', cur[i][0].toFixed(1)); l.setAttribute('y2', cur[i][1].toFixed(1)); });
+    });
+    L.kick();
   }
 
   /* ---------- 5. Creative Lab ---------- */
@@ -250,39 +265,87 @@
     $('lcSpeed').oninput = e => { spin = +e.target.value; L.kick(); };
     L.frame();
   }
-  function typeLab() {
-    const out = $('lxType'), inp = $('lcTxt'); if (!out || !inp) return;
-    let fx = 'wave', typed = false, chars = [];
-    const P = pointerOn(out.parentElement);
-    const build = () => {
-      const txt = (inp.value || t('lcTxtDef')).slice(0, 40);
-      const arabic = /[؀-ۿ]/.test(txt);
-      let parts;
-      if (arabic) parts = txt.split(/(\s+)/);
-      else if (window.Intl && Intl.Segmenter) parts = [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(txt)].map(s => s.segment);
-      else parts = Array.from(txt);
-      out.innerHTML = parts.map(p => /^\s+$/.test(p) ? '<span class="sp"> </span>' : `<span class="ch">${esc(p)}</span>`).join('');
-      out.dir = arabic ? 'rtl' : 'ltr';
-      chars = [...out.querySelectorAll('.ch')];
-      style(); L.frame();
-    };
-    const style = () => { out.style.fontSize = $('lcSize').value + 'px'; out.style.fontWeight = $('lcWeight').value; out.style.letterSpacing = $('lcSpace').value + 'px'; };
-    const L = loop(out.parentElement, (dt, time) => {
-      const r = out.parentElement.getBoundingClientRect();
-      chars.forEach((el, i) => {
-        let tx = 0, ty = 0, s = 1, col = '';
-        if (fx === 'wave') ty = Math.sin(time * 3 + i * 0.5) * 10;
-        if (fx === 'magnet' && P.on) { const b = el.getBoundingClientRect(); const dx = (b.left + b.width / 2 - r.left) / r.width - P.x, dy = (b.top + b.height / 2 - r.top) / r.height - P.y; const dd = Math.hypot(dx, dy); const f = Math.max(0, 0.25 - dd) * 4; tx = dx / (dd || 1) * f * 40; ty = dy / (dd || 1) * f * 40; s = 1 + f * 0.5; }
-        if (fx === 'rain') { col = `hsl(${(18 + Math.sin(time * 1.5 + i * 0.4) * 22) | 0} 85% ${(62 + Math.sin(time + i) * 12) | 0}%)`; ty = Math.sin(time * 2 + i * 0.3) * 4; }
-        el.style.transform = `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${s.toFixed(2)})`; el.style.color = col;
-      });
+  function flowField() {
+    const c = $('lxFlow'); if (!c) return; const x = c.getContext('2d'); const P = pointerOn(c);
+    const PAL = [['#E4572E', '#F0A78C', '#F3EFE7', '#B83E1B'], ['#F3EFE7', '#C9C3B8', '#85827B', '#FFFFFF'], ['#0F4C5C', '#3E8FA0', '#9FD3DC', '#F3EFE7']];
+    let pal = 0, curl = 3, seed = Math.random() * 1000, ps = [];
+    const n2 = (X, Y) => Math.sin(X * 1.7 + seed) * Math.cos(Y * 1.3 - seed * 0.7) + Math.sin((X + Y) * 0.9 + seed * 1.3) * 0.5;
+    const reset = () => { const { w, h } = fit(c); x.fillStyle = '#121214'; x.fillRect(0, 0, w, h); ps = Array.from({ length: 900 }, () => ({ x: Math.random() * w, y: Math.random() * h, l: Math.random() * 200 | 0, c: Math.random() * 4 | 0 })); };
+    reset();
+    const L = loop(c, (dt) => {
+      const { w, h, d } = fit(c); if (!ps.length) reset();
+      x.fillStyle = 'rgba(18,18,20,.025)'; x.fillRect(0, 0, w, h); x.lineWidth = 1.1 * d;
+      for (const p of ps) {
+        let a = n2(p.x / w * curl, p.y / h * curl) * Math.PI * 2;
+        if (P.on) { const dx = P.x * w - p.x, dy = P.y * h - p.y, dd = Math.hypot(dx, dy); if (dd < 220 * d) a += (1 - dd / (220 * d)) * 2.2; }
+        const nx = p.x + Math.cos(a) * 1.6 * d, ny = p.y + Math.sin(a) * 1.6 * d;
+        x.strokeStyle = PAL[pal][p.c] + 'AA'; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(nx, ny); x.stroke();
+        p.x = nx; p.y = ny; if (--p.l < 0 || nx < 0 || ny < 0 || nx > w || ny > h) { p.x = Math.random() * w; p.y = Math.random() * h; p.l = 80 + Math.random() * 220 | 0; }
+      }
     });
     LABS.push(L);
-    inp.oninput = () => { typed = true; build(); };
-    ['lcSize', 'lcWeight', 'lcSpace'].forEach(id => $(id).oninput = style);
-    document.querySelectorAll('[data-fx]').forEach(b => b.onclick = () => { fx = b.dataset.fx; document.querySelectorAll('[data-fx]').forEach(x => x.setAttribute('aria-pressed', x === b)); L.kick(); });
-    document.addEventListener('abs:render', () => { if (!typed) { inp.value = ''; inp.placeholder = t('lcTxtDef'); build(); } });
-    inp.placeholder = t('lcTxtDef'); build();
+    document.querySelectorAll('[data-pal]').forEach(b => b.onclick = () => { pal = +b.dataset.pal; document.querySelectorAll('[data-pal]').forEach(z => z.setAttribute('aria-pressed', z === b)); reset(); L.kick(); });
+    $('lcCurl').oninput = e => { curl = +e.target.value; L.kick(); };
+    $('lcNew').onclick = () => { seed = Math.random() * 1000; reset(); L.kick(); };
+    L.frame();
+  }
+  function ripples() {
+    const c = $('lxRipple'); if (!c) return; const x = c.getContext('2d'); const P = pointerOn(c);
+    const W = 200, H = 120; let a = new Float32Array(W * H), b = new Float32Array(W * H), damp = 0.975, rain = false;
+    const img = x.createImageData(W, H), off = document.createElement('canvas'); off.width = W; off.height = H; const ox = off.getContext('2d');
+    const drop = (u, v, s) => { const i = (v | 0) * W + (u | 0); for (let yy = -2; yy <= 2; yy++) for (let xx = -2; xx <= 2; xx++) { const k = i + yy * W + xx; if (k > 0 && k < W * H) a[k] += s; } };
+    let lastX = -1, lastY = -1;
+    const L = loop(c, () => {
+      const { w, h } = fit(c);
+      if (P.on) { const u = P.x * W, v = P.y * H; if (P.down || Math.hypot(u - lastX, v - lastY) > 1.5) drop(u, v, P.down ? 260 : 90); lastX = u; lastY = v; }
+      if (rain && Math.random() < 0.25) drop(2 + Math.random() * (W - 4), 2 + Math.random() * (H - 4), 200);
+      for (let y = 1; y < H - 1; y++) for (let x2 = 1; x2 < W - 1; x2++) { const i = y * W + x2; b[i] = ((a[i - 1] + a[i + 1] + a[i - W] + a[i + W]) / 2 - b[i]) * damp; }
+      const t = a; a = b; b = t;
+      const D = img.data;
+      for (let y = 0; y < H; y++) for (let x2 = 0; x2 < W; x2++) {
+        const i = y * W + x2, sx = (a[i - 1] || 0) - (a[i + 1] || 0), sy = (a[i - W] || 0) - (a[i + W] || 0), sh = Math.max(-1, Math.min(1, (sx + sy) / 160));
+        const o = i * 4, base = 0.5 + sh * 0.5;
+        D[o] = 18 + base * 60 + Math.max(0, sh) * 175; D[o + 1] = 22 + base * 50 + Math.max(0, sh) * 70; D[o + 2] = 26 + base * 46 + Math.max(0, sh) * 20; D[o + 3] = 255;
+      }
+      ox.putImageData(img, 0, 0); x.imageSmoothingEnabled = true; x.drawImage(off, 0, 0, w, h);
+    });
+    LABS.push(L);
+    $('lcRain').onclick = e => { rain = !rain; e.currentTarget.setAttribute('aria-pressed', rain); L.kick(); };
+    $('lcDamp').oninput = e => { damp = +e.target.value; };
+    $('lcCalm').onclick = () => { a.fill(0); b.fill(0); L.frame(); };
+    L.frame();
+  }
+  function gravity() {
+    const c = $('lxGrav'); if (!c) return; const x = c.getContext('2d'); const P = pointerOn(c);
+    const COLS = ['#E4572E', '#F3EFE7', '#0F4C5C', '#F0A78C', '#C9C3B8']; let g = 1, balls = [], drag = null, px = 0, py = 0;
+    const add = (u, v, vx = (Math.random() - 0.5) * 6, vy = 0) => { const { d } = fit(c); balls.push({ x: u, y: v, vx, vy, r: (8 + Math.random() * 18) * d, c: COLS[Math.random() * COLS.length | 0] }); if (balls.length > 160) balls.shift(); };
+    const L = loop(c, (dt) => {
+      const { w, h, d } = fit(c); x.fillStyle = '#121214'; x.fillRect(0, 0, w, h);
+      const mx = P.x * w, my = P.y * h;
+      if (P.down && !drag) { drag = balls.find(b => Math.hypot(b.x - mx, b.y - my) < b.r) || null; if (!drag) { add(mx, my); drag = balls[balls.length - 1]; } }
+      if (!P.down && drag) { drag.vx = (mx - px) * 0.6; drag.vy = (my - py) * 0.6; drag = null; }
+      for (let s = 0; s < 2; s++) {
+        for (const b of balls) {
+          if (b === drag) { b.x = mx; b.y = my; b.vx = b.vy = 0; continue; }
+          b.vy += 0.35 * g * d; b.x += b.vx; b.y += b.vy; b.vx *= 0.995;
+          if (b.y + b.r > h) { b.y = h - b.r; b.vy *= -0.62; b.vx *= 0.98; } if (b.y - b.r < 0) { b.y = b.r; b.vy *= -0.6; }
+          if (b.x - b.r < 0) { b.x = b.r; b.vx *= -0.7; } if (b.x + b.r > w) { b.x = w - b.r; b.vx *= -0.7; }
+        }
+        for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++) {
+          const A = balls[i], B = balls[j], dx = B.x - A.x, dy = B.y - A.y, dd = Math.hypot(dx, dy), m = A.r + B.r;
+          if (dd > 0 && dd < m) { const nx = dx / dd, ny = dy / dd, o = (m - dd) / 2; A.x -= nx * o; A.y -= ny * o; B.x += nx * o; B.y += ny * o;
+            const rv = (B.vx - A.vx) * nx + (B.vy - A.vy) * ny; if (rv < 0) { const imp = -1.7 * rv / 2; A.vx -= imp * nx; A.vy -= imp * ny; B.vx += imp * nx; B.vy += imp * ny; } }
+        }
+      }
+      for (const b of balls) { x.fillStyle = b.c; x.beginPath(); x.arc(b.x, b.y, b.r, 0, 6.283); x.fill(); x.fillStyle = 'rgba(255,255,255,.12)'; x.beginPath(); x.arc(b.x - b.r * 0.3, b.y - b.r * 0.35, b.r * 0.35, 0, 6.283); x.fill(); }
+      px = mx; py = my;
+    });
+    LABS.push(L);
+    const seed = () => { const { w } = fit(c); for (let i = 0; i < 20; i++) add(Math.random() * w, -Math.random() * 300); L.kick(); };
+    $('lcGravR').oninput = e => { g = +e.target.value; L.kick(); };
+    $('lcAdd').onclick = seed; $('lcShake').onclick = () => { balls.forEach(b => { b.vx += (Math.random() - 0.5) * 30; b.vy -= Math.random() * 25; }); L.kick(); };
+    $('lcClear').onclick = () => { balls = []; L.frame(); };
+    seed(); L.frame();
   }
 
   /* ---------- 6. GitHub ---------- */
@@ -432,10 +495,32 @@
       const nav = document.querySelector('nav'); if (nav) nav.classList.toggle('scrolled', scrollY > 30); }); }, { passive: true });
   }
 
+
+  function progress() {
+    const b = document.createElement('div'); b.className = 'sprog'; b.setAttribute('aria-hidden', 'true'); document.body.appendChild(b);
+    const up = () => { const h = document.documentElement.scrollHeight - innerHeight; b.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`; };
+    addEventListener('scroll', up, { passive: true }); up();
+  }
+  let crObs = null;
+  function cardReveal() {
+    if (RM.matches || !('IntersectionObserver' in window)) return;
+    crObs = crObs || new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('cin'); crObs.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.cases .case:not(.cin), .playz .gcard:not(.cin), .awards .aw>*:not(.cin), .skills .g4>*:not(.cin), .serv>*:not(.cin), .kmap:not(.cin), .labstage:not(.cin), #tl li:not(.cin)').forEach((el, i) => { el.classList.add('cpre'); el.style.transitionDelay = ((i % 3) * 90) + 'ms'; crObs.observe(el); });
+  }
+  function magnetic() {
+    if (!matchMedia('(hover:hover) and (pointer:fine)').matches || RM.matches) return;
+    document.addEventListener('pointermove', e => {
+      const b = e.target.closest && e.target.closest('.btn, .hire, .pfbar button, .labtabs button');
+      document.querySelectorAll('.magon').forEach(o => { if (o !== b) { o.style.transform = ''; o.classList.remove('magon'); } });
+      if (!b) return; const r = b.getBoundingClientRect(); const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      b.classList.add('magon'); b.style.transform = `translate(${dx * 0.18}px,${dy * 0.28}px)`;
+    }, { passive: true });
+  }
+
   /* ---------- boot ---------- */
-  const onRender = () => { filters(); studio(); techmap(); ghRender(); const tl = $('tl'); if (tl && !tl.querySelector('.next')) journeyNext(); requestAnimationFrame(reveals); };
+  const onRender = () => { filters(); studio(); techmap(); ghRender(); const tl = $('tl'); if (tl && !tl.querySelector('.next')) journeyNext(); requestAnimationFrame(reveals); requestAnimationFrame(cardReveal); };
   function boot() {
-    loader(); hero(); cursor(); scrollMotion(); labTabs(); particles(); geometry(); typeLab(); contact(); swipe(); palette(); github();
+    loader(); hero(); cursor(); scrollMotion(); progress(); magnetic(); labTabs(); particles(); geometry(); flowField(); ripples(); gravity(); contact(); swipe(); palette(); github();
     onRender(); document.addEventListener('abs:render', onRender);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
