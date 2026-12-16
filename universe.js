@@ -37,6 +37,15 @@
     const x = c.getContext('2d'); let px = -999, py = -999, tx = -999, ty = -999;
     c.parentElement.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; }, { passive: true });
     c.parentElement.addEventListener('pointerleave', () => { tx = ty = -999; });
+    const popped = new Map(); let pops = 0;
+    c.parentElement.addEventListener('click', e => {
+      if (e.target.closest('a, button, input, textarea, select, .hs')) return;
+      const r = c.getBoundingClientRect(), d = DPR(), gap = 30 * d, X = (e.clientX - r.left) * d, Y = (e.clientY - r.top) * d;
+      const gx = Math.round((X - gap / 2) / gap), gy = Math.round((Y - gap / 2) / gap);
+      for (let ix = gx - 1; ix <= gx + 1; ix++) for (let iy = gy - 1; iy <= gy + 1; iy++) { const k = ix + ':' + iy; if (!popped.has(k) && Math.hypot(gap / 2 + ix * gap - X, gap / 2 + iy * gap - Y) < gap * 1.2) { popped.set(k, performance.now()); pops++; } }
+      if (pops >= 15) ACH.give('popper');
+      L.kick();
+    });
     const L = loop(c, (dt, time) => {
       const { w, h, d } = fit(c); x.clearRect(0, 0, w, h);
       px += ((tx < -900 ? -999 : tx * d) - px) * (tx < -900 ? 1 : 0.12); py += ((ty < -900 ? -999 : ty * d) - py) * (ty < -900 ? 1 : 0.12);
@@ -45,6 +54,8 @@
         const wave = Math.sin(gx * 0.004 + gy * 0.006 + time * 0.6) * 0.5 + 0.5;
         const dx = gx - px, dy = gy - py, dist = Math.hypot(dx, dy), k = Math.max(0, 1 - dist / R);
         const ox = k ? dx / (dist || 1) * k * 10 * d : 0, oy = k ? dy / (dist || 1) * k * 10 * d : 0;
+        const pk = Math.round((gx - gap / 2) / gap) + ':' + Math.round((gy - gap / 2) / gap), pt = popped.get(pk);
+        if (pt) { const age = (performance.now() - pt) / 1000; if (age < 0.7) { x.strokeStyle = `rgba(228,87,46,${1 - age / 0.7})`; x.lineWidth = 1.5 * d; x.beginPath(); x.arc(gx, gy, (2 + age * 26) * d, 0, 6.283); x.stroke(); } if (age < 9) continue; popped.delete(pk); }
         const r = (0.7 + wave * 0.5 + k * 2.2) * d;
         x.fillStyle = k > 0.05 ? `rgba(228,87,46,${0.25 + k * 0.6})` : `rgba(20,20,22,${0.08 + wave * 0.07})`;
         x.beginPath(); x.arc(gx + ox, gy + oy, r, 0, 6.283); x.fill();
@@ -564,10 +575,83 @@
     hero.addEventListener('pointerleave', () => letters.forEach(l => l.style.fontVariationSettings = ''));
   }
 
+
+  /* ---------- 12. Visitor achievements (saved only in this browser) ---------- */
+  const ACH = (() => {
+    const IDS = ['hello', 'reader', 'explorer', 'popper', 'scientist', 'curator', 'player', 'polyglot', 'secret'];
+    let got = {}; try { got = JSON.parse(localStorage.getItem('abs-ach') || '{}') || {}; } catch (e) {}
+    const save = () => { try { localStorage.setItem('abs-ach', JSON.stringify(got)); } catch (e) {} };
+    const count = () => IDS.filter(i => got[i]).length;
+    const badge = () => { const c = $('acCount'); if (c) { c.textContent = dig(count()); c.parentElement.classList.toggle('has', count() > 0); } };
+    let toastT;
+    const toast = id => {
+      let el = $('acToast'); if (!el) { el = document.createElement('div'); el.id = 'acToast'; el.className = 'actoast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+      el.innerHTML = `<i aria-hidden="true">★</i><div><small>${esc(t('acNew'))} · ${dig(count())}/${dig(IDS.length)}</small><b>${esc(t('ac_' + id))}</b><span>${esc(t('acd_' + id))}</span></div>`;
+      el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 4200);
+    };
+    const give = id => { if (got[id] || !IDS.includes(id)) return; got[id] = Date.now(); save(); badge(); toast(id); const btn = $('acBtn'); if (btn) { btn.classList.remove('ping'); void btn.offsetWidth; btn.classList.add('ping'); } };
+    const panel = () => {
+      let d = $('acDlg');
+      if (!d) { d = document.createElement('dialog'); d.id = 'acDlg'; d.className = 'acdlg'; document.body.appendChild(d); d.addEventListener('click', e => { if (e.target === d) d.close(); }); }
+      d.innerHTML = `<div class="acin"><div class="ach"><div><p class="mono">${dig(count())} / ${dig(IDS.length)} ${esc(t('acOf'))}</p><h2>${esc(t('acT'))}</h2><p>${esc(t('acK'))}</p></div><button type="button" class="acx" aria-label="${esc(t('acClose'))}">×</button></div>
+        <div class="acbar"><i style="width:${count() / IDS.length * 100}%"></i></div>
+        <ol class="aclist">${IDS.map((i, n) => `<li class="${got[i] ? 'on' : ''}"><span class="acn">${dig(String(n + 1).padStart(2, '0'))}</span><div><b>${esc(got[i] || i !== 'secret' ? t('ac_' + i) : '???')}</b><small>${esc(got[i] || i !== 'secret' ? t('acd_' + i) : t('acHide'))}</small></div><span class="acs" aria-label="${got[i] ? 'unlocked' : 'locked'}">${got[i] ? '★' : '☆'}</span></li>`).join('')}</ol>
+        <button type="button" class="acr">${esc(t('acReset'))}</button></div>`;
+      d.querySelector('.acx').onclick = () => d.close();
+      d.querySelector('.acr').onclick = () => { got = {}; save(); badge(); panel(); };
+      if (!d.open) d.showModal();
+    };
+    function watch() {
+      badge(); document.addEventListener('abs:render', badge); setTimeout(() => give('hello'), 2600);
+      const btn = $('acBtn'); if (btn) btn.onclick = panel;
+      // explorer: every main section seen
+      const need = ['top', 'about', 'work', 'skills', 'lab', 'journey', 'gallery', 'contact'], seen = new Set();
+      if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { seen.add(e.target.id); if (need.every(n => seen.has(n))) give('explorer'); } }), { threshold: 0.15 }); need.forEach(id => { const el = $(id); el && io.observe(el); }); }
+      // reader: the note fully lit
+      addEventListener('scroll', () => { const ws = document.querySelectorAll('.manifesto .mw'); if (ws.length && ws[ws.length - 1].classList.contains('lit')) give('reader'); }, { passive: true });
+      // scientist: three lab tabs used
+      const tried = new Set(['1']); document.querySelectorAll('.labtabs [role=tab]').forEach(b => b.addEventListener('click', () => { tried.add(b.dataset.x); if (tried.size >= 3) give('scientist'); }));
+      // curator + player
+      document.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('details.cs') && e.target.open) give('curator'); }, true);
+      document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (a && /odyssey|velocity|velmora-racing|shiftcore-game/.test(a.getAttribute('href'))) give('player'); }, true);
+      // polyglot
+      const langs = new Set(); try { (JSON.parse(localStorage.getItem('abs-langs') || '[]')).forEach(l => langs.add(l)); } catch (e) {}
+      const noteLang = () => { langs.add(lang()); try { localStorage.setItem('abs-langs', JSON.stringify([...langs])); } catch (e) {} if (['en', 'bn', 'ar'].every(l => langs.has(l))) give('polyglot'); };
+      noteLang(); document.addEventListener('abs:render', noteLang);
+      // secret: type "adnan" (or আদনান / عدنان)
+      let buf = ''; addEventListener('keydown', e => { if (e.target.closest && e.target.closest('input, textarea')) return; if (e.key.length !== 1) return; buf = (buf + e.key.toLowerCase()).slice(-12); if (/adnan$|আদনান$|عدنان$/.test(buf)) { give('secret'); document.body.classList.add('party'); setTimeout(() => document.body.classList.remove('party'), 2600); } });
+    }
+    return { give, watch, panel };
+  })();
+
+  /* trilingual echo of the name + a Sylhet-time greeting */
+  function echoName() {
+    const el = $('echo'); if (!el) return;
+    const N = { en: 'Adnan Bin Sayeed', bn: 'আদনান বিন সাঈদ', ar: 'عدنان بن سعيد' };
+    let i = 0;
+    const show = () => { const others = Object.keys(N).filter(l => l !== lang()); const l = others[i++ % others.length]; el.classList.remove('in'); setTimeout(() => { el.textContent = N[l]; el.lang = l; el.dir = l === 'ar' ? 'rtl' : 'ltr'; el.classList.add('in'); }, RM.matches ? 0 : 380); };
+    show(); setInterval(show, 3200); document.addEventListener('abs:render', () => { i = 0; show(); });
+  }
+  function greet() {
+    const g = $('hGreet'); if (!g) return;
+    const set = () => { let h = 12; try { h = +new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hour12: false, timeZone: 'Asia/Dhaka' }).format(new Date()); } catch (e) {} g.textContent = t(h >= 5 && h < 12 ? 'grM' : h >= 12 && h < 17 ? 'grA' : h >= 17 && h < 22 ? 'grE' : 'grN'); };
+    set(); setInterval(set, 60000); document.addEventListener('abs:render', set);
+  }
+  /* game posters tilt toward the pointer, with a soft light sweep */
+  function tilt() {
+    if (!matchMedia('(hover:hover) and (pointer:fine)').matches || RM.matches) return;
+    document.addEventListener('pointermove', e => {
+      const card = e.target.closest && e.target.closest('.playz .gcard');
+      document.querySelectorAll('.playz .gcard.tilting').forEach(c => { if (c !== card) { c.classList.remove('tilting'); c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); } });
+      if (!card) return; const r = card.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+      card.classList.add('tilting'); card.style.setProperty('--rx', (-py * 3).toFixed(2) + 'deg'); card.style.setProperty('--ry', (px * 4).toFixed(2) + 'deg'); card.style.setProperty('--lx', ((px + 0.5) * 100).toFixed(1) + '%'); card.style.setProperty('--ly', ((py + 0.5) * 100).toFixed(1) + '%');
+    }, { passive: true });
+  }
+
   /* ---------- boot ---------- */
   const onRender = () => { filters(); studio(); techmap(); ghRender(); const tl = $('tl'); if (tl && !tl.querySelector('.next')) journeyNext(); requestAnimationFrame(reveals); requestAnimationFrame(cardReveal); };
   function boot() {
-    loader(); hero(); cursor(); scrollMotion(); progress(); magnetic(); manifesto(); nameLetters(); labTabs(); particles(); geometry(); flowField(); ripples(); gravity(); contact(); swipe(); palette();
+    loader(); hero(); cursor(); scrollMotion(); progress(); magnetic(); manifesto(); nameLetters(); echoName(); greet(); tilt(); ACH.watch(); labTabs(); particles(); geometry(); flowField(); ripples(); gravity(); contact(); swipe(); palette();
     onRender(); document.addEventListener('abs:render', onRender);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

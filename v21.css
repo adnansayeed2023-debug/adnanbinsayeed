@@ -925,3 +925,52 @@ html[lang=bn] .stats .stat span,html[lang=ar] .stats .stat span{font-family:var(
 .dmode button[aria-selected=true],.dmode button.on,#dMode button[aria-pressed=true],#dMode button[aria-selected=true]{color:var(--ink)!important}
 .dmode button[aria-selected=true]::after,.dmode button.on::after,#dMode button[aria-pressed=true]::after,#dMode button[aria-selected=true]::after{content:"";position:absolute;left:18px;right:18px;bottom:-1px;height:2px;background:#E4572E}
 .dmode .ind,#dMode .ind,.dmode::before{display:none!important}
+
+/* ===== v21.3: personality ===== */
+.hero.ed .echo{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:18px 0 0;padding-inline-start:clamp(40px,14vw,240px);color:var(--ink2)}
+.hero.ed .echo .mono{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.hero.ed .echo b{font:500 clamp(18px,1.8vw,26px)/1.2 var(--fd);color:var(--ink);opacity:0;filter:blur(6px);transform:translateY(6px);transition:opacity .5s var(--ease),filter .5s var(--ease),transform .5s var(--ease);min-width:8em}
+.hero.ed .echo b.in{opacity:1;filter:none;transform:none}
+.hero.ed .echo b:lang(ar){font-family:"Cairo",var(--fd)}
+.hero.ed .echo .pophint{margin-inline-start:auto;color:#E4572E}
+html[lang=bn] .hero.ed .echo .mono,html[lang=ar] .hero.ed .echo .mono{font-family:var(--fd)!important;letter-spacing:0;text-transform:none;font-size:13px}
+@media(hover:none){.hero.ed .echo .pophint{display:none}}
+@media(max-width:700px){.hero.ed .echo{padding-inline-start:0}}
+.hero.ed{cursor:default}
+/* achievements */
+.acbtn{position:relative}
+.acbtn i{position:absolute;top:-4px;inset-inline-end:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--line2);color:var(--ink);font:700 10px/18px var(--fm);font-style:normal;text-align:center}
+.acbtn.has i{background:#E4572E;color:#fff}
+.acbtn.ping{animation:aping .9s var(--ease)}
+@keyframes aping{30%{transform:scale(1.25) rotate(-8deg)}60%{transform:scale(.95) rotate(4deg)}}
+.actoast{position:fixed;inset-inline-start:clamp(12px,2vw,24px);bottom:clamp(12px,2vw,24px);z-index:10002;display:flex;gap:14px;align-items:center;max-width:min(380px,calc(100vw - 24px));padding:14px 18px;border-radius:8px;background:var(--ink);color:var(--bg);box-shadow:0 30px 60px -20px rgba(20,20,22,.6);transform:translateY(140%);opacity:0;transition:transform .7s var(--ease),opacity .4s}
+.actoast.on{transform:none;opacity:1}
+.actoast>i{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#E4572E;color:#fff;font-size:20px;font-style:normal}
+.actoast small{display:block;font:500 10.5px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:#F0A78C}
+.actoast b{display:block;font:500 19px/1.2 var(--fs);margin:2px 0}
+.actoast span{display:block;font-size:13.5px;color:#C9C3B8}
+dialog.acdlg{width:min(560px,94vw);max-height:88vh;padding:0;border:0;border-radius:10px;background:var(--bg);color:var(--ink);box-shadow:0 40px 120px -20px rgba(20,20,22,.6)}
+dialog.acdlg::backdrop{background:rgba(20,20,22,.45);backdrop-filter:blur(3px)}
+.acin{padding:clamp(20px,3vw,32px)}
+.ach{display:flex;justify-content:space-between;gap:16px}
+.ach .mono{margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#E4572E}
+.ach h2{font:400 clamp(30px,4vw,44px)/1 var(--fs);letter-spacing:-.03em;margin:6px 0 8px}
+.ach p{margin:0;color:var(--ink2);font-size:14.5px}
+.acx{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:none;font-size:22px;cursor:pointer;color:var(--ink)}
+.acbar{height:3px;background:var(--line);margin:20px 0 8px;border-radius:3px;overflow:hidden}.acbar i{display:block;height:100%;background:#E4572E;transition:width .8s var(--ease)}
+.aclist{list-style:none;margin:0;padding:0}
+.aclist li{display:grid;grid-template-columns:34px 1fr 28px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);opacity:.5}
+.aclist li.on{opacity:1}
+.aclist .acn{font:500 11px var(--fm);color:var(--ink3)}
+.aclist b{display:block;font:500 17px var(--fd)}.aclist small{color:var(--ink2);font-size:13.5px}
+.aclist .acs{font-size:20px;color:var(--ink3);text-align:center}.aclist li.on .acs{color:#E4572E}
+.acr{margin-top:16px;background:none;border:0;color:var(--ink3);font:500 12px var(--fm);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:underline}
+/* secret party */
+body.party .stamp svg{animation-duration:1.2s}
+body.party .hero.ed .bigname{animation:party 2.4s var(--ease)}
+@keyframes party{20%{color:#E4572E}40%{color:#0F4C5C}60%{color:#E4572E}}
+/* game cards tilt */
+.playz .gcard{transform:perspective(1400px) rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .6s var(--ease),box-shadow .6s var(--ease)!important;position:relative}
+.playz .gcard.tilting{box-shadow:0 40px 80px -40px rgba(20,20,22,.4)!important}
+.playz .gcard::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(500px circle at var(--lx,50%) var(--ly,50%),rgba(255,255,255,.16),transparent 45%);opacity:0;transition:opacity .4s}
+.playz .gcard.tilting::after{opacity:1}
