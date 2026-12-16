@@ -1060,3 +1060,37 @@ html[lang=bn] .wipe2 b,html[lang=ar] .wipe2 b{font-family:var(--fd);font-weight:
 .faller i{position:absolute;left:50%;top:-34px;width:1px;height:30px;background:linear-gradient(transparent,rgba(20,20,22,.25));}
 .faller.land img{animation:landb .7s var(--ease)}
 @keyframes landb{30%{transform:scale(1.25,.8)}60%{transform:scale(.92,1.08)}}
+
+/* ===== v21.6: door portals + rolling year ===== */
+.drgrid .door{transition:opacity .5s var(--ease),filter .5s var(--ease),transform .7s var(--ease)}
+.drgrid.choosing .door:not(.chosen){opacity:.35;filter:grayscale(.85) blur(1px);transform:scale(.97)}
+.drgrid.choosing .door.chosen{transform:translateY(-10px)}
+.drgrid.choosing .door.chosen .dleaf{transform:rotateY(-72deg);box-shadow:30px 0 40px -10px rgba(0,0,0,.45)}
+.door .dinside b,.door .dinside i{transform:translateY(14px);opacity:0;transition:.6s var(--ease) .15s}
+.door:hover .dinside b,.door:hover .dinside i,.door.chosen .dinside b,.door.chosen .dinside i,.door:focus-visible .dinside b{transform:none;opacity:1}
+@media(hover:none){.door .dinside b,.door .dinside i{transform:none;opacity:1}}
+.portal{position:fixed;inset:0;z-index:10004;display:grid;place-items:center;pointer-events:none;transition:clip-path 1s cubic-bezier(.76,0,.24,1),opacity .6s .1s}
+.portal b{font:400 clamp(56px,11vw,180px)/1 var(--fs);letter-spacing:-.04em;color:#F3EFE7;opacity:0;transform:scale(.8);transition:1s var(--ease) .2s}
+html[lang=bn] .portal b,html[lang=ar] .portal b{font-family:var(--fd);font-weight:700}
+.portal.grow b{opacity:1;transform:none}
+.portal.gone{opacity:0;transition:opacity .8s var(--ease)}
+/* journey with a sticky rolling year */
+.jgrid{display:grid;grid-template-columns:minmax(220px,.8fr) 1.6fr;gap:clamp(24px,5vw,80px);align-items:start}
+.jodo{position:sticky;top:130px}
+.jodo>p:first-child{font:400 clamp(24px,2.4vw,36px)/1.1 var(--fs);letter-spacing:-.02em;margin:0 0 6px;color:var(--ink)}
+html[lang=bn] .jodo>p:first-child,html[lang=ar] .jodo>p:first-child{font-family:var(--fd);font-weight:600}
+.odo{position:relative;display:flex;font:400 clamp(80px,10vw,160px)/1 var(--fs);letter-spacing:-.05em;height:1em;overflow:hidden;color:var(--ink)}
+html[lang=bn] .odo,html[lang=ar] .odo{font-family:var(--fd);font-weight:700;letter-spacing:0}
+.odo .oc{display:block;height:1em;overflow:hidden}
+.odo .os{display:flex;flex-direction:column;transition:transform 1s cubic-bezier(.2,.9,.2,1.1)}
+.odo .os i{display:block;height:1em;font-style:normal;text-align:center}
+.odo .ow{position:absolute;inset:0;display:flex;align-items:center;opacity:0;transform:translateY(40%);transition:.6s var(--ease);color:#E4572E;font-size:.62em;white-space:nowrap}
+.odo.word .oc{opacity:0;transition:opacity .3s}.odo.word .ow{opacity:1;transform:none}
+.jodo-sub{margin:14px 0 0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#E4572E;min-height:2.6em;max-width:22em}
+html[lang=bn] .jodo-sub,html[lang=ar] .jodo-sub{font-family:var(--fd)!important;letter-spacing:0;text-transform:none;font-size:14px}
+.jgrid .timeline{max-width:none}
+#tl li{transition:opacity .5s var(--ease)}
+#tl li:not(.jnow){opacity:.55}
+#tl li.jnow>div{border-color:var(--ink)!important;box-shadow:0 16px 40px -24px rgba(20,20,22,.35)!important}
+@media(max-width:900px){.jgrid{grid-template-columns:1fr}.jodo{position:sticky;top:110px;z-index:2;background:var(--bg);padding:8px 0 10px;border-bottom:1px solid var(--line)}.odo{font-size:64px}.jodo>p:first-child{font-size:20px}.jodo-sub{display:none}#tl li:not(.jnow){opacity:1}}
+@media(prefers-reduced-motion:reduce){.odo .os{transition:none}#tl li:not(.jnow){opacity:1}}

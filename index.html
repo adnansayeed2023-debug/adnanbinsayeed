@@ -40,7 +40,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Outfit:wght@300..900&family=Geist+Mono:wght@400..600&family=Cairo:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css?v=13">
-<link rel="stylesheet" href="/v21.css?v=18">
+<link rel="stylesheet" href="/v21.css?v=19">
 
 </head>
 <body>
@@ -345,7 +345,10 @@
     <h2 data-k="jT"></h2>
     <p class="kicker" data-k="jK"></p>
   </div>
-  <ol class="timeline" id="tl"></ol>
+  <div class="jgrid">
+    <aside class="jodo" aria-hidden="true"><p data-k="jHow">How I got here.</p><div class="odo" id="odo"></div><p class="jodo-sub mono" id="odoSub"></p></aside>
+    <ol class="timeline" id="tl"></ol>
+  </div>
 </div></section>
 <section class="awards sub" id="awards"><div class="wrap">
   <div class="shead" data-num="06">
@@ -481,7 +484,7 @@
 
 <script src="data.js?v=12"></script>
 <script src="motion.js?v=12" defer></script>
-<script src="universe.js?v=15" defer></script>
+<script src="universe.js?v=16" defer></script>
 <script>
 {
   const SD=window.SITE_DEFAULTS;const T=SD.T;const PROJ=SD.projects;const COVERS=SD.covers;const PDEF=JSON.parse(JSON.stringify(PROJ));const RANK=p=>(p.img?2:0)-(p.cover=='portfolio'?1:0);PROJ.sort((a,b)=>RANK(b)-RANK(a));

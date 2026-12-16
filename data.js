@@ -510,7 +510,8 @@ window.SITE_DEFAULTS={
    "dr3d": "Five experiments to touch",
    "dr4": "My story",
    "dr4d": "Who I am and where I study",
-   "drIn": "Walk in"
+   "drIn": "Walk in",
+   "jHow": "How I got here."
   },
   "bn": {
    "ch1": "আরবি কোর্সে ১ম",
@@ -1021,7 +1022,8 @@ window.SITE_DEFAULTS={
    "dr3d": "ছুঁয়ে দেখার মতো পাঁচটা এক্সপেরিমেন্ট",
    "dr4": "আমার গল্প",
    "dr4d": "আমি কে আর কোথায় পড়ি",
-   "drIn": "ভেতরে যান"
+   "drIn": "ভেতরে যান",
+   "jHow": "যেভাবে এখানে এলাম।"
   },
   "ar": {
    "ch1": "الأول · دورة العربية",
@@ -1532,7 +1534,8 @@ window.SITE_DEFAULTS={
    "dr3d": "خمس تجارب تفاعلية",
    "dr4": "قصتي",
    "dr4d": "من أنا وأين أدرس",
-   "drIn": "ادخل"
+   "drIn": "ادخل",
+   "jHow": "كيف وصلتُ إلى هنا."
   }
  },
  "awards": [

@@ -712,10 +712,52 @@
     addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(up); } }, { passive: true }); up();
   }
 
+
+  /* journey odometer: a sticky year that rolls as you read down the timeline */
+  function odometer() {
+    const odo = $('odo'), tl = $('tl'); if (!odo || !tl) return;
+    const toLat = s => String(s).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+    const build = () => { odo.innerHTML = '<span class="ow"></span>' + [0, 1, 2, 3].map(() => `<span class="oc"><span class="os">${[...'0123456789'].map(n => `<i>${dig(n)}</i>`).join('')}</span></span>`).join(''); };
+    build(); document.addEventListener('abs:render', () => { build(); cur = ''; up(); });
+    let cur = '', tk = false;
+    const up = () => { tk = false; const items = [...tl.querySelectorAll('li')]; if (!items.length) return;
+      const mid = innerHeight * 0.5; let pick = items[0]; for (const li of items) if (li.getBoundingClientRect().top < mid) pick = li;
+      items.forEach(li => li.classList.toggle('jnow', li === pick));
+      const yrTxt = (pick.querySelector('.yr') || pick).textContent.trim(), y = (toLat(yrTxt).match(/\d{4}/) || [])[0];
+      const key = y || yrTxt; if (key === cur) return; cur = key;
+      if (y) { odo.classList.remove('word'); [...odo.querySelectorAll('.os')].forEach((s, i) => s.style.transform = `translateY(${-(+y[i]) * 10}%)`); }
+      else { odo.classList.add('word'); odo.querySelector('.ow').textContent = yrTxt; }
+      const sub = $('odoSub'); if (sub) sub.textContent = (pick.querySelector('h3') || {}).textContent || '';
+    };
+    addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(up); } }, { passive: true });
+    setTimeout(up, 300);
+  }
+  /* doors: the others dim while you choose; the chosen door grows into a portal you walk through */
+  function portals() {
+    const grid = document.querySelector('.drgrid'); if (!grid) return;
+    grid.addEventListener('pointerover', e => { const d = e.target.closest('.door'); grid.classList.toggle('choosing', !!d); grid.querySelectorAll('.door').forEach(x => x.classList.toggle('chosen', x === d)); });
+    grid.addEventListener('pointerleave', () => { grid.classList.remove('choosing'); grid.querySelectorAll('.door').forEach(x => x.classList.remove('chosen')); });
+    grid.addEventListener('click', e => {
+      const d = e.target.closest('.door'); if (!d || RM.matches) return;
+      e.preventDefault(); e.stopPropagation();
+      const id = d.getAttribute('href').slice(1), el = $(id); if (!el) return;
+      if (d.dataset.filter) { const b = document.querySelector(`#pfBar [data-f="${d.dataset.filter}"]`); b && b.click(); }
+      d.classList.add('chosen'); grid.classList.add('choosing');
+      const r = d.querySelector('.dframe').getBoundingClientRect(), col = getComputedStyle(d).getPropertyValue('--dc').trim() || '#E4572E';
+      const p = document.createElement('div'); p.className = 'portal'; p.style.background = col;
+      p.innerHTML = `<b>${esc(d.querySelector('.dlabel b').textContent)}</b>`;
+      const ins = `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round ${r.width / 2}px ${r.width / 2}px 6px 6px)`;
+      p.style.clipPath = ins; document.body.appendChild(p);
+      requestAnimationFrame(() => requestAnimationFrame(() => { p.classList.add('grow'); p.style.clipPath = 'inset(0 0 0 0 round 0px)'; }));
+      setTimeout(() => { document.documentElement.style.scrollBehavior = 'auto'; el.scrollIntoView(); document.documentElement.style.scrollBehavior = ''; history.replaceState(null, '', '#' + id); p.classList.add('gone'); grid.classList.remove('choosing'); d.classList.remove('chosen'); }, 1050);
+      setTimeout(() => p.remove(), 1900);
+    }, true);
+  }
+
   /* ---------- boot ---------- */
   const onRender = () => { filters(); studio(); techmap(); ghRender(); const tl = $('tl'); if (tl && !tl.querySelector('.next')) journeyNext(); requestAnimationFrame(reveals); requestAnimationFrame(cardReveal); };
   function boot() {
-    loader(); hero(); cursor(); scrollMotion(); progress(); magnetic(); manifesto(); nameLetters(); echoName(); greet(); tilt(); ACH.watch(); reel(); scenes(); talk(); finale(); wipes(); faller(); labTabs(); particles(); geometry(); flowField(); ripples(); gravity(); contact(); swipe(); palette();
+    loader(); hero(); cursor(); scrollMotion(); progress(); magnetic(); manifesto(); nameLetters(); echoName(); greet(); tilt(); ACH.watch(); reel(); scenes(); talk(); finale(); wipes(); faller(); odometer(); portals(); labTabs(); particles(); geometry(); flowField(); ripples(); gravity(); contact(); swipe(); palette();
     onRender(); document.addEventListener('abs:render', onRender);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
