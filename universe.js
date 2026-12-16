@@ -648,10 +648,45 @@
     }, { passive: true });
   }
 
+
+  /* infinite showreel: two rows drift in opposite directions, faster while you scroll */
+  function reel() {
+    const rows = [...document.querySelectorAll('.reel .rtrack')]; if (!rows.length) return;
+    if (RM.matches) { document.querySelector('.reel').classList.add('still'); return; }
+    let off = [0, 0], boost = 0, lastY = scrollY, hover = false, vis = true;
+    const reelEl = document.querySelector('.reel');
+    reelEl.addEventListener('pointerenter', () => hover = true); reelEl.addEventListener('pointerleave', () => hover = false);
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) requestAnimationFrame(step); }, { rootMargin: '100px' }).observe(reelEl);
+    addEventListener('scroll', () => { boost = Math.min(14, boost + Math.abs(scrollY - lastY) * 0.06); lastY = scrollY; }, { passive: true });
+    const rtl = () => document.documentElement.dir === 'rtl' ? -1 : 1;
+    function step() {
+      if (!vis || still()) return;
+      const sp = (hover ? 0.15 : 0.6) + boost; boost *= 0.92;
+      rows.forEach((r, i) => { const w = r.scrollWidth / 2; off[i] = (off[i] + sp * (i ? -1 : 1)) % w; if (off[i] < 0) off[i] += w; r.style.transform = `translate3d(${(i ? off[i] - w : -off[i]) * rtl()}px,0,0)`; });
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  /* dark scenes open up as they scroll in */
+  function scenes() {
+    const els = [...document.querySelectorAll('section#lab, section.contact')]; if (!els.length || RM.matches) return;
+    let tk = false;
+    const up = () => { tk = false; const vh = innerHeight; els.forEach(el => { const r = el.getBoundingClientRect(); const p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.7))); const ins = (1 - p) * 6, rad = (1 - p) * 48; el.style.clipPath = `inset(0 ${ins}% round ${rad}px)`; }); };
+    addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(up); } }, { passive: true }); addEventListener('resize', up); up();
+  }
+  function talk() { const tp = $('talkTxt'); if (!tp) return; const set = () => { tp.textContent = t('ltTalk') || "Let's talk · Let's talk · "; }; set(); document.addEventListener('abs:render', set); }
+  /* footer finale: the giant name rises letter by letter */
+  function finale() {
+    const g = document.querySelector('footer .giant'); if (!g || RM.matches || !('IntersectionObserver' in window)) return;
+    g.innerHTML = g.innerHTML.replace(/(<em>bin<\/em>)|([^<\s])/g, (m, em, ch) => em ? '<span class="gl"><em>bin</em></span>' : `<span class="gl">${ch}</span>`);
+    g.querySelectorAll('.gl').forEach((l, i) => l.style.transitionDelay = (i * 45) + 'ms');
+    new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { g.classList.add('up'); o.disconnect(); } }), { threshold: 0.3 }).observe(g);
+  }
+
   /* ---------- boot ---------- */
   const onRender = () => { filters(); studio(); techmap(); ghRender(); const tl = $('tl'); if (tl && !tl.querySelector('.next')) journeyNext(); requestAnimationFrame(reveals); requestAnimationFrame(cardReveal); };
   function boot() {
-    loader(); hero(); cursor(); scrollMotion(); progress(); magnetic(); manifesto(); nameLetters(); echoName(); greet(); tilt(); ACH.watch(); labTabs(); particles(); geometry(); flowField(); ripples(); gravity(); contact(); swipe(); palette();
+    loader(); hero(); cursor(); scrollMotion(); progress(); magnetic(); manifesto(); nameLetters(); echoName(); greet(); tilt(); ACH.watch(); reel(); scenes(); talk(); finale(); labTabs(); particles(); geometry(); flowField(); ripples(); gravity(); contact(); swipe(); palette();
     onRender(); document.addEventListener('abs:render', onRender);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

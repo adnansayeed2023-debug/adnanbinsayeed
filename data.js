@@ -494,7 +494,11 @@ window.SITE_DEFAULTS={
    "acd_polyglot": "Read the site in all three languages.",
    "ac_secret": "Secret finder",
    "acd_secret": "Typed my first name anywhere on the page.",
-   "acHide": "Hidden: try typing something"
+   "acHide": "Hidden: try typing something",
+   "rkWeb": "Website",
+   "rkGame": "3D game",
+   "ltTalk": "Let's talk · Let's talk · Let's talk · Let's talk · ",
+   "finK": "Thanks for scrolling all the way down."
   },
   "bn": {
    "ch1": "আরবি কোর্সে ১ম",
@@ -989,7 +993,11 @@ window.SITE_DEFAULTS={
    "acd_polyglot": "তিন ভাষাতেই সাইটটা দেখেছেন।",
    "ac_secret": "গোপন খোঁজার কারিগর",
    "acd_secret": "পেজের যেকোনো জায়গায় আমার নাম টাইপ করেছেন।",
-   "acHide": "লুকানো: কিছু টাইপ করে দেখুন"
+   "acHide": "লুকানো: কিছু টাইপ করে দেখুন",
+   "rkWeb": "ওয়েবসাইট",
+   "rkGame": "3D গেম",
+   "ltTalk": "চলুন কথা বলি · চলুন কথা বলি · চলুন কথা বলি · ",
+   "finK": "এত নিচ পর্যন্ত স্ক্রল করার জন্য ধন্যবাদ।"
   },
   "ar": {
    "ch1": "الأول · دورة العربية",
@@ -1484,7 +1492,11 @@ window.SITE_DEFAULTS={
    "acd_polyglot": "قرأتَ الموقع باللغات الثلاث.",
    "ac_secret": "مكتشف الأسرار",
    "acd_secret": "كتبتَ اسمي الأول في أي مكان من الصفحة.",
-   "acHide": "مخفي: جرّب أن تكتب شيئًا"
+   "acHide": "مخفي: جرّب أن تكتب شيئًا",
+   "rkWeb": "موقع",
+   "rkGame": "لعبة ثلاثية الأبعاد",
+   "ltTalk": "لنتحدّث · لنتحدّث · لنتحدّث · لنتحدّث · ",
+   "finK": "شكرًا لأنك وصلت إلى الأسفل."
   }
  },
  "awards": [
