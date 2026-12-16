@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var ac=localStorage.getItem("abs-accent");if(/^(emerald|royal|rose|ocean|gold)$/.test(ac||""))document.documentElement.dataset.accent=ac}catch(e){}</script>
-<script>try{var t=localStorage.getItem("abs-theme2");document.documentElement.dataset.theme="dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<script>try{var t=localStorage.getItem("abs-theme2");document.documentElement.dataset.theme="light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <meta name="google-site-verification" content="eVKn1HrNX7YDiExG6EB1EdG7hIK2qVDam9qfsS79BEg" />
 <meta name="google-site-verification" content="h8XiQp1boOX9tJlSWwIzLa7VXgnmbygaI2L60jJY01E">
 <meta name="google-site-verification" content="sv7Xpfj4L_FCkenDig7QFcFTjwz894_u1hSGs-wAeWo">
@@ -21,7 +21,7 @@
 <meta property="og:title" content="Adnan Bin Sayeed · Web Designer &amp; Developer">
 <meta property="og:description" content="Web developer, web designer and custom web builder from Sylhet, Bangladesh.">
 <meta property="og:url" content="https://www.adnanbinsayeed.site/">
-<meta name="theme-color" content="#082E38">
+<meta name="theme-color" content="#F3EFE7">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -38,12 +38,14 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.adnanbinsayeed.site/#me","name":"Adnan Bin Sayeed","alternateName":"عدنان بن سعيد","url":"https://www.adnanbinsayeed.site/","image":"https://www.adnanbinsayeed.site/og.jpg","jobTitle":"Web designer and developer","email":"mailto:adnansayeed2023@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Sylhet","addressCountry":"BD"},"knowsLanguage":["bn","en","ar"],"sameAs":["https://github.com/adnansayeed2023-debug","https://www.youtube.com/@adnansayeed-r1g","https://t.me/adnan_binsayeed","https://www.facebook.com/share/19yCga3UZS/","https://www.youtube.com/@mindivo.bangla-r1g","https://www.instagram.com/adnanbin_sayeed/","https://www.linkedin.com/in/adnan-bin-sayeed-4561b0455/"]},{"@type":"WebSite","@id":"https://www.adnanbinsayeed.site/#site","url":"https://www.adnanbinsayeed.site/","name":"Adnan Bin Sayeed","inLanguage":["bn","en","ar"],"publisher":{"@id":"https://www.adnanbinsayeed.site/#me"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500..800&family=Outfit:wght@700..900&family=Fraunces:ital,wght@1,400..600&family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&family=Cairo:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Outfit:wght@300..900&family=Geist+Mono:wght@400..600&family=Cairo:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css?v=13">
-<link rel="stylesheet" href="/v20.css?v=3">
+<link rel="stylesheet" href="/v21.css?v=7">
 
 </head>
 <body>
+<div class="loader" id="loader" aria-hidden="true"><b>Adnan <em>bin</em><br>Sayeed</b><span>Portfolio · 2026</span></div>
+<script>try{if(sessionStorage.getItem('abs-loaded')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.getElementById('loader').remove()}catch(e){}</script>
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="lg" viewBox="0 0 64 64">
   <defs>
@@ -82,25 +84,29 @@
 <div class="cust" id="cust" role="dialog" aria-label="Customize"><h4 id="cuT"></h4><p id="cuD"></p><div class="lbl" id="cuC"></div><div class="sw" id="sw"></div><div class="lbl" id="cuM"></div><div class="mrow"><button type="button" id="mDark"></button><button type="button" id="mLight"></button></div><button type="button" class="creset" id="cuR"></button></div>
 
 <main id="main">
-<header class="hero hx" id="top">
-  <div class="wrap hgrid">
-    <div class="htext">
-      <div class="hrow"><div class="status" id="status"><i></i><span data-k="avail">Available for work</span><b id="clk" dir="ltr"></b></div></div>
-      <h1 class="bigname"><span data-k="bn1">Adnan</span> <em data-k="bn2">bin</em> <span data-k="bn3">Sayeed</span></h1>
-      
-      <p class="hhead" role="doc-subtitle"><span data-k="hT1">Curiosity into Code.</span> <span class="l2" data-k="hT2">Ideas into Reality.</span></p>
-      <p class="hsub" data-k="hSub">Student · Creative Developer · Game Creator · Technology Explorer</p>
-      <p class="intro" data-k="hIntro"></p>
-      <div class="btns">
+<header class="hero hx ed" id="top">
+  <canvas id="heroFx" aria-hidden="true"></canvas>
+  <div class="wrap hed">
+    <div class="hmeta"><span class="mono">N° 01 — <span data-k="hMetaP">Portfolio</span> 2026</span><div class="status" id="status"><i></i><span data-k="avail">Available for work</span><b id="clk" dir="ltr"></b></div><span class="mono hloc" data-k="hLoc">Sylhet, Bangladesh</span></div>
+    <h1 class="bigname"><span class="ln ln1"><span data-k="bn1">Adnan</span></span> <span class="ln ln2"><em data-k="bn2">bin</em> <span data-k="bn3">Sayeed</span></span></h1>
+    <div class="stamp" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="stampPath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text textLength="488" lengthAdjust="spacing"><textPath href="#stampPath" textLength="488">ADNAN BIN SAYEED · CREATIVE DEVELOPER · SYLHET · </textPath></text></svg><img src="/logo.svg" alt="" width="96" height="96"></div>
+    <div class="hcols">
+      <div class="hc1">
+        <p class="hhead" role="doc-subtitle"><span data-k="hT1">Curiosity into Code.</span> <span class="l2" data-k="hT2">Ideas into Reality.</span></p>
+        <p class="hsub" data-k="hSub">Student · Creative Developer · Game Creator · Technology Explorer</p>
+      </div>
+      <div class="hc2">
+        <p class="intro" data-k="hIntro"></p>
+        <div class="btns">
         <a class="btn main mag" href="#work"><span data-k="bProj">Explore Projects</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn mag" href="#lab"><span data-k="bWorld">Discover My World</span></a>
         <a class="btn ghost" href="#contact"><span data-k="bTalk">Contact</span></a>
       </div>
-      <ul class="proof"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span data-k="ch1"></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg><span data-k="ch2"></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg><span data-k="ch3"></span></li></ul>
-      <div class="typer" hidden><span class="pre-t" data-k="tyPre"></span><span id="typ"></span></div>
+        <ul class="proof"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span data-k="ch1"></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg><span data-k="ch2"></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg><span data-k="ch3"></span></li></ul>
+      </div>
     </div>
+    <div class="typer" hidden><span class="pre-t" data-k="tyPre"></span><span id="typ"></span></div>
   </div>
-  <div class="hplanet" aria-hidden="true"><canvas id="heroFx"></canvas><img class="logo-big" src="/logo.svg" alt="" width="400" height="400"></div>
   <a class="scrollcue" href="#about"><span data-k="scr">Scroll</span><i aria-hidden="true"></i></a>
   <div class="wrap hshow" aria-label="My games">
     <a class="hs s1" href="/odyssey"><img src="/odyssey/media/cover-sm.jpg" alt="" loading="eager" width="960" height="540"><span><b>ODYSSEY</b><i data-k="hsOd">3D adventure</i></span></a>
@@ -447,7 +453,7 @@
 
 <script src="data.js?v=12"></script>
 <script src="motion.js?v=12" defer></script>
-<script src="universe.js?v=4" defer></script>
+<script src="universe.js?v=7" defer></script>
 <script>
 {
   const SD=window.SITE_DEFAULTS;const T=SD.T;const PROJ=SD.projects;const COVERS=SD.covers;const PDEF=JSON.parse(JSON.stringify(PROJ));const RANK=p=>(p.img?2:0)-(p.cover=='portfolio'?1:0);PROJ.sort((a,b)=>RANK(b)-RANK(a));
@@ -492,6 +498,7 @@
   const esc=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
   const tx=o=>o?(o[lang]||o.en||o.bn||''):'';
   const CASEL={en:{live:'Visit live site',open:'Open',built:'Built with',on:'Live',here:'You are here',play:'Play the game'},bn:{live:'লাইভ সাইট দেখুন',open:'খুলুন',built:'যা দিয়ে বানানো',on:'লাইভ',here:'আপনি এখানেই আছেন',play:'গেমটি খেলুন'},ar:{live:'زيارة الموقع',open:'فتح',built:'التقنيات',on:'مباشر',here:'أنت هنا الآن',play:'العب اللعبة'}};
+  const SRCOF=x=>{const G='https://github.com/adnansayeed2023-debug/',h=(x.href||'')+' '+(x.link||'');const m=[['nexora-ai-zeta','nexora-ai'],['lumina-store-rose','lumina-store'],['eduverse-alpha','eduverse'],['estately-three','estately'],['mindivo-seven','mindivo'],['velmora-racing','adnanbinsayeed/tree/main/games/velmora'],['shiftcore-game','adnanbinsayeed/tree/main/games/shiftcore'],['/odyssey','adnanbinsayeed/tree/main/odyssey'],['/velocity','adnanbinsayeed/tree/main/velocity']].find(([k])=>h.includes(k));if(m)return G+m[1];if(x.cover=='portfolio')return G+'adnanbinsayeed';return ''};
   const renderProj=()=>{const g=$('projGrid');if(!g)return;const L=CASEL[lang]||CASEL.en;const list=PROJ.filter(x=>!x.hidden);
     g.innerHTML=list.map((x,k)=>{
       const title=esc(tx(x.t)),url=x.link||'',isGame=/game/i.test(x.tag||'');
@@ -500,7 +507,8 @@
       const shot=x.href?`<a class="cshot" href="${esc(x.href)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${frame}</a>`:`<div class="cshot">${frame}</div>`;
       const tech=(x.tech||[]).length?`<ul class="ctech" aria-label="${L.built}">${x.tech.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'';
       const act=x.href?`<a class="btn main sm" href="${esc(x.href)}" target="_blank" rel="noopener">${isGame?L.play:L.live}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr"> (${title})</span></a><span class="clink">${esc(url)}</span>`:`<span class="clink">${L.here}</span>`;
-      return `<article class="case" data-kind="${isGame?'game':'web'}">${shot}<div class="cbody"><div class="ctop"><span class="ctag">${esc(x.tag)}</span>${x.live?`<span class="clive">${L.on}</span>`:''}</div><h3>${title}</h3><p>${esc(tx(x.d))}</p>${tech}<div class="cact">${act}</div></div></article>`}).join('')};
+      const src=SRCOF(x);const srcb=src?`<a class="btn sm srcb" href="${esc(src)}" target="_blank" rel="noopener">${esc((T[lang]||T.en).srcBtn||'Source')}<span class="sr"> (${title})</span></a>`:'';
+      return `<article class="case" data-kind="${isGame?'game':'web'}" data-p="${esc(x.cover||'')}" style="--n:'${String(k+1).padStart(2,'0')}'">${shot}<div class="cbody"><div class="ctop"><span class="cnum" aria-hidden="true">${String(k+1).padStart(2,'0')}</span><span class="ctag">${esc(x.tag)}</span>${x.live?`<span class="clive">${L.on}</span>`:''}</div><h3>${title}</h3><p>${esc(tx(x.d))}</p>${tech}<div class="cact">${act}${srcb}</div></div></article>`}).join('')};
   const API=/(\.vercel\.app|adnanbinsayeed\.site)$/.test(location.hostname)||location.hostname=='localhost'?'':'https://www.adnanbinsayeed.site';
   const applyContent=c=>{if(!c||typeof c!='object')return;try{c=JSON.parse(JSON.stringify(c).split('adnanbinsayeed.vercel.app').join('adnanbinsayeed.site'))}catch(e){}
     if(c.texts)for(const l of ['en','bn','ar'])if(c.texts[l])Object.assign(T[l],c.texts[l]);

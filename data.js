@@ -435,7 +435,13 @@ window.SITE_DEFAULTS={
    "cfOk": "Thank you! Your message reached me. I will reply to your email soon.",
    "cfErr": "Sorry, the message couldn't be sent. Please try again, or email me directly.",
    "cfNeed": "Please add your name, a valid email and a message of at least 10 letters.",
-   "cfWait": "Please wait a moment, then press send again."
+   "cfWait": "Please wait a moment, then press send again.",
+   "srcBtn": "Source code",
+   "hMetaP": "Portfolio",
+   "hLoc": "Sylhet, Bangladesh",
+   "hsNow": "Play my games",
+   "curView": "View",
+   "curOpen": "Open"
   },
   "bn": {
    "ch1": "আরবি কোর্সে ১ম",
@@ -871,7 +877,13 @@ window.SITE_DEFAULTS={
    "cfOk": "ধন্যবাদ! আপনার মেসেজ আমার কাছে পৌঁছেছে। শিগগিরই আপনার ইমেইলে উত্তর দেব।",
    "cfErr": "দুঃখিত, মেসেজটা পাঠানো যায়নি। আবার চেষ্টা করুন, অথবা সরাসরি ইমেইল করুন।",
    "cfNeed": "আপনার নাম, সঠিক ইমেইল আর অন্তত ১০ অক্ষরের মেসেজ লিখুন।",
-   "cfWait": "একটু অপেক্ষা করে আবার পাঠান চাপুন।"
+   "cfWait": "একটু অপেক্ষা করে আবার পাঠান চাপুন।",
+   "srcBtn": "সোর্স কোড",
+   "hMetaP": "পোর্টফোলিও",
+   "hLoc": "সিলেট, বাংলাদেশ",
+   "hsNow": "আমার গেম খেলুন",
+   "curView": "দেখুন",
+   "curOpen": "খুলুন"
   },
   "ar": {
    "ch1": "الأول · دورة العربية",
@@ -1307,7 +1319,13 @@ window.SITE_DEFAULTS={
    "cfOk": "شكرًا لك! وصلتني رسالتك، وسأردّ على بريدك قريبًا.",
    "cfErr": "عذرًا، تعذّر إرسال الرسالة. حاول مرة أخرى أو راسلني مباشرة عبر البريد.",
    "cfNeed": "يرجى كتابة اسمك وبريد صحيح ورسالة من ١٠ أحرف على الأقل.",
-   "cfWait": "انتظر لحظة ثم اضغط إرسال مرة أخرى."
+   "cfWait": "انتظر لحظة ثم اضغط إرسال مرة أخرى.",
+   "srcBtn": "الشيفرة المصدرية",
+   "hMetaP": "معرض الأعمال",
+   "hLoc": "سلهت، بنغلاديش",
+   "hsNow": "العب ألعابي",
+   "curView": "عرض",
+   "curOpen": "افتح"
   }
  },
  "awards": [

@@ -31,34 +31,24 @@
     return { w, h, d };
   }
 
-  /* ---------- 1. Hero: a slowly turning system of orbits around the logo ---------- */
+  /* ---------- 1. Hero: a quiet ink dot field that leans toward the pointer ---------- */
   function hero() {
     const c = $('heroFx'); if (!c) return;
-    const x = c.getContext('2d'); let mx = 0, my = 0, tx = 0, ty = 0;
-    const pts = [];
-    const rings = [[0.62, 0.32, 90], [0.82, -0.5, 120], [1.0, 0.18, 150]];
-    rings.forEach(([r, tilt, n], ri) => { for (let i = 0; i < n; i++) pts.push({ r, tilt, a: i / n * Math.PI * 2 + Math.random() * 0.04, s: (ri % 2 ? -1 : 1) * (0.05 + ri * 0.02), z: Math.random() }); });
-    for (let i = 0; i < 160; i++) pts.push({ star: 1, u: Math.random(), v: Math.random(), z: Math.random() });
-    addEventListener('pointermove', e => { tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5; }, { passive: true });
-    let rot = 0;
-    const L = loop(c, (dt) => {
-      const { w, h } = fit(c); x.clearRect(0, 0, w, h);
-      mx += (tx - mx) * 0.05; my += (ty - my) * 0.05; rot += dt;
-      const cx = w / 2 + mx * w * 0.04, cy = h / 2 + my * h * 0.04, R = Math.min(w, h) * 0.46;
-      for (const p of pts) {
-        if (p.star) { const sx = p.u * w + mx * 30 * p.z, sy = p.v * h + my * 30 * p.z; x.fillStyle = `rgba(200,210,255,${0.15 + p.z * 0.35})`; x.fillRect(sx, sy, 1.2 + p.z, 1.2 + p.z); continue; }
-        const a = p.a + rot * p.s; const tilt = p.tilt + my * 0.5;
-        const px = Math.cos(a) * p.r * R, pz = Math.sin(a) * p.r * R;
-        const py = pz * Math.sin(tilt) * 0.55, depth = (Math.sin(a) + 1) / 2;
-        const sx = cx + px * Math.cos(mx * 0.6) , sy = cy + py;
-        const col = depth > 0.5 ? '61,123,255' : '139,92,246';
-        x.fillStyle = `rgba(${col},${0.25 + depth * 0.65})`;
-        const s = (1 + depth * 2.2) * (w / 1000 + 0.6);
-        x.beginPath(); x.arc(sx, sy, s, 0, 6.283); x.fill();
+    const x = c.getContext('2d'); let px = -999, py = -999, tx = -999, ty = -999;
+    c.parentElement.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; }, { passive: true });
+    c.parentElement.addEventListener('pointerleave', () => { tx = ty = -999; });
+    const L = loop(c, (dt, time) => {
+      const { w, h, d } = fit(c); x.clearRect(0, 0, w, h);
+      px += ((tx < -900 ? -999 : tx * d) - px) * (tx < -900 ? 1 : 0.12); py += ((ty < -900 ? -999 : ty * d) - py) * (ty < -900 ? 1 : 0.12);
+      const gap = 30 * d, R = 170 * d;
+      for (let gx = gap / 2; gx < w; gx += gap) for (let gy = gap / 2; gy < h; gy += gap) {
+        const wave = Math.sin(gx * 0.004 + gy * 0.006 + time * 0.6) * 0.5 + 0.5;
+        const dx = gx - px, dy = gy - py, dist = Math.hypot(dx, dy), k = Math.max(0, 1 - dist / R);
+        const ox = k ? dx / (dist || 1) * k * 10 * d : 0, oy = k ? dy / (dist || 1) * k * 10 * d : 0;
+        const r = (0.7 + wave * 0.5 + k * 2.2) * d;
+        x.fillStyle = k > 0.05 ? `rgba(228,87,46,${0.25 + k * 0.6})` : `rgba(20,20,22,${0.08 + wave * 0.07})`;
+        x.beginPath(); x.arc(gx + ox, gy + oy, r, 0, 6.283); x.fill();
       }
-      const g = x.createRadialGradient(cx, cy, 0, cx, cy, R * 0.55);
-      g.addColorStop(0, 'rgba(61,123,255,.18)'); g.addColorStop(1, 'rgba(61,123,255,0)');
-      x.fillStyle = g; x.fillRect(0, 0, w, h);
     });
     addEventListener('resize', () => L.frame());
     L.frame(); L.kick();
@@ -71,7 +61,8 @@
     const cards = [...grid.querySelectorAll('.case')];
     const n = k => cards.filter(c => k === 'all' || c.dataset.kind === k).length;
     bar.innerHTML = [['web', 'pfWeb'], ['game', 'pfGame'], ['all', 'pfAll']].map(([k, key]) => `<button type="button" data-f="${k}" aria-pressed="${pf === k}">${esc(t(key))}<i>${dig(n(k))}</i></button>`).join('');
-    const apply = () => { cards.forEach(c => { c.hidden = !(pf === 'all' || c.dataset.kind === pf); }); bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === pf)); };
+    const RH = ['w7', 'w5', 'w12', 'w5', 'w7', 'w4', 'w4', 'w4'];
+    const apply = () => { grid.classList.add('lay'); let v = 0; cards.forEach(c => { const on = pf === 'all' || c.dataset.kind === pf; c.hidden = !on; c.classList.remove(...RH); if (on) c.classList.add(RH[v++ % RH.length]); }); bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === pf)); };
     bar.onclick = e => { const b = e.target.closest('button'); if (!b) return; pf = b.dataset.f; apply(); };
     apply();
   }
@@ -207,7 +198,7 @@
     const seed = () => { const { w, h } = fit(c); ps = Array.from({ length: N }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: 0, vy: 0 })); };
     seed();
     const L = loop(c, (dt, time) => {
-      const { w, h, d } = fit(c); x.fillStyle = 'rgba(7,8,12,.22)'; x.fillRect(0, 0, w, h);
+      const { w, h, d } = fit(c); x.fillStyle = 'rgba(18,18,20,.22)'; x.fillRect(0, 0, w, h);
       const px = P.on ? P.x * w : w / 2 + Math.cos(time * 0.4) * w * 0.25, py = P.on ? P.y * h : h / 2 + Math.sin(time * 0.6) * h * 0.25;
       x.globalCompositeOperation = 'lighter';
       for (const p of ps) {
@@ -217,7 +208,7 @@
         p.x += p.vx; p.y += p.vy;
         if (p.x < 0) p.x += w; if (p.x > w) p.x -= w; if (p.y < 0) p.y += h; if (p.y > h) p.y -= h;
         const sp = Math.min(1, Math.hypot(p.vx, p.vy) / (6 * d));
-        x.fillStyle = `rgba(${61 + sp * 78 | 0},${123 - sp * 31 | 0},${255 - sp * 9 | 0},.75)`;
+        x.fillStyle = `rgba(${228 + sp * 15 | 0},${87 + sp * 152 | 0},${46 + sp * 185 | 0},.8)`;
         x.fillRect(p.x, p.y, 1.6 * d, 1.6 * d);
       }
       x.globalCompositeOperation = 'source-over';
@@ -247,8 +238,8 @@
       const tilt = P.on ? (P.x - 0.5) * 0.8 : 0;
       const sh = S[si], R = Math.min(w, h) * 0.36, cy = Math.cos(ry + tilt), sy = Math.sin(ry + tilt), cx = Math.cos(rx), sx = Math.sin(rx);
       const pr = sh.v.map(([a, b, z]) => { const X = a * cy - z * sy, Z1 = a * sy + z * cy; const Y = b * cx - Z1 * sx, Z = b * sx + Z1 * cx; const k = 2.6 / (2.6 + Z); return [w / 2 + X * R * k, h / 2 + Y * R * k, Z]; });
-      if (dots) { for (const p of pr) { const a = (1 - p[2]) / 2; x.fillStyle = `rgba(${a > 0.5 ? '61,123,255' : '139,92,246'},${0.35 + a * 0.6})`; x.beginPath(); x.arc(p[0], p[1], (1.5 + a * 2.5) * d, 0, 6.283); x.fill(); } }
-      else { x.lineWidth = 1.2 * d; for (const [i, j] of sh.e) { const a = (2 - pr[i][2] - pr[j][2]) / 4; x.strokeStyle = `rgba(${a > 0.5 ? '106,155,255' : '167,139,250'},${0.15 + a * 0.75})`; x.beginPath(); x.moveTo(pr[i][0], pr[i][1]); x.lineTo(pr[j][0], pr[j][1]); x.stroke(); } }
+      if (dots) { for (const p of pr) { const a = (1 - p[2]) / 2; x.fillStyle = `rgba(${a > 0.5 ? '228,87,46' : '243,239,231'},${0.35 + a * 0.6})`; x.beginPath(); x.arc(p[0], p[1], (1.5 + a * 2.5) * d, 0, 6.283); x.fill(); } }
+      else { x.lineWidth = 1.2 * d; for (const [i, j] of sh.e) { const a = (2 - pr[i][2] - pr[j][2]) / 4; x.strokeStyle = `rgba(${a > 0.5 ? '240,167,140' : '243,239,231'},${0.12 + a * 0.75})`; x.beginPath(); x.moveTo(pr[i][0], pr[i][1]); x.lineTo(pr[j][0], pr[j][1]); x.stroke(); } }
     });
     LABS.push(L);
     const fill = () => { const sel = $('lcShape'); const v = sel.value || 0; sel.innerHTML = (t('lcShapes') || []).map((n, i) => `<option value="${i}">${esc(n)}</option>`).join(''); sel.value = v; };
@@ -282,7 +273,7 @@
         let tx = 0, ty = 0, s = 1, col = '';
         if (fx === 'wave') ty = Math.sin(time * 3 + i * 0.5) * 10;
         if (fx === 'magnet' && P.on) { const b = el.getBoundingClientRect(); const dx = (b.left + b.width / 2 - r.left) / r.width - P.x, dy = (b.top + b.height / 2 - r.top) / r.height - P.y; const dd = Math.hypot(dx, dy); const f = Math.max(0, 0.25 - dd) * 4; tx = dx / (dd || 1) * f * 40; ty = dy / (dd || 1) * f * 40; s = 1 + f * 0.5; }
-        if (fx === 'rain') { col = `hsl(${(220 + Math.sin(time * 1.5 + i * 0.4) * 45) | 0} 90% 68%)`; ty = Math.sin(time * 2 + i * 0.3) * 4; }
+        if (fx === 'rain') { col = `hsl(${(18 + Math.sin(time * 1.5 + i * 0.4) * 22) | 0} 85% ${(62 + Math.sin(time + i) * 12) | 0}%)`; ty = Math.sin(time * 2 + i * 0.3) * 4; }
         el.style.transform = `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${s.toFixed(2)})`; el.style.color = col;
       });
     });
@@ -394,10 +385,57 @@
     const btn = $('cpBtn'); if (btn) btn.onclick = open;
   }
 
+
+  /* ---------- 11. Editorial interactions: cursor, loader, text reveals, scroll motion ---------- */
+  function cursor() {
+    if (!matchMedia('(hover:hover) and (pointer:fine)').matches || RM.matches) return;
+    const c = document.createElement('div'); c.className = 'cur'; c.setAttribute('aria-hidden', 'true'); c.innerHTML = '<b></b>'; document.body.appendChild(c);
+    let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
+    addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; const el = e.target.closest && e.target.closest('.case .cshot, .gcard, .hs, .gal .gitem, a, button, summary, [role=tab], .kn, input, textarea, select');
+      c.classList.remove('link', 'view');
+      if (el && el.matches('.case .cshot, .gcard, .hs, .gal .gitem')) { c.classList.add('view'); c.querySelector('b').textContent = el.matches('.gcard, .hs') ? (t('csPlay') || 'Play') : el.matches('.gal .gitem') ? (t('curOpen') || 'Open') : (t('curView') || 'View'); }
+      else if (el && !el.matches('input, textarea, select')) c.classList.add('link');
+      c.classList.toggle('hide', !!(el && el.matches('input, textarea, select')) || !!e.target.closest('.labstage'));
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => c.classList.add('hide'));
+    const tick = () => { cx += (x - cx) * 0.22; cy += (y - cy) * 0.22; c.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(tick); };
+    tick();
+  }
+  function loader() {
+    const l = $('loader'); if (!l) return;
+    const done = () => { l.classList.add('out'); setTimeout(() => l.remove(), 1100); try { sessionStorage.setItem('abs-loaded', '1'); } catch (e) {} };
+    const tm = setTimeout(done, 1600);
+    const go = () => { clearTimeout(tm); setTimeout(done, 350); };
+    if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+  }
+  let rvObs = null;
+  function reveals() {
+    if (RM.matches || !('IntersectionObserver' in window)) return;
+    rvObs = rvObs || new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('rvon'); rvObs.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+    document.querySelectorAll('.shead h2, .hero.ed .bigname .ln, .contact .cclose').forEach(h => {
+      if (lang() === 'ar') { h.classList.add('rvon'); return; }
+      const txt = h.textContent; if (!txt.trim() || h.dataset.rvText === txt) return;
+      const kids = [...h.childNodes];
+      if (kids.some(n => n.nodeType === 1 && !n.matches('span[data-k],em[data-k]'))) { h.classList.add('rvon'); return; }
+      h.innerHTML = kids.map(n => n.nodeType === 3 ? esc(n.textContent).replace(/(\S+)/g, '<span class="xrv"><span>$1</span></span>') : n.outerHTML.replace(/>([^<]+)</, (m, inner) => '>' + inner.replace(/(\S+)/g, '<span class="xrv"><span>$1</span></span>') + '<')).join('');
+      h.dataset.rvText = h.textContent;
+      h.querySelectorAll('.xrv>span').forEach((s, i) => s.style.transitionDelay = (i * 60) + 'ms');
+      h.classList.remove('rvon'); rvObs.observe(h);
+    });
+  }
+  function scrollMotion() {
+    if (RM.matches) return;
+    const l2 = document.querySelector('.hero.ed .bigname .ln2'), l1 = document.querySelector('.hero.ed .bigname .ln1'), st = document.querySelector('.stamp');
+    let tk = false;
+    addEventListener('scroll', () => { if (tk) return; tk = true; requestAnimationFrame(() => { tk = false; const y = Math.min(scrollY, 900);
+      if (l1) l1.style.transform = `translateX(${-y * 0.06}px)`; if (l2) l2.style.transform = `translateX(${y * 0.08}px)`; if (st) st.style.transform = `translateY(${y * 0.25}px) rotate(${y * 0.1}deg)`;
+      const nav = document.querySelector('nav'); if (nav) nav.classList.toggle('scrolled', scrollY > 30); }); }, { passive: true });
+  }
+
   /* ---------- boot ---------- */
-  const onRender = () => { filters(); studio(); techmap(); ghRender(); const tl = $('tl'); if (tl && !tl.querySelector('.next')) journeyNext(); };
+  const onRender = () => { filters(); studio(); techmap(); ghRender(); const tl = $('tl'); if (tl && !tl.querySelector('.next')) journeyNext(); requestAnimationFrame(reveals); };
   function boot() {
-    hero(); labTabs(); particles(); geometry(); typeLab(); contact(); swipe(); palette(); github();
+    loader(); hero(); cursor(); scrollMotion(); labTabs(); particles(); geometry(); typeLab(); contact(); swipe(); palette(); github();
     onRender(); document.addEventListener('abs:render', onRender);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
