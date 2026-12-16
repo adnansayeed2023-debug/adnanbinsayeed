@@ -1094,3 +1094,58 @@ html[lang=bn] .jodo-sub,html[lang=ar] .jodo-sub{font-family:var(--fd)!important;
 #tl li.jnow>div{border-color:var(--ink)!important;box-shadow:0 16px 40px -24px rgba(20,20,22,.35)!important}
 @media(max-width:900px){.jgrid{grid-template-columns:1fr}.jodo{position:sticky;top:110px;z-index:2;background:var(--bg);padding:8px 0 10px;border-bottom:1px solid var(--line)}.odo{font-size:64px}.jodo>p:first-child{font-size:20px}.jodo-sub{display:none}#tl li:not(.jnow){opacity:1}}
 @media(prefers-reduced-motion:reduce){.odo .os{transition:none}#tl li:not(.jnow){opacity:1}}
+
+/* ===== v21.7: one design language everywhere ===== */
+/* skills: from icon cards to an editorial ledger */
+#skillGrid{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:0!important;border-top:1px solid var(--ink);counter-reset:sk}
+#skillGrid .card{background:none!important;border:0!important;border-inline-end:1px solid var(--line2)!important;border-radius:0!important;box-shadow:none!important;padding:26px 24px 30px!important;counter-increment:sk;position:relative;transition:background .4s var(--ease)!important}
+#skillGrid .card:last-child{border-inline-end:0!important}
+#skillGrid .card .ico{display:none!important}
+#skillGrid .card::before{content:counter(sk,decimal-leading-zero);display:block;font:500 11px var(--fm);color:#E4572E;margin-bottom:28px}
+#skillGrid .card h3{font:400 clamp(24px,2.2vw,32px)/1.05 var(--fs)!important;letter-spacing:-.02em;margin:0 0 10px!important}
+html[lang=bn] #skillGrid .card h3,html[lang=ar] #skillGrid .card h3{font-family:var(--fd)!important;font-weight:700!important}
+#skillGrid .card p{color:var(--ink2)!important;font-size:15px}
+#skillGrid .card:hover{background:var(--card)!important}
+@media(max-width:900px){#skillGrid{grid-template-columns:1fr 1fr!important}#skillGrid .card:nth-child(2){border-inline-end:0!important}#skillGrid .card:nth-child(-n+2){border-bottom:1px solid var(--line2)!important}}
+.langs{border-block:1px solid var(--line2);gap:0!important;margin-top:0!important}
+.langs>*{background:none!important;border:0!important;border-inline-end:1px solid var(--line2)!important;border-radius:0!important;box-shadow:none!important}
+.langs>*:last-child{border-inline-end:0!important}
+/* services: numbered rows with a sliding arrow */
+#servGrid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:0 clamp(24px,4vw,60px)!important;border-top:1px solid var(--ink)}
+#servGrid .card{display:grid!important;grid-template-columns:48px 1fr 30px;gap:4px 16px;align-items:baseline;background:none!important;border:0!important;border-bottom:1px solid var(--line2)!important;border-radius:0!important;box-shadow:none!important;padding:24px 0!important;position:relative;transition:padding .5s var(--ease)!important}
+#servGrid .card .ico{display:none!important}
+#servGrid .card .num{position:static!important;grid-row:1/3;font:500 12px var(--fm)!important;color:#E4572E!important;background:none!important}
+#servGrid .card h3{grid-column:2;font:400 clamp(24px,2.3vw,34px)/1.05 var(--fs)!important;letter-spacing:-.02em;margin:0!important}
+html[lang=bn] #servGrid .card h3,html[lang=ar] #servGrid .card h3{font-family:var(--fd)!important;font-weight:700!important}
+#servGrid .card p{grid-column:2;color:var(--ink2)!important;margin:6px 0 0!important;font-size:15px}
+#servGrid .card::after{content:"↗";grid-column:3;grid-row:1;font-size:22px;color:var(--ink3);transition:transform .5s var(--ease),color .3s}
+#servGrid .card:hover{padding-inline-start:10px!important}
+#servGrid .card:hover::after{transform:translate(4px,-4px);color:#E4572E}
+#servGrid .card:hover h3{color:#E4572E}
+@media(max-width:800px){#servGrid{grid-template-columns:1fr!important}}
+/* proposal: calmer, editorial */
+.prop{border-radius:6px!important;box-shadow:none!important;border:1px solid var(--line2)!important;background:var(--card)!important}
+.prop h3,.prop .pl h3,.prop h2{font-family:var(--fs)!important;font-weight:400!important;letter-spacing:-.02em;font-size:clamp(28px,2.8vw,40px)!important;line-height:1.05!important}
+html[lang=bn] .prop h3,html[lang=ar] .prop h3,html[lang=bn] .prop h2,html[lang=ar] .prop h2{font-family:var(--fd)!important;font-weight:700!important}
+.prop input,.prop select,.prop textarea{background:#fff!important;border:1px solid var(--line2)!important;border-radius:6px!important}
+.prop input:focus,.prop select:focus,.prop textarea:focus{border-color:var(--ink)!important;outline:none}
+/* games: quiet feature tags (no emoji badges) */
+.gfeat li{font-family:var(--fm)!important;font-size:11.5px!important;letter-spacing:.04em;padding:6px 12px!important}
+.gfeat li span{display:none!important}
+.gfeat li b{font-weight:500!important}
+html[lang=bn] .gfeat li,html[lang=ar] .gfeat li{font-family:var(--fd)!important;letter-spacing:0;font-size:13px!important}
+/* about: an open editorial spread instead of boxed cards */
+.about .bento .bx{border-radius:4px!important}
+.about .bento .bx.b1{background:none!important;border:0!important;border-top:1px solid var(--ink)!important;border-radius:0!important;padding-inline:0!important}
+.about .bento .bx.b3{background:none!important;border:0!important;border-top:1px solid var(--line2)!important;border-radius:0!important;padding-inline:0!important}
+.about .bento .bx.b3 h3,.about .bento .bx.b3 b{font-family:var(--fs)!important;font-weight:400;font-size:clamp(22px,2vw,30px)!important}
+.about .bento .bx.b4{background:var(--card)!important}
+/* awards: tags as quiet mono labels */
+.awards .aw [class*=tag],.awards .aw .pill,.awards .badge{border-radius:999px!important}
+.awards .aw>*{border-radius:4px!important;box-shadow:none!important}
+.awards .aw h3{font-family:var(--fs)!important;font-weight:400!important;font-size:21px!important;letter-spacing:-.01em}
+html[lang=bn] .awards .aw h3,html[lang=ar] .awards .aw h3{font-family:var(--fd)!important;font-weight:700!important;font-size:18px!important}
+/* gallery captions */
+.gal .gitem figcaption,.gal .gitem .cap{font-family:var(--fd)}
+/* sub-section headings: align the label with the title */
+.sub .shead .eb{align-self:end!important;padding-bottom:12px!important}
