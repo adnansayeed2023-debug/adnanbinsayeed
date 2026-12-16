@@ -40,7 +40,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Outfit:wght@300..900&family=Geist+Mono:wght@400..600&family=Cairo:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css?v=13">
-<link rel="stylesheet" href="/v21.css?v=17">
+<link rel="stylesheet" href="/v21.css?v=18">
 
 </head>
 <body>
@@ -121,6 +121,15 @@
   <p class="mono mfk" id="mfT" data-k="mfK">A note before you scroll</p>
   <p class="mf" data-k="mf1"></p>
   <p class="mfsig"><img src="/logo.svg" alt="" width="40" height="40"><span data-k="mfSig">Adnan Bin Sayeed, Sylhet</span></p>
+</div></section>
+<section class="doors" aria-labelledby="drT"><div class="wrap">
+  <div class="drhead"><p class="mono drk" data-k="drK">Choose a door</p><h2 id="drT" data-k="drT">Four doors into my work</h2><p class="drd" data-k="drD"></p></div>
+  <div class="drgrid">
+    <a class="door d1" href="#work" data-filter="web"><span class="dframe"><span class="dinside"><b data-k="dr1"></b><i data-k="drIn">Walk in</i></span><span class="dleaf" aria-hidden="true"><i class="knob"></i><em>01</em></span></span><span class="dlabel"><b data-k="dr1"></b><small data-k="dr1d"></small></span></a>
+    <a class="door d2" href="#play"><span class="dframe"><span class="dinside"><b data-k="dr2"></b><i data-k="drIn">Walk in</i></span><span class="dleaf" aria-hidden="true"><i class="knob"></i><em>02</em></span></span><span class="dlabel"><b data-k="dr2"></b><small data-k="dr2d"></small></span></a>
+    <a class="door d3" href="#lab"><span class="dframe"><span class="dinside"><b data-k="dr3"></b><i data-k="drIn">Walk in</i></span><span class="dleaf" aria-hidden="true"><i class="knob"></i><em>03</em></span></span><span class="dlabel"><b data-k="dr3"></b><small data-k="dr3d"></small></span></a>
+    <a class="door d4" href="#about"><span class="dframe"><span class="dinside"><b data-k="dr4"></b><i data-k="drIn">Walk in</i></span><span class="dleaf" aria-hidden="true"><i class="knob"></i><em>04</em></span></span><span class="dlabel"><b data-k="dr4"></b><small data-k="dr4d"></small></span></a>
+  </div>
 </div></section>
 <section class="about" id="about"><div class="wrap">
   <div class="shead" data-num="02">
@@ -472,7 +481,7 @@
 
 <script src="data.js?v=12"></script>
 <script src="motion.js?v=12" defer></script>
-<script src="universe.js?v=14" defer></script>
+<script src="universe.js?v=15" defer></script>
 <script>
 {
   const SD=window.SITE_DEFAULTS;const T=SD.T;const PROJ=SD.projects;const COVERS=SD.covers;const PDEF=JSON.parse(JSON.stringify(PROJ));const RANK=p=>(p.img?2:0)-(p.cover=='portfolio'?1:0);PROJ.sort((a,b)=>RANK(b)-RANK(a));

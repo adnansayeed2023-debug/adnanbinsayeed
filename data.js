@@ -498,7 +498,19 @@ window.SITE_DEFAULTS={
    "rkWeb": "Website",
    "rkGame": "3D game",
    "ltTalk": "Let's talk · Let's talk · Let's talk · Let's talk · ",
-   "finK": "Thanks for scrolling all the way down."
+   "finK": "Thanks for scrolling all the way down.",
+   "drK": "Choose a door",
+   "drT": "Four doors into my work",
+   "drD": "Each one opens a different part of what I make. Hover to peek inside, click to walk in.",
+   "dr1": "Websites",
+   "dr1d": "Seven sites, live on the web",
+   "dr2": "Games",
+   "dr2d": "Four 3D games to play now",
+   "dr3": "The Lab",
+   "dr3d": "Five experiments to touch",
+   "dr4": "My story",
+   "dr4d": "Who I am and where I study",
+   "drIn": "Walk in"
   },
   "bn": {
    "ch1": "আরবি কোর্সে ১ম",
@@ -997,7 +1009,19 @@ window.SITE_DEFAULTS={
    "rkWeb": "ওয়েবসাইট",
    "rkGame": "3D গেম",
    "ltTalk": "চলুন কথা বলি · চলুন কথা বলি · চলুন কথা বলি · ",
-   "finK": "এত নিচ পর্যন্ত স্ক্রল করার জন্য ধন্যবাদ।"
+   "finK": "এত নিচ পর্যন্ত স্ক্রল করার জন্য ধন্যবাদ।",
+   "drK": "একটা দরজা বেছে নিন",
+   "drT": "আমার কাজের চারটা দরজা",
+   "drD": "প্রতিটা দরজা আমার কাজের আলাদা একটা অংশ খোলে। মাউস রাখলে উঁকি দেবেন, ক্লিক করলে ভেতরে ঢুকবেন।",
+   "dr1": "ওয়েবসাইট",
+   "dr1d": "সাতটা সাইট, ওয়েবে লাইভ",
+   "dr2": "গেম",
+   "dr2d": "এখনই খেলার মতো চারটা 3D গেম",
+   "dr3": "ল্যাব",
+   "dr3d": "ছুঁয়ে দেখার মতো পাঁচটা এক্সপেরিমেন্ট",
+   "dr4": "আমার গল্প",
+   "dr4d": "আমি কে আর কোথায় পড়ি",
+   "drIn": "ভেতরে যান"
   },
   "ar": {
    "ch1": "الأول · دورة العربية",
@@ -1496,7 +1520,19 @@ window.SITE_DEFAULTS={
    "rkWeb": "موقع",
    "rkGame": "لعبة ثلاثية الأبعاد",
    "ltTalk": "لنتحدّث · لنتحدّث · لنتحدّث · لنتحدّث · ",
-   "finK": "شكرًا لأنك وصلت إلى الأسفل."
+   "finK": "شكرًا لأنك وصلت إلى الأسفل.",
+   "drK": "اختر بابًا",
+   "drT": "أربعة أبواب إلى أعمالي",
+   "drD": "كل باب يفتح جزءًا مختلفًا مما أصنعه. مرّر المؤشر لتلقي نظرة، وانقر لتدخل.",
+   "dr1": "المواقع",
+   "dr1d": "سبعة مواقع منشورة",
+   "dr2": "الألعاب",
+   "dr2d": "أربع ألعاب ثلاثية الأبعاد",
+   "dr3": "المختبر",
+   "dr3d": "خمس تجارب تفاعلية",
+   "dr4": "قصتي",
+   "dr4d": "من أنا وأين أدرس",
+   "drIn": "ادخل"
   }
  },
  "awards": [

@@ -683,10 +683,39 @@
     new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { g.classList.add('up'); o.disconnect(); } }), { threshold: 0.3 }).observe(g);
   }
 
+
+  /* section-to-section transitions: a vermilion sheet wipes across with the destination's name */
+  function wipes() {
+    const sheet = document.createElement('div'); sheet.className = 'wipe2'; sheet.setAttribute('aria-hidden', 'true'); sheet.innerHTML = '<b></b>'; document.body.appendChild(sheet);
+    let busy = false;
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+      const id = a.getAttribute('href').slice(1), el = id && document.getElementById(id); if (!el) return;
+      const fl = a.dataset.filter; if (fl) { const b = document.querySelector(`#pfBar [data-f="${fl}"]`); b && b.click(); }
+      if (RM.matches || busy || !a.matches('.door, nav a, .drawer a, .hero.ed .btns a, footer a')) return;
+      e.preventDefault(); busy = true;
+      const lbl = (a.querySelector('.dlabel b, span[data-k]') || a).textContent.trim();
+      sheet.querySelector('b').textContent = lbl; sheet.className = 'wipe2 in';
+      setTimeout(() => { document.documentElement.style.scrollBehavior = 'auto'; el.scrollIntoView(); document.documentElement.style.scrollBehavior = ''; history.replaceState(null, '', '#' + id); sheet.className = 'wipe2 out'; }, 620);
+      setTimeout(() => { sheet.className = 'wipe2'; busy = false; }, 1400);
+    });
+  }
+  /* free fall: my logo tumbles down the side of the page as you read, and lands in the footer */
+  function faller() {
+    if (!matchMedia('(hover:hover) and (pointer:fine) and (min-width:1180px)').matches || RM.matches) return;
+    const f = document.createElement('div'); f.className = 'faller'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = '<img src="/logo.svg" alt="" width="52" height="52"><i></i>'; document.body.appendChild(f);
+    let tk = false, landed = false;
+    const up = () => { tk = false; const h = document.documentElement.scrollHeight - innerHeight, p = h > 0 ? scrollY / h : 0;
+      const y = innerHeight * (0.14 + p * 0.7), x = Math.sin(p * 14) * 22, r = p * 900;
+      f.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; f.querySelector('img').style.transform = `rotate(${r.toFixed(0)}deg)`;
+      f.classList.toggle('show', p > 0.04); const l = p > 0.985; if (l !== landed) { landed = l; f.classList.toggle('land', l); if (l) ACH.give('explorer'); } };
+    addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(up); } }, { passive: true }); up();
+  }
+
   /* ---------- boot ---------- */
   const onRender = () => { filters(); studio(); techmap(); ghRender(); const tl = $('tl'); if (tl && !tl.querySelector('.next')) journeyNext(); requestAnimationFrame(reveals); requestAnimationFrame(cardReveal); };
   function boot() {
-    loader(); hero(); cursor(); scrollMotion(); progress(); magnetic(); manifesto(); nameLetters(); echoName(); greet(); tilt(); ACH.watch(); reel(); scenes(); talk(); finale(); labTabs(); particles(); geometry(); flowField(); ripples(); gravity(); contact(); swipe(); palette();
+    loader(); hero(); cursor(); scrollMotion(); progress(); magnetic(); manifesto(); nameLetters(); echoName(); greet(); tilt(); ACH.watch(); reel(); scenes(); talk(); finale(); wipes(); faller(); labTabs(); particles(); geometry(); flowField(); ripples(); gravity(); contact(); swipe(); palette();
     onRender(); document.addEventListener('abs:render', onRender);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
