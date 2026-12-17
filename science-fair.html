@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carbon Purification Model for Factories · Adnan Bin Sayeed</title>
+<meta name="description" content="A science fair project by Adnan Bin Sayeed, Jawad Karim Choudury and Ifaz Hussain Navid: a model that shows how a factory could clean its smoke before it reaches the air.">
+<link rel="canonical" href="https://www.adnanbinsayeed.site/science-fair">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Carbon Purification Model for Factories">
+<meta property="og:description" content="A science fair project by Adnan Bin Sayeed and friends.">
+<meta property="og:url" content="https://www.adnanbinsayeed.site/science-fair">
+<meta name="theme-color" content="#16120F">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..900&family=Fraunces:ital,opsz,wght@1,9..144,300..500&family=Geist+Mono:wght@400..600&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/bangla.css">
+<style>
+:root{--ink:#F4EFE8;--ink2:rgba(244,239,232,.72);--acc:#E4572E;--teal:#3FD1C1;--fs:"Inter Tight","Hind Siliguri","Cairo",system-ui,sans-serif;--fm:"Geist Mono",ui-monospace,monospace;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#16120F;color:var(--ink);font:16px/1.6 var(--fs);-webkit-font-smoothing:antialiased;overflow-x:clip}
+html[lang=bn] body{font-family:"Hind Siliguri",var(--fs)}html[lang=ar] body{font-family:"Cairo",var(--fs)}
+a{color:inherit}
+.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(16px,4vw,48px);transition:color .6s}
+.back{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:15px}
+.back img{width:34px;height:34px;border-radius:10px}
+.langs{display:flex;border:1px solid currentColor;border-radius:999px;overflow:hidden;opacity:.85}
+.langs button{background:none;border:0;color:inherit;font:600 13px var(--fs);padding:7px 12px;cursor:pointer}
+.langs button[aria-pressed=true]{background:currentColor}.langs button[aria-pressed=true] span{color:#16120F;mix-blend-mode:normal}
+body.clean .langs button[aria-pressed=true] span{color:#F4F8FB}
+/* the scroll story */
+.story{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;z-index:0}
+.stage canvas{width:100%;height:100%;display:block}
+.meter{position:absolute;inset-inline-end:clamp(16px,4vw,48px);bottom:clamp(20px,5vh,48px);display:flex;align-items:center;gap:12px;font:500 11px var(--fm);letter-spacing:.14em;text-transform:uppercase}
+html[lang=bn] .meter,html[lang=ar] .meter{font-family:inherit;letter-spacing:0;text-transform:none;font-size:13px}
+.meter i{position:relative;width:140px;height:4px;border-radius:4px;background:rgba(127,127,127,.35);overflow:hidden}
+.meter i b{position:absolute;inset:0;transform-origin:0 50%;background:linear-gradient(90deg,#8B6B54,var(--teal));transform:scaleX(var(--clean,0))}
+html[dir=rtl] .meter i b{transform-origin:100% 50%}
+.scene{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:110px clamp(20px,6vw,96px)}
+.scene.r{justify-content:flex-end}
+.card{max-width:min(620px,92vw)}
+.k{font:500 12px var(--fm);letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin:0 0 18px}
+html[lang=bn] .k,html[lang=ar] .k{font-family:inherit;letter-spacing:0;text-transform:none;font-size:15px}
+h1,h2{font-weight:800;letter-spacing:-.045em;line-height:.92;margin:0 0 22px}
+h1{font-size:clamp(54px,9vw,138px)}h2{font-size:clamp(46px,7.4vw,116px)}
+html[lang=bn] h1,html[lang=bn] h2,html[lang=ar] h1,html[lang=ar] h2{letter-spacing:0;line-height:1.12}
+h1 em,h2 em{font-family:"Fraunces",serif;font-style:italic;font-weight:300;letter-spacing:-.03em;color:var(--acc)}
+html[lang=bn] h1 em,html[lang=bn] h2 em,html[lang=ar] h1 em,html[lang=ar] h2 em{font-family:inherit;font-style:normal;font-weight:800}
+.card p{font-size:clamp(17px,1.4vw,21px);color:var(--ink2);max-width:32em;margin:0}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0;border-top:1px solid currentColor}
+.steps li{display:grid;grid-template-columns:56px 1fr;gap:4px 14px;padding:18px 0;border-bottom:1px solid rgba(127,127,127,.35)}
+.steps li i{grid-row:1/3;font:500 13px var(--fm);font-style:normal;color:var(--acc);padding-top:6px}
+.steps li b{font-size:clamp(22px,2.2vw,30px);font-weight:800;letter-spacing:-.02em}
+.steps li span{color:var(--ink2)}
+/* text reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
+.on .rv{opacity:1;transform:none}.on .rv:nth-child(2){transition-delay:.12s}.on .rv:nth-child(3){transition-delay:.24s}.on .rv:nth-child(4){transition-delay:.36s}
+/* light half of the story */
+body.clean{--ink:#13202A;--ink2:rgba(19,32,42,.72);color:#13202A}
+body{transition:color .8s var(--ease)}
+/* after the story */
+.after{position:relative;z-index:2;background:#F4F8FB;color:#13202A;padding:clamp(80px,10vw,140px) clamp(20px,6vw,96px)}
+.after h2{font-size:clamp(44px,6vw,92px)}
+.team{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:clamp(14px,2vw,24px);margin-top:clamp(30px,4vw,56px)}
+.mem{border-top:2px solid #13202A;padding-top:18px}
+.mem .av{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:26px;color:#fff;background:#13202A;margin-bottom:18px}
+.mem.lead .av{background:var(--acc)}
+.mem small{display:block;font:500 11px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+html[lang=bn] .mem small,html[lang=ar] .mem small{font-family:inherit;letter-spacing:0;text-transform:none;font-size:14px}
+.mem b{display:block;font-size:clamp(24px,2.4vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:6px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:40px}
+.photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
+.photos:empty{display:none}
+.end{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(50px,7vw,90px);padding-top:28px;border-top:1px solid rgba(19,32,42,.2)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;background:#13202A;color:#F4F8FB;text-decoration:none;font-weight:700;transition:transform .4s var(--ease),background .3s}
+.btn:hover{background:var(--acc);transform:translateY(-2px)}.btn.o{background:none;color:#13202A;border:1px solid #13202A}.btn.o:hover{background:#13202A;color:#F4F8FB}
+@media(max-width:800px){.team{grid-template-columns:1fr}.scene,.scene.r{justify-content:flex-start;align-items:flex-start;padding-top:96px}.card{padding:20px;margin:0 -8px;border-radius:18px;background:rgba(22,18,15,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}body.clean .card{background:rgba(244,248,251,.66)}.meter{inset-inline-start:20px;inset-inline-end:auto;bottom:18px}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="/#work"><img src="/logo.svg" alt="" width="34" height="34"><span data-t="back">Adnan Bin Sayeed</span></a>
+  <div class="langs" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true"><span>EN</span></button><button type="button" data-l="bn" aria-pressed="false"><span>বাংলা</span></button><button type="button" data-l="ar" aria-pressed="false"><span>عربي</span></button></div>
+</header>
+
+<main>
+<div class="story" id="story">
+  <div class="stage" aria-hidden="true"><canvas id="cv"></canvas><div class="meter"><span data-t="meter">Air in the model</span><i><b></b></i></div></div>
+  <section class="scene"><div class="card"><p class="k rv" data-t="k1">Science fair project</p><h1 class="rv" data-t="h1" data-html="1">Factories breathe out <em>smoke.</em></h1><p class="rv" data-t="p1"></p></div></section>
+  <section class="scene r"><div class="card"><h2 class="rv" data-t="h2" data-html="1">What if it came out <em>clean?</em></h2><p class="rv" data-t="p2"></p></div></section>
+  <section class="scene"><div class="card"><p class="k rv" data-t="k3">Our model</p><h2 class="rv" data-t="h3">Carbon Purification Model for Factories</h2><p class="rv" data-t="p3"></p></div></section>
+  <section class="scene r"><div class="card"><h2 class="rv" data-t="h4" data-html="1">Catch. Clean. <em>Release.</em></h2>
+    <ol class="steps rv"><li><i>01</i><b data-t="s1">Catch</b><span data-t="s1d"></span></li><li><i>02</i><b data-t="s2">Clean</b><span data-t="s2d"></span></li><li><i>03</i><b data-t="s3">Release</b><span data-t="s3d"></span></li></ol></div></section>
+  <section class="scene"><div class="card"><h2 class="rv" data-t="h5" data-html="1">Cleaner air <em>out.</em></h2><p class="rv" data-t="p5"></p></div></section>
+</div>
+
+<section class="after" aria-labelledby="teamT">
+  <p class="k" data-t="tk">The team</p>
+  <h2 id="teamT" data-t="tt">Three friends, one idea.</h2>
+  <div class="team">
+    <div class="mem lead"><div class="av" aria-hidden="true">A</div><small data-t="lead">Team leader</small><b>Adnan Bin Sayeed</b></div>
+    <div class="mem"><div class="av" aria-hidden="true">J</div><small data-t="member">Team member</small><b>Jawad Karim Choudury</b></div>
+    <div class="mem"><div class="av" aria-hidden="true">I</div><small data-t="member">Team member</small><b>Ifaz Hussain Navid</b></div>
+  </div>
+  <div class="photos" id="photos"></div>
+  <div class="end"><a class="btn" href="/#work" data-t="more">See more of my work</a><a class="btn o" href="/#contact" data-t="talk">Contact me</a></div>
+</section>
+</main>
+
+<script>
+(() => {
+  const T = {
+    en: { back: 'Adnan Bin Sayeed', meter: 'Air in the model', k1: 'Science fair project', h1: 'Factories breathe out <em>smoke.</em>',
+      p1: 'Every day, factory chimneys send smoke full of carbon into the air we all share. Scroll down and watch what our model does with it.',
+      h2: 'What if it came out <em>clean?</em>', p2: 'That question started our project. We built a model to show one way a factory could clean its smoke before it leaves the chimney.',
+      k3: 'Our model', h3: 'Carbon Purification Model for Factories', p3: 'A model made by three friends: one factory, one chimney, and a purification stage in between.',
+      h4: 'Catch. Clean. <em>Release.</em>', s1: 'Catch', s1d: 'The smoke is collected at the chimney instead of going straight into the sky.', s2: 'Clean', s2d: 'It passes through the purification stage, where the carbon is held back.', s3: 'Release', s3d: 'Cleaner air comes out at the top.',
+      h5: 'Cleaner air <em>out.</em>', p5: 'A small model with a big idea: factories and clean air can work together.',
+      tk: 'The team', tt: 'Three friends, one idea.', lead: 'Team leader', member: 'Team member', more: 'See more of my work', talk: 'Contact me' },
+    bn: { back: 'আদনান বিন সাঈদ', meter: 'মডেলের বাতাস', k1: 'বিজ্ঞান মেলার প্রজেক্ট', h1: 'কারখানা ধোঁয়া <em>ছাড়ে।</em>',
+      p1: 'প্রতিদিন কারখানার চিমনি কার্বনভরা ধোঁয়া ছাড়ে আমাদের সবার বাতাসে। নিচে স্ক্রল করুন, দেখুন আমাদের মডেল সেই ধোঁয়ার কী করে।',
+      h2: 'যদি ধোঁয়াটা <em>পরিষ্কার</em> হয়ে বের হতো?', p2: 'এই প্রশ্ন থেকেই আমাদের প্রজেক্টের শুরু। চিমনি থেকে বের হওয়ার আগেই একটা কারখানা কীভাবে তার ধোঁয়া পরিষ্কার করতে পারে, তার একটা উপায় দেখাতে আমরা মডেলটা বানিয়েছি।',
+      k3: 'আমাদের মডেল', h3: 'কারখানার জন্য কার্বন পরিশোধন মডেল', p3: 'তিন বন্ধুর বানানো একটা মডেল: একটা কারখানা, একটা চিমনি, আর মাঝে একটা পরিশোধন ধাপ।',
+      h4: 'ধরা। পরিষ্কার। <em>মুক্তি।</em>', s1: 'ধরা', s1d: 'ধোঁয়া সরাসরি আকাশে না গিয়ে চিমনিতেই জমা হয়।', s2: 'পরিষ্কার', s2d: 'তারপর পরিশোধন ধাপের ভেতর দিয়ে যায়, যেখানে কার্বন আটকে থাকে।', s3: 'মুক্তি', s3d: 'ওপর দিয়ে বের হয় আরও পরিষ্কার বাতাস।',
+      h5: 'বের হয় পরিষ্কার <em>বাতাস।</em>', p5: 'ছোট মডেল, বড় ভাবনা: কারখানা আর পরিষ্কার বাতাস একসাথে চলতে পারে।',
+      tk: 'আমাদের দল', tt: 'তিন বন্ধু, এক ভাবনা।', lead: 'দলনেতা', member: 'দলের সদস্য', more: 'আমার আরও কাজ দেখুন', talk: 'যোগাযোগ করুন' },
+    ar: { back: 'عدنان بن سعيد', meter: 'الهواء في النموذج', k1: 'مشروع معرض العلوم', h1: 'المصانع تنفث <em>الدخان.</em>',
+      p1: 'كل يوم تُطلق مداخن المصانع دخانًا مليئًا بالكربون في الهواء الذي نتشاركه جميعًا. مرّر للأسفل وشاهد ما يفعله نموذجنا به.',
+      h2: 'ماذا لو خرج <em>نظيفًا؟</em>', p2: 'من هذا السؤال بدأ مشروعنا. صنعنا نموذجًا يُظهر طريقة يمكن بها للمصنع أن ينقّي دخانه قبل أن يغادر المدخنة.',
+      k3: 'نموذجنا', h3: 'نموذج تنقية الكربون للمصانع', p3: 'نموذج صنعه ثلاثة أصدقاء: مصنع ومدخنة ومرحلة تنقية بينهما.',
+      h4: 'التقاط. تنقية. <em>إطلاق.</em>', s1: 'التقاط', s1d: 'يُجمع الدخان عند المدخنة بدل أن يصعد مباشرة إلى السماء.', s2: 'تنقية', s2d: 'يمرّ عبر مرحلة التنقية حيث يُحتجز الكربون.', s3: 'إطلاق', s3d: 'يخرج هواء أنظف من الأعلى.',
+      h5: 'هواء أنظف <em>يخرج.</em>', p5: 'نموذج صغير بفكرة كبيرة: المصانع والهواء النظيف يمكن أن يعملا معًا.',
+      tk: 'الفريق', tt: 'ثلاثة أصدقاء وفكرة واحدة.', lead: 'قائد الفريق', member: 'عضو الفريق', more: 'شاهد المزيد من أعمالي', talk: 'تواصل معي' }
+  };
+  let L = 'en'; try { const s = localStorage.getItem('abs-lang'); if (T[s]) L = s; } catch (e) {}
+  const apply = () => {
+    document.documentElement.lang = L; document.documentElement.dir = L === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-t]').forEach(el => { const v = T[L][el.dataset.t]; if (v == null) return; if (el.dataset.html) el.innerHTML = v; else el.textContent = v; });
+    document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === L));
+  };
+  document.querySelectorAll('.langs button').forEach(b => b.onclick = () => { L = b.dataset.l; try { localStorage.setItem('abs-lang', L); } catch (e) {} apply(); });
+  apply();
+
+  /* reveal each scene's text as it arrives */
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)), { threshold: .35 });
+  document.querySelectorAll('.scene').forEach(s => io.observe(s));
+
+  /* the factory: smoke turns from dark to clean as you scroll through the story */
+  const cv = document.getElementById('cv'), x = cv.getContext('2d'), story = document.getElementById('story');
+  let W = 0, H = 0, D = 1, p = 0, sp = 0, wind = 0, twind = 0, last = 0, fxs = .7;
+  const fit = () => { D = Math.min(devicePixelRatio || 1, 1.6); W = cv.clientWidth * D; H = cv.clientHeight * D; cv.width = W; cv.height = H; };
+  fit(); addEventListener('resize', fit);
+  addEventListener('pointermove', e => { twind = (e.clientX / innerWidth - .5) * 1.4; }, { passive: true });
+  const mix = (a, b, t) => a + (b - a) * t;
+  const col = (c1, c2, t) => `rgb(${Math.round(mix(c1[0], c2[0], t))},${Math.round(mix(c1[1], c2[1], t))},${Math.round(mix(c1[2], c2[2], t))})`;
+  const ease = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
+  const parts = [];
+  const scroll = () => { const r = story.getBoundingClientRect(), tot = story.offsetHeight - innerHeight; p = Math.max(0, Math.min(1, -r.top / Math.max(1, tot))); };
+  addEventListener('scroll', scroll, { passive: true }); scroll();
+  function draw(ts) {
+    const dt = Math.min(.05, (ts - last) / 1000 || .016); last = ts;
+    sp += (p - sp) * (RM ? 1 : .08); wind += (twind - wind) * .03;
+    const clean = ease((sp - .38) / .38), unit = ease((sp - .26) / .16), sky = ease((sp - .5) / .45);
+    document.body.classList.toggle('clean', sky > .5);
+    document.documentElement.style.setProperty('--clean', clean.toFixed(3));
+    const top = H * .46 > 0 ? 1 : 1;
+    // sky
+    const g = x.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, col([22, 18, 15], [214, 236, 248], sky)); g.addColorStop(.6, col([46, 36, 29], [236, 244, 250], sky)); g.addColorStop(1, col([70, 54, 42], [244, 248, 251], sky));
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    // sun once the air is clean
+    if (sky > 0) { const sx = W * .78, sy = H * .22, sr = Math.min(W, H) * .09; const sg = x.createRadialGradient(sx, sy, 0, sx, sy, sr * 3); sg.addColorStop(0, `rgba(255,214,150,${.9 * sky})`); sg.addColorStop(.3, `rgba(255,200,140,${.35 * sky})`); sg.addColorStop(1, 'rgba(255,200,140,0)'); x.fillStyle = sg; x.fillRect(0, 0, W, H); }
+    // ground and factory, sized to the screen
+    const mob = W < 800 * D, s = Math.min(W / 1400, H / 900) * (mob ? 1.25 : 1), gy = H * .8; const seg = Math.min(4, Math.round(sp * 4)), tfx = mob ? .5 : (seg % 2 ? .3 : .7); fxs += (tfx - fxs) * (RM ? 1 : .05); const fx = W * fxs;
+    x.fillStyle = col([12, 10, 9], [190, 208, 214], sky); x.fillRect(0, gy, W, H - gy);
+    const ink = col([10, 8, 7], [36, 58, 72], sky);
+    x.fillStyle = ink;
+    // main hall with a saw-tooth roof
+    const hw = 520 * s, hh = 150 * s, hx = fx - hw * .62;
+    x.fillRect(hx, gy - hh, hw, hh);
+    for (let i = 0; i < 5; i++) { const bx = hx + i * hw / 5; x.beginPath(); x.moveTo(bx, gy - hh); x.lineTo(bx + hw / 5, gy - hh - 60 * s); x.lineTo(bx + hw / 5, gy - hh); x.fill(); }
+    // side block
+    x.fillRect(hx - 160 * s, gy - 90 * s, 170 * s, 90 * s);
+    // windows (warm in smog, cool when clean)
+    x.fillStyle = col([255, 170, 80], [255, 255, 255], sky); x.globalAlpha = .55 + .2 * Math.sin(ts / 700);
+    for (let i = 0; i < 9; i++) x.fillRect(hx + 24 * s + i * 54 * s, gy - hh + 50 * s, 26 * s, 34 * s);
+    x.globalAlpha = 1;
+    // chimney
+    const cw = 44 * s, ch = 380 * s, cx = fx + 40 * s, ctop = gy - hh - ch + 120 * s;
+    x.fillStyle = ink; x.fillRect(cx - cw / 2, ctop, cw, gy - ctop);
+    x.fillStyle = col([160, 60, 40], [228, 87, 46], sky); for (let k = 0; k < 2; k++) x.fillRect(cx - cw / 2, ctop + 18 * s + k * 26 * s, cw, 8 * s);
+    // purification unit wraps the chimney top
+    const uy = ctop + 40 * s, uh = 120 * s, uw = 110 * s * unit;
+    if (unit > 0) {
+      x.save(); x.globalAlpha = unit;
+      x.fillStyle = col([40, 44, 46], [24, 44, 58], sky);
+      x.beginPath(); x.roundRect(cx - uw / 2, uy, uw, uh, 18 * s); x.fill();
+      const glow = .6 + .4 * Math.sin(ts / 300);
+      x.fillStyle = `rgba(63,209,193,${.75 * glow})`; x.fillRect(cx - uw / 2 + 8 * s, uy + uh * .45, uw - 16 * s, 10 * s);
+      x.shadowColor = 'rgba(63,209,193,.9)'; x.shadowBlur = 30 * s * glow; x.fillRect(cx - uw / 2 + 8 * s, uy + uh * .45, uw - 16 * s, 10 * s);
+      x.restore();
+    }
+    // smoke
+    const out = ctop; const spawn = RM ? 0 : 3;
+    for (let i = 0; i < spawn; i++) parts.push({ x: cx + (Math.random() - .5) * cw * .6, y: out, vx: (Math.random() - .5) * .4, vy: -(.8 + Math.random() * .7), r: (10 + Math.random() * 14) * s, a: 1, c: clean });
+    if (parts.length > 320) parts.splice(0, parts.length - 320);
+    for (const q of parts) {
+      q.x += (q.vx + wind * .9 + .25) * D * 60 * dt; q.y += q.vy * D * 60 * dt; q.r += 9 * s * dt; q.a -= dt * (.18 + q.c * .25);
+      if (q.a <= 0) continue;
+      const dirty = 1 - q.c;
+      x.fillStyle = q.c > .5 ? `rgba(255,255,255,${q.a * .55 * (1 - sky * .3)})` : `rgba(${Math.round(mix(70, 150, q.c))},${Math.round(mix(60, 150, q.c))},${Math.round(mix(52, 150, q.c))},${q.a * (.55 + dirty * .25)})`;
+      x.beginPath(); x.arc(q.x, q.y, q.r * (q.c > .5 ? .55 : 1), 0, 6.283); x.fill();
+    }
+    for (let i = parts.length - 1; i >= 0; i--) if (parts[i].a <= 0 || parts[i].y < -200) parts.splice(i, 1);
+    // haze over everything while the air is dirty
+    if (clean < 1) { x.fillStyle = `rgba(60,46,36,${(1 - clean) * .22})`; x.fillRect(0, 0, W, H); }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

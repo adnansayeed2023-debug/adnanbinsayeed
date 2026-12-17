@@ -2506,6 +2506,30 @@ window.SITE_DEFAULTS={
  ],
  "projects": [
   {
+   "img": "shots/science-fair.jpg",
+   "tech": [
+    "Science",
+    "Team project",
+    "HTML",
+    "Canvas"
+   ],
+   "href": "/science-fair",
+   "tag": "Science fair · Team project",
+   "link": "adnanbinsayeed.site/science-fair",
+   "live": true,
+   "since": "2026-12-17T10:00:00Z",
+   "t": {
+    "en": "Carbon Purification Model",
+    "bn": "কার্বন পরিশোধন মডেল",
+    "ar": "نموذج تنقية الكربون"
+   },
+   "d": {
+    "en": "Our science fair project, Carbon Purification Model for Factories, made by me (team leader) with Jawad Karim Choudury and Ifaz Hussain Navid. Its page tells the story as you scroll: the factory smoke turns clean.",
+    "bn": "আমাদের বিজ্ঞান মেলার প্রজেক্ট, কারখানার জন্য কার্বন পরিশোধন মডেল। বানিয়েছি আমি (দলনেতা), জাওয়াদ করিম চৌধুরী আর ইফাজ হোসেন নাভিদ মিলে। এর পেজে স্ক্রল করলে গল্পটা চলে: কারখানার ধোঁয়া পরিষ্কার হয়ে যায়।",
+    "ar": "مشروعنا في معرض العلوم، نموذج تنقية الكربون للمصانع، صنعته أنا (قائد الفريق) مع جواد كريم شودري وإفاز حسين نافيد. صفحته تحكي القصة أثناء التمرير: دخان المصنع يصبح نظيفًا."
+   }
+  },
+  {
    "cover": "sayeed",
    "href": "https://sayeedbinnuruzzaman.com/",
    "tag": "Website · Dawah",
